@@ -1,0 +1,18 @@
+{
+    "cmp": "ninja-gdpr-compliance",
+    "tests": [
+        {
+            "note": "Floating corner popup layout",
+            "sites": ["https://www.sourcefuse.com/", "https://innatthepinnacles.com/"]
+        },
+        {
+            "note": "Floating corner popup layout, shown to European visitors only",
+            "sites": ["https://tuttoprevenzioneincendi.it/wp/"],
+            "options": { "skipRegions": ["US", "CA", "AU", "JP"] }
+        },
+        {
+            "note": "Full-width bar layout",
+            "sites": ["https://gruene-mv.de/", "https://bluemoonsolutions.es/"]
+        }
+    ]
+}
