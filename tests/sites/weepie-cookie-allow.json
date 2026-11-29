@@ -1,0 +1,18 @@
+{
+    "cmp": "weepie-cookie-allow",
+    "tests": [
+        {
+            "note": "no decline button: the rule opens the settings modal (image or SVG icon) and saves the functional-only selection",
+            "sites": ["https://essungaplantskola.se/", "https://cisv.fr/", "https://sanitas.nl/"]
+        },
+        {
+            "note": "decline button in the bar or box layout",
+            "sites": ["https://remoters.net/", "https://ula.de/", "https://madison.at/"]
+        },
+        {
+            "note": "formerly covered by a generated rule, kept to NL as before; shows our NL proxy a Cloudflare bot wall, passes through Oxylabs",
+            "sites": ["https://isvw.nl/"],
+            "options": { "onlyRegions": ["NL"] }
+        }
+    ]
+}

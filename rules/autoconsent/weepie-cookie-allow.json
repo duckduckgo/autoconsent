@@ -1,0 +1,24 @@
+{
+    "name": "weepie-cookie-allow",
+    "vendorUrl": "https://www.weepie-plugins.com/cookie-allow/",
+    "prehideSelectors": ["#wpca-lay-out-wrapper .wpca-lay-out"],
+    "detectCmp": [{ "exists": "#wpca-lay-out-wrapper .wpca-lay-out" }],
+    "detectPopup": [{ "visible": "#wpca-lay-out-wrapper .wpca-lay-out", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "#wpca-lay-out-wrapper .wpca-lay-out .wpca-btn-accept" }],
+    "optOut": [
+        {
+            "if": { "visible": "#wpca-lay-out-wrapper .wpca-lay-out .wpca-btn-decline" },
+            "then": [{ "click": "#wpca-lay-out-wrapper .wpca-lay-out .wpca-btn-decline" }],
+            "else": [
+                {
+                    "comment": "SVG settings icons have no click(), the reconsider icon opens the same modal",
+                    "click": "a#wpca-icon-settings, img#wpca-icon-settings, #wpca-lay-out-wrapper .wpca-btn-cc-settings"
+                },
+                { "waitForVisible": "#wpca-popup-modal .wpca-btn-cc-save-sett" },
+                { "click": "#wpca-popup-modal .wpca-cc-sett-options input:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": "#wpca-popup-modal .wpca-btn-cc-save-sett" }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": "#wpca-lay-out-wrapper .wpca-lay-out", "check": "none", "timeout": 2000 }]
+}
