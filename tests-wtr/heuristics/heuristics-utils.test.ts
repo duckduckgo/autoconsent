@@ -1132,10 +1132,13 @@ describe('classifyButtonTextRegex with more button labels', () => {
             '確認しました',
             '了解',
             '確認して閉じる',
+            'Chiudi',
+            'Chiudi il banner',
+            "Chiudi l'informativa",
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('acknowledge');
         }
-        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する']) {
+        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する', 'Accetta e chiudi', 'Salva e chiudi']) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('acknowledge');
         }
     });
