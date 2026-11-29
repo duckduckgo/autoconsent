@@ -1,0 +1,94 @@
+{
+    "name": "ausl.vda.it",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?ausl\\.vda\\.it/"
+    },
+    "prehideSelectors": ["#cookieBoxWrapper"],
+    "detectCmp": [
+        {
+            "exists": "#cookieBoxWrapper #cookieAcceptButton"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieBoxWrapper #cookieAcceptButton"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "#chkPreferences:not(:checked)"
+            },
+            "then": [
+                {
+                    "click": "#chkPreferences"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#chkStatistical:not(:checked)"
+            },
+            "then": [
+                {
+                    "click": "#chkStatistical"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookieAcceptButton"
+        },
+        {
+            "hide": "#cookieBoxWrapper"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#chkPreferences:checked"
+            },
+            "then": [
+                {
+                    "click": "#chkPreferences"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#chkStatistical:checked"
+            },
+            "then": [
+                {
+                    "click": "#chkStatistical"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#chkMarketing:checked"
+            },
+            "then": [
+                {
+                    "click": "#chkMarketing"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookieAcceptButton"
+        },
+        {
+            "hide": "#cookieBoxWrapper"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cc_cookie_accept="
+        },
+        {
+            "cookieContains": ".000"
+        }
+    ]
+}

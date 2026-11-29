@@ -1,0 +1,9 @@
+{
+    "cmp": "ausl.vda.it",
+    "tests": [
+        {
+            "note": "Accetto saves the state of the hidden preference checkboxes, which the rule clears first, so it stores a technical-cookies-only choice.",
+            "sites": ["https://www.ausl.vda.it/"]
+        }
+    ]
+}
