@@ -1,0 +1,10 @@
+{
+    "cmp": "godt-gruppen",
+    "tests": [
+        {
+            "sites": ["https://www.godtlevert.no/", "https://www.linasmatkasse.se/", "https://www.retnemt.dk/"],
+            "options": { "testSelfTest": false },
+            "note": "The site reloads the page after the consent choice is saved, so no self-test can run."
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "name": "godt-gruppen",
+    "prehideSelectors": ["[role=dialog]:has(#accept-selected-cookies-btn)"],
+    "detectCmp": [{ "exists": "[role=dialog] #accept-selected-cookies-btn" }],
+    "detectPopup": [{ "visible": "#accept-selected-cookies-btn" }],
+    "optIn": [{ "waitForThenClick": "#accept-all-cookies-btn" }],
+    "optOut": [
+        {
+            "click": "[role=dialog]:has(#accept-selected-cookies-btn) button[role=checkbox][aria-checked=true]:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#accept-selected-cookies-btn" }
+    ]
+}
