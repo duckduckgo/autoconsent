@@ -1084,6 +1084,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Accepter fermer')).to.equal('accept');
         expect(classifyButtonTextRegex('Accepteren sluiten')).to.equal('accept');
     });
+
+    it('matches Italian close buttons as acknowledge', () => {
+        expect(classifyButtonTextRegex('Chiudi')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('CHIUDI')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Chiudi e accetta')).to.not.equal('acknowledge');
+        expect(classifyButtonTextRegex('Accetta e chiudi')).to.not.equal('acknowledge');
+        expect(classifyButtonTextRegex('Rifiuta e chiudi')).to.equal('reject');
+    });
 });
 
 describe('classifyButtonTextRegex with more button labels', () => {
