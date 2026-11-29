@@ -1,0 +1,17 @@
+{
+    "cmp": "wm3",
+    "tests": [
+        {
+            "note": "only necessary cookies: \"Anpassa ditt val\" opens the settings, then \"Bekräfta val\" confirms",
+            "sites": ["https://lanstrafikennorrbotten.se/"]
+        },
+        {
+            "note": "optional cookie toggles with a \"Neka alla\" button that needs \"Spara ändringar\" afterwards",
+            "sites": ["https://candify.se/", "https://wm3.se/", "https://lanstrafikenkron.se/"]
+        },
+        {
+            "note": "a \"Neka alla\" button that closes the banner on its own",
+            "sites": ["https://interiorcluster.se/"]
+        }
+    ]
+}

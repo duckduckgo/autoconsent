@@ -1,0 +1,33 @@
+{
+    "name": "wm3",
+    "_metadata": {
+        "vendorUrl": "https://wm3.se/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": ["#gdpr-wrapper"],
+    "detectCmp": [{ "exists": "#gdpr-wrapper #cookies-eu-banner #cookies-eu-accept" }],
+    "detectPopup": [{ "visible": "#gdpr-wrapper #cookies-eu-banner" }],
+    "optIn": [
+        { "if": { "exists": "#cookies-eu-banner #accept-all-btn" }, "then": [{ "click": "#cookies-eu-banner #accept-all-btn" }] },
+        { "waitForThenClick": "#cookies-eu-banner #cookies-eu-accept" }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": "#cookies-eu-banner #cookies-eu-reject" },
+            "then": [{ "click": "#cookies-eu-banner #cookies-eu-reject" }],
+            "else": [
+                {
+                    "if": { "exists": "#cookies-eu-banner #reject-all-btn" },
+                    "then": [{ "click": "#cookies-eu-banner #reject-all-btn" }],
+                    "else": [
+                        { "exists": "#cookies-eu-banner .tools-optional input", "negated": true },
+                        { "click": "#cookies-eu-banner #toggle-settings-btn" },
+                        { "waitForVisible": "#cookies-eu-banner .cookie-settings:not(.closed)", "timeout": 2000 }
+                    ]
+                },
+                { "click": "#cookies-eu-banner #cookies-eu-accept" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "hasConsent=" }]
+}
