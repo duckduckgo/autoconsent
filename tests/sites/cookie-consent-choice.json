@@ -1,0 +1,10 @@
+{
+    "cmp": "cookie-consent-choice",
+    "tests": [
+        {
+            "note": "Clicking Disable reloads the page, so the self-test result is never received.",
+            "sites": ["https://phdcourses.dk/", "https://jurforsknordic.org/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
