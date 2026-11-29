@@ -1158,6 +1158,10 @@ export const ACKNOWLEDGE_PATTERNS = [
     /^(estou )?ciente[ !.]*$/s,
     /^entendi[ !.]*$/s,
 
+    // Italian (IT)
+    // e.g. "chiudi" (close), "ok, chiudi avviso" (ok, close notice), "chiudi l'informativa"
+    /^(ok[ .!,]*)?chiudi( (il |la |l)?(avviso|banner|messaggio|informativa|notifica))?[ !.]*$/s,
+
     // Polish (PL)
     'kontynuuj',
     'ok, zrozumiałem',

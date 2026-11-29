@@ -1036,6 +1036,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Eficiente')).to.equal('other');
     });
 
+    it('matches Italian close buttons as acknowledge', () => {
+        expect(classifyButtonTextRegex('Chiudi')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Ok, chiudi avviso.')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex("Chiudi l'informativa")).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Rifiuta e chiudi')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accetta e chiudi')).to.not.equal('acknowledge');
+    });
+
     it('matches Catalan necessary-only buttons as reject', () => {
         expect(classifyButtonTextRegex('Només les necessàries')).to.equal('reject');
         expect(classifyButtonTextRegex('Només necessàries')).to.equal('reject');
