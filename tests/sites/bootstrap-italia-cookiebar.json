@@ -1,0 +1,14 @@
+{
+    "cmp": "bootstrap-italia-cookiebar",
+    "note": "only the accept-only variant: cookiebars with a reject or an acknowledge button are left to the heuristic",
+    "tests": [
+        {
+            "note": "Bootstrap Italia 1 (data-accept) with a single \"Accetto\" button and a policy link",
+            "sites": ["https://www.asl8cagliari.it/", "https://istruzione.umbria.it/"]
+        },
+        {
+            "note": "Bootstrap Italia 2 (data-bs-accept) with \"Accetto i cookies\" and a preferences or policy link",
+            "sites": ["https://www.primiero.tn.it/", "https://www.unionecoros.it/"]
+        }
+    ]
+}
