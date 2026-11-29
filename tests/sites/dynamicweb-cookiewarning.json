@@ -1,0 +1,13 @@
+{
+    "cmp": "dynamicweb-cookiewarning",
+    "tests": [
+        {
+            "note": "Danish custom-cookie template",
+            "sites": ["https://odense-idraetspark.dk/", "https://silkeborgforsyning.dk/", "https://www.uniplus.dk/", "https://samn.dk/"]
+        },
+        {
+            "note": "Unstyled template without the custom-cookie class",
+            "sites": ["https://hhsimonsen.com/"]
+        }
+    ]
+}

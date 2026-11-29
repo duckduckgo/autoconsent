@@ -1,0 +1,38 @@
+{
+    "name": "dynamicweb-cookiewarning",
+    "vendorUrl": "https://www.dynamicweb.com/",
+    "cosmetic": false,
+    "prehideSelectors": ["#cookieWarningContainer"],
+    "detectCmp": [
+        {
+            "exists": "#cookieWarningContainer #cookieWarningForm button[onclick^=\"setOptInCookie(1)\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieWarningContainer #cookieWarningForm button[onclick^=\"setOptInCookie(1)\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieWarningForm button[onclick^=\"setOptInCookie(2)\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "click": "#cookieWarningForm input[name=\"OptInCategory\"]:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#cookieWarningForm button[onclick^=\"setOptInCookie(1)\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookieWarningContainer #cookieWarningForm button[onclick^=\"setOptInCookie(1)\"]",
+            "check": "none",
+            "timeout": 5000
+        }
+    ]
+}
