@@ -1,0 +1,25 @@
+{
+    "cmp": "bootstrap-italia-cookiebar",
+    "note": "Notice-only Bootstrap Italia cookiebar with no reject button; variants with a reject button are left to the heuristic",
+    "tests": [
+        {
+            "note": "italiawp2 theme layout: text with an \"Accetto\" button and a cookie policy link",
+            "sites": ["https://www.copernicus-italia.it/", "https://istruzione.umbria.it/", "https://odg.campania.it/"]
+        },
+        {
+            "note": "standard layout with .cookiebar-confirm and a privacy policy link",
+            "sites": [
+                "https://www.giot.it/",
+                "https://geoportale.cartografia.agenziaentrate.gov.it/age-inspire/srv/ita/catalog.search#/home"
+            ]
+        },
+        {
+            "note": "layout with a Preferenze link and an Accetto link",
+            "sites": ["https://www.ausl.vda.it/"]
+        },
+        {
+            "note": "layout whose only control is a close icon carrying data-accept",
+            "sites": ["https://consiglio.marche.it/"]
+        }
+    ]
+}
