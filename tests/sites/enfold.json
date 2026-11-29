@@ -1,0 +1,18 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "note": "refuse button on the message bar",
+            "sites": ["https://www.lambertseterkiropraktorsenter.no/", "https://ecma-international.org/", "https://www.artlantis.com/"]
+        },
+        {
+            "note": "bar has only an accept button; the refuse button is in the hidden settings modal",
+            "sites": ["https://ptl.org/", "https://www.digital-system.it/"]
+        },
+        {
+            "note": "page reloads after refusing",
+            "sites": ["https://www.vistano.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
