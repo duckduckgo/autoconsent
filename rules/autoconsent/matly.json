@@ -1,0 +1,47 @@
+{
+    "name": "matly",
+    "vendorUrl": "https://matly.no/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?matly\\.no/"
+    },
+    "prehideSelectors": ["section[role=dialog][data-placement=bottom]"],
+    "detectCmp": [
+        {
+            "exists": "section[role=dialog][data-placement=bottom] a[href='/privacy']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "section[role=dialog][data-placement=bottom] a[href='/privacy']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "section[role=dialog][data-placement=bottom] footer button:last-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "section[role=dialog][data-placement=bottom] footer button:first-child"
+        },
+        {
+            "waitForVisible": "section[role=dialog][data-placement=bottom]",
+            "check": "none",
+            "timeout": 3000
+        },
+        {
+            "waitForVisible": "section[role=dialog] label#marketing"
+        },
+        {
+            "waitForThenClick": "section[role=dialog] footer button[type=submit]"
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_MATLY_TEST"
+        }
+    ]
+}

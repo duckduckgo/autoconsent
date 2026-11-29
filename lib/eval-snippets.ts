@@ -192,6 +192,7 @@ export const snippets = {
         document
             .querySelector('.consent-banner .cookie-decline')
             .dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window })) || true,
+    EVAL_MATLY_TEST: () => localStorage.getItem('cookie_consent_marketing') === 'false',
     // reading a cross-origin parent's document throws
     EVAL_MERCADOLIBRE_CROSS_ORIGIN_PARENT: () => {
         try {
