@@ -854,6 +854,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Italian necessary-only choices', () => {
+        expect(classifyButtonTextRegex('Solo quelli necessari')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accetta solo i necessari')).to.equal('reject');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');
