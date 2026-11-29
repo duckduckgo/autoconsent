@@ -1084,6 +1084,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Accepter fermer')).to.equal('accept');
         expect(classifyButtonTextRegex('Accepteren sluiten')).to.equal('accept');
     });
+
+    it('matches Nordic close buttons as acknowledge', () => {
+        expect(classifyButtonTextRegex('Luk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Stäng')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Luk og acceptér')).to.not.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukket')).to.equal('other');
+    });
 });
 
 describe('classifyButtonTextRegex with more button labels', () => {
