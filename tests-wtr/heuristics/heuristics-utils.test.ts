@@ -854,6 +854,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Italian "close" but not when combined with accept', () => {
+        expect(classifyButtonTextRegex('Chiudi')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Accetta e chiudi')).to.equal('other');
+        expect(classifyButtonTextRegex('Chiudi e accetta')).to.equal('other');
+        expect(classifyButtonTextRegex('Rifiuta e chiudi')).to.equal('reject');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');
