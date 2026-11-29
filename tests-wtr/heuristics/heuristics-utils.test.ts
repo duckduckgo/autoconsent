@@ -854,6 +854,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Swedish "I do not consent" variants', () => {
+        expect(classifyButtonTextRegex('Jag samtycker inte')).to.equal('reject');
+        expect(classifyButtonTextRegex('Jag godkänner inte')).to.equal('reject');
+        expect(classifyButtonTextRegex('Jag samtycker')).to.equal('other');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');
