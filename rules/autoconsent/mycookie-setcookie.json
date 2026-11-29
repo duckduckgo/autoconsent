@@ -1,0 +1,25 @@
+{
+    "name": "mycookie-setcookie",
+    "cosmetic": true,
+    "prehideSelectors": ["#myCookie:has(a[href=\"javascript:setCookie()\"])"],
+    "detectCmp": [
+        {
+            "exists": "#myCookie a[href=\"javascript:setCookie()\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#myCookie:has(a[href=\"javascript:setCookie()\"])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#myCookie a[href=\"javascript:setCookie()\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#myCookie:has(a[href=\"javascript:setCookie()\"])"
+        }
+    ]
+}

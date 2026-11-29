@@ -1,0 +1,18 @@
+{
+    "cmp": "mycookie-setcookie",
+    "note": "accept-only cookie notice (#myCookie with a javascript:setCookie() link) shared by several Italian sites from the same developer; no reject control, so the rule only hides it",
+    "tests": [
+        {
+            "note": "Bootstrap footer variant (bg-info notice inside a fixed-bottom footer)",
+            "sites": ["http://sir.toscana.it/", "https://www.cfr.toscana.it/", "https://www.i3w.it/"]
+        },
+        {
+            "note": "standalone fixed-position div variant",
+            "sites": ["https://www.dedizioni.it/"]
+        },
+        {
+            "note": "navbar-fixed-bottom variant with a \"Continua\" link; its settings link only opens an informational modal",
+            "sites": ["https://www.oasisport.it/"]
+        }
+    ]
+}
