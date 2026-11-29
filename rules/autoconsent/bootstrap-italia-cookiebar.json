@@ -1,0 +1,34 @@
+{
+    "name": "bootstrap-italia-cookiebar",
+    "vendorUrl": "https://italia.github.io/bootstrap-italia/docs/componenti/cookiebar/",
+    "cosmetic": true,
+    "prehideSelectors": [
+        ".cookiebar:has(.cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar-confirm[data-accept=cookiebar]):not(:has(button:not(.cookiebar-confirm), .cookiebar-confirm ~ .cookiebar-confirm))"
+    ],
+    "detectCmp": [
+        {
+            "exists": ".cookiebar:has(.cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar-confirm[data-accept=cookiebar]):not(:has(button:not(.cookiebar-confirm), .cookiebar-confirm ~ .cookiebar-confirm))"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebar:has(.cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar-confirm[data-accept=cookiebar]):not(:has(button:not(.cookiebar-confirm), .cookiebar-confirm ~ .cookiebar-confirm))"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiebar .cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar .cookiebar-confirm[data-accept=cookiebar]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookiebar:has(.cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar-confirm[data-accept=cookiebar])"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookiebar:has(.cookiebar-confirm[data-bs-accept=cookiebar], .cookiebar-confirm[data-accept=cookiebar])",
+            "check": "none"
+        }
+    ]
+}

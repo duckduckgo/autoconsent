@@ -1,0 +1,33 @@
+{
+    "cmp": "bootstrap-italia-cookiebar",
+    "note": "Bootstrap Italia cookiebar whose only button is the accept button; variants with reject or close buttons are left to the heuristic",
+    "tests": [
+        {
+            "note": "Bootstrap Italia 2 markup (data-bs-accept): \"Preferenze\" link and \"Accetto\" button, and a confirm button labelled \"Chiudi il banner informativo\" (areu)",
+            "sites": [
+                "https://www.aosp.bo.it/",
+                "https://www.primiero.tn.it/",
+                "https://ordinepsicologiabruzzo.it/",
+                "https://www.areu.lombardia.it/"
+            ]
+        },
+        {
+            "note": "Bootstrap Italia 1 markup (data-accept), including the #cookiebar variant (geoportale)",
+            "sites": [
+                "https://www.giot.it/",
+                "https://euro-go.eu/it/",
+                "https://geoportale.cartografia.agenziaentrate.gov.it/age-inspire/srv/ita/catalog.search#/home"
+            ]
+        },
+        {
+            "note": "Bootstrap Italia 1 markup with a \"Chiudi\"-labelled confirm button; the site redirects visitors from outside Italy",
+            "sites": ["https://www.atpnuoro.it/"],
+            "options": { "onlyRegions": ["IT"] }
+        },
+        {
+            "note": "mobile sanity check of both markups",
+            "sites": ["https://www.aosp.bo.it/", "https://www.giot.it/"],
+            "options": { "mobile": true }
+        }
+    ]
+}
