@@ -7,6 +7,11 @@
         {
             "sites": ["https://woomie.ro/"],
             "options": { "onlyRegions": ["DE"] }
+        },
+        {
+            "note": "Site blocks visitors outside North America; its consent handler only exists after window load, so early clicks are ignored",
+            "sites": ["https://clap.ca/"],
+            "options": { "onlyRegions": ["US", "CA"] }
         }
     ]
 }

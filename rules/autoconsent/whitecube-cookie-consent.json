@@ -25,9 +25,9 @@
             "then": [
                 {
                     "waitForThenClick": "#cookies-policy form[data-cookie-action='accept.essentials'] button",
-                    "retry": 5,
-                    "retryInterval": 1000,
-                    "comment": "Only essentials"
+                    "retry": 30,
+                    "retryInterval": 1500,
+                    "comment": "Only essentials; clicks are ignored until window load creates the consent handler"
                 }
             ],
             "else": [
@@ -45,9 +45,9 @@
                 },
                 {
                     "waitForThenClick": "#cookies-policy form.cookies__customize .cookiesBtn__link",
-                    "retry": 10,
-                    "retryInterval": 1000,
-                    "comment": "Save settings"
+                    "retry": 30,
+                    "retryInterval": 1500,
+                    "comment": "Save settings; retried until window load creates the consent handler"
                 }
             ]
         },
