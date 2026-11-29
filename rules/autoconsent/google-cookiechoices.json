@@ -1,0 +1,10 @@
+{
+    "name": "google-cookiechoices",
+    "vendorUrl": "https://github.com/google/cookiechoices",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookieChoiceInfo:not([class]):not(:has(#cookieChoiceLearnMore))"],
+    "detectCmp": [{ "visible": "#cookieChoiceInfo:not([class]):not(:has(#cookieChoiceLearnMore)):has(#cookieChoiceDismiss)" }],
+    "detectPopup": [{ "visible": "#cookieChoiceInfo" }],
+    "optIn": [{ "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss" }],
+    "optOut": [{ "hide": "#cookieChoiceInfo" }]
+}

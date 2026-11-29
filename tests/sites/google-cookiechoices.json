@@ -1,0 +1,14 @@
+{
+    "cmp": "google-cookiechoices",
+    "note": "standalone cookiechoices.js notice bar; the only button is a site-configured dismiss link, which is sometimes worded as an accept, so the rule hides the bar",
+    "tests": [
+        {
+            "note": "stock in-flow bar (position: relative), which the heuristic does not detect",
+            "sites": ["http://etimo.it/"]
+        },
+        {
+            "note": "bar restyled as a fixed banner",
+            "sites": ["https://www.internetclub.it/", "https://www.hardware.fr/", "https://real-debrid.com/"]
+        }
+    ]
+}
