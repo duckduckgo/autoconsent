@@ -852,6 +852,7 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Va bene')).to.equal('acknowledge');
     });
 
     it('does not treat Polish subscription links as reject', () => {

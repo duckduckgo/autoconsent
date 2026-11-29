@@ -1147,6 +1147,9 @@ export const ACKNOWLEDGE_PATTERNS = [
     'vale',
     '¡vamos!',
 
+    // Italian (IT)
+    'va bene',
+
     // Portuguese (PT)
     'prosseguir',
 
