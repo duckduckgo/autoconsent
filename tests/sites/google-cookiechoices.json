@@ -1,0 +1,13 @@
+{
+    "cmp": "google-cookiechoices",
+    "tests": [
+        {
+            "note": "Dialog variant (showCookieConsentDialog) whose only button is an Accept",
+            "sites": ["https://www.engheben.it/", "https://www.ecnp-eu.org/", "https://sebart.it/", "https://www.graphic-jobs.com/"]
+        },
+        {
+            "note": "Bar variant (showCookieConsentBar) whose only button is an Accept",
+            "sites": ["https://etimo.it/", "https://www.sicurezzapostale.it/", "https://www.infowebmaster.fr/"]
+        }
+    ]
+}

@@ -1,0 +1,26 @@
+{
+    "name": "google-cookiechoices",
+    "vendorUrl": "https://github.com/google/cookiechoices",
+    "cosmetic": true,
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///div[@id='cookieChoiceInfo'][not(.//input or .//button or .//*[@id='cookieChoiceReject'])]//a[@id='cookieChoiceDismiss'][contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'accett') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'accept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'acept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'akzept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'aceit')]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[@id='cookieChoiceInfo'][not(.//input or .//button or .//*[@id='cookieChoiceReject'])]//a[@id='cookieChoiceDismiss'][contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'accett') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'accept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'acept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'akzept') or contains(translate(., 'ACEIKPTZ', 'aceikptz'), 'aceit')]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookieChoiceInfo"
+        }
+    ]
+}
