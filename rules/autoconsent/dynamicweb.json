@@ -1,0 +1,17 @@
+{
+    "name": "dynamicweb",
+    "vendorUrl": "https://www.dynamicweb.com/",
+    "cosmetic": false,
+    "prehideSelectors": [
+        "#cookieWarningContainer:has([onclick*=\"setOptInCookie(1)\"])",
+        "#dwCookieBanner:has([onclick*=\"setOptInCookie(1)\"])"
+    ],
+    "detectCmp": [{ "exists": "[onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *)" }],
+    "detectPopup": [{ "visible": "[onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *)", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "[onclick*=\"setOptInCookie(2)\"]:not(.modal.fade:not(.show) *)" }],
+    "optOut": [
+        { "click": "input[name=OptInCategory]:checked", "all": true, "optional": true },
+        { "waitForThenClick": "[onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *)" }
+    ],
+    "test": [{ "waitForVisible": "[onclick*=\"setOptInCookie(1)\"]", "check": "none", "timeout": 3000 }]
+}

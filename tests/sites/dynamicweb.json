@@ -1,0 +1,18 @@
+{
+    "cmp": "dynamicweb",
+    "tests": [
+        {
+            "note": "custom #cookieWarningForm template with category checkboxes and \"allow selected\" / \"allow all\" buttons",
+            "sites": ["https://www.silkeborgforsyning.dk/", "https://favrskovforsyning.dk/", "https://uniplus.dk/"]
+        },
+        {
+            "note": "Swift template: #dwCookieBanner bottom bar (mmt, qosmedix) and #dwCookieModal dialog (silkeborgbad, troelstrup); the page reloads after the choice",
+            "sites": ["https://mmt.com.au/", "https://qosmedix.com/", "https://silkeborgbad.dk/", "https://troelstrup.com/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "older template with link/label buttons for each opt-in level",
+            "sites": ["https://kraemer.no/", "https://spaldings.co.uk/"]
+        }
+    ]
+}
