@@ -1,13 +1,19 @@
 {
     "name": "tusclasesparticulares.com",
-    "comment": "The reject button can render before cookies.min.js attaches its click handler, so the click is retried.",
-    "runContext": { "urlPattern": "^https?://(www\\.)?tusclasesparticulares\\.com/" },
+    "comment": "Shared by the tusclasesparticulares.com family of tutoring sites. Buttons can render before cookies.min.js attaches its click handlers, so clicks are retried. Some sites have no reject button: save the default (all off) selection in the cookie panel instead.",
     "prehideSelectors": ["#pp .cookiesnoticev2"],
     "detectCmp": [{ "exists": "#pp .cookiesnoticev2" }],
     "detectPopup": [{ "visible": "#pp .cookiesnoticev2" }],
     "optIn": [{ "waitForThenClick": "#pp .cookiesnoticev2 .footer .aceptar-all.step1" }],
     "optOut": [
-        { "waitForThenClick": "#pp .cookiesnoticev2 #reject_all", "retry": 5, "retryInterval": 500 },
+        {
+            "if": { "exists": "#pp .cookiesnoticev2 #reject_all" },
+            "then": [{ "waitForThenClick": "#pp .cookiesnoticev2 #reject_all", "retry": 5, "retryInterval": 500 }],
+            "else": [
+                { "waitForThenClick": "#pp .cookiesnoticev2 .footer .step_toggler.step1", "retry": 5, "retryInterval": 500 },
+                { "waitForThenClick": "#pp .cookiesnoticev2 .footer .aceptar.step2", "retry": 5, "retryInterval": 500 }
+            ]
+        },
         { "waitForVisible": "#pp .cookiesnoticev2", "check": "none", "timeout": 2000 }
     ],
     "test": [{ "cookieContains": "\"analiticas\": {\"All\":false" }]

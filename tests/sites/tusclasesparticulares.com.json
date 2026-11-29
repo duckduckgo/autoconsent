@@ -2,7 +2,12 @@
     "cmp": "tusclasesparticulares.com",
     "tests": [
         {
+            "note": "Variant with a reject button (#reject_all) in the first step.",
             "sites": ["https://www.tusclasesparticulares.com/"]
+        },
+        {
+            "note": "Variant without a reject button: the rule opens the cookie panel and saves the default (all off) selection.",
+            "sites": ["https://www.letuelezioni.it/", "https://www.nachhilfepro.at/", "https://www.voscoursparticuliers.be/"]
         }
     ]
 }
