@@ -606,6 +606,9 @@ const REJECT_PATTERNS_NORWEGIAN = [
     // (accept/allow/use) only necessary cookies
     /^(godta\s+|tillat\s+|aksepter\s+|bruk\s+)?(kun|bare)\s+(strengt\s+)?nødvendige( (informasjonskapsler|cookies))?$/is,
 
+    // "ikke tillat" / "godta ikke" (don't allow/accept), not the status "ikke tillatt" (not allowed)
+    /^(ikke\s+(tillat|godta|aksepter)|(tillat|godta|aksepter)\s+ikke)( (informasjonskapsler|cookies))?$/is,
+
     // "nei" / "nei takk" (no thanks)
     /^nei(,?\s+takk)?$/is,
 ];
