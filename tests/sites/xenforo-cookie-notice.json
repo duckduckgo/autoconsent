@@ -1,0 +1,9 @@
+{
+    "cmp": "xenforo-cookie-notice",
+    "tests": [
+        {
+            "note": "XenForo's built-in simple cookie notice has only an accept button, so the rule hides it",
+            "sites": ["https://www.talkphotography.co.uk/", "https://www.cyclechat.net/", "https://www.wildcamping.co.uk/"]
+        }
+    ]
+}
