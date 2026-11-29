@@ -911,6 +911,10 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Afvis cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('Kun nødvendige')).to.equal('reject');
         expect(classifyButtonTextRegex('Tillad kun nødvendige cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('Acceptér nødvendige')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accepter nødvendige cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nødvendige')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Acceptér alle')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Ja tak')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
     });

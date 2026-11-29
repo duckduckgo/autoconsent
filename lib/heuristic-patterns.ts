@@ -593,6 +593,8 @@ const REJECT_PATTERNS_DANISH = [
 
     // (accept/allow) only necessary cookies
     /^(accepter\s+|tillad\s+)?(kun|udelukkende)\s+(strengt\s+)?nødvendige( cookies)?$/is,
+    // "acceptér nødvendige" (accept necessary), without "kun"
+    /^(accepter|acceptér|tillad|godkend)\s+(de\s+)?(strengt\s+)?nødvendige( cookies)?$/is,
 
     // "nej tak" (no thanks), e.g. "du kan sige nej tak til statistik"
     /^nej(,?\s+tak)?$/is,
