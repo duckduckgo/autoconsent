@@ -583,6 +583,9 @@ const REJECT_PATTERNS_SWEDISH = [
 
     /strikt nödvändig/is,
 
+    // "nej tack" (no thanks)
+    /^nej(,?\s+tack)?$/is,
+
     'tillåt inte cookies',
     'jag accepterar endast grundläggande kakor',
 ];

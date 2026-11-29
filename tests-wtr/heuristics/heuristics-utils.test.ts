@@ -915,6 +915,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
     });
 
+    it('matches Swedish "nej tack" reject buttons', () => {
+        expect(classifyButtonTextRegex('Nej, tack')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nej tack')).to.equal('reject');
+        expect(classifyButtonTextRegex('Ja tack')).not.to.equal('reject');
+    });
+
     it('matches Turkish reject buttons', () => {
         expect(classifyButtonTextRegex('Reddet')).to.equal('reject');
         expect(classifyButtonTextRegex('Tümünü Reddet')).to.equal('reject');
