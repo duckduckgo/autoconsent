@@ -854,6 +854,20 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Italian "accept the cookies" labels', () => {
+        for (const text of [
+            'Accetta i cookie',
+            'Accetta i cookies',
+            'Accetto i cookie',
+            'Accetta tutti i cookie',
+            'Accetto tutti i cookie',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('accept');
+        }
+        expect(classifyButtonTextRegex('Accetta solo i cookie essenziali')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accetta i cookie selezionati')).to.not.equal('accept');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');

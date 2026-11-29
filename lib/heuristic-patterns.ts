@@ -1095,10 +1095,9 @@ export const ACCEPT_PATTERNS = [
     // Greek (EL), e.g. "αποδοχή", "αποδοχή όλων", "αποδέχομαι όλα τα cookies", "να επιτρέπονται όλα", "επιτρέπεται η επιλογή"
     /^(ναι,?\s+)?(αποδοχ[ηή]|αποδ[εέ]χομαι|αποδεχτε[ιί]τε|συμφων[ωώ]|συναιν[ωώ]|επιτρ[εέ]ψτε|(να\s+)?επιτρ[εέ]π(ονται|εται))(\s+(τα\s+|η\s+)?([οό]λ(α|ων)|επιλεγμ[εέ]ν(α|ων)|επιλογ[ηή]))?(\s+(τα\s+|των\s+)?(cookies?|μπισκ[οό]τ(α|ων)))?(\s+(και|&)\s+(κλε[ιί]σιμο|συν[εέ]χεια))?$/is,
 
-    // Italian (IT)
+    // Italian (IT), e.g. "accetta i cookie", "accetto tutti i cookie"
     'accetta',
-    'accetta tutti i cookie',
-    'accetto tutti i cookie',
+    /^accett[ao] (tutti )?i cookies?$/is,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [
