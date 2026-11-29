@@ -1,0 +1,13 @@
+{
+    "name": "gallerix",
+    "prehideSelectors": [".cookie-consent:has(#open-cookie-preferences)"],
+    "detectCmp": [{ "exists": ".cookie-consent #open-cookie-preferences" }, { "exists": "#cookie-modal #set-cookie-preferences" }],
+    "detectPopup": [{ "visible": ".cookie-consent #open-cookie-preferences" }],
+    "optIn": [{ "waitForThenClick": ".cookie-consent #cookie-banner-accept" }],
+    "optOut": [
+        { "click": "#cookie-modal input.option-checkbox__input:checked:not([disabled])", "all": true, "optional": true },
+        { "click": "#cookie-modal #set-cookie-preferences" },
+        { "waitForVisible": ".cookie-consent #open-cookie-preferences", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "eval": "EVAL_GALLERIX_TEST" }]
+}
