@@ -225,6 +225,11 @@ export const snippets = {
         return true;
     },
     EVAL_NHNIEUWS_TEST: () => !!localStorage.getItem('psh:cookies-seen'),
+    // the close icon is an SVG, which has no click() method
+    EVAL_ONEPLUS_COMMUNITY_COOKIE_BAR_CLOSE: () =>
+        document
+            .querySelector('.cookie-bottom .cookie-close, .cookie-bottom-wap .cookie-close')
+            .dispatchEvent(new MouseEvent('click', { bubbles: true })) || true,
     EVAL_OSANO_DETECT: () => !!window.Osano?.cm?.dialogOpen,
     EVAL_PANDECTES_TEST: () =>
         document.cookie.includes('_pandectes_gdpr=') &&

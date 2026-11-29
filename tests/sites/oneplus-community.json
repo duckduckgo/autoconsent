@@ -1,0 +1,15 @@
+{
+    "cmp": "oneplus-community",
+    "tests": [
+        {
+            "note": "implied-consent bar with only a close icon; it is shown alongside TrustArc, which hides its own banner and stores an opt-out under GPC",
+            "sites": ["https://community.oneplus.com/"],
+            "options": { "gpc": true }
+        },
+        {
+            "note": "the mobile layout renders the same bar as .cookie-bottom-wap",
+            "sites": ["https://community.oneplus.com/"],
+            "options": { "gpc": true, "mobile": true }
+        }
+    ]
+}

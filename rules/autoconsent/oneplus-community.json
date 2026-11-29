@@ -1,0 +1,25 @@
+{
+    "name": "oneplus-community",
+    "vendorUrl": "https://community.oneplus.com/",
+    "runContext": {
+        "urlPattern": "^https?://community\\.oneplus\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "comment": "only once TrustArc has stored a choice, so the TrustArc-top rule handles its banner first",
+            "cookieContains": "notice_preferences="
+        },
+        { "exists": ".cookie-bottom .cookie-close, .cookie-bottom-wap .cookie-close" }
+    ],
+    "detectPopup": [{ "visible": ".cookie-bottom, .cookie-bottom-wap" }],
+    "optIn": [
+        { "eval": "EVAL_ONEPLUS_COMMUNITY_COOKIE_BAR_CLOSE" },
+        { "waitForVisible": ".cookie-bottom, .cookie-bottom-wap", "check": "none", "timeout": 2000 }
+    ],
+    "optOut": [
+        { "eval": "EVAL_ONEPLUS_COMMUNITY_COOKIE_BAR_CLOSE" },
+        { "waitForVisible": ".cookie-bottom, .cookie-bottom-wap", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "visible": ".cookie-bottom, .cookie-bottom-wap", "check": "none" }]
+}
