@@ -1,0 +1,14 @@
+{
+    "cmp": "italia-web-toolkit-cookiebar",
+    "note": "Accept-only cookie bar of the Italian public administration web toolkit (also used by the ItaliaWP WordPress theme)",
+    "tests": [
+        {
+            "note": "only reachable from Italy: other regions get a 401 page or time out",
+            "sites": ["https://cupweb.sardegnasalute.it/", "https://www.calabriasuap.it/"],
+            "options": { "onlyRegions": ["IT"] }
+        },
+        {
+            "sites": ["https://www.calabriasue.it/", "https://www.iacpmessina.it/", "http://biblioteca.comune.terlizzi.ba.it/"]
+        }
+    ]
+}
