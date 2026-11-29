@@ -142,6 +142,7 @@ describe('getPotentialPopups', () => {
             'an ancestor with visibility hidden (dialog-like)': `<div style="visibility: hidden"><div id="panel" role="dialog">${BANNER}</div></div>`,
             'a position outside the viewport': `<div id="panel" style="position: fixed; top: -2000px;">${BANNER}</div>`,
             'zero size': `<div id="panel" style="position: fixed; bottom: 0; width: 0; height: 0; overflow: hidden;">${BANNER}</div>`,
+            'collapsing to 1px with overflow hidden': `<div id="panel" style="position: fixed; bottom: 0; left: 0; right: 0; height: 1px; overflow: hidden; opacity: 0;">${BANNER}</div>`,
             'a zero-size wrapper whose content is outside the viewport': `<div id="panel" style="position: fixed; top: 0; height: 0;"><div style="position: relative; top: -2000px;">${BANNER}</div></div>`,
         };
         for (const [name, html] of Object.entries(hiddenCases)) {

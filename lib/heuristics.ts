@@ -386,10 +386,16 @@ function isPopupCandidateVisible(el: HTMLElement): boolean {
 }
 
 // A zero-size wrapper can still show its content: then any child that is on screen counts, unless the wrapper clips it.
+// A clipped element of 1px or less shows nothing either, e.g. a banner collapsed to 1px once dismissed.
 function isOnScreen(el: Element): boolean {
     const rect = el.getBoundingClientRect();
-    if (rect.width === 0 || rect.height === 0) {
-        return window.getComputedStyle(el).overflow === 'visible' && Array.from(el.children).some((child) => isOnScreen(child));
+    if (rect.width <= 1 || rect.height <= 1) {
+        if (window.getComputedStyle(el).overflow !== 'visible') {
+            return false;
+        }
+        if (rect.width === 0 || rect.height === 0) {
+            return Array.from(el.children).some((child) => isOnScreen(child));
+        }
     }
     return rect.bottom > 0 && rect.right > 0 && rect.top < window.innerHeight && rect.left < window.innerWidth;
 }
