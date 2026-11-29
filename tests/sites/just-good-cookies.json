@@ -1,0 +1,13 @@
+{
+    "cmp": "just-good-cookies",
+    "tests": [
+        {
+            "note": "Banner with a Reject button (#noCookies)",
+            "sites": ["https://qcconsultores.es/", "https://oldduckfarm.com/"]
+        },
+        {
+            "note": "Banner configured with disableReject: the close (X) button rejects non-essential cookies",
+            "sites": ["https://www.erasmusplus.it/"]
+        }
+    ]
+}
