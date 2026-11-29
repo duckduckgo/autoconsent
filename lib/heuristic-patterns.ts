@@ -1158,6 +1158,10 @@ export const ACKNOWLEDGE_PATTERNS = [
     /^(estou )?ciente[ !.]*$/s,
     /^entendi[ !.]*$/s,
 
+    // Italian (IT)
+    // e.g. "chiudi", "chiudi il banner informativo", "chiudi i cookies" (Bootstrap Italia cookiebar template)
+    /^(x\s+)?chiudi( (il|i|questo|questa)?\s*(banner|avviso|messaggio|informativa|finestra|cookies?)( informativ[oa])?)?[ !.]*$/is,
+
     // Polish (PL)
     'kontynuuj',
     'ok, zrozumiałem',
