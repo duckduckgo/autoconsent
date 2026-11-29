@@ -1,0 +1,21 @@
+{
+    "name": "webone",
+    "vendorUrl": "https://www.webone.se/",
+    "prehideSelectors": ["#cookie-banner-wrapper"],
+    "detectCmp": [{ "exists": "#cookie-banner-wrapper #cookie-banner" }, { "exists": "#cookie-sidebar #cookie-sidebar-save-settings" }],
+    "detectPopup": [{ "visible": "#cookie-banner-wrapper" }, { "exists": "#cookie-banner-wrapper #cookie-banner" }],
+    "optIn": [
+        { "waitFor": "#cookie-banner-wrapper #cookie-banner.show", "timeout": 60000 },
+        { "waitForThenClick": "#cookie-banner .accept-all-cookies-button" }
+    ],
+    "optOut": [
+        { "waitFor": "#cookie-banner-wrapper #cookie-banner.show", "timeout": 60000 },
+        {
+            "click": "#cookie-sidebar input.toggle-checkbox:checked",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#cookie-sidebar #cookie-sidebar-save-settings" }
+    ],
+    "test": [{ "cookieContains": "allow-all-cookies=0" }]
+}

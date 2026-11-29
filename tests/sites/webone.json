@@ -1,0 +1,19 @@
+{
+    "cmp": "webone",
+    "tests": [
+        {
+            "note": "custom-theme variant: the settings button has the adjust-cookies-settings class and saving hides the banner without a reload",
+            "sites": ["https://www.webone.se/", "https://www.aroma.se/"]
+        },
+        {
+            "note": "custom-theme variant; the plugin only starts on window load, which takes over a minute outside Sweden because of the site's slow image downloads",
+            "sites": ["https://www.abkarlhedin.se/"],
+            "options": { "onlyRegions": ["SE"] }
+        },
+        {
+            "note": "WordPress plugin variant: the settings button is #adjust-cookies-button and saving reloads the page, so the self-test cannot run",
+            "sites": ["https://www.verdis.se/", "https://www.crafttech.se/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
