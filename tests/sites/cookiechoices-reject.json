@@ -1,0 +1,15 @@
+{
+    "cmp": "cookiechoices-reject",
+    "note": "cookiechoices.js bar extended with a second #cookieChoiceDismiss2 link",
+    "tests": [
+        {
+            "note": "consent bar with Yes/No links; No sets displayCookieConsent=n",
+            "sites": ["https://airportyul.com/", "https://airportarlanda.com/", "https://blr.cc/", "https://currencyrate24.com/"]
+        },
+        {
+            "note": "notice-only variant: Chiudi and X links both just close the bar and store displayCookieConsent=y",
+            "sites": ["https://www.toscanasud.it/", "https://www.oltrarnoimmobiliare.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

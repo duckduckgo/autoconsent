@@ -1,0 +1,9 @@
+{
+    "name": "cookiechoices-reject",
+    "prehideSelectors": ["#cookieChoiceInfo:has(#cookieChoiceDismiss2)"],
+    "detectCmp": [{ "exists": "#cookieChoiceInfo #cookieChoiceDismiss2" }],
+    "detectPopup": [{ "visible": "#cookieChoiceInfo #cookieChoiceDismiss2" }],
+    "optIn": [{ "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss" }],
+    "optOut": [{ "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss2" }],
+    "test": [{ "cookieContains": "displayCookieConsent=n" }]
+}
