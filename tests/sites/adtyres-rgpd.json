@@ -1,0 +1,18 @@
+{
+    "cmp": "adtyres-rgpd",
+    "tests": [
+        {
+            "note": "AD Tyres sites storing consent as Google consent-mode keys (analytics_storage: denied)",
+            "sites": [
+                "https://www.daekleader.dk/",
+                "https://www.tyreleader.co.uk/",
+                "https://www.reifenleader.de/",
+                "https://www.bandenleader.nl/"
+            ]
+        },
+        {
+            "note": "Distri Auto variant storing consent as boolean keys (analytics: false)",
+            "sites": ["https://www.distriauto.fr/"]
+        }
+    ]
+}
