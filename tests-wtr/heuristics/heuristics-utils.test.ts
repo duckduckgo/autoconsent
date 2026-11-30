@@ -358,8 +358,15 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         }
     });
 
+    it('detects a Danish notice heading in popups only', () => {
+        const text = 'Dit valg om cookies Vi bruger kun nødvendige funktioner og lokal lagring.';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Dit valg om bolig og økonomi', 'popup').patterns).to.have.length(0);
     });
 });
 
@@ -913,6 +920,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Tillad kun nødvendige cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja tak')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
+    });
+
+    it('matches Danish acknowledge buttons', () => {
+        expect(classifyButtonTextRegex('Forstået')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('OK, forstået')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Jeg forstår')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Tilpas')).to.equal('other');
     });
 
     it('matches Turkish reject buttons', () => {
