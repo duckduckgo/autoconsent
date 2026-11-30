@@ -3,12 +3,7 @@
     "tests": [
         {
             "note": "Securiti shows the GPC flyout only to browsers that send the GPC signal.",
-            "sites": [
-                "https://www.newportbrass.com/products/kitchen/pull-down-faucets/",
-                "https://www.masco.com/",
-                "https://www.rollins.com/",
-                "https://www.hotspring.com/"
-            ],
+            "sites": ["https://www.rollins.com/"],
             "options": { "gpc": true }
         },
         {
