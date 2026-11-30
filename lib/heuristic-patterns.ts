@@ -389,6 +389,14 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
 
+    // Finnish (FI)
+    // e.g. "käytämme evästeitä", "sivustomme käyttää evästeitä", "käytämme sivustollamme analytiikkaevästeitä"
+    /\b(?:käytämme|käyttää|käytetään|käyttävät|hyödynnämme|hyödyntää)\s(?:\S+\s){0,3}?\S*eväste/gi,
+    // e.g. "evästeitä käytetään", "suostumuksesi evästeiden käyttöön", not "tietoa evästeiden käytöstä"
+    /\beväste\S*\s(?:\S+\s){0,3}?käyt(?:etään|töön|tö(?![a-zåäö]))/gi,
+    // e.g. "Hyväksyn kaikki evästeet", "hyväksyt evästeiden käytön"
+    /\bhyväksy\S*\s(?:\S+\s){0,2}?\S*eväste/gi,
+
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
     // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
     /(?:çerez|cookie|tan[ıI]mlama b[iİ]lg[iİ])[^.]{0,200}(?:kullan|yararlan|faydalan)(?:[ıI]yor|makta|[ıI]lmakta|[ıI]l[ıI]yor|[ıI]l[ıI]r|[ıI]r)/gi,
@@ -682,6 +690,23 @@ const REJECT_PATTERNS_RUSSIAN = [
     /^\s*(не\s+(принима[а-яё]+|соглас[а-яё]+|разреша[а-яё]+|хочу)|нет(,?\s+спасибо)?)\s*$/is,
 ];
 
+const REJECT_PATTERNS_FINNISH = [
+    // hylkää / kiellä / kieltäydy (reject verbs), e.g. "Hylkää kaikki", "Kiellä evästeet"
+    /(^|\s)(hylkää|hylkään|kiellä|kieltäydy|kieltäydyn)(\s|$)/is,
+
+    // (accept/allow/use) only necessary, e.g. "Hyväksy vain välttämättömät", "Käytä vain välttämättömiä evästeitä"
+    /^(hyväksy\s+|hyväksyn\s+|salli\s+|käytä\s+|jatka\s+)?(vain|ainoastaan)\s+(ehdottoman\s+)?välttämättöm\S*(\s+eväste\S*)?$/is,
+
+    // continue with the necessary ones, e.g. "Jatka välttämättömillä", "Jatka vain välttämättömillä evästeillä"
+    /^jatka\s+(vain\s+)?välttämättöm\S*(\s+eväste\S*)?$/is,
+
+    // continue without accepting
+    /^jatka\s+(hyväksymättä|ilman\s+(hyväksymistä|evästeitä|suostumusta))$/is,
+
+    // refusals: "en hyväksy", "ei kiitos"
+    /^(en hyväksy|ei,?\s+kiitos)$/is,
+];
+
 const REJECT_PATTERNS_TURKISH = [
     // e.g. "tümünü reddet", "isteğe bağlı çerezleri reddet"; [ıi] because text in capitals lowercases I to i
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
@@ -720,6 +745,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_CZECH,
     ...REJECT_PATTERNS_POLISH,
     ...REJECT_PATTERNS_RUSSIAN,
+    ...REJECT_PATTERNS_FINNISH,
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
@@ -750,6 +776,9 @@ export const BUTTON_NEVER_MATCH_PATTERNS = [
 
     // Polish (PL)
     /subskrybuj|subskrypcj/,
+
+    // Finnish (FI): "tilaa" (subscribe), "maksa" (pay)
+    /(^|\s)tilaa|maksa/is,
 
     // Russian (RU): paywall/subscription wording, e.g. "отказаться от подписки", "оплатить"
     /подписатьс|подписк|оплатит|оплачива/is,

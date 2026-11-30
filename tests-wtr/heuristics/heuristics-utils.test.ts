@@ -439,6 +439,29 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Finnish popups', () => {
+    it('detects Finnish cookie notices', () => {
+        const texts = [
+            'Käytämme evästeitä ja verkkoanalytiikkaa käyttökokemuksen parantamiseksi tällä sivustolla.',
+            'Sivustomme käyttää evästeitä.',
+            'Käytämme sivustollamme analytiikkaevästeitä.',
+            'Evästeitä käytetään sivuston toiminnan varmistamiseen.',
+            'Voit antaa suostumuksesi evästeiden käyttöön.',
+            'Hyväksyn kaikki evästeet',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Finnish text', () => {
+        const texts = ['Käytämme junaa matkustamiseen.', 'Lue lisää tietoa evästeiden käytöstä', 'Hyväksyn käyttöehdot'];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
+        }
+    });
+});
+
 const detectsPopup = (text: string) => checkHeuristicPatterns(text, 'popup').patterns.length > 0;
 const detectsPage = (text: string) => checkHeuristicPatterns(text, 'page').patterns.length > 0;
 
@@ -977,6 +1000,22 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Bare nødvendige informasjonskapsler')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Les mer om hvordan vi bruker informasjonskapsler')).not.to.equal('reject');
+    });
+
+    it('matches Finnish reject buttons', () => {
+        expect(classifyButtonTextRegex('Jatka välttämättömillä')).to.equal('reject');
+        expect(classifyButtonTextRegex('Jatka vain välttämättömillä evästeillä')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hyväksy vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Vain välttämättömät evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Käytä vain välttämättömiä evästeitä')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää kaikki')).to.equal('reject');
+        expect(classifyButtonTextRegex('Kiellä evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Jatka hyväksymättä')).to.equal('reject');
+        expect(classifyButtonTextRegex('Ei kiitos')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää ja tilaa')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Hyväksyn kaikki evästeet')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Muuta evästeasetuksia')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Lue lisää välttämättömistä evästeistä')).not.to.equal('reject');
     });
 
     it('matches Greek buttons, with and without tonos', () => {
