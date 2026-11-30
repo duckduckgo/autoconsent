@@ -1,0 +1,36 @@
+{
+    "cmp": "bootstrap-italia-cookiebar",
+    "note": "accept-only cookiebar is hidden; variants with a reject button (data-reject, .cookiebar-denied, .denyAllCookie) are excluded and left to the heuristic; pages that also load CookieYes or iubenda are excluded so that CMP is handled instead",
+    "tests": [
+        {
+            "note": "Bootstrap Italia 1.x markup with data-accept",
+            "sites": [
+                "http://qrcarburanti.regione.fvg.it/",
+                "https://www.ecocerved.it/",
+                "https://geoportale.cartografia.agenziaentrate.gov.it/age-inspire/srv/ita/catalog.search#/home"
+            ]
+        },
+        {
+            "note": "Bootstrap Italia 1.x markup with a \"Chiudi\" button; the site redirects to google.com outside the EU",
+            "sites": ["https://www.atpnuoro.it/"],
+            "options": { "onlyRegions": ["IT", "DE"] }
+        },
+        {
+            "note": "Bootstrap Italia 2.x markup with data-bs-accept",
+            "sites": ["https://www.primiero.tn.it/", "https://www.improove.tech/", "https://ordinepsicologiabruzzo.it/"]
+        },
+        {
+            "note": "Bootstrap Italia 2.x markup with data-bs-accept; the site times out from the US",
+            "sites": ["https://www.cpo.it/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "customized theme (u-background-80) with a cookie policy link next to the accept button",
+            "sites": ["https://www.protezionecivilecalabria.it/", "https://www.omceo.me.it/"]
+        },
+        {
+            "note": "accept link plus a preferences link, no reject",
+            "sites": ["https://www.ausl.vda.it/"]
+        }
+    ]
+}

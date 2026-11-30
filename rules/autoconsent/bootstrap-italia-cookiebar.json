@@ -1,0 +1,38 @@
+{
+    "name": "bootstrap-italia-cookiebar",
+    "vendorUrl": "https://italia.github.io/bootstrap-italia/docs/componenti/cookiebar/",
+    "cosmetic": true,
+    "prehideSelectors": [
+        ".cookiebar:has([data-accept=cookiebar], [data-bs-accept=cookiebar]):not(:has([data-reject], .cookiebar-denied, .denyAllCookie))"
+    ],
+    "detectCmp": [
+        {
+            "exists": ".cookiebar:has([data-accept=cookiebar], [data-bs-accept=cookiebar]):not(:has([data-reject], .cookiebar-denied, .denyAllCookie))"
+        },
+        {
+            "exists": "script[src*=\"cookieyes.com\"], script[src*=\"iubenda.com\"]",
+            "negated": true
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebar:has([data-accept=cookiebar], [data-bs-accept=cookiebar]):not(:has([data-reject], .cookiebar-denied, .denyAllCookie))"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiebar [data-accept=cookiebar], .cookiebar [data-bs-accept=cookiebar]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookiebar:has([data-accept=cookiebar], [data-bs-accept=cookiebar]):not(:has([data-reject], .cookiebar-denied, .denyAllCookie))"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookiebar:has([data-accept=cookiebar], [data-bs-accept=cookiebar]):not(:has([data-reject], .cookiebar-denied, .denyAllCookie))",
+            "check": "none"
+        }
+    ]
+}
