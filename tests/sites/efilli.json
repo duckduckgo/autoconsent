@@ -1,0 +1,21 @@
+{
+    "cmp": "efilli",
+    "note": "Efilli renders a per-site layout in the efilli-layout-dynamic shadow root, so button names and markup differ between sites; the rule uses the SDK's rejectAll(), which is what every site's reject button calls.",
+    "tests": [
+        {
+            "note": "Bottom banner with reject, settings and accept buttons",
+            "sites": [
+                "https://www.akakce.com/",
+                "https://webrazzi.com/",
+                "https://www.turktelekom.com.tr/",
+                "https://www.emlakjet.com/",
+                "https://www.araskargo.com.tr/"
+            ]
+        },
+        {
+            "note": "Same banner; the site often shows a bot wall and runs through the remote browser fallback, where the self-test reply misses the runner's short wait",
+            "sites": ["https://www.n11.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

@@ -173,6 +173,15 @@ export const snippets = {
             toggle.checked = false;
         }) || true,
     EVAL_ETSY_1: () => document.querySelector('.gdpr-overlay-view button[data-wt-overlay-close]').click() || true,
+    // reject buttons in Efilli layouts are site-defined and only call rejectAll()
+    EVAL_EFILLI_REJECT: () => {
+        window.efilliSdk.consentManager.rejectAll();
+        return true;
+    },
+    EVAL_EFILLI_ACCEPT: () => {
+        window.efilliSdk.consentManager.acceptAll();
+        return true;
+    },
     EVAL_EZOIC_0: () => ezCMP.handleAcceptAllClick(),
     EVAL_FIDES_DETECT_POPUP: () => window.Fides?.initialized,
     // Zero while the embedding page still keeps the consent iframe collapsed.
