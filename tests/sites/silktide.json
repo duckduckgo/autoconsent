@@ -4,7 +4,6 @@
         {
             "sites": [
                 "https://www.bukowskis.com/",
-                "https://www.healthday.com/",
                 "https://www.vejdirektoratet.dk/",
                 "https://www.northumberland.gov.uk/",
                 "https://www.etsmtl.ca/"
@@ -17,6 +16,11 @@
         {
             "note": "no reject button and no modal footer: toggles are stored on change and the modal is closed",
             "sites": ["https://go-kids.nl/nederland"]
+        },
+        {
+            "note": "healthday.com reloads the page once after the choice is saved",
+            "sites": ["https://www.healthday.com/"],
+            "options": { "expectedRuns": 2 }
         }
     ]
 }
