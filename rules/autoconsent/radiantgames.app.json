@@ -1,0 +1,32 @@
+{
+    "name": "radiantgames.app",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?radiantgames\\.app/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "[data-radiant-ad][data-ad-state='consent'] button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-radiant-ad][data-ad-state='consent']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-radiant-ad][data-ad-state='consent'] button:first-of-type"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-radiant-ad][data-ad-state='consent'] button:last-of-type"
+        }
+    ],
+    "test": [
+        {
+            "waitFor": "[data-radiant-ad][data-ad-state='denied']"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "radiantgames.app",
+    "tests": [
+        {
+            "sites": ["https://radiantgames.app/"],
+            "note": "the in-feed ad consent card is shown only in some regions (none in US, AU, JP), and the site declines it by itself when GPC is sent",
+            "options": { "skipRegions": ["US", "AU", "JP"] }
+        }
+    ]
+}
