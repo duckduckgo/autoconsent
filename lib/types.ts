@@ -83,6 +83,7 @@ export type Config = {
     heuristicPopupSearchTimeout: number;
     enableHeuristicHitTest: boolean; // hit-test the viewport before the DOM walk, to find popups the walk misses (e.g. not fixed, sticky or dialog-like)
     heuristicMode: HeuristicLevel; // controls the behavior of the heuristic popup detection.
+    enableRedetectAfterOptOut: boolean; // after a successful opt-out, look once more for a second consent popup (e.g. one shown on top of the first)
 };
 
 export type LifecycleState =
@@ -114,6 +115,7 @@ export type ConsentState = {
     startTime: number; // The time the script started.
     endTime: number; // The time the script ended.
     performance?: Record<string, number[]>;
+    followUp?: { cmp: string; result: boolean }; // A second popup handled after the first opt-out (see `enableRedetectAfterOptOut`).
 };
 
 export type { ButtonRegexClassification, PopupClassification };

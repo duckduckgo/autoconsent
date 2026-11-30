@@ -425,12 +425,13 @@ export class AutoConsentCMP extends AutoConsentCMPBase {
 }
 
 export class AutoConsentHeuristicCMP extends AutoConsentCMPBase {
+    static readonly NAME = 'HEURISTIC'; // prefix of the name after detection, e.g. HEURISTIC-REJECT
     popups: PopupData[] = [];
     mode: HeuristicLevel;
 
     constructor(autoconsentInstance: AutoConsent, mode: HeuristicLevel = 'reject') {
         super(autoconsentInstance);
-        this.name = 'HEURISTIC';
+        this.name = AutoConsentHeuristicCMP.NAME;
         this.runContext = {
             main: true,
             frame: false, // do not run in iframes for security reasons

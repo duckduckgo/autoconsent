@@ -18,6 +18,11 @@ export type { ConsentState, Config, RuleBundle } from './types';
 export type * from './rules';
 export type * from './messages';
 
+// a second popup is usually already on screen after the first opt-out, so the follow-up detection window is short
+const REDETECT_ATTEMPTS = 3;
+const REDETECT_INTERVAL = 500;
+const REDETECT_POPUP_RETRIES = 4;
+
 export function filterCMPs(rules: AutoCMP[], config: Config) {
     return rules.filter((cmp) => {
         return (
@@ -49,6 +54,7 @@ export default class AutoConsent {
     domActions: DomActions;
     sendContentMessage: MessageSender;
     protected focusedElement?: HTMLElement;
+    #redetectStarted = false;
 
     constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
         evalState.sendContentMessage = sendContentMessage;
@@ -206,28 +212,11 @@ export default class AutoConsent {
 
         this.updateState({ lifecycle: 'cmpDetected' });
 
-        // we resort to cosmetic rules only if no non-cosmetic rules are found
-        const staticCmps: AutoCMP[] = [];
-        const cosmeticCmps: AutoCMP[] = [];
-
-        for (const cmp of foundCmps) {
-            if (cmp.isCosmetic) {
-                cosmeticCmps.push(cmp);
-            } else {
-                staticCmps.push(cmp);
-            }
-        }
-
         let result = false;
 
-        let foundPopups = await this.detectPopups(staticCmps, async (cmp) => {
+        const foundPopups = await this.detectPopupsByPriority(foundCmps, async (cmp) => {
             result = await this.handlePopup(cmp);
         });
-        if (foundPopups.length === 0) {
-            foundPopups = await this.detectPopups(cosmeticCmps, async (cmp) => {
-                result = await this.handlePopup(cmp);
-            });
-        }
 
         if (foundPopups.length === 0) {
             logsConfig.lifecycle && console.log('no popup found');
@@ -252,7 +241,10 @@ export default class AutoConsent {
         return result;
     }
 
-    async findCmp(retries: number): Promise<AutoCMP[]> {
+    /**
+     * Find CMPs present on the page, retrying up to `retries` times. Rules named in `exclude` are skipped.
+     */
+    async findCmp(retries: number, exclude: string[] = []): Promise<AutoCMP[]> {
         const logsConfig = this.config.logs;
         this.updateState({ findCmpAttempts: this.state.findCmpAttempts + 1 });
         const foundCMPs: AutoCMP[] = [];
@@ -263,7 +255,7 @@ export default class AutoConsent {
         const genericRules: AutoCMP[] = [];
         this.rules.forEach((cmp) => {
             // first filter out rules that don't run in this frame-type.
-            if (cmp.checkFrameContext(isTop)) {
+            if (cmp.checkFrameContext(isTop) && !exclude.includes(cmp.name)) {
                 // Pull out any rule that has a urlPattern that matches here to be prioritized.
                 const isSiteSpecific = !!cmp.runContext.urlPattern;
                 if (cmp.hasMatchingUrlPattern()) {
@@ -274,7 +266,8 @@ export default class AutoConsent {
             }
         });
         // heuristic CMP is only run in the top frame and only if heuristic action is enabled and retries is odd
-        const heuristicEnabled = isTop && this.config.heuristicMode !== 'off';
+        const heuristicEnabled =
+            isTop && this.config.heuristicMode !== 'off' && !exclude.some((name) => name.startsWith(AutoConsentHeuristicCMP.NAME));
         const heuristicRules =
             heuristicEnabled && this.state.findCmpAttempts % 2 === 0 ? [new AutoConsentHeuristicCMP(this, this.config.heuristicMode)] : [];
 
@@ -288,11 +281,14 @@ export default class AutoConsent {
                 const result = await cmp.detectCmp();
                 if (result) {
                     logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
-                    this.sendContentMessage({
-                        type: 'cmpDetected',
-                        url: location.href,
-                        cmp: cmp.name,
-                    }); // notify the browser
+                    // a follow-up detection can find a CMP again, but the browser is told only once
+                    if (!this.state.detectedCmps.includes(cmp.name)) {
+                        this.sendContentMessage({
+                            type: 'cmpDetected',
+                            url: location.href,
+                            cmp: cmp.name,
+                        }); // notify the browser
+                    }
                     foundCMPs.push(cmp);
                 }
             } catch (e) {
@@ -367,19 +363,22 @@ export default class AutoConsent {
     /**
      * Detect if a CMP has a popup open. Fullfils with the CMP if a popup is open, otherwise rejects.
      */
-    async detectPopup(cmp: AutoCMP): Promise<AutoCMP> {
-        const isOpen = await this.waitForPopup(cmp).catch((error) => {
+    async detectPopup(cmp: AutoCMP, retries?: number): Promise<AutoCMP> {
+        const isOpen = await this.waitForPopup(cmp, retries).catch((error) => {
             this.config.logs.errors && console.warn(`error waiting for a popup for ${cmp.name}`, error);
             return false;
         });
 
         if (isOpen) {
-            this.updateState({ detectedPopups: this.state.detectedPopups.concat([cmp.name]) });
-            this.sendContentMessage({
-                type: 'popupFound',
-                cmp: cmp.name,
-                url: location.href,
-            }); // notify the browser
+            // a follow-up detection can find a popup again, but the browser is told only once
+            if (!this.state.detectedPopups.includes(cmp.name)) {
+                this.updateState({ detectedPopups: this.state.detectedPopups.concat([cmp.name]) });
+                this.sendContentMessage({
+                    type: 'popupFound',
+                    cmp: cmp.name,
+                    url: location.href,
+                }); // notify the browser
+            }
             return cmp;
         }
         throw new Error('Popup is not shown');
@@ -388,8 +387,8 @@ export default class AutoConsent {
     /**
      * Detect if any of the CMPs has a popup open. Returns a list of CMPs with open popups.
      */
-    async detectPopups(cmps: AutoCMP[], onFirstPopupAppears: (cmp: AutoCMP) => Promise<unknown>) {
-        const tasks = cmps.map((cmp) => this.detectPopup(cmp));
+    async detectPopups(cmps: AutoCMP[], onFirstPopupAppears: (cmp: AutoCMP) => Promise<unknown>, retries?: number) {
+        const tasks = cmps.map((cmp) => this.detectPopup(cmp, retries));
 
         await Promise.any(tasks)
             .then((cmp) => {
@@ -408,6 +407,29 @@ export default class AutoConsent {
         }
 
         return popups;
+    }
+
+    /**
+     * Detect popups of non-cosmetic CMPs first, then of cosmetic ones. Returns a list of CMPs with open popups.
+     */
+    async detectPopupsByPriority(cmps: AutoCMP[], onFirstPopupAppears: (cmp: AutoCMP) => Promise<unknown>, retries?: number) {
+        // we resort to cosmetic rules only if no non-cosmetic rules are found
+        const staticCmps: AutoCMP[] = [];
+        const cosmeticCmps: AutoCMP[] = [];
+
+        for (const cmp of cmps) {
+            if (cmp.isCosmetic) {
+                cosmeticCmps.push(cmp);
+            } else {
+                staticCmps.push(cmp);
+            }
+        }
+
+        let foundPopups = await this.detectPopups(staticCmps, onFirstPopupAppears, retries);
+        if (foundPopups.length === 0) {
+            foundPopups = await this.detectPopups(cosmeticCmps, onFirstPopupAppears, retries);
+        }
+        return foundPopups;
     }
 
     async handlePopup(cmp: AutoCMP): Promise<boolean> {
@@ -473,6 +495,102 @@ export default class AutoConsent {
         } else {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
+
+        this.restoreFocus();
+
+        if (this.config.enableRedetectAfterOptOut && optOutResult && this.foundCmp && !this.foundCmp.isIntermediate) {
+            await this.redetectAfterOptOut(this.foundCmp);
+        }
+        return optOutResult;
+    }
+
+    /**
+     * Look for another consent popup after a successful opt-out, and opt out of it too. Runs at most once per instance.
+     * `foundCmp` and `lifecycle` keep describing the first CMP, so that a self-test still targets it.
+     */
+    async redetectAfterOptOut(handledCmp: AutoCMP): Promise<boolean> {
+        if (this.#redetectStarted) {
+            return false;
+        }
+        this.#redetectStarted = true;
+        const logsConfig = this.config.logs;
+        logsConfig.lifecycle && console.log(`Looking for another popup after ${handledCmp.name} opt-out`, location.href);
+
+        // the CMP that just acted is excluded, so its leftover markup cannot match again
+        const exclude = [handledCmp.name];
+        let foundCmps: AutoCMP[] = [];
+        for (let attempt = 0; attempt < REDETECT_ATTEMPTS && foundCmps.length === 0; attempt++) {
+            if (attempt > 0) {
+                await this.domActions.wait(REDETECT_INTERVAL);
+            }
+            foundCmps = await this.findCmp(0, exclude);
+        }
+        if (foundCmps.length === 0) {
+            logsConfig.lifecycle && console.log('no other CMP found');
+            return false;
+        }
+        const newNames = foundCmps.map((c) => c.name).filter((name) => !this.state.detectedCmps.includes(name));
+        this.updateState({ detectedCmps: this.state.detectedCmps.concat(newNames) });
+
+        let followUpResult: Promise<boolean> = Promise.resolve(false);
+        const foundPopups = await this.detectPopupsByPriority(
+            foundCmps,
+            async (cmp) => {
+                followUpResult = this.doFollowUpOptOut(cmp);
+            },
+            REDETECT_POPUP_RETRIES,
+        );
+        if (foundPopups.length === 0) {
+            logsConfig.lifecycle && console.log('no other popup found');
+        }
+        return await followUpResult;
+    }
+
+    /**
+     * Opt out of a second popup. Reports the result with `followUp: true` and does not schedule a self-test.
+     */
+    async doFollowUpOptOut(cmp: AutoCMP): Promise<boolean> {
+        const logsConfig = this.config.logs;
+        const startTime = Date.now();
+        const startClicks = this.state.clicks;
+        if (this.shouldPrehide && !this.state.prehideOn) {
+            this.prehideElements();
+        }
+        this.saveFocus();
+
+        logsConfig.lifecycle && console.log(`CMP ${cmp.name}: follow-up opt out on ${window.location.href}`);
+        let optOutResult = false;
+        try {
+            optOutResult = await cmp.optOut();
+        } catch (e) {
+            logsConfig.errors && console.warn(`error in follow-up opt-out of ${cmp.name}`, e);
+        }
+        logsConfig.lifecycle && console.log(`${cmp.name}: follow-up opt out result ${optOutResult}`);
+
+        if (this.shouldPrehide) {
+            this.undoPrehide();
+        }
+
+        this.sendContentMessage({
+            type: 'optOutResult',
+            cmp: cmp.name,
+            result: optOutResult,
+            scheduleSelfTest: false,
+            url: location.href,
+            followUp: true,
+        });
+        if (optOutResult && !cmp.isIntermediate) {
+            this.sendContentMessage({
+                type: 'autoconsentDone',
+                cmp: cmp.name,
+                isCosmetic: cmp.isCosmetic,
+                url: location.href,
+                duration: Date.now() - startTime,
+                totalClicks: this.state.clicks - startClicks,
+                followUp: true,
+            });
+        }
+        this.updateState({ followUp: { cmp: cmp.name, result: optOutResult } });
 
         this.restoreFocus();
         return optOutResult;
