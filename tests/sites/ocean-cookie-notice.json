@@ -1,0 +1,14 @@
+{
+    "cmp": "ocean-cookie-notice",
+    "note": "Covers only the notice variant with a close icon; the variant with just an Accept button is not handled by this rule",
+    "tests": [
+        {
+            "sites": ["https://apptel.co.uk/", "https://hyperlien.net/", "https://hewescraft.com/", "https://cijfersenletters.nl/"]
+        },
+        {
+            "note": "the site configures the notice to reload the page after it is closed",
+            "sites": ["https://lian-li.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
