@@ -893,6 +893,17 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Не принимаю')).to.equal('reject');
     });
 
+    it('matches Ukrainian reject buttons', () => {
+        expect(classifyButtonTextRegex('Тільки необхідні')).to.equal('reject');
+        expect(classifyButtonTextRegex('Лише необхідні файли cookie')).to.equal('reject');
+        expect(classifyButtonTextRegex('Прийняти тільки необхідні')).to.equal('reject');
+        expect(classifyButtonTextRegex("Тільки обов'язкові")).to.equal('reject');
+        expect(classifyButtonTextRegex('Відхилити')).to.equal('reject');
+        expect(classifyButtonTextRegex('Відхилити всі')).to.equal('reject');
+        expect(classifyButtonTextRegex('Прийняти всі')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Відхилити заявку')).not.to.equal('reject');
+    });
+
     it('matches Japanese reject buttons', () => {
         expect(classifyButtonTextRegex('拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('すべて拒否')).to.equal('reject');

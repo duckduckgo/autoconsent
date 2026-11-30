@@ -678,6 +678,14 @@ const REJECT_PATTERNS_RUSSIAN = [
     /^\s*(не\s+(принима[а-яё]+|соглас[а-яё]+|разреша[а-яё]+|хочу)|нет(,?\s+спасибо)?)\s*$/is,
 ];
 
+const REJECT_PATTERNS_UKRAINIAN = [
+    // "відхилити", "відхилити всі", not "відхилити заявку"
+    /^\s*відхилити([\s-]+(все|всі|усі|файли[\s-]+cookie|cookie|кукі))*\s*$/is,
+
+    // "тільки необхідні (файли cookie)" / "прийняти лише необхідні"; і, є, ї, ґ fall outside а-я
+    /^\s*(прийняти\s+|дозволити\s+|використовувати\s+|залишити\s+)?(тільки|лише)\s+(суворо\s+)?(необхідн[а-яієїґ]*|обов['’ʼ]?язков[а-яієїґ]*|технічн[а-яієїґ]*|функціональн[а-яієїґ]*)(\s+файл[а-яієїґ]*)?([\s-]+(cookie|кукі)([\s-]+файл[а-яієїґ]*)?)?\s*$/is,
+];
+
 const REJECT_PATTERNS_TURKISH = [
     // e.g. "tümünü reddet", "isteğe bağlı çerezleri reddet"; [ıi] because text in capitals lowercases I to i
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
@@ -716,6 +724,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_CZECH,
     ...REJECT_PATTERNS_POLISH,
     ...REJECT_PATTERNS_RUSSIAN,
+    ...REJECT_PATTERNS_UKRAINIAN,
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
