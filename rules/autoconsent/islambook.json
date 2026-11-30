@@ -7,7 +7,11 @@
     "prehideSelectors": ["aside[data-cookie-notice]"],
     "detectCmp": [
         {
-            "visible": "aside[data-cookie-notice]"
+            "exists": "aside[data-cookie-notice]"
+        },
+        {
+            "cookieContains": "cookies-state=accepted",
+            "negated": true
         }
     ],
     "detectPopup": [
@@ -78,8 +82,7 @@
     ],
     "test": [
         {
-            "visible": "aside[data-cookie-notice]",
-            "check": "none"
+            "cookieContains": "cookies-state=accepted"
         }
     ]
 }
