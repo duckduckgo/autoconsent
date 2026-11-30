@@ -1,0 +1,14 @@
+{
+    "name": "acos-cms-notice",
+    "vendorUrl": "https://www.acos.no/",
+    "intermediate": false,
+    "prehideSelectors": [".container-floating-notifications"],
+    "detectCmp": [{ "exists": ".container-floating-notifications > .basic" }],
+    "detectPopup": [{ "visible": ".container-floating-notifications > .basic" }],
+    "optIn": [{ "waitForThenClick": ".container-floating-notifications > .basic > a:last-of-type" }],
+    "optOut": [
+        { "waitForThenClick": ".container-floating-notifications > .basic > a:last-of-type" },
+        { "waitForVisible": ".container-floating-notifications", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "GodkjentCookies=true" }]
+}
