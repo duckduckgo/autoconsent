@@ -543,6 +543,13 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
         ]);
     });
 
+    it('detects Swedish analytics consent notices in popups only', () => {
+        const text = 'Vi vill använda Google Analytics för att förstå hur sajten används. Statistik laddas bara om du godkänner.';
+        expect(checkHeuristicPatterns(text, 'popup').patterns).to.have.length(1);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi använder analytiska verktyg för att förbättra tjänsten', 'popup').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated Swedish text', () => {
         expectNotDetected([
             'Vi använder förnybar energi och endast nödvändiga resurser',
@@ -902,6 +909,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
+    });
+
+    it('matches Swedish "nej tack" reject buttons', () => {
+        expect(classifyButtonTextRegex('Nej tack')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nej, tack')).to.equal('reject');
+        expect(classifyButtonTextRegex('Ja tack')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Nej tack, jag vill inte ha nyhetsbrevet')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {
