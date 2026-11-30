@@ -1071,6 +1071,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Разрешить куки')).to.equal('accept');
         expect(classifyButtonTextRegex('Принять куки-файлы')).to.equal('accept');
         expect(classifyButtonTextRegex('Я согласен')).to.equal('accept');
+        expect(classifyButtonTextRegex('Согласна')).to.equal('accept');
+        expect(classifyButtonTextRegex('Согласиться')).to.equal('accept');
+    });
+
+    it('does not treat Russian consent policy links as accept buttons', () => {
+        expect(classifyButtonTextRegex('согласие')).to.equal('other');
+        expect(classifyButtonTextRegex('Согласия')).to.equal('other');
     });
 
     it('does not treat revoke links as reject buttons', () => {
