@@ -1,0 +1,19 @@
+{
+    "name": "renholdsplassen",
+    "vendorUrl": "https://renholdsplassen.no/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?renholdsplassen\\.no/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "div.fixed.inset-0 a[href='/cookies']" }],
+    "detectPopup": [{ "visible": "div.fixed.inset-0 a[href='/cookies']" }],
+    "optIn": [{ "waitForThenClick": "xpath///div[contains(@class, 'fixed')]//button[normalize-space()='Aksepter']" }],
+    "optOut": [
+        { "waitForThenClick": "xpath///div[contains(@class, 'fixed')]//button[normalize-space()='Innstillinger']" },
+        { "waitForThenClick": "xpath///div[contains(@class, 'fixed')]//button[normalize-space()='Bare nødvendige']" }
+    ],
+    "test": [{ "eval": "EVAL_RENHOLDSPLASSEN_TEST" }]
+}

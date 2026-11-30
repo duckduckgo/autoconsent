@@ -1,0 +1,21 @@
+{
+    "name": "yrkesplassen",
+    "vendorUrl": "https://malerplassen.no/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#yp-samtykke-tittel" }],
+    "detectPopup": [{ "visible": "[aria-labelledby='yp-samtykke-tittel']" }],
+    "optIn": [{ "waitForThenClick": "xpath///div[@aria-labelledby='yp-samtykke-tittel']//button[normalize-space()='Godta alle']" }],
+    "optOut": [
+        {
+            "if": { "exists": "#yp-samtykke-analyse[aria-checked='true']" },
+            "then": [{ "click": "#yp-samtykke-analyse" }]
+        },
+        { "waitForThenClick": "xpath///div[@aria-labelledby='yp-samtykke-tittel']//button[normalize-space()='Lagre valg']" }
+    ],
+    "test": [{ "eval": "EVAL_YRKESPLASSEN_TEST" }]
+}
