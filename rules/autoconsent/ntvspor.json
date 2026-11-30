@@ -1,7 +1,7 @@
 {
     "name": "ntvspor.net",
     "runContext": {
-        "urlPattern": "^https?://(\\w+\\.)?ntvspor\\.net/"
+        "urlPattern": "^https?://(\\w+\\.)?(ntvspor\\.net|ntv\\.com\\.tr)/"
     },
     "prehideSelectors": [".bar-inner"],
     "detectCmp": [{ "visible": ".bar-inner > button" }],
@@ -9,10 +9,32 @@
     "optIn": [{ "waitForThenClick": ".bar-inner > button" }],
     "optOut": [
         { "waitForThenClick": ".bar-inner > button" },
-        { "waitFor": ".fc-consent-root .fc-dialog-container", "timeout": 5000, "optional": true },
+        {
+            "waitFor": ".fc-cta-do-not-consent,.fc-cta-manage-options,.fc-li-only-placeholder,#sd-cmp [role='dialog'],#sd-cmp [role='status']",
+            "timeout": 5000,
+            "optional": true
+        },
+        {
+            "if": { "visible": "#sd-cmp [role='dialog']", "check": "any" },
+            "then": [
+                {
+                    "if": { "exists": ["#sd-cmp", "xpath///button[contains(., 'Do not accept')]"] },
+                    "then": [{ "waitForThenClick": ["#sd-cmp", "xpath///button[contains(., 'Do not accept')]"], "retry": 3 }],
+                    "else": [
+                        { "waitForThenClick": "#sd-cmp [data-sd-override='settingsButton']", "retry": 3 },
+                        { "waitForThenClick": ["#sd-cmp", "xpath///button[contains(., 'Reject all')]"], "retry": 3 }
+                    ]
+                }
+            ]
+        },
+        {
+            "if": { "visible": "#sd-cmp [role='status'] button:last-child" },
+            "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }]
+        },
         {
             "if": { "exists": ".fc-consent-root .fc-dialog-container" },
             "then": [
+                { "waitFor": ".fc-cta-do-not-consent,.fc-cta-manage-options,.fc-li-only-placeholder", "timeout": 3000, "optional": true },
                 {
                     "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
                     "then": [{ "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" }],

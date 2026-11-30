@@ -3,6 +3,10 @@
     "tests": [
         {
             "sites": ["https://www.ntvspor.net/"]
+        },
+        {
+            "note": "Same cookie bar, followed by a Sirdata (US, CA, sometimes DE) or Funding Choices (DE) dialog.",
+            "sites": ["https://www.ntv.com.tr/"]
         }
     ]
 }
