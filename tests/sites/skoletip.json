@@ -1,0 +1,9 @@
+{
+    "cmp": "skoletip",
+    "note": "Danish school-material sites on the same Nuxt platform; the banner only has an Allow cookies button, so opt-out hides it",
+    "tests": [
+        {
+            "sites": ["https://supermatematik.dk/", "https://megamatematik.dk/", "https://danskhaven.dk/", "https://mattip.dk/"]
+        }
+    ]
+}

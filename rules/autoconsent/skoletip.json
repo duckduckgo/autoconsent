@@ -1,0 +1,25 @@
+{
+    "name": "skoletip",
+    "cosmetic": true,
+    "prehideSelectors": ["#__nuxt div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"] + button.btn-dark)"],
+    "detectCmp": [
+        {
+            "exists": "#__nuxt div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"] + button.btn-dark)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#__nuxt div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"] + button.btn-dark)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#__nuxt div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"] + button.btn-dark) > button.btn-dark"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#__nuxt div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"] + button.btn-dark)"
+        }
+    ]
+}
