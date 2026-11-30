@@ -1,0 +1,10 @@
+{
+    "cmp": "aastocks",
+    "note": "notice-only banner with a single close (X) control, served only when the site's IP geolocation check classifies the visitor as EU/EEA/UK; datacenter proxy IPs may get no banner, while residential (Oxylabs) IPs in GB, DE, IT, FR, NL, PL, ES and CH do",
+    "tests": [
+        {
+            "sites": ["https://www.aastocks.com/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

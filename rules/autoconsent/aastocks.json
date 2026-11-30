@@ -1,0 +1,14 @@
+{
+    "name": "aastocks",
+    "vendorUrl": "https://www.aastocks.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?aastocks\\.com/"
+    },
+    "prehideSelectors": ["#CookiePolicyMessage"],
+    "detectCmp": [{ "exists": "#CookiePolicyMessage" }],
+    "detectPopup": [{ "visible": "#CookiePolicyMessage" }],
+    "optIn": [{ "waitForThenClick": "#CookiePolicyButton > div" }],
+    "optOut": [{ "waitForThenClick": "#CookiePolicyButton > div" }],
+    "test": [{ "cookieContains": "CookiePolicy=1" }]
+}
