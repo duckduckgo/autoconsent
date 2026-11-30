@@ -2,7 +2,12 @@
     "cmp": "consentiam",
     "tests": [
         {
-            "sites": ["https://www.regalosmiguel.com/", "https://palmacruises.com/", "https://ayudagtm.com/"]
+            "sites": ["https://www.regalosmiguel.com/", "https://ayudagtm.com/"]
+        },
+        {
+            "note": "heavy page: the dialog renders 5-8 s after load",
+            "sites": ["https://palmacruises.com/"],
+            "options": { "timeout": 60000 }
         }
     ]
 }
