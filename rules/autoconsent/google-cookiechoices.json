@@ -2,9 +2,27 @@
     "name": "google-cookiechoices",
     "vendorUrl": "https://github.com/google/cookiechoices",
     "cosmetic": true,
-    "prehideSelectors": ["#cookieChoiceInfo:not([class]):not(:has(#cookieChoiceLearnMore))"],
-    "detectCmp": [{ "visible": "#cookieChoiceInfo:not([class]):not(:has(#cookieChoiceLearnMore)):has(#cookieChoiceDismiss)" }],
-    "detectPopup": [{ "visible": "#cookieChoiceInfo" }],
-    "optIn": [{ "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss" }],
-    "optOut": [{ "hide": "#cookieChoiceInfo" }]
+    "prehideSelectors": [
+        "#cookieChoiceInfo:not(.cookie-choices-info, .bannerStyle):has(#cookieChoiceDismiss):not(:has(#cookieChoiceLearnMore, #cookieChoiceDeny, #cookieChoiceReject, #cookieChoiceDismissIcon, input, button))"
+    ],
+    "detectCmp": [
+        {
+            "exists": "#cookieChoiceInfo:not(.cookie-choices-info, .bannerStyle):has(#cookieChoiceDismiss):not(:has(#cookieChoiceLearnMore, #cookieChoiceDeny, #cookieChoiceReject, #cookieChoiceDismissIcon, input, button))"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieChoiceInfo"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookieChoiceInfo"
+        }
+    ]
 }
