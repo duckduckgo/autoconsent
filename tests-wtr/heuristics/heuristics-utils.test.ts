@@ -445,6 +445,8 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'By using this website you agree to our use of cookie technology.',
             'Allow analytics cookies? They help us understand how visitors use this website. Your choice does not affect access.',
             'Allow cookies? We use them to measure traffic.',
+            "Cookies? Only if you say yes. We'd like to measure our audience with Google Analytics. Nothing is set until you accept.",
+            'Analytics cookies are set only when you agree.',
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
             'Continue without accepting\nProtecting your privacy is our priority',
             'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
@@ -484,6 +486,8 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Continue without signing in',
             'Choose between chocolate or oatmeal cookies for the party.',
             'JavaScript is required for the site to work.',
+            'Free cookies only if you buy two coffees.',
+            'Cookies are only stored if you sign in.',
         ]);
     });
 });

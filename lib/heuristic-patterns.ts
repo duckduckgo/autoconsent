@@ -46,6 +46,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // consent asked as a question: "can I use cookies to …?", "allow analytics cookies?"
     /\b(?:can|may) (?:i|we) use (?:\S+ ){0,2}cookies\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,
+    // "Cookies? Only if you say yes.", "cookies are set only if you agree"
+    /\bcookies\b.{0,40}\bonly (?:if|when) you (?:say yes|agree|accept|allow|consent)\b/gi,
     /we are using cookies/gi,
     USE_OF_COOKIES,
     /website uses cookies to enhance your browsing experience/gi,
