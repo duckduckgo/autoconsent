@@ -7,6 +7,14 @@
                 "onlyRegions": ["GB"]
             },
             "note": "the disclaimer is only shown without a preceding age gate in the UK"
+        },
+        {
+            "sites": ["https://info.xnxx.com/", "https://info.xvideos.net/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "SE"],
+                "testSelfTest": false
+            },
+            "note": "info sites show a bottom notice bar (not shown in US, AU, CA, JP) whose close button only stores the essential cksd cookie; the rule has no self-test"
         }
     ]
 }

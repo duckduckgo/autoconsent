@@ -4,22 +4,60 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": ".disclaimer-opened #disclaimer-reject_cookies"
+            "any": [
+                {
+                    "exists": ".disclaimer-opened #disclaimer-reject_cookies"
+                },
+                {
+                    "exists": "#disclaimer_background.disclaimer-bottom-msg .close"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": ".disclaimer-opened #disclaimer-cookies"
+            "any": [
+                {
+                    "visible": ".disclaimer-opened #disclaimer-cookies"
+                },
+                {
+                    "visible": "#disclaimer_background.disclaimer-bottom-msg"
+                }
+            ]
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#disclaimer-accept_cookies"
+            "if": {
+                "exists": "#disclaimer_background.disclaimer-bottom-msg"
+            },
+            "then": [
+                {
+                    "click": "#disclaimer_background.disclaimer-bottom-msg .close"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#disclaimer-accept_cookies"
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#disclaimer-reject_cookies"
+            "if": {
+                "exists": "#disclaimer_background.disclaimer-bottom-msg"
+            },
+            "then": [
+                {
+                    "click": "#disclaimer_background.disclaimer-bottom-msg .close"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#disclaimer-reject_cookies"
+                }
+            ]
         }
     ]
 }
