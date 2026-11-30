@@ -1084,6 +1084,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Accepter fermer')).to.equal('accept');
         expect(classifyButtonTextRegex('Accepteren sluiten')).to.equal('accept');
     });
+
+    it('classifies Norwegian close buttons as acknowledge', () => {
+        expect(classifyButtonTextRegex('Lukk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukk melding')).to.equal('acknowledge');
+    });
 });
 
 describe('classifyButtonTextRegex with more button labels', () => {
