@@ -404,6 +404,14 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /συγκατ[αά]θεσ[ηή].{0,60}(?:cookies?|μπισκ[οό]τ)/gi,
     /αποδοχ[ηή]\s+[οό]λων/gi,
     /απ[οό]ρριψη\s+[οό]λων/gi,
+    // Persian (FA); Arabic-keyboard kaf/yeh (ك/ي) too, and an optional zero-width non-joiner (\u200c) in compounds
+    // e.g. "ما از کوکی‌ها استفاده می‌کنیم"; "کوکی" alone also means a biscuit, hence the subject
+    /(?:ما|سایت|وب[\u200c ]?سایت)\s+از\s+[کك]و[کك][یي][^.]{0,30}?\s+استفاده[\s\u200c]*می/gi,
+    // e.g. "شما می‌توانید تمام کوکی‌ها را بپذیرید یا رد کنید"
+    /[کك]و[کك][یي][\u200c ]?ها را (?:بپذیرید|رد کنید)/gi,
+    // Arabic (AR): "ملفات تعريف الارتباط" (cookie files) with a verb, not the "سياسة ملفات تعريف الارتباط" policy link
+    // e.g. "نستخدم ملفات تعريف الارتباط", "يستخدم هذا الموقع ملفات تعريف الارتباط"
+    /(?:نستخدم|يستخدم|تستخدم|نستعمل|يستعمل|استخدام)\s(?:\S+\s){0,3}?(?:ملفات تعريف الارتباط|(?:ملفات )?الكوكيز)/gi,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -691,6 +699,18 @@ const REJECT_PATTERNS_TURKISH = [
 
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 
+const REJECT_PATTERNS_PERSIAN = [
+    // e.g. "رد", "رد کردن همه", "ردکردن همه کوکی‌ها"
+    /^رد[\u200c ]?(?:[کك]ردن)?(?: (?:همه|تمام)(?: [کك]و[کك][یي][\u200c ]?ها)?)?$/,
+    /^نم[یي][\u200c ]?پذ[یي]رم$/,
+];
+
+const REJECT_PATTERNS_ARABIC = [
+    // e.g. "رفض", "رفض الكلّ" (with shadda), "رفض جميع ملفات تعريف الارتباط"
+    /^(?:رفض|ارفض|أرفض)(?: (?:الكل\u0651?|الجميع|(?:جميع |كل )?ملفات تعريف الارتباط))?$/,
+    /^لا (?:أوافق|اوافق|أقبل|اقبل)$/,
+];
+
 const REJECT_PATTERNS_JAPANESE = [
     // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否"
     /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
@@ -723,6 +743,8 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
+    ...REJECT_PATTERNS_PERSIAN,
+    ...REJECT_PATTERNS_ARABIC,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [
@@ -1103,6 +1125,12 @@ export const ACCEPT_PATTERNS = [
     'accetta',
     'accetta tutti i cookie',
     'accetto tutti i cookie',
+
+    // Persian (FA), e.g. "پذیرفتن همه", "می‌پذیرم", "قبول دارم"
+    /^(?:پذ[یي]رفتن|بپذ[یي]ر|م[یي][\u200c ]?پذ[یي]رم|قبول(?: م[یي][\u200c ]?[کك]نم| دارم)?)(?: (?:همه|تمام)(?: [کك]و[کك][یي][\u200c ]?ها)?)?$/,
+
+    // Arabic (AR), e.g. "قبول", "قبول الكل", "السماح للكلّ" (with shadda), "أوافق"
+    /^(?:قبول|اقبل|أقبل|موافق|أوافق|اوافق|السماح|اسمح)(?: (?:الكل\u0651?|للكل\u0651?|بالكل\u0651?|الجميع|(?:جميع )?ملفات تعريف الارتباط))?$/,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [

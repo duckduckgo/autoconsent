@@ -659,6 +659,42 @@ describe('checkHeuristicPatterns with Greek popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Persian and Arabic popups', () => {
+    it('detects Persian cookie notices', () => {
+        const texts = [
+            'ما از کوکی\u200cها استفاده می\u200cکنیم',
+            'برای شخصی\u200cسازی تجربه شما و تحلیل استفاده از سایت، از کوکی\u200cها استفاده می\u200cکنیم. شما می\u200cتوانید تمام کوکی\u200cها را بپذیرید یا رد کنید.',
+            'این وب سایت از كوكي ها استفاده میکند',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('detects Arabic cookie notices', () => {
+        const texts = [
+            'نستخدم ملفات تعريف الارتباط',
+            'نستخدم ملفات تعريف الارتباط لتخصيص تجربتك وتحليل استخدام الموقع. يمكنك قبول أو رفض جميع ملفات تعريف الارتباط.',
+            'يستخدم هذا الموقع ملفات تعريف الارتباط',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Persian and Arabic text', () => {
+        const texts = [
+            'پنتاگون و اسپیس\u200cایکس گزارش واشینگتن\u200cپست را رد کردند',
+            'طرز تهیه کوکی شکلاتی در خانه',
+            'سياسة ملفات تعريف الارتباط',
+            'نستخدم البيانات لتحسين الخدمة',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
+        }
+    });
+});
+
 // excluded as a popup by a whole-text context negative
 const isExcludedPopup = (text: string) => excludedBy(text, 'popup').length > 0;
 
@@ -923,6 +959,26 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
+    });
+
+    it('matches Persian reject buttons', () => {
+        expect(classifyButtonTextRegex('رد کردن همه')).to.equal('reject');
+        expect(classifyButtonTextRegex('ردکردن همه')).to.equal('reject');
+        expect(classifyButtonTextRegex('رد همه کوکی\u200cها')).to.equal('reject');
+        expect(classifyButtonTextRegex('نمی\u200cپذیرم')).to.equal('reject');
+        expect(classifyButtonTextRegex('پذیرفتن همه')).to.equal('accept');
+        expect(classifyButtonTextRegex('رد کردند')).to.equal('other');
+    });
+
+    it('matches Arabic reject buttons', () => {
+        expect(classifyButtonTextRegex('رفض')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكل')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكلّ')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض جميع ملفات تعريف الارتباط')).to.equal('reject');
+        expect(classifyButtonTextRegex('لا أوافق')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الكل')).to.equal('accept');
+        expect(classifyButtonTextRegex('السماح للكلّ')).to.equal('accept');
+        expect(classifyButtonTextRegex('سياسة الخصوصية')).to.equal('other');
     });
 
     it('matches Danish reject buttons', () => {
