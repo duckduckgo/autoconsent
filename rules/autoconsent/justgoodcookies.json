@@ -1,0 +1,15 @@
+{
+    "name": "justgoodcookies",
+    "prehideSelectors": ["#bannerContent:has(#yesCookies)"],
+    "detectCmp": [{ "exists": "#bannerContent #yesCookies" }],
+    "detectPopup": [{ "visible": "#bannerContent #yesCookies" }],
+    "optIn": [{ "waitForThenClick": "#bannerContent #yesCookies" }],
+    "optOut": [
+        {
+            "if": { "exists": "#bannerContent #noCookies" },
+            "then": [{ "click": "#bannerContent #noCookies" }],
+            "else": [{ "eval": "EVAL_JUSTGOODCOOKIES_CLOSE_REJECTS" }, { "click": "#bannerContent #jgc-close-button" }]
+        }
+    ],
+    "test": [{ "cookieContains": "\"duration\":{\"value\":\"0\"" }]
+}

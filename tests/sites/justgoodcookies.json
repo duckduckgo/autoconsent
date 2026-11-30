@@ -1,0 +1,18 @@
+{
+    "cmp": "justgoodcookies",
+    "tests": [
+        {
+            "note": "Banner with a reject button",
+            "sites": ["https://qcconsultores.es/"]
+        },
+        {
+            "note": "Banner with a reject button; the site reloads the page on reject, so the self-test does not get to run",
+            "sites": ["https://myitplace.de/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Banner without a reject button (disableReject); the close button rejects",
+            "sites": ["https://www.indire.it/", "https://www.erasmusplus.it/"]
+        }
+    ]
+}

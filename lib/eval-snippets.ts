@@ -182,6 +182,8 @@ export const snippets = {
             if (x.checked) x.click();
         }) || true,
     EVAL_IUBENDA_1: () => !!document.cookie.match(/_iub_cs-\d+=/),
+    // the close button accepts instead of rejecting when the site sets closeButtonAccept
+    EVAL_JUSTGOODCOOKIES_CLOSE_REJECTS: () => window.justgoodcookies?.bannerConfig?.closeButtonAccept === false,
     EVAL_KALLES_THEME_TEST: () => {
         const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
         return consent.marketing === 'no' && consent.analytics === 'no';
