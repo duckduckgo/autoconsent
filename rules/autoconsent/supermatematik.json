@@ -1,0 +1,29 @@
+{
+    "name": "supermatematik",
+    "vendorUrl": "https://supermatematik.dk/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(mattip|supermatematik|megamatematik|dansktip|sprogtip|skoletip)\\.dk/"
+    },
+    "prehideSelectors": ["div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"],
+    "detectCmp": [
+        {
+            "exists": "div.position-fixed.bg-dark > a[href=\"/page/cookiepolitik\"] ~ button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.position-fixed.bg-dark > a[href=\"/page/cookiepolitik\"] ~ button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"
+        }
+    ]
+}
