@@ -1,0 +1,12 @@
+{
+    "name": "fallco-cookie-policy",
+    "vendorUrl": "https://www.fallcoweb.it/",
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ["the-cookie-policy", "#cookie-manager-container"] }],
+    "detectPopup": [{ "visible": ["the-cookie-policy", "#cookie-manager-container > .z-index-cookie-banner > button.fff-icon-button"] }],
+    "optIn": [{ "waitForThenClick": ["the-cookie-policy", "#cookie-manager-container > .z-index-cookie-banner > button.fff-icon-button"] }],
+    "optOut": [
+        { "waitForThenClick": ["the-cookie-policy", "#cookie-manager-container > .z-index-cookie-banner > button.fff-icon-button"] }
+    ],
+    "test": [{ "cookieContains": "cookie_law_accepted=" }]
+}
