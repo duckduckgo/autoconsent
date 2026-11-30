@@ -1,0 +1,43 @@
+{
+    "name": "moc-trackerconsent",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#cookieModal #cookieForm #policyVersion"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieModal #cookieForm"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieModal #cookieAcceptAll"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookieModal #cookieForm input[type=checkbox]:checked:not(:disabled)"
+            },
+            "then": [
+                {
+                    "click": "#cookieModal #cookieForm input[type=checkbox]:checked:not(:disabled)",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookieModal #cookieAccept"
+        }
+    ],
+    "test": [
+        {
+            "wait": 500
+        },
+        {
+            "eval": "EVAL_MOC_TRACKERCONSENT_TEST"
+        }
+    ]
+}

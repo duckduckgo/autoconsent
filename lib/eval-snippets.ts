@@ -211,6 +211,10 @@ export const snippets = {
             .filter((el) => el.innerText.match('Accept|Annehmen'))[0]
             .click() || true,
     EVAL_MICROSOFT_2: () => !!document.cookie.match('MSCC|GHCC'),
+    EVAL_MOC_TRACKERCONSENT_TEST: () => {
+        const consent = JSON.parse(localStorage.getItem('trackerConsent') || '{}');
+        return consent.consentGiven === true && consent.consentStatistics === false && consent.consentMarketing === false;
+    },
     EVAL_MOOVE_0: () =>
         document.querySelectorAll('#moove_gdpr_cookie_modal input').forEach((i) => {
             if (!i.disabled) i.checked = i.name === 'moove_gdpr_strict_cookies' || i.id === 'moove_gdpr_strict_cookies';
