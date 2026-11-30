@@ -534,6 +534,7 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Genom att surfa vidare godkänner du användningen av kakor',
             'Genom att trycka "Acceptera alla" godkänner du användandet av sådana cookies.',
             'Genom att fortsätta godkänner du att vi sparar kakor',
+            'Genom att använda webbplatsen godkänner du nu detta. \u00a0Om cookies.',
             'När du accepterar cookies från våra partner kan det innebära att data överförs till länder utanför EU.',
             'Kakor för en bättre upplevelse Med kakor (cookies) kan vi erbjuda dig säker inloggning. Godkänn nödvändiga kakor Godkänn alla kakor',
             'Tillåt alla cookies Endast nödvändiga cookies Cookie-inställningar',

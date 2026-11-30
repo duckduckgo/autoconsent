@@ -361,7 +361,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // passive: "på webbplatsen används kakor", "kakor används för att …"
     /\banvänds (?:\S+ ){0,2}(?:cookies|kakor)\b|\b(?:cookies|kakor)\b.{0,60}\banvänds\b/gi,
     ANVANDNING_AV_COOKIES,
-    /\b(?:godkänn|accepter|tillåt)\S* (?:\S+ ){0,4}(?:cookies|kakor)\b|\b(?:cookies|kakor) (?:som )?du tillåter\b/gi,
+    // words may be separated by an extra space or &nbsp;, e.g. "godkänner du nu detta. &nbsp;Om cookies"
+    /\b(?:godkänn|accepter|tillåt)\S*[ \u00a0]+(?:\S+[ \u00a0]+){0,4}(?:cookies|kakor)\b|\b(?:cookies|kakor) (?:som )?du tillåter\b/gi,
     // a button or "… nödvändiga kakor", not "endast nödvändiga resurser"
     /\b(?:endast|bara|enbart) nödvändiga(?: (?:cookies|kakor))?(?![ \t]*[\wåäö])/gi,
     // TCF wording
