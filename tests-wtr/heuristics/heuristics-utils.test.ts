@@ -352,6 +352,7 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         const texts = [
             'Sundhed.dk og tredjepartstjenester bruger cookies til at forbedre brugeroplevelsen.',
             'Vi bruger cookies for at give dig den bedste oplevelse.',
+            'Derfor bruger vi egne og 3. parts cookies til at sikre hjemmesidens funktion.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -911,6 +912,9 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Afvis cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('Kun nødvendige')).to.equal('reject');
         expect(classifyButtonTextRegex('Tillad kun nødvendige cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tillad nødvendige')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accepter nødvendige cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tillad valgte')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Ja tak')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
     });

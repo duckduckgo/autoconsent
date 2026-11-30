@@ -376,8 +376,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
     // Danish (DA)
-    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ..."
-    /\b(?:bruger|anvender|benytter) cookies\b/gi,
+    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "bruger vi egne og 3. parts cookies"
+    /\b(?:bruger|anvender|benytter)(?: \S+){0,5}? cookies\b/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
@@ -593,6 +593,9 @@ const REJECT_PATTERNS_DANISH = [
 
     // (accept/allow) only necessary cookies
     /^(accepter\s+|tillad\s+)?(kun|udelukkende)\s+(strengt\s+)?nødvendige( cookies)?$/is,
+
+    // (accept/allow/use) necessary cookies, e.g. "tillad nødvendige"
+    /^(accepter|tillad|brug)\s+(strengt\s+)?nødvendige( cookies)?$/is,
 
     // "nej tak" (no thanks), e.g. "du kan sige nej tak til statistik"
     /^nej(,?\s+tak)?$/is,
