@@ -282,6 +282,10 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /używa(?:ją)? plik[ió]w? cookie/gi,
     /używamy plików.{0,20}cookie/gi,
     /wykorzystują .{0,100}cookie/gi,
+    // "wyłącznie za Twoją zgodą, z Google Analytics …" (only with your consent)
+    /za (?:twoją|pana|pani|państwa) zgodą.{0,100}(?:cookie|ciasteczk|google analytics|piksel)/gi,
+    // a heading, which a privacy policy page can have too
+    { pattern: /twoja prywatność i (?:pliki )?cookies?/gi, input: 'popup' },
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
 

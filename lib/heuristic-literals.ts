@@ -217,6 +217,8 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     [" cookie"],
     ["używamy plików"],
     ["wykorzystują "],
+    [" zgodą"],
+    ["twoja prywatność i "],
     ["za pomocą plików cookies"],
     ["zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację"],
     ["cookies pròpies i de tercers"],
