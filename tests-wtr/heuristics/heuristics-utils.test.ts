@@ -292,6 +292,13 @@ describe('checkHeuristicPatterns with inputs and context negatives', () => {
         expect(checkHeuristicPatterns('Auf dieser Seite werden Cookies verwendet.', 'popup').patterns.length).to.be.greaterThan(0);
     });
 
+    it('detects a Polish "only necessary files" notice in popups only', () => {
+        const notice = '🍪 Tylko niezbędne pliki (np. zapis tej zgody), bez śledzenia i reklam. Polityka cookies · prywatność';
+        expect(checkHeuristicPatterns(notice, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Pobierz tylko niezbędne pliki instalacyjne.', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Tylko niezbędne', 'popup').patterns).to.have.length(0);
+    });
+
     it('hasHeuristicPatterns agrees with checkHeuristicPatterns on inputs and negatives', () => {
         const texts = ['We accept all major credit cards.', 'Cookies help us.\nAccept all\nReject all', 'Contact\nUse of cookies\nImprint'];
         for (const text of texts) {

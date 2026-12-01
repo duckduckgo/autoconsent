@@ -284,6 +284,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // "only necessary files/cookies"; popup only, since "pliki" also means plain files
+    { pattern: /\btylko niezbędne (?:pliki|ciasteczka)\b/gi, input: 'popup' },
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,
