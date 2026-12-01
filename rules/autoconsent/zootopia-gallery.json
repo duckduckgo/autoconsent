@@ -1,0 +1,35 @@
+{
+    "name": "zootopia-gallery",
+    "vendorUrl": "https://zootopia.gallery/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?zootopia\\.gallery/"
+    },
+    "prehideSelectors": ["#first-visit-popup"],
+    "detectCmp": [
+        {
+            "exists": "#first-visit-popup #popup-agree-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#first-visit-popup"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#popup-agree-close"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#first-visit-popup"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#first-visit-popup",
+            "check": "none"
+        }
+    ]
+}
