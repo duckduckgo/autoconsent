@@ -1,0 +1,30 @@
+{
+    "cmp": "web357-cpnb",
+    "tests": [
+        {
+            "note": "Decline button in the notification bar, newer plugin version without a reload",
+            "sites": ["https://www.draytek.co.uk/"]
+        },
+        {
+            "note": "Decline button in the notification bar; the bar is only shown to German visitors",
+            "sites": ["https://www.schwabach.de/de/"],
+            "options": {
+                "onlyRegions": ["DE"]
+            }
+        },
+        {
+            "note": "Decline button in the notification bar; declining reloads the page, so the self-test message is lost",
+            "sites": ["https://www.fvwehrda.de/"],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "No decline button in the bar: decline is in the settings modal; declining reloads the page, so the self-test message is lost",
+            "sites": ["https://kedconnect.pl/", "https://www.kathrein.com/", "https://viatasisanatate.ro/"],
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

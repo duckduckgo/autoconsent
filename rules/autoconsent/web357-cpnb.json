@@ -1,0 +1,16 @@
+{
+    "name": "web357-cpnb",
+    "_metadata": { "vendorUrl": "https://www.web357.com/product/cookies-policy-notification-bar-joomla-plugin" },
+    "prehideSelectors": ["#w357_cpnb_outer", "#cpnb_warningBoxBgOverlay"],
+    "detectCmp": [{ "exists": "#w357_cpnb_outer #cpnb-decline-btn, #w357_cpnb_outer #cpnb-settings-btn" }],
+    "detectPopup": [{ "visible": "#w357_cpnb_outer" }],
+    "optIn": [{ "waitForThenClick": "#w357_cpnb_outer #cpnb-accept-btn" }],
+    "optOut": [
+        {
+            "if": { "visible": "#w357_cpnb_outer #cpnb-decline-btn" },
+            "then": [{ "click": "#w357_cpnb_outer #cpnb-decline-btn" }],
+            "else": [{ "click": "#w357_cpnb_outer #cpnb-settings-btn" }, { "waitForThenClick": "#cpnb-decline-btn-m" }]
+        }
+    ],
+    "test": [{ "cookieContains": "cpnbCookiesDeclined=" }]
+}
