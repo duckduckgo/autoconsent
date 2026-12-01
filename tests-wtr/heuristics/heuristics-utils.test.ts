@@ -526,6 +526,7 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Informujemy, że niniejsza strona internetowa wykorzystuje pliki „cookies”.',
             'Strona wykorzystuje pliki "cookies" w celach statystycznych.',
             'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
+            'Cookies tylko do statystyk. Zgoda dotyczy wyłącznie Google Analytics. Odmowa niczego nie blokuje. Szczegóły',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
         ]);
@@ -536,6 +537,7 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'On utilise du beurre dans nos cookies',
             'Analyse der Marketing-Strategie',
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
+            'Przepis na cookies do kawy',
         ]);
     });
 });
