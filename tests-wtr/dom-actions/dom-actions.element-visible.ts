@@ -60,4 +60,40 @@ describe('elementVisible', () => {
             expect(domActions.elementVisible(['#all-visible', 'button'], 'all')).to.be.true;
         });
     });
+
+    describe('elements outside <body>', () => {
+        let visible: HTMLElement;
+        let hidden: HTMLElement;
+
+        beforeEach(() => {
+            // the parser moves markup after </body> into the body, so attach to <html> at runtime
+            visible = document.createElement('div');
+            visible.id = 'html-child-visible';
+            visible.style.position = 'absolute';
+            visible.innerHTML = '<span>visible</span>';
+            hidden = document.createElement('div');
+            hidden.id = 'html-child-hidden';
+            hidden.style.display = 'none';
+            hidden.innerHTML = '<span>hidden</span>';
+            document.documentElement.append(visible, hidden);
+        });
+
+        afterEach(() => {
+            visible.remove();
+            hidden.remove();
+        });
+
+        it('should detect rendered elements appended to <html>', () => {
+            expect(domActions.elementVisible('#html-child-visible', 'any')).to.be.true;
+            expect(domActions.elementVisible('#html-child-visible span', 'any')).to.be.true;
+        });
+        it('should not detect hidden elements appended to <html>', () => {
+            expect(domActions.elementVisible('#html-child-hidden', 'any')).to.be.false;
+            expect(domActions.elementVisible('#html-child-hidden span', 'any')).to.be.false;
+        });
+        it('should not treat <body> and <html> as visible', () => {
+            expect(domActions.elementVisible('body', 'any')).to.be.false;
+            expect(domActions.elementVisible('html', 'any')).to.be.false;
+        });
+    });
 });

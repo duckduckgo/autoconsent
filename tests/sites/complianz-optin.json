@@ -11,6 +11,10 @@
         {
             "note": "Securiti flavor: no reject button, opt out via the preference center",
             "sites": ["https://www.jbhunt.com/"]
+        },
+        {
+            "note": "Joomla GDPR plugin with containerSelector 'html': popup is a child of <html>, outside <body>",
+            "sites": ["https://grenzpaket.ch/", "https://www.3gpp.org/"]
         }
     ]
 }

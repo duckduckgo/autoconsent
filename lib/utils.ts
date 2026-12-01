@@ -72,6 +72,11 @@ export function isElementVisible(elem: HTMLElement): boolean {
             // fixed elements may be visible even if the parent is not
             return true;
         }
+        // elements outside <body> (e.g. appended to <html>) have no offsetParent even when rendered
+        const body = elem.ownerDocument.body;
+        if (body && elem !== body && elem !== elem.ownerDocument.documentElement && !body.contains(elem)) {
+            return elem.getClientRects().length > 0;
+        }
     }
     return false;
 }
