@@ -1,0 +1,13 @@
+{
+    "cmp": "odoo",
+    "tests": [
+        {
+            "note": "bottom bar layout (o_cookies_classic)",
+            "sites": ["https://hammerphones.com/pl", "https://myphone.pl/", "https://theobroma-cacao.de/"]
+        },
+        {
+            "note": "centered modal layout (o_cookies_popup), shown several seconds after load",
+            "sites": ["https://k2-verlag.de/", "https://regielux.lu/"]
+        }
+    ]
+}
