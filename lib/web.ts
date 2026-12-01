@@ -474,7 +474,7 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
-        if (optOutResult && this.foundCmp && !this.foundCmp.isIntermediate) {
+        if (optOutResult && this.foundCmp && isTopFrame()) {
             // runs after the result is reported, so it does not delay the done message
             await this.optOutFundingChoices(this.foundCmp);
         }
@@ -496,7 +496,7 @@ export default class AutoConsent {
 
         const logsConfig = this.config.logs;
         const fundingChoices = this.rules.find((cmp) => cmp.name === ruleName);
-        if (!fundingChoices || fundingChoices === handledCmp || !fundingChoices.checkFrameContext(isTopFrame())) {
+        if (!fundingChoices || fundingChoices === handledCmp) {
             return;
         }
         try {

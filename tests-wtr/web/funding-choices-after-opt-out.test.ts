@@ -139,6 +139,17 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(fcOptOut.calledOnce).to.be.true;
         });
 
+        it('runs after an intermediate first rule', async () => {
+            first = createMockCMP({ name: 'intermediate', isIntermediate: true });
+            autoconsent.rules = [first, fundingChoices];
+            autoconsent.foundCmp = first;
+            const fcOptOut = sinon.spy(fundingChoices, 'optOut');
+
+            await autoconsent.doOptOut();
+
+            expect(fcOptOut.calledOnce).to.be.true;
+        });
+
         it('opts out once, even if the dialog stays open', async () => {
             const fcOptOut = sinon.spy(fundingChoices, 'optOut');
 
@@ -194,17 +205,6 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(fcDetect.called).to.be.false;
         });
 
-        it('after an intermediate opt-out', async () => {
-            first = createMockCMP({ name: 'intermediate', isIntermediate: true });
-            autoconsent.rules = [first, fundingChoices];
-            autoconsent.foundCmp = first;
-            const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
-
-            await autoconsent.doOptOut();
-
-            expect(fcDetect.called).to.be.false;
-        });
-
         it('when Funding Choices was the first CMP', async () => {
             autoconsent.foundCmp = fundingChoices;
             const fcOptOut = sinon.spy(fundingChoices, 'optOut');
@@ -222,15 +222,6 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
 
             expect(result).to.be.true;
             expect(wait.called).to.be.false;
-        });
-
-        it('when the rule does not run in this frame', async () => {
-            fundingChoices.checkFrameContext = () => false;
-            const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
-
-            await autoconsent.doOptOut();
-
-            expect(fcDetect.called).to.be.false;
         });
     });
 
