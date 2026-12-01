@@ -7,14 +7,20 @@
         { "eval": "EVAL_TEALIUM_NO_DECISION" }
     ],
     "optOut": [
-        { "eval": "EVAL_TEALIUM_1" },
-        { "eval": "EVAL_TEALIUM_DONOTSELL" },
         {
-            "if": { "exists": "#__tealiumGDPRecModal #rejectAll,#__tealiumGDPRcpPrefs #preferences_prompt_reject_all_submit" },
+            "if": {
+                "exists": "#__tealiumGDPRecModal #rejectAll,#__tealiumGDPRecModal button#privacy_pref_optout,#__tealiumGDPRcpPrefs #preferences_prompt_reject_all_submit"
+            },
             "then": [
-                { "waitForThenClick": "#__tealiumGDPRecModal #rejectAll,#__tealiumGDPRcpPrefs #preferences_prompt_reject_all_submit" }
+                { "eval": "EVAL_TEALIUM_1", "optional": true, "comment": "the prompt's own reject button stores the rejection too" },
+                { "eval": "EVAL_TEALIUM_DONOTSELL", "optional": true },
+                {
+                    "waitForThenClick": "#__tealiumGDPRecModal #rejectAll,#__tealiumGDPRecModal button#privacy_pref_optout,#__tealiumGDPRcpPrefs #preferences_prompt_reject_all_submit"
+                }
             ],
             "else": [
+                { "eval": "EVAL_TEALIUM_1" },
+                { "eval": "EVAL_TEALIUM_DONOTSELL" },
                 { "hide": "#__tealiumGDPRecModal,#__tealiumGDPRcpPrefs,#__tealiumImplicitmodal" },
                 {
                     "waitForThenClick": "#cm-acceptNone,.js-accept-essential-cookies,#continueWithoutAccepting,#no_consent,#consent_prompt_decline,#teal-decline-consent,#deny_full_submit_1",

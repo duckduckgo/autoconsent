@@ -26,6 +26,10 @@
             "note": "preferences prompt variant; the popup shows inconsistently to US visitors",
             "sites": ["https://www.keurig.ca/"],
             "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "explicit consent prompt variant with a reject button; the prompt's script stores implicit consent when it is shown",
+            "sites": ["https://www.sony.jp/", "https://support.sony.jp/"]
         }
     ]
 }
