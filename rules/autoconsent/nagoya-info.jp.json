@@ -1,0 +1,34 @@
+{
+    "name": "nagoya-info.jp",
+    "vendorUrl": "https://www.nagoya-info.jp/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?nagoya-info\\.jp/"
+    },
+    "prehideSelectors": [".cookiebox"],
+    "detectCmp": [
+        {
+            "exists": ".cookiebox .cookiebox-agree"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebox"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiebox .cookiebox-agree"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookiebox .cookiebox-agree"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "nagoyainfo-1=1"
+        }
+    ]
+}

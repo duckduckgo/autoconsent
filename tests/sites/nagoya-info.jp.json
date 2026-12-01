@@ -1,0 +1,9 @@
+{
+    "cmp": "nagoya-info.jp",
+    "tests": [
+        {
+            "note": "Notice-only banner with no reject; the rule clicks the acknowledge button (OK). In GB/EEA a Google Funding Choices dialog also shows and is handled by funding-choices on the next page load",
+            "sites": ["https://www.nagoya-info.jp/"]
+        }
+    ]
+}
