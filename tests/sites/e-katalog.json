@@ -1,0 +1,15 @@
+{
+    "cmp": "e-katalog",
+    "note": "notice with only an accept button and a link to a separate settings page: the desktop bar is hidden, the mobile modal is closed with its X button",
+    "tests": [
+        {
+            "note": "desktop bottom bar",
+            "sites": ["https://e-katalog.pl/", "https://e-catalog.co.uk/"]
+        },
+        {
+            "note": "mobile bottom modal with a close button",
+            "sites": ["https://e-katalog.pl/", "https://e-catalog.co.uk/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

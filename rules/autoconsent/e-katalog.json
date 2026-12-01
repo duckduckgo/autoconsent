@@ -1,0 +1,38 @@
+{
+    "name": "e-katalog",
+    "vendorUrl": "https://e-katalog.pl/",
+    "cosmetic": true,
+    "prehideSelectors": [".cookie-notice:has(button[jsource$=\"/mtools/mui_confirm_cookies.php\"])"],
+    "detectCmp": [
+        {
+            "exists": "button[jsource$=\"/mtools/mui_confirm_cookies.php\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ":is(.cookie-notice, .modal):has(button[jsource$=\"/mtools/mui_confirm_cookies.php\"])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "button[jsource$=\"/mtools/mui_confirm_cookies.php\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".modal:has(button[jsource$=\"/mtools/mui_confirm_cookies.php\"]) .modal-close"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".modal:has(button[jsource$=\"/mtools/mui_confirm_cookies.php\"]) .modal-close"
+                }
+            ],
+            "else": [
+                {
+                    "hide": ".cookie-notice:has(button[jsource$=\"/mtools/mui_confirm_cookies.php\"])"
+                }
+            ]
+        }
+    ]
+}
