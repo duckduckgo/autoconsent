@@ -4,6 +4,11 @@
         {
             "sites": ["https://wordleplay.com/", "https://pytutorial.com/", "https://www.metric-conversions.org/"],
             "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "site also ships an inactive Complianz banner (cmplz-hidden) that must not block Ezoic detection",
+            "sites": ["https://notesfrompoland.com/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }
