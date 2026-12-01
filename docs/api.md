@@ -94,17 +94,6 @@ sequenceDiagram
     end
 ```
 
-### Second popup after an opt-out
-
-With `enableRedetectAfterOptOut` (off by default), a frame runs detection once more after a successful, non-intermediate opt-out, so that a second consent popup on the same page (for example one shown on top of the first) is handled by its own rule. The CMP that just acted is excluded, the detection window is short, and it happens at most once per frame. A second popup found this way is opted out of directly, whatever `autoAction` is.
-
-Its handling sends the usual messages, with these differences:
-
-- `cmpDetected` and `popupFound` are sent only for CMPs not reported before in this frame.
-- `optOutResult` and `autoconsentDone` carry `followUp: true`. `optOutResult` never schedules a self-test, so a `selfTest` request still checks the first CMP.
-- `autoconsentDone.duration` and `totalClicks` count only the follow-up opt-out.
-- The `report` state keeps the first CMP's `lifecycle` and adds `followUp: { cmp, result }`.
-
 ### Asynchronous eval rules
 
 Some rulesets rely on [eval rules](/readme.md#eval) executed in page main context. Since the content script lives in an isolated world, it passes those calls to the more powerful background worker.

@@ -56,7 +56,6 @@ export type OptOutResultMessage = {
     result: boolean;
     scheduleSelfTest: boolean;
     url: string;
-    followUp?: boolean; // true for a second popup handled after the first opt-out
 };
 
 export type OptInResultMessage = {
@@ -81,7 +80,6 @@ export type DoneMessage = {
     url: string;
     duration: number;
     totalClicks: number;
-    followUp?: boolean; // true for a second popup handled after the first opt-out
 };
 
 export type ErrorMessage = {
