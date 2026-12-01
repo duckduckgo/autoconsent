@@ -271,6 +271,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /korzystamy z technologii, takich jak pliki cookie/gi,
     /korzystamy.{0,50} cookies/gi,
     /niektóre pliki cookies/gi,
+    // TCF wording: "(pliki cookie, unikalne identyfikatory i inne dane urządzenia)"
+    /pliki cookie, unikalne identyfikatory/gi,
     /pliki cookies i pokrewne im technologie umożliwiają poprawne działanie strony i pomagają nam dostosować ofertę do twoich potrzeb/gi,
     /przechowywanie informacji na urządzeniu lub dostęp do nich/gi,
     /przechowywanie plików cookie na swoim urządzeniu/gi,
