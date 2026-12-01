@@ -1,0 +1,29 @@
+{
+    "name": "pleiade-cookie-notice",
+    "vendorUrl": "https://www.i-faber.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://start\\.toscana\\.it/"
+    },
+    "prehideSelectors": ["#cookie_directive_container > nav.nav-bar-cookie"],
+    "detectCmp": [
+        {
+            "exists": "#cookie_directive_container > nav.nav-bar-cookie"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie_directive_container > nav.nav-bar-cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie_directive_container > nav.nav-bar-cookie button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie_directive_container > nav.nav-bar-cookie"
+        }
+    ]
+}

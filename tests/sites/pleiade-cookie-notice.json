@@ -1,0 +1,11 @@
+{
+    "cmp": "pleiade-cookie-notice",
+    "note": "notice-only banner (technical cookies only) of the i-Faber Pleiade procurement portal, with a single \"Accetto i cookie\" button and no reject or dismiss control, so opt-out hides it",
+    "tests": [
+        {
+            "note": "the site refuses connections from outside Europe (US, CA, AU and JP time out)",
+            "sites": ["https://start.toscana.it/"],
+            "options": { "onlyRegions": ["GB", "DE", "FR", "NL", "IT", "PL"] }
+        }
+    ]
+}
