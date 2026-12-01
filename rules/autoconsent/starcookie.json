@@ -1,0 +1,39 @@
+{
+    "name": "starcookie",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookiePopup:has(> #cookieBox [onclick*='cookiesPolicy.loadScript'])"],
+    "detectCmp": [{ "exists": "#cookiePopup > #cookieBox [onclick*='cookiesPolicy.loadScript']" }],
+    "detectPopup": [{ "visible": "#cookiePopup > #cookieBox" }],
+    "optIn": [
+        {
+            "if": { "exists": "#cookieBox [onclick*='cookiesPolicy.loadScript(1)']" },
+            "then": [{ "waitForThenClick": "#cookieBox [onclick*='cookiesPolicy.loadScript(1)']" }],
+            "else": [{ "waitForThenClick": "#cookieBox [onclick*='cookiesPolicy.loadScript()']" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cookieBox [onclick*='cookiesPolicy.loadScript(0)']" },
+            "then": [{ "waitForThenClick": "#cookieBox [onclick*='cookiesPolicy.loadScript(0)']" }],
+            "else": [
+                {
+                    "click": "#checkboxContainer input[type=checkbox]:checked:not([disabled]):not([name=necesse])",
+                    "all": true,
+                    "optional": true
+                },
+                { "waitForThenClick": "#cookieBox [onclick*='cookiesPolicy.loadScript()']" }
+            ]
+        },
+        { "waitForVisible": "#cookiePopup > #cookieBox", "check": "none", "timeout": 3000, "optional": true }
+    ],
+    "test": [
+        {
+            "exists": "#checkboxContainer input[type=checkbox]:checked:not([disabled]):not([name=necesse])",
+            "negated": true
+        }
+    ]
+}

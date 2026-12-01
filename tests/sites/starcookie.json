@@ -1,0 +1,13 @@
+{
+    "cmp": "starcookie",
+    "tests": [
+        {
+            "note": "Optional categories saved by the main button: uncheck them, then save",
+            "sites": ["https://www.ginomusica.it/", "https://zignone.it/", "https://www.regioni.it/", "https://www.fondazionetercas.it/"]
+        },
+        {
+            "note": "Customized variant with a loadScript(0) reject-all button",
+            "sites": ["https://www.gruppoformel.com/"]
+        }
+    ]
+}
