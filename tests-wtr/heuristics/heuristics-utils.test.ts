@@ -372,6 +372,9 @@ describe('checkHeuristicPatterns with Danish popups', () => {
             // debtor.dk
             'Vi bruger nødvendige sessionscookies. Google reCAPTCHA til spamkontrol af kontaktformularen aktiveres kun med dit samtykke.',
             'Vi anvender kun nødvendige cookies på denne side.',
+            // auktioner.dk
+            'Ved brug af dette site godkendes brug af cookies til at huske dine indstillinger og analyse.',
+            'Ved at fortsætte accepterer du brugen af cookies.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -381,6 +384,7 @@ describe('checkHeuristicPatterns with Danish popups', () => {
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Brug af vores værktøjer kræver login').patterns).to.have.length(0);
     });
 });
 
@@ -873,6 +877,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
+    });
+
+    it('matches Danish and Norwegian "close"', () => {
+        expect(classifyButtonTextRegex('Luk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukket')).to.equal('other');
+        expect(classifyButtonTextRegex('Accepter og luk')).to.not.equal('acknowledge');
     });
 
     it('does not treat Polish subscription links as reject', () => {
