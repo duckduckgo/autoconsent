@@ -514,6 +514,9 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
         expectDetected([
             "On utilise quelques cookies pour voir ce qui t'aide vraiment à réviser",
             'Nous utilisons certains cookies pour mesurer l’audience',
+            // Canadian French "témoins de navigation"
+            'Nous utilisons des témoins de navigation afin d’assurer le bon fonctionnement du site, ainsi qu’à des fins publicitaires.',
+            'Ce site utilise des témoins pour améliorer votre expérience.',
             'En naviguant sur ce site, vous acceptez les cookies pour améliorer votre expérience.',
             "Des cookies sont utilisés à des fins de mesure, de publicité et d'optimisation. En continuant à utiliser notre site, vous acceptez notre politique de confidentialité.",
             'Cookies werden für Messungen, Werbung und Optimierung verwendet. Durch die weitere Nutzung unserer Website stimmen Sie unserer Datenschutzrichtlinie zu.',
@@ -534,6 +537,9 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
     it('does not detect unrelated text', () => {
         expectNotDetected([
             'On utilise du beurre dans nos cookies',
+            // "témoins" also means witnesses
+            'La Couronne a fait entendre des témoins au procès.',
+            'Nous avons interrogé plusieurs témoins de l’accident.',
             'Analyse der Marketing-Strategie',
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
         ]);
