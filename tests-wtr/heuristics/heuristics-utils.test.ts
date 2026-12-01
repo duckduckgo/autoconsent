@@ -509,7 +509,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
     });
 });
 
-describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Russian wording', () => {
+describe('checkHeuristicPatterns with more French, German, Dutch, Polish, Russian, English, Spanish and Japanese wording', () => {
     it('detects cookie notices', () => {
         expectDetected([
             "On utilise quelques cookies pour voir ce qui t'aide vraiment à réviser",
@@ -528,6 +528,12 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
             'Za zgodą: statystyki z zapisem w przeglądarce i nagraniem części sesji (Umami, PostHog), pomiar reklam (Meta). Bez zgody PostHog liczy wejścia i kliknięcia, bez cookies i nagrań.',
             'Za zgodą: statystyki z nagraniem sesji, pomiar reklam Meta. Bez zgody: liczenie wejść i kliknięć bez cookies.',
+            'With consent: statistics stored in your browser, with some sessions recorded (Umami, PostHog), and ad measurement (Meta). Without consent PostHog counts visits and clicks, with no cookies and no recordings.',
+            'With consent: statistics with session recording, Meta ad measurement. Without: visit and click counts, no cookies.',
+            'Con consentimiento: estadísticas con almacenamiento en tu navegador y grabación de algunas sesiones (Umami, PostHog), y medición de anuncios (Meta). Sin consentimiento PostHog cuenta visitas y clics, sin cookies ni grabaciones.',
+            'Con consentimiento: estadísticas con grabación de sesiones, medición de anuncios Meta. Sin él: recuento de visitas y clics sin cookies.',
+            '同意した場合：ブラウザへの保存と一部のセッションの記録を伴う統計（Umami、PostHog）、広告効果の測定（Meta）。同意しない場合、PostHog は Cookie も記録も使わずに訪問とクリックを数えます。',
+            '同意した場合：セッション記録を含む統計、Meta の広告効果測定。同意しない場合：Cookie なしで訪問とクリックを数えます。',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
         ]);
@@ -540,6 +546,9 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
             'Bez zgody rodzica dziecko nie może wyjechać.',
             'Za zgodą dyrektora uczeń może opuścić lekcję.',
+            'Your data is only shared with consent.',
+            'Sin consentimiento no podemos enviarte el boletín.',
+            '同意しない場合はお問い合わせください。',
         ]);
     });
 });

@@ -90,6 +90,11 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
+    // what happens with and without consent: "With consent: … Without: …", "Con consentimiento: … Sin él: …"
+    {
+        pattern: /\bwith (?:your )?consent\b.{0,200}\bwithout\b|\bcon (?:tu |su )?consentimiento\b.{0,200}\bsin (?:él|(?:tu |su )?consentimiento\b)/gi,
+        input: 'popup',
+    },
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
     /\bcontinue without accepting\b/gi,
@@ -376,6 +381,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
+    // "同意した場合：… 同意しない場合：…" (if you consent … if you don't)
+    { pattern: /同意した場合.{0,200}同意しない場合/g, input: 'popup' },
 
     // Chinese (ZH), traditional and simplified
     // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie"
