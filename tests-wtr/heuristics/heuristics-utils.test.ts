@@ -487,6 +487,18 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "with your consent ... cookies" in popups only', () => {
+        const texts = [
+            'We always store what the site needs to work. With your consent, Google will also set cookies for visitor statistics.',
+            'Pliki niezbędne do działania serwisu zapisujemy zawsze. Za twoją zgodą Google i Meta zapiszą też pliki do statystyki odwiedzin.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['With your consent, we will send you our newsletter.', 'Za twoją zgodą wyślemy ci nasz newsletter.']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';

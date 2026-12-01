@@ -90,6 +90,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
+    // "With your consent, Google will also set cookies …"; popup only, privacy policies use it too
+    { pattern: /\bwith your consent\b.{0,100}\bcookies?\b/gi, input: 'popup' },
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
     /\bcontinue without accepting\b/gi,
@@ -284,6 +286,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // "Za twoją zgodą Google i Meta zapiszą też pliki …" (with your consent … files); popup only, as above
+    { pattern: /za (?:twoją|państwa|pani|pana) zgodą.{0,100}(?:plik|cookie|ciasteczk)/gi, input: 'popup' },
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,
