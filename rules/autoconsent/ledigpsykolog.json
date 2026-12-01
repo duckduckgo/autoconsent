@@ -1,0 +1,45 @@
+{
+    "name": "ledigpsykolog",
+    "vendorUrl": "https://www.ledigpsykolog.no/",
+    "comment": "Cookie notice with only an accept button, so it is hidden instead. Covers the old .cc-banner and the new aside notice.",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?ledigpsykolog\\.(no|se)/"
+    },
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": [
+        ".cc-banner[aria-describedby=\"cookieconsent:desc\"], aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"]"
+    ],
+    "detectCmp": [
+        {
+            "exists": ".cc-banner[aria-describedby=\"cookieconsent:desc\"] .btn-cc-accept, aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"] form button[type=submit]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cc-banner[aria-describedby=\"cookieconsent:desc\"], aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cc-banner[aria-describedby=\"cookieconsent:desc\"] .btn-cc-accept, aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"] form button[type=submit]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cc-banner[aria-describedby=\"cookieconsent:desc\"], aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"]"
+        },
+        {
+            "comment": "the new page's CSP blocks injected stylesheets, so hide also through an inline style",
+            "addStyle": "display: none !important",
+            "selector": "aside[aria-labelledby=\"cookie-notice-title\"][aria-describedby=\"cookie-notice-description\"]",
+            "optional": true
+        },
+        {
+            "comment": "the old banner adds a bottom margin to the page through this class",
+            "removeClass": "has-cc-banner",
+            "selector": "body",
+            "optional": true
+        }
+    ]
+}

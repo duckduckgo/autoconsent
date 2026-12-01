@@ -1,0 +1,15 @@
+{
+    "cmp": "ledigpsykolog",
+    "tests": [
+        {
+            "note": "serves either the old .cc-banner page under /s/ or the new landing page with the aside notice, at random; outside the Nordics the site shows a bot challenge",
+            "sites": ["https://www.ledigpsykolog.no/"],
+            "options": { "onlyRegions": ["NO"] }
+        },
+        {
+            "note": "Swedish sibling site with the old .cc-banner; outside the Nordics the site shows a bot challenge",
+            "sites": ["https://www.ledigpsykolog.se/"],
+            "options": { "onlyRegions": ["SE"] }
+        }
+    ]
+}
