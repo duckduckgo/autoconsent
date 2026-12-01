@@ -1,0 +1,9 @@
+{
+    "name": "innogames-cookie-notice",
+    "prehideSelectors": ["#cookie-notice:has(> #cookie-notice-accept-btn[onclick^='CookieNotice.hide'])"],
+    "detectCmp": [{ "exists": "#cookie-notice > #cookie-notice-accept-btn[onclick^='CookieNotice.hide']" }],
+    "detectPopup": [{ "visible": "#cookie-notice > #cookie-notice-accept-btn[onclick^='CookieNotice.hide']" }],
+    "optIn": [{ "waitForThenClick": "#cookie-notice > #cookie-notice-accept-btn[onclick^='CookieNotice.hide']" }],
+    "optOut": [{ "waitForThenClick": "#cookie-notice > #cookie-notice-accept-btn[onclick^='CookieNotice.hide']" }],
+    "test": [{ "cookieContains": "cookieBarHide=true" }]
+}

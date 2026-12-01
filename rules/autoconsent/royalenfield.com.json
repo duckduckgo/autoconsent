@@ -1,0 +1,47 @@
+{
+    "name": "royalenfield.com",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?royalenfield\\.com/"
+    },
+    "prehideSelectors": [".accept-cookies-wrapper.cookieDiv"],
+    "detectCmp": [
+        {
+            "exists": ".cookieDiv #close-gdpr"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookieDiv #close-gdpr"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookieDiv #customGDPR"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".gdpr-updated.disc-custom-builder"
+            },
+            "then": [
+                {
+                    "hide": ".cookieDiv",
+                    "comment": "the close button redirects to another page in this variant"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".cookieDiv #close-gdpr",
+                    "comment": "close (dismiss) without accepting; no reject option is offered"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookieDiv",
+            "check": "none"
+        }
+    ]
+}
