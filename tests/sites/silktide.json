@@ -2,12 +2,23 @@
     "cmp": "silktide",
     "tests": [
         {
+            "note": "Silktide Consent Manager v1 markup (#silktide-banner).",
             "sites": [
                 "https://www.bukowskis.com/",
                 "https://www.healthday.com/",
                 "https://www.vejdirektoratet.dk/",
                 "https://www.northumberland.gov.uk/",
                 "https://www.etsmtl.ca/"
+            ]
+        },
+        {
+            "note": "Silktide Consent Manager v2 markup (#stcm-banner, stcm- prefixed classes).",
+            "sites": [
+                "https://czat.ai/",
+                "https://awario.com/",
+                "https://www.ttu.edu/",
+                "https://www.spoofcard.com/",
+                "https://www.ciwem.org/"
             ]
         }
     ]
