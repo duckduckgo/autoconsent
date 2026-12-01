@@ -1,0 +1,13 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "sites": ["https://www.klinika-hb.pl/", "https://www.besanthill.org/", "https://www.eslgamesplus.com/"],
+            "note": "Legacy Enfold notice bar (no .avia-cookie-consent-wrap): the close button only hides the notice"
+        },
+        {
+            "sites": ["https://www.hispanic-marketing.com/", "https://www.ebas.ch/", "https://www.euref.de/"],
+            "note": "Newer Enfold in message-bar-only mode (html.av-cookies-consent-message-bar-only): the close button only hides the notice"
+        }
+    ]
+}

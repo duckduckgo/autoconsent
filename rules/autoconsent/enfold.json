@@ -1,0 +1,39 @@
+{
+    "name": "enfold",
+    "vendorUrl": "https://kriesi.at/themes/enfold/",
+    "prehideSelectors": [".avia-cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": "html.av-cookies-consent-message-bar-only .avia-cookie-consent .avia-cookie-close-bar:not(.avia-cookie-select-all), .avia-cookie-consent:not(.avia-cookie-consent-wrap .avia-cookie-consent) .avia-cookie-close-bar:not(.avia-cookie-select-all)"
+        },
+        {
+            "exists": "html.av-cookies-cookie-consent-enabled",
+            "negated": true
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".avia-cookie-consent:not(.cookiebar-hidden)"
+        }
+    ],
+    "optIn": [
+        {
+            "click": ".avia-cookie-consent .avia-cookie-close-bar:not(.avia-cookie-select-all)"
+        }
+    ],
+    "optOut": [
+        {
+            "click": ".avia-cookie-consent .avia-cookie-close-bar:not(.avia-cookie-select-all)"
+        },
+        {
+            "waitFor": ".avia-cookie-consent.cookiebar-hidden",
+            "timeout": 2000
+        }
+    ],
+    "test": [
+        {
+            "visible": ".avia-cookie-consent:not(.cookiebar-hidden)",
+            "check": "none"
+        }
+    ]
+}
