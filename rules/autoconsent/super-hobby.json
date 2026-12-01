@@ -1,0 +1,25 @@
+{
+    "name": "super-hobby",
+    "cosmetic": true,
+    "prehideSelectors": ["#_message-footer-close.message-footer-panel"],
+    "detectCmp": [
+        {
+            "exists": "#_message-footer-close a[href*=\"cookie_setup.php\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#_message-footer-close"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#_message-footer-close button[onclick^=\"AcceptAllCookies\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#_message-footer-close"
+        }
+    ]
+}

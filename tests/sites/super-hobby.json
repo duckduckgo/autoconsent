@@ -1,0 +1,22 @@
+{
+    "cmp": "super-hobby",
+    "note": "Banner has only \"Accept all\" and a link to a separate settings page, so opt-out hides it. Each shop shows visitors from other countries a reCAPTCHA page with a different cookie modal, so each site runs only in its own country",
+    "tests": [
+        {
+            "sites": ["https://www.super-hobby.it/"],
+            "options": { "onlyRegions": ["IT"] }
+        },
+        {
+            "sites": ["https://www.super-hobby.de/"],
+            "options": { "onlyRegions": ["DE"] }
+        },
+        {
+            "sites": ["https://www.super-hobby.co.uk/"],
+            "options": { "onlyRegions": ["GB"] }
+        },
+        {
+            "sites": ["https://www.mojehobby.pl/", "https://www.paasche.pl/"],
+            "options": { "onlyRegions": ["PL"] }
+        }
+    ]
+}
