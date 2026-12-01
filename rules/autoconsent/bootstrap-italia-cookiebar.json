@@ -1,0 +1,32 @@
+{
+    "name": "bootstrap-italia-cookiebar",
+    "vendorUrl": "https://italia.github.io/bootstrap-italia/docs/componenti/cookiebar/",
+    "cosmetic": true,
+    "prehideSelectors": [".cookiebar:has([data-accept=cookiebar]):not(:has([data-reject=cookiebar], .cookiebar-reject))"],
+    "detectCmp": [
+        {
+            "exists": ".cookiebar:not(:has([data-reject=cookiebar], .cookiebar-reject)) [data-accept=cookiebar]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebar:has([data-accept=cookiebar]):not(:has([data-reject=cookiebar], .cookiebar-reject))"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiebar [data-accept=cookiebar]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookiebar:has([data-accept=cookiebar]):not(:has([data-reject=cookiebar], .cookiebar-reject))"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookiebar:has([data-accept=cookiebar])",
+            "check": "none"
+        }
+    ]
+}

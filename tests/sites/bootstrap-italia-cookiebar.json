@@ -1,0 +1,17 @@
+{
+    "cmp": "bootstrap-italia-cookiebar",
+    "tests": [
+        {
+            "note": "italiawp2 theme variant: a single \"Accetto\" button and a cookie policy link",
+            "sites": ["https://www.ufficioscolasticoregionalelazio.it/", "https://istruzione.umbria.it/", "https://odg.campania.it/"]
+        },
+        {
+            "note": "Bootstrap Italia component with .cookiebar-confirm as the only button, labelled \"Chiudi\", \"Accetto\" or \"Accept\"",
+            "sites": ["http://www.anea.eu/", "https://ecocerved.it/", "https://www.giot.it/"]
+        },
+        {
+            "note": "Bootstrap Italia component with a \"Preferenze\" link but no reject button",
+            "sites": ["https://www.ausl.vda.it/"]
+        }
+    ]
+}
