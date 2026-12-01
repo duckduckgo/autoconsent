@@ -1,0 +1,22 @@
+{
+    "cmp": "eu-cookie-compliance-no-reject",
+    "tests": [
+        {
+            "note": "default (information only) method banners whose only button acknowledges or accepts",
+            "sites": ["https://www.uottawa.ca/", "https://www.usccb.org/", "https://www.statistikportal.de/"]
+        },
+        {
+            "note": "categories method banner without a reject button on the first layer",
+            "sites": ["https://www.croydon.gov.uk/"]
+        },
+        {
+            "note": "opt-in method banner whose only button is a close button",
+            "sites": ["https://www.mitutoyo.co.jp/"]
+        },
+        {
+            "note": "the site returns 403 to visitors outside Switzerland and France",
+            "sites": ["https://www.ocas.ch/"],
+            "options": { "onlyRegions": ["CH", "FR"] }
+        }
+    ]
+}

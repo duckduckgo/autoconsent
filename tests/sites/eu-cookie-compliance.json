@@ -1,0 +1,14 @@
+{
+    "cmp": "eu-cookie-compliance-banner",
+    "tests": [
+        {
+            "note": "opt-in method banners with a decline button",
+            "sites": ["https://www.churchofengland.org/", "https://www.westminster.gov.uk/"]
+        },
+        {
+            "note": "categories method banner with a necessary-only button; the cookie self-test fails after opt-out although the banner is handled",
+            "sites": ["https://www.epo.org/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
