@@ -922,6 +922,8 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('同意しない')).to.equal('reject');
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須Cookie以外を拒否する')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須以外のクッキーを拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });
 

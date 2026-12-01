@@ -694,6 +694,8 @@ const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 const REJECT_PATTERNS_JAPANESE = [
     // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否"
     /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
+    // e.g. "必須Cookie以外を拒否する" (reject all but required cookies), "必須以外のクッキーを拒否"
+    /^必須\s?(cookie|クッキー)?\s?以外(の\s?(cookie|クッキー))?\s?を拒否(する)?$/i,
     '同意しない',
     '同意しません',
 ];
