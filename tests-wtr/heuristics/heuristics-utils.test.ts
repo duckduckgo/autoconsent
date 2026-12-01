@@ -1140,6 +1140,8 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Continue browsing',
             'Continue to Browse the Site',
             'Poursuivre',
+            'Weiterfahren',
+            'Continua',
             'I agree, dismiss this banner',
             'Ukryj',
             'Ausblenden',
@@ -1159,7 +1161,14 @@ describe('classifyButtonTextRegex with more button labels', () => {
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('acknowledge');
         }
-        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する', '了解更多']) {
+        for (const text of [
+            'Details ausblenden',
+            'Akzeptieren und weiterfahren',
+            '同意して閉じる',
+            '確認して同意する',
+            '確認する',
+            '了解更多',
+        ]) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('acknowledge');
         }
     });

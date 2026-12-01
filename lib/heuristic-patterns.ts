@@ -1119,8 +1119,8 @@ export const ACKNOWLEDGE_PATTERNS = [
     // confirm
     /^(confirm|bestätigen|bevestigen|confirmar|potwierdź)[ !.]*$/is,
 
-    // neutral "continue" without accept/reject wording
-    /^(continuer|poursuivre|doorgaan|ga verder)$/is,
+    // neutral "continue" without accept/reject wording; "weiterfahren" is Swiss German
+    /^(continuer|poursuivre|doorgaan|ga verder|weiterfahren|continua)$/is,
     // e.g. "continue browsing", "continue to browse the site"
     /^continue (to )?brows(e|ing)( (the|our) (site|website))?$/is,
     // German "hide", e.g. "ausblenden", "hinweis ausblenden", "ok. ausblenden."
