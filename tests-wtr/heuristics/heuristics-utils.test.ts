@@ -206,6 +206,23 @@ describe('checkHeuristicPatterns with Swedish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Polish popups', () => {
+    it('detects Polish cookie notices', () => {
+        const texts = [
+            'Używamy plików cookie i innych technologii',
+            // edoktorzy.pl
+            'Niezbędne cookies zapewniają działanie serwisu. Za Twoją zgodą użyjemy też cookies analitycznych (statystyki odwiedzin) i marketingowych (skuteczność reklam).',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Polish text', () => {
+        expect(checkHeuristicPatterns('Użyjemy Twojego adresu e-mail tylko do wysłania potwierdzenia wizyty').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Japanese popups', () => {
     it('detects Japanese cookie notices', () => {
         const texts = [
