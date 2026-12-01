@@ -526,6 +526,8 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Informujemy, że niniejsza strona internetowa wykorzystuje pliki „cookies”.',
             'Strona wykorzystuje pliki "cookies" w celach statystycznych.',
             'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
+            'Za Twoją zgodą Google Analytics pokaże nam zagregowane informacje o wieku, płci i zainteresowaniach użytkowników.',
+            'Za Twoją zgodą będziemy zbierać anonimowe statystyki odwiedzin.',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
         ]);
@@ -536,6 +538,8 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'On utilise du beurre dans nos cookies',
             'Analyse der Marketing-Strategie',
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
+            'Za Twoją zgodą wyślemy Ci newsletter z nowościami.',
+            'Analityka i statystyki rynku przetargów publicznych',
         ]);
     });
 });
