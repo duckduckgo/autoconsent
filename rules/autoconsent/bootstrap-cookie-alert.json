@@ -1,0 +1,20 @@
+{
+    "name": "bootstrap-cookie-alert",
+    "vendorUrl": "https://github.com/Wruczek/Bootstrap-Cookie-Alert",
+    "cosmetic": true,
+    "prehideSelectors": [
+        ".cookiealert.show:has(button.acceptcookies):not(:has(button:not(.acceptcookies))), #cookiesInfoGlobalDiv.cookiealert:has(button.acceptcookies):not(:has(button:not(.acceptcookies)))"
+    ],
+    "detectCmp": [{ "exists": ".cookiealert:has(button.acceptcookies):not(:has(button:not(.acceptcookies)))" }],
+    "detectPopup": [
+        {
+            "visible": ".cookiealert.show:has(button.acceptcookies):not(:has(button:not(.acceptcookies))), #cookiesInfoGlobalDiv.cookiealert:has(button.acceptcookies):not(:has(button:not(.acceptcookies)))"
+        }
+    ],
+    "optIn": [{ "waitForThenClick": ".cookiealert button.acceptcookies" }],
+    "optOut": [
+        {
+            "hide": ".cookiealert.show:has(button.acceptcookies):not(:has(button:not(.acceptcookies))), #cookiesInfoGlobalDiv.cookiealert:has(button.acceptcookies):not(:has(button:not(.acceptcookies)))"
+        }
+    ]
+}

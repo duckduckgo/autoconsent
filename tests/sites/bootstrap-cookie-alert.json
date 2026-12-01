@@ -1,0 +1,18 @@
+{
+    "cmp": "bootstrap-cookie-alert",
+    "tests": [
+        {
+            "note": "stock Bootstrap Cookie Alert (.cookiealert.show with a single .acceptcookies button); no reject control, so it is hidden",
+            "sites": ["http://notube.net/", "http://ldwa.org.uk/", "https://www.mandela.ac.za/", "https://www.valdosta.edu/"]
+        },
+        {
+            "note": "Vue-based variant on radio directory sites; GB and other regions also get a Google Funding Choices dialog in front of it",
+            "sites": ["http://radio-stanice-uzivo.com/"],
+            "options": { "onlyRegions": ["US", "DE"] }
+        },
+        {
+            "note": "custom CMS variant (#cookiesInfoGlobalDiv.cookiealert without the .show class, hidden with an inline display:none once accepted)",
+            "sites": ["http://ukw.edu.pl/"]
+        }
+    ]
+}
