@@ -172,6 +172,12 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     DE_SITE_USES_COOKIES,
     // verb before the subject: "Für die Analyse nutzen wir Cookies"
     /\b(?:verwenden|nutzen|benutzen|setzen) wir\b.{0,100}cookies/gi,
+    // analytics consent without the cookie noun: "Mit deinem OK laden wir Google Analytics"; privacy policies say this too, so popup text only
+    {
+        pattern:
+            /\b(?:laden|nutzen|verwenden|aktivieren) wir google analytics\b|\bwir (?:laden|nutzen|verwenden|aktivieren) google analytics\b/gi,
+        input: 'popup',
+    },
     /\bwir\b.{0,100}\bsetzen\b.{0,100}cookies/gi,
     /\bbenutz(?:t|en)\b.{0,100}cookies/gi,
     /\bdurch die (?:weitere )?nutzung (?:unserer|dieser) (?:webseite|website|seite)\b.{0,100}datenschutz/gi,

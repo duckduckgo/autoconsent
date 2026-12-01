@@ -602,6 +602,7 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
             'We use privacy-friendly analytics to see which pages are most useful.',
             'You can revoke your consent at any time.',
             'Für die Reichweitenmessung nutzen wir Cookies.',
+            'Mit deinem OK laden wir Google Analytics. So sehen wir, welche Seiten gelesen werden und was fehlt.',
             'Hierfür werden Analyse-Cookies auf Ihrem Gerät gespeichert.',
             'Onze cookies geven je de best mogelijke ervaring.',
             'Nous utilisons certains cookies pour mesurer l’audience.',
@@ -623,6 +624,7 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
         for (const text of [
             'Vi använder förnybar energi och endast nödvändiga resurser',
             'We use data analytics tools in our consulting work',
+            'Wir laden neue Google Analytics Berichte jede Woche herunter',
             'Le ultime notizie su fisco, tasse e dichiarazione dei redditi',
         ]) {
             expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);

@@ -125,6 +125,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["tracking-technologien"],
     ["cookies"],
     ["cookies"],
+    [" wir google analytics"," google analytics"],
     ["cookies"],
     ["cookies"],
     ["datenschutz"],
