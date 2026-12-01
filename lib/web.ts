@@ -49,6 +49,7 @@ export default class AutoConsent {
     domActions: DomActions;
     sendContentMessage: MessageSender;
     protected focusedElement?: HTMLElement;
+    fundingChoicesCheck?: Promise<void>; // the background check started after the first successful opt-out
 
     constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
         evalState.sendContentMessage = sendContentMessage;
@@ -474,9 +475,9 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
-        if (optOutResult && this.foundCmp && isTopFrame()) {
-            // runs after the result is reported, so it does not delay the done message
-            await this.optOutFundingChoices(this.foundCmp);
+        if (optOutResult && this.foundCmp && isTopFrame() && !this.fundingChoicesCheck) {
+            // not awaited, so it delays neither the result nor the focus restore
+            this.fundingChoicesCheck = this.optOutFundingChoices(this.foundCmp);
         }
 
         this.restoreFocus();
@@ -490,8 +491,8 @@ export default class AutoConsent {
     async optOutFundingChoices(handledCmp: AutoCMP): Promise<void> {
         // Google Funding Choices can show its dialog on top of another CMP's popup, so it is checked after that CMP's opt-out
         const ruleName = 'funding-choices';
-        const scriptSelector = 'script[src*="fundingchoicesmessages.google.com"]';
-        const waitAttempts = 8;
+        // the dialog can arrive a few seconds after the first opt-out, so poll for 5 s
+        const waitAttempts = 11;
         const waitInterval = 500;
 
         const logsConfig = this.config.logs;
@@ -500,10 +501,6 @@ export default class AutoConsent {
             return;
         }
         try {
-            // the dialog can arrive a few seconds after the first popup, but wait only on pages that load Funding Choices
-            if (!this.domActions.elementExists(scriptSelector) && !(await fundingChoices.detectCmp())) {
-                return;
-            }
             let isOpen = false;
             for (let attempt = 0; attempt < waitAttempts && !isOpen; attempt++) {
                 if (attempt > 0) {
