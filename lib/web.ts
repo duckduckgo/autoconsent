@@ -443,6 +443,10 @@ export default class AutoConsent {
             logsConfig.lifecycle && console.log(`${this.foundCmp.name}: opt out result ${optOutResult}`);
         }
 
+        if (this.shouldPrehide) {
+            this.undoPrehide();
+        }
+
         this.sendContentMessage({
             type: 'optOutResult',
             cmp: this.foundCmp ? this.foundCmp.name : 'none',
@@ -471,12 +475,8 @@ export default class AutoConsent {
         }
 
         if (optOutResult && this.foundCmp && !this.foundCmp.isIntermediate) {
-            // runs after the result is reported, but before prehide is undone, so a dialog already on screen does not flash
+            // runs after the result is reported, so it does not delay the done message
             await this.optOutFundingChoices(this.foundCmp);
-        }
-
-        if (this.shouldPrehide) {
-            this.undoPrehide();
         }
 
         this.restoreFocus();

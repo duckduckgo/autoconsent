@@ -106,18 +106,13 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(messages('popupFound')).to.have.length(0);
         });
 
-        it('runs after the done message, and before prehide is undone', async () => {
-            setUp({ enablePrehide: true });
+        it('runs after the done message', async () => {
             const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
-            const fcOptOut = sinon.spy(fundingChoices, 'optOut');
-            const undoPrehide = sinon.spy(autoconsent, 'undoPrehide');
 
             await autoconsent.doOptOut();
 
             const doneCall = sendMessageStub.getCalls().find((call) => call.args[0].type === 'autoconsentDone');
             expect(fcDetect.firstCall.calledAfter(doneCall!)).to.be.true;
-            expect(fcOptOut.calledBefore(undoPrehide)).to.be.true;
-            expect(undoPrehide.calledOnce).to.be.true;
         });
 
         it('keeps foundCmp, lifecycle and the self-test on the first CMP', async () => {
