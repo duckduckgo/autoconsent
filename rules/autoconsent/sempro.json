@@ -1,0 +1,42 @@
+{
+    "name": "sempro",
+    "vendorUrl": "https://www.sempro.no/",
+    "cosmetic": false,
+    "prehideSelectors": ["#sempro-cw-mask"],
+    "detectCmp": [
+        {
+            "exists": "#sempro-cw #btnMoreInfo"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#sempro-cw"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#sempro-cw #btnAcceptAll"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#sempro-cw #btnMoreInfo"
+        },
+        {
+            "waitForVisible": "#sempro-cw #tplPreferences"
+        },
+        {
+            "click": "#sempro-cw #tplPreferences input[type=checkbox]:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#sempro-cw #btnSave"
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_SEMPRO_TEST"
+        }
+    ]
+}
