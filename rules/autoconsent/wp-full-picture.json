@@ -1,0 +1,23 @@
+{
+    "name": "wp-full-picture",
+    "vendorUrl": "https://wpfullpicture.com/",
+    "cosmetic": false,
+    "prehideSelectors": ["#fupi_cookie_notice"],
+    "detectCmp": [{ "exists": "#fupi_cookie_notice #fupi_welcome_panel" }],
+    "detectPopup": [{ "visible": "#fupi_welcome_panel" }],
+    "optIn": [{ "waitForThenClick": "#fupi_agree_to_all_cookies_btn" }],
+    "optOut": [
+        {
+            "if": { "visible": "#fupi_decline_cookies_btn" },
+            "then": [{ "click": "#fupi_decline_cookies_btn" }],
+            "else": [
+                { "click": "#fupi_cookie_settings_btn" },
+                { "waitForVisible": "#fupi_settings_panel" },
+                { "click": "#fupi_settings_panel input[type=checkbox]:checked", "all": true, "optional": true },
+                { "click": "#fupi_agree_to_selected_cookies_btn" }
+            ]
+        },
+        { "waitForVisible": "#fupi_welcome_panel, #fupi_settings_panel", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "any": [{ "cookieContains": "\"marketing\":false" }, { "cookieContains": "%22marketing%22%3Afalse" }] }]
+}

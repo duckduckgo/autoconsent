@@ -1,0 +1,13 @@
+{
+    "cmp": "wp-full-picture",
+    "tests": [
+        {
+            "note": "reject button on the first layer",
+            "sites": ["https://legolas.pl/", "https://immergas.pl/", "https://subiektywnieofinansach.pl/", "https://vinpark.ch/"]
+        },
+        {
+            "note": "reject button hidden; rejects via the settings panel with all switches off",
+            "sites": ["https://minimalstep.pl/"]
+        }
+    ]
+}
