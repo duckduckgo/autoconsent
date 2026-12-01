@@ -284,6 +284,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // analytics consent notices that never say "cookie": "Statystyki odwiedzin (Google Analytics) … Bez zgody …"
+    { pattern: /\bgoogle\s+analytics\b.{0,300}?\bzgod/gi, input: 'popup' },
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,

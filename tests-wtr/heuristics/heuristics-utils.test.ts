@@ -240,6 +240,20 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Polish analytics consent popups', () => {
+    const notice =
+        'Statystyki odwiedzin (Google\u00a0Analytics) pokażą nam, które testy poprawić. Google zobaczy wtedy, jakie strony otwierasz, także testy o zdrowiu; odpowiedzi i wyniki nie trafiają do niego nigdy. Bez zgody serwis działa tak samo. Co dokładnie zbieramy.\nNie zgadzam się\nZgadzam się';
+
+    it('detects an analytics consent popup without the word "cookie"', () => {
+        expect(checkHeuristicPatterns(notice, 'popup').patterns.length).to.be.greaterThan(0);
+    });
+
+    it('does not detect it in page text, or Google Analytics without consent wording', () => {
+        expect(checkHeuristicPatterns(notice, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Korzystamy z Google Analytics, aby mierzyć ruch na stronie.', 'popup').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
