@@ -92,7 +92,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
     // what happens with and without consent: "With consent: … Without: …", "Con consentimiento: … Sin él: …"
     {
-        pattern: /\bwith (?:your )?consent\b.{0,200}\bwithout\b|\bcon (?:tu |su )?consentimiento\b.{0,200}\bsin (?:él|(?:tu |su )?consentimiento\b)/gi,
+        pattern:
+            /\bwith (?:your )?consent\b.{0,200}\bwithout\b|\bcon (?:tu |su )?consentimiento\b.{0,200}\bsin (?:él|(?:tu |su )?consentimiento\b)/gi,
         input: 'popup',
     },
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
