@@ -526,6 +526,8 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Informujemy, że niniejsza strona internetowa wykorzystuje pliki „cookies”.',
             'Strona wykorzystuje pliki "cookies" w celach statystycznych.',
             'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
+            'Za zgodą: statystyki z zapisem w przeglądarce i nagraniem części sesji (Umami, PostHog), pomiar reklam (Meta). Bez zgody PostHog liczy wejścia i kliknięcia, bez cookies i nagrań.',
+            'Za zgodą: statystyki z nagraniem sesji, pomiar reklam Meta. Bez zgody: liczenie wejść i kliknięć bez cookies.',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
         ]);
@@ -536,6 +538,8 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'On utilise du beurre dans nos cookies',
             'Analyse der Marketing-Strategie',
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
+            'Bez zgody rodzica dziecko nie może wyjechać.',
+            'Za zgodą dyrektora uczeń może opuścić lekcję.',
         ]);
     });
 });
