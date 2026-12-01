@@ -422,6 +422,23 @@ describe('checkHeuristicPatterns with Turkish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Polish popups', () => {
+    it('detects Polish optional cookie notices', () => {
+        const texts = [
+            'Opcjonalne cookies analityczne. Używamy Google Analytics, aby zbiorczo mierzyć korzystanie ze strony.',
+            'Czy zgadzasz się na opcjonalne pliki cookie?',
+            'Zgoda na użycie dodatkowych plików cookies',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Polish text', () => {
+        expect(checkHeuristicPatterns('Opcjonalne dodatki do zamówienia: ciasteczka owsiane').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Norwegian popups', () => {
     it('detects Norwegian cookie notices', () => {
         const texts = [

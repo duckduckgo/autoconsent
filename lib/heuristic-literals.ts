@@ -206,6 +206,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["korzystamy z technologii, takich jak pliki cookie"],
     ["korzystamy"],
     ["niektóre pliki cookies"],
+    ["opcjonaln","dodatkow"],
     ["pliki cookies i pokrewne im technologie umożliwiają poprawne działanie strony i pomagają nam dostosować ofertę do twoich potrzeb"],
     ["przechowywanie informacji na urządzeniu lub dostęp do nich"],
     ["przechowywanie plików cookie na swoim urządzeniu"],
