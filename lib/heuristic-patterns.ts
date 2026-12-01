@@ -263,7 +263,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // examples:
     //  wykorzystuje pliki cookie (uses cookies)
     //  Wykorzystujemy informacje w plikach cookie (We use information in cookies)
-    /(używamy|stosujemy|stosuje|wykorzystujemy|wykorzyst(uje|ywane))( są)?.{0,20} plik(i|ów|ach) [„"]?cookie/gi,
+    //  zapisuje wtedy pliki cookie (then saves cookies)
+    /(używamy|stosujemy|stosuje|wykorzystujemy|wykorzyst(uje|ywane)|zapisuj(e|emy|ą)|zapisywane)( są)?.{0,20} plik(i|ów|ach) [„"]?cookie/gi,
     /(używać|używamy).{0,80} (ciasteczek|cookie)/gi,
     /cele przetwarzania twoich danych przez zaufanych partnerów iab/gi,
     /dzięki (plikom cookie|ciasteczkom|cookie)/gi,
