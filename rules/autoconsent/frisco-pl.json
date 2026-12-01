@@ -1,0 +1,20 @@
+{
+    "name": "frisco.pl",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?frisco\\.pl/" },
+    "prehideSelectors": [".cookies-consents-modal"],
+    "detectCmp": [{ "exists": ".cookies-consents-modal" }],
+    "detectPopup": [{ "visible": ".cookies-consents-modal" }],
+    "optIn": [{ "waitForThenClick": ".cookies-consents-modal .modal-new_content button.cta" }],
+    "optOut": [
+        { "waitForThenClick": ".cookies-consents-modal .modal-new_content button.secondary" },
+        { "waitForVisible": ".cookies-consents-modal .cookies-consents.edit .cookies-switches" },
+        {
+            "click": ".cookies-consents-modal .cookies-switches button.switch.active:not(.disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".cookies-consents-modal .cookies-consents.edit button.cta" },
+        { "waitForVisible": ".cookies-consents-modal", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "\"ad_storage\":false" }, { "cookieContains": "\"analytics_storage\":false" }]
+}
