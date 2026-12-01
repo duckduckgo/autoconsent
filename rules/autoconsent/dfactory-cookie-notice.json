@@ -2,7 +2,7 @@
     "name": "dfactory-cookie-notice",
     "vendorUrl": "https://wordpress.org/plugins/cookie-notice/",
     "prehideSelectors": ["#cookie-notice"],
-    "detectCmp": [{ "exists": "#cookie-notice :is(#cn-refuse-cookie, #cn-close-notice)" }],
+    "detectCmp": [{ "exists": "#cookie-notice.cookie-notice-visible :is(#cn-refuse-cookie, #cn-close-notice)" }],
     "detectPopup": [{ "visible": "#cookie-notice.cookie-notice-visible #cn-notice-buttons" }],
     "optIn": [
         { "waitForThenClick": "#cookie-notice #cn-accept-cookie" },

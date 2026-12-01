@@ -3,6 +3,10 @@
     "tests": [
         {
             "sites": ["https://speedtest.dk/", "https://io-tech.fi/", "https://ubuntuhandbook.org/", "https://www.business2community.com/"]
+        },
+        {
+            "note": "Close-only variant whose notice becomes visible only after the window load event on this heavy page.",
+            "sites": ["https://www.kagoya.jp/"]
         }
     ]
 }
