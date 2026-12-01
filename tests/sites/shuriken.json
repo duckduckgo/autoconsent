@@ -1,0 +1,13 @@
+{
+    "cmp": "shuriken",
+    "tests": [
+        {
+            "note": "Two-layer banner: reject via the settings form (uncheck optional cookies and save)",
+            "sites": ["https://varuste.net/", "https://www.talotuote.fi/", "https://www.hipposport.fi/"]
+        },
+        {
+            "note": "Single-layer banner with a necessary-only (opt_out) button",
+            "sites": ["https://www.helmimaailma.com/", "https://www.skateshop.fi/", "https://www.paapo.fi/"]
+        }
+    ]
+}
