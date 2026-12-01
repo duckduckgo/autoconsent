@@ -490,6 +490,9 @@ const REJECT_PATTERNS_FRENCH = [
     // continue/proceed without accepting; refuse everything; disable purposes
     /(sans accepter|ne pas accepter|je naccepte rien|je désactive)/is,
 
+    // continue with only the required cookies, e.g. "continuer avec les cookies obligatoires"
+    /^continuer avec (uniquement |seulement )?les cookies (obligatoires|nécessaires|essentiels|requis|indispensables|techniques|fonctionnels)$/is,
+
     // "non" / "non, merci"
     /^non(,?\s+merci\.?)?$/is,
 ];
@@ -529,6 +532,9 @@ const REJECT_PATTERNS_ITALIAN = [
 
     // continue without accepting
     /continua(re)? senza accettare/is,
+
+    // continue with only the required cookies, e.g. "continuare con i cookie richiesti"
+    /^continua(re)? con (solo |soltanto )?i cookies? (richiesti|necessari|essenziali|tecnici)$/is,
 
     'non accetto',
 ];

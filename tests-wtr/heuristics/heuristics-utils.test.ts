@@ -869,6 +869,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
+    it('matches French and Italian continue-with-required-cookies variants', () => {
+        expect(classifyButtonTextRegex('Continuer avec les cookies obligatoires')).to.equal('reject');
+        expect(classifyButtonTextRegex('Continuare con i cookie richiesti')).to.equal('reject');
+        expect(classifyButtonTextRegex('Continuer avec tous les cookies')).to.equal('other');
+        expect(classifyButtonTextRegex('Continuare con tutti i cookie')).to.equal('other');
+        expect(classifyButtonTextRegex('Continuer avec les cookies recommandés')).to.not.equal('reject');
+    });
+
     it('matches German, Italian and Swedish "I understand" acknowledgements', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
