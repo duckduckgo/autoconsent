@@ -1,0 +1,29 @@
+{
+    "name": "japan47go-travel",
+    "vendorUrl": "https://www.japan47go.travel/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?japan47go\\.travel/"
+    },
+    "prehideSelectors": ["#__next section.z-gdpr"],
+    "detectCmp": [
+        {
+            "exists": "#__next section.z-gdpr > button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#__next section.z-gdpr"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#__next section.z-gdpr > button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#__next section.z-gdpr"
+        }
+    ]
+}
