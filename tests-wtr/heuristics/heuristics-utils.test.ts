@@ -462,6 +462,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Please can I use cookies to see how the site is used and which of my ads work? Privacy',
             'Welcome! We use third-party tools to collect information about you as you enjoy our site.',
             'We and our advertising partners use cookies for ad measurement, personalised ads and analytics.',
+            'We and our advertising and analytics partners, including Google and Meta use cookies, tracking pixels and similar technologies to run this site.',
             'By using our site, you acknowledge that you read and understand our Cookie Policy.',
             'By using this website you agree to our use of cookie technology.',
             'Allow analytics cookies? They help us understand how visitors use this website. Your choice does not affect access.',
@@ -503,6 +504,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'We use data analytics tools in our consulting work',
             'We use the best chocolate in our cookies',
             'Continue without signing in',
+            'We and our friends from the local bakery and their partners baked cookies.',
             'Choose between chocolate or oatmeal cookies for the party.',
             'JavaScript is required for the site to work.',
         ]);
