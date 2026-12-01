@@ -1,0 +1,26 @@
+{
+    "name": "uw-cookies-overlay",
+    "vendorUrl": "https://www.uw.edu.pl/",
+    "cosmetic": true,
+    "prehideSelectors": [".overlay.cookies-overlay:has(.js-cookies-accept)"],
+    "detectCmp": [
+        {
+            "exists": ".overlay.cookies-overlay .btn-wrapper .js-cookies-accept ~ [onclick*=\"history.back\"], .overlay.cookies-overlay .btn-wrapper .js-cookies-accept ~ [href*=\"history.back\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".overlay.cookies-overlay"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".overlay.cookies-overlay .js-cookies-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".overlay.cookies-overlay"
+        }
+    ]
+}
