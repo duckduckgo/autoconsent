@@ -95,7 +95,6 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(result).to.be.true;
             expect(fcOptOut.calledOnce).to.be.true;
             expect(fcOptOut.calledAfter(firstOptOut)).to.be.true;
-            expect(autoconsent.state.followUp).to.deep.equal({ cmp: 'funding-choices', result: true });
         });
 
         it('sends the same messages as a single opt-out', async () => {
@@ -107,16 +106,18 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(messages('popupFound')).to.have.length(0);
         });
 
-        it('runs before the result is reported and prehide is undone', async () => {
+        it('runs after the done message, and before prehide is undone', async () => {
             setUp({ enablePrehide: true });
+            const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
             const fcOptOut = sinon.spy(fundingChoices, 'optOut');
             const undoPrehide = sinon.spy(autoconsent, 'undoPrehide');
 
             await autoconsent.doOptOut();
 
-            const optOutResultCall = sendMessageStub.getCalls().find((call) => call.args[0].type === 'optOutResult');
+            const doneCall = sendMessageStub.getCalls().find((call) => call.args[0].type === 'autoconsentDone');
+            expect(fcDetect.firstCall.calledAfter(doneCall!)).to.be.true;
             expect(fcOptOut.calledBefore(undoPrehide)).to.be.true;
-            expect(fcOptOut.calledBefore(optOutResultCall!)).to.be.true;
+            expect(undoPrehide.calledOnce).to.be.true;
         });
 
         it('keeps foundCmp, lifecycle and the self-test on the first CMP', async () => {
@@ -163,7 +164,6 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(result).to.be.true;
             expect(autoconsent.state.lifecycle).to.equal('done');
             expect(messages('optOutResult')[0].result).to.be.true;
-            expect(autoconsent.state.followUp).to.deep.equal({ cmp: 'funding-choices', result: false });
         });
 
         it('an error in the Funding Choices opt-out does not change the first result', async () => {
@@ -174,8 +174,8 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             const result = await autoconsent.doOptOut();
 
             expect(result).to.be.true;
+            expect(autoconsent.state.lifecycle).to.equal('done');
             expect(messages('autoconsentDone')).to.have.length(1);
-            expect(autoconsent.state.followUp).to.deep.equal({ cmp: 'funding-choices', result: false });
         });
     });
 
@@ -217,16 +217,16 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             await autoconsent.doOptOut();
 
             expect(fcOptOut.calledOnce).to.be.true;
-            expect(autoconsent.state.followUp).to.be.undefined;
         });
 
         it('when the funding-choices rule is not loaded, e.g. disabled', async () => {
             autoconsent.rules = [first];
+            const wait = sinon.spy(autoconsent.domActions, 'wait');
 
             const result = await autoconsent.doOptOut();
 
             expect(result).to.be.true;
-            expect(autoconsent.state.followUp).to.be.undefined;
+            expect(wait.called).to.be.false;
         });
 
         it('when the rule does not run in this frame', async () => {
@@ -253,15 +253,17 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
             expect(wait.called).to.be.false;
         });
 
-        it('waits for a dialog that shows after the first popup', async () => {
+        it('waits for a dialog that shows after the first popup, without delaying the done message', async () => {
             const fcPopup = sinon.stub().onFirstCall().resolves(false).onSecondCall().resolves(false).resolves(true);
             fundingChoices.detectPopup = fcPopup;
             const fcOptOut = sinon.spy(fundingChoices, 'optOut');
 
             await autoconsent.doOptOut();
 
+            const doneCall = sendMessageStub.getCalls().find((call) => call.args[0].type === 'autoconsentDone');
             expect(fcPopup.callCount).to.equal(3);
             expect(fcOptOut.calledOnce).to.be.true;
+            expect(doneCall!.calledBefore(fcPopup.firstCall)).to.be.true;
         });
 
         it('waits when only the Funding Choices script is on the page', async () => {
@@ -291,7 +293,6 @@ describe('AutoConsent: Funding Choices after an opt-out', function () {
 
             expect(result).to.be.true;
             expect(fcOptOut.called).to.be.false;
-            expect(autoconsent.state.followUp).to.be.undefined;
             expect(messages('autoconsentDone')).to.have.length(1);
         });
     });

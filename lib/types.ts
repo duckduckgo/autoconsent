@@ -114,7 +114,6 @@ export type ConsentState = {
     startTime: number; // The time the script started.
     endTime: number; // The time the script ended.
     performance?: Record<string, number[]>;
-    followUp?: { cmp: string; result: boolean }; // A Funding Choices dialog opted out of after the first CMP's opt-out.
 };
 
 export type { ButtonRegexClassification, PopupClassification };

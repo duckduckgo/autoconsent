@@ -447,14 +447,6 @@ export default class AutoConsent {
             logsConfig.lifecycle && console.log(`CMP ${this.foundCmp.name}: opt out on ${window.location.href}`);
             optOutResult = await this.foundCmp.optOut();
             logsConfig.lifecycle && console.log(`${this.foundCmp.name}: opt out result ${optOutResult}`);
-            if (optOutResult && !this.foundCmp.isIntermediate) {
-                // runs before prehide is undone and before the result is reported, so the browser sees one opt-out
-                await this.optOutFundingChoices(this.foundCmp);
-            }
-        }
-
-        if (this.shouldPrehide) {
-            this.undoPrehide();
         }
 
         this.sendContentMessage({
@@ -484,13 +476,22 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
+        if (optOutResult && this.foundCmp && !this.foundCmp.isIntermediate) {
+            // runs after the result is reported, but before prehide is undone, so a dialog already on screen does not flash
+            await this.optOutFundingChoices(this.foundCmp);
+        }
+
+        if (this.shouldPrehide) {
+            this.undoPrehide();
+        }
+
         this.restoreFocus();
         return optOutResult;
     }
 
     /**
      * Opt out of a Funding Choices dialog left on screen after another CMP's opt-out.
-     * Its result does not change the first CMP's result, and is recorded only in the state.
+     * It sends no messages, and its result does not change the first CMP's result.
      */
     async optOutFundingChoices(handledCmp: AutoCMP): Promise<void> {
         const logsConfig = this.config.logs;
@@ -517,10 +518,8 @@ export default class AutoConsent {
             logsConfig.lifecycle && console.log(`CMP ${FUNDING_CHOICES_RULE}: opt out after ${handledCmp.name} on ${window.location.href}`);
             const result = await fundingChoices.optOut();
             logsConfig.lifecycle && console.log(`${FUNDING_CHOICES_RULE}: opt out result ${result}`);
-            this.updateState({ followUp: { cmp: FUNDING_CHOICES_RULE, result } });
         } catch (e) {
             logsConfig.errors && console.warn(`error opting out of ${FUNDING_CHOICES_RULE}`, e);
-            this.updateState({ followUp: { cmp: FUNDING_CHOICES_RULE, result: false } });
         }
     }
 
