@@ -428,6 +428,7 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
             'Kan vi bruke valgfrie informasjonskapsler for å forbedre tjenestene våre?',
             'Vi bruker informasjonskapsler for å gi deg en bedre opplevelse.',
             'Nettstedet bruker cookies til statistikk.',
+            'Nupi.no bruker informasjonskapsler ("cookies") for å øke kvaliteteten på nettstedet.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -436,6 +437,7 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
 
     it('does not detect unrelated Norwegian text', () => {
         expect(checkHeuristicPatterns('Vi bruker skattemeldingen til å beregne skatten din').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Denne bruker har slettet informasjonen sin').patterns).to.have.length(0);
     });
 });
 
@@ -869,10 +871,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
-    it('matches German, Italian and Swedish "I understand" acknowledgements', () => {
+    it('matches German, Italian, Swedish and Norwegian acknowledgements', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Det er greit!')).to.equal('acknowledge');
     });
 
     it('does not treat Polish subscription links as reject', () => {
