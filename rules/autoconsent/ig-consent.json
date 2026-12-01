@@ -1,0 +1,45 @@
+{
+    "name": "ig-consent",
+    "vendorUrl": "https://www.internetgalerie.ch/",
+    "cosmetic": false,
+    "prehideSelectors": ["#ig-consent-container"],
+    "detectCmp": [
+        {
+            "exists": "#ig-consent-container .ig-consent-button-settings"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#ig-consent-container .ig-consent-button-settings"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#ig-consent-container .ig-consent-container-hint .ig-consent-button-all",
+            "retry": 10,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#ig-consent-container .ig-consent-container-hint .ig-consent-button-settings",
+            "retry": 10,
+            "retryInterval": 500
+        },
+        {
+            "waitForVisible": "#ig-consent-container .ig-consent-container-settings .ig-consent-button-save"
+        },
+        {
+            "click": "#ig-consent-container .ig-consent-container-settings .ig-consent-button-save"
+        },
+        {
+            "waitForVisible": "#ig-consent-container",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_IG_CONSENT_TEST"
+        }
+    ]
+}

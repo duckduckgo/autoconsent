@@ -1,0 +1,9 @@
+{
+    "cmp": "ig-consent",
+    "tests": [
+        {
+            "note": "Internetgalerie TYPO3 consent banner; opt-out saves the settings layer with only required services enabled",
+            "sites": ["https://www.spitalfmi.ch/", "https://www.silentgliss.de/", "https://www.agff.ch/", "https://www.silentgliss.co.uk/"]
+        }
+    ]
+}
