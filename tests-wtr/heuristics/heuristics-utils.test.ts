@@ -875,6 +875,15 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Polish "do not show again" acknowledgements', () => {
+        expect(classifyButtonTextRegex('OK, rozumiem – nie pokazuj więcej tego okna')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('OK, rozumiem - nie pokazuj więcej tego okna')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('ROZUMIEM, NIE POKAZUJ WIĘCEJ TEGO OKNA')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Rozumiem, nie pokazuj więcej')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Nie pokazuj więcej tego komunikatu')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Akceptuję, nie pokazuj więcej')).to.not.equal('acknowledge');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');
