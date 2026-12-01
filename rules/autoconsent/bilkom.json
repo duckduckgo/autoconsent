@@ -1,0 +1,30 @@
+{
+    "name": "bilkom",
+    "vendorUrl": "https://bilkom.pl/",
+    "prehideSelectors": ["#cookies:has(#acceptCookiesBtnId)"],
+    "detectCmp": [
+        {
+            "exists": "#cookies #acceptCookiesBtnId"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookies #acceptCookiesBtnId"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookies #acceptCookiesBtnId"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookies #acceptCookiesBtnId"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookies_policy_accepted=true"
+        }
+    ]
+}
