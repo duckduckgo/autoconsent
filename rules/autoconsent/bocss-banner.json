@@ -1,0 +1,14 @@
+{
+    "name": "bocss-banner",
+    "prehideSelectors": ["#cookie_consent.bocss-banner"],
+    "detectCmp": [{ "exists": "#cookie_consent.bocss-banner .bocss-banner__dismiss" }],
+    "detectPopup": [{ "visible": "#cookie_consent.bocss-banner:not(.hidden)" }, { "eval": "EVAL_BOCSS_BANNER_DETECT" }],
+    "optIn": [{ "waitForThenClick": "#cookie_consent.bocss-banner .bocss-banner__action .bocss-button" }],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie_consent.bocss-banner .bocss-banner__dismiss",
+            "comment": "notice-only banner, the close button is the only non-accept control"
+        }
+    ],
+    "test": [{ "eval": "EVAL_BOCSS_BANNER_TEST" }]
+}

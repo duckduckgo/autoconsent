@@ -107,6 +107,9 @@ export const snippets = {
         return true;
     },
     EVAL_BIGCOMMERCE_CONSENT_MANAGER_DETECT: () => !!(window.consentManager && window.consentManager.version),
+    // the close button stores the dismissal in sessionStorage only, the DOM stays the same
+    EVAL_BOCSS_BANNER_DETECT: () => sessionStorage.getItem('showBannercookie_consent') !== 'false',
+    EVAL_BOCSS_BANNER_TEST: () => sessionStorage.getItem('showBannercookie_consent') === 'false',
     EVAL_BORLABS_0: () =>
         !JSON.parse(
             decodeURIComponent(

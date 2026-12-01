@@ -1,0 +1,14 @@
+{
+    "cmp": "bocss-banner",
+    "note": "notice-only banner that slides in once the page is scrolled; the close button hides it for the browser session",
+    "tests": [
+        {
+            "sites": [
+                "https://www.banqueducanada.ca/",
+                "https://www.bankofcanada.ca/",
+                "https://www.bankofcanadamuseum.ca/",
+                "https://www.museedelabanqueducanada.ca/"
+            ]
+        }
+    ]
+}
