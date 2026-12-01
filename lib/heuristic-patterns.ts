@@ -582,8 +582,8 @@ const REJECT_PATTERNS_SWEDISH = [
     // "godkänn/acceptera/använd/tillåt (bara/endast/enbart) nödvändiga (cookies/kakor)"
     /^(ok,?\s+|nej,?\s+)?(jag\s+)?(godkänn\w*|godta|acceptera\w*|använd\w*|tillåt|spara)?\s*(bara|endast|enbart)?\s*(strikt\s+)?nödvändiga?t?( (cookies|kakor|tjänster))?\.?$/is,
 
-    // continue without accepting
-    /fortsätt utan att (acceptera|godkänna)/is,
+    // continue without accepting, e.g. "fortsätt utan att acceptera", "fortsätt utan cookies"
+    /fortsätt utan (att (acceptera|godkänna)|cookies|kakor)/is,
 
     /strikt nödvändig/is,
 
@@ -597,6 +597,9 @@ const REJECT_PATTERNS_DANISH = [
 
     // (accept/allow) only necessary cookies
     /^(accepter\s+|tillad\s+)?(kun|udelukkende)\s+(strengt\s+)?nødvendige( cookies)?$/is,
+
+    // continue without accepting, e.g. "fortsæt uden at acceptere", "fortsæt uden cookies"
+    /^fortsæt\s+uden\s+(at\s+(acceptere|godkende|samtykke)|cookies|samtykke)$/is,
 
     // "nej tak" (no thanks), e.g. "du kan sige nej tak til statistik"
     /^nej(,?\s+tak)?$/is,
