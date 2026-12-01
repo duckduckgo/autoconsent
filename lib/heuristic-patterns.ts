@@ -266,6 +266,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(używamy|stosujemy|stosuje|wykorzystujemy|wykorzyst(uje|ywane))( są)?.{0,20} plik(i|ów|ach) [„"]?cookie/gi,
     /(używać|używamy).{0,80} (ciasteczek|cookie)/gi,
     /cele przetwarzania twoich danych przez zaufanych partnerów iab/gi,
+    /\bcookies? pomagają nam/gi,
     /dzięki (plikom cookie|ciasteczkom|cookie)/gi,
     /korzysta.{0,80} plików cookie/gi,
     /korzystamy z technologii, takich jak pliki cookie/gi,
