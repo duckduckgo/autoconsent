@@ -25,14 +25,38 @@
     ],
     "optOut": [
         {
-            "waitForVisible": "#ccAcceptOnlyFunctional",
+            "waitForVisible": "#ccAcceptOnlyFunctional, #ccSettingButton",
             "check": "any"
         },
         {
             "wait": 500
         },
         {
-            "waitForThenClick": "#ccAcceptOnlyFunctional"
+            "if": {
+                "visible": "#ccAcceptOnlyFunctional",
+                "check": "any"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#ccAcceptOnlyFunctional"
+                }
+            ],
+            "else": [
+                {
+                    "click": "#ccSettingButton"
+                },
+                {
+                    "waitForVisible": "#ccSettings"
+                },
+                {
+                    "click": "#ccSettings input.cookie-setting--switch--group[data-groupid]:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "#ccAcceptButton"
+                }
+            ]
         }
     ]
 }

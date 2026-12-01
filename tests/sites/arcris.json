@@ -2,7 +2,12 @@
     "cmp": "acris",
     "tests": [
         {
+            "note": "Popup with an 'only functional' button",
             "sites": ["https://www.acris.at/", "https://www.arctic.de/en/"]
+        },
+        {
+            "note": "Popup without an 'only functional' button: opt out through the settings panel",
+            "sites": ["https://www.doccheckshop.ch/", "https://www.bresser.de/", "https://ichliebedesign.de/"]
         }
     ]
 }
