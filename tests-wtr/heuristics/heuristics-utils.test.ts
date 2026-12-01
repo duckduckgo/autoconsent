@@ -1043,6 +1043,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Сохранить и закрыть')).to.equal('acknowledge');
     });
 
+    it('matches Polish "do not show this message" acknowledge buttons', () => {
+        expect(classifyButtonTextRegex('Nie pokazuj tej informacji X')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Nie pokazuj więcej tego komunikatu')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Nie pokazuj tej wiadomości ponownie')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Nie pokazuj cen brutto')).to.equal('other');
+    });
+
     it('matches Catalan acknowledge buttons', () => {
         expect(classifyButtonTextRegex('Entenc')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho entenc')).to.equal('acknowledge');

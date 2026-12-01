@@ -1170,6 +1170,8 @@ export const ACKNOWLEDGE_PATTERNS = [
     'rozumiem!',
     'rozumiem',
     'rozumiem, nie pokazuj więcej',
+    // e.g. "nie pokazuj tej informacji x", "nie pokazuj więcej tego komunikatu" (don't show this message again)
+    /^nie pokazuj (więcej |ponownie )?(tej informacji|tego komunikatu|tej wiadomości)( więcej| ponownie)?( x)?$/s,
     'w porządku!',
     'w porządku',
     /^zamknij informację o( plikach)? cookies$/,
