@@ -771,6 +771,8 @@ export const SETTINGS_PATTERNS = [
     /^(?!.*\b(polic(y|ies)|notice|statement|privacy page)\b).*(manage|configure) (my|your) (preferences|choices|cookies)/is,
     /(cookie )?preference center/is,
     'configure',
+    // a bare "Manage" next to "Accept All" opens the cookie settings
+    /^manage(\.\.\.|…)?$/,
     'cookie manager',
     'cookie preference',
     'let me choose',
