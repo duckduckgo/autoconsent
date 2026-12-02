@@ -1103,6 +1103,10 @@ export const ACCEPT_PATTERNS = [
     'accetta',
     'accetta tutti i cookie',
     'accetto tutti i cookie',
+
+    // Japanese (JA), e.g. "同意する", "全て同意する", "すべてのcookie利用を承諾する", "受諾", "同意して閉じる";
+    // anchored, so "必須クッキーのみの利用を承諾する" (essential only) and "同意しない" do not match
+    /^(すべて|全て)?(の)?\s?(cookies?|クッキー)?(の)?(利用|使用)?\s?(を|に)?\s?(同意|承諾|許可|受諾)(する|します|して(閉じる|続ける))?$/i,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [
