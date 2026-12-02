@@ -1,0 +1,29 @@
+{
+    "name": "kolada.se",
+    "vendorUrl": "https://kolada.se/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?kolada\\.se/"
+    },
+    "prehideSelectors": [".cookie-warning"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-warning .cookie-warning--button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-warning .snackbar--open"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-warning .cookie-warning--button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-warning"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "pt-cookie-notification",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookieNotification:has(.cookie-notification-close)"],
+    "detectCmp": [{ "exists": "#cookieNotification .cookie-notification-close" }],
+    "detectPopup": [{ "visible": "#cookieNotification" }],
+    "optIn": [{ "waitForThenClick": "#cookieNotification .cookie-notification-close" }],
+    "optOut": [{ "hide": "#cookieNotification" }]
+}
