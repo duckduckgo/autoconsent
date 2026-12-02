@@ -22,6 +22,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["we are using cookies"],
     ["use of cookies"],
     ["website uses cookies to enhance your browsing experience"],
+    ["uses cookies from google to deliver"],
     ["cookies"],
     [" technologies"],
     ["such as cookies"],
