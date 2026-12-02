@@ -1,0 +1,14 @@
+{
+    "cmp": "joomla-eprivacy",
+    "note": "Joomla EU e-Privacy Directive plugin rendering an implied-consent notice in the system message area; its only button accepts, so opt-out hides it",
+    "tests": [
+        {
+            "sites": [
+                "https://www.ari.it/",
+                "https://www.railcommunity.org/",
+                "https://www.hetnieuweinzicht.nl/",
+                "https://www.arsenico.it/"
+            ]
+        }
+    ]
+}

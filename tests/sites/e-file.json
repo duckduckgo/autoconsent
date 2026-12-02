@@ -1,0 +1,19 @@
+{
+    "cmp": "e-file",
+    "tests": [
+        {
+            "note": "Classic Bootstrap #cookiemodal variant.",
+            "sites": [
+                "https://www.e-pity.pl/",
+                "https://www.e-file.pl/",
+                "https://www.fillup.pl/",
+                "https://e-zus.pl/",
+                "https://jpk.info.pl/"
+            ]
+        },
+        {
+            "note": "Next.js/Tailwind variant without IDs on the first layer.",
+            "sites": ["https://e-druki.pl/"]
+        }
+    ]
+}

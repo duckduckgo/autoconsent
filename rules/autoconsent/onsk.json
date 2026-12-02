@@ -1,0 +1,44 @@
+{
+    "name": "onsk",
+    "vendorUrl": "https://onsk.no/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?(onsk\\.no|boon\\.se)/"
+    },
+    "prehideSelectors": ["section[aria-labelledby=\"privacy-banner-title\"]"],
+    "detectCmp": [
+        {
+            "exists": "section[aria-labelledby=\"privacy-banner-title\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "section[aria-labelledby=\"privacy-banner-title\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "section[aria-labelledby=\"privacy-banner-title\"] button:last-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "section[aria-labelledby=\"privacy-banner-title\"] button:first-child"
+        },
+        {
+            "waitForThenClick": "[role=\"dialog\"] form > div:last-child button[type=\"button\"]:first-child"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "section[aria-labelledby=\"privacy-banner-title\"]",
+            "check": "none",
+            "timeout": 1000
+        },
+        {
+            "waitForVisible": "[role=\"dialog\"] form[aria-busy]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

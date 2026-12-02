@@ -1,0 +1,32 @@
+{
+    "name": "cms-law",
+    "vendorUrl": "https://cms.law/",
+    "prehideSelectors": [".js-cookie-notice"],
+    "detectCmp": [
+        {
+            "exists": ".js-cookie-notice #cookie-reject-all.ptm_cookie-banner_reject-all"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-cookie-notice #cookie-reject-all.ptm_cookie-banner_reject-all"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".js-cookie-notice #cookie-apply-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".js-cookie-notice #cookie-reject-all"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".js-cookie-notice",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

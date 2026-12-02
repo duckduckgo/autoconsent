@@ -1,0 +1,12 @@
+{
+    "cmp": "rt",
+    "tests": [
+        {
+            "sites": ["https://www.rt.com/"]
+        },
+        {
+            "note": "Russia Beyond (rbth.com) language subdomains use the same accept-only banner",
+            "sites": ["https://it.rbth.com/", "https://www.rbth.com/", "https://de.rbth.com/"]
+        }
+    ]
+}

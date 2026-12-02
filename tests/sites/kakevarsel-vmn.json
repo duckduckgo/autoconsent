@@ -1,0 +1,14 @@
+{
+    "cmp": "kakevarsel-vmn",
+    "tests": [
+        {
+            "sites": ["https://jaktogvillmark.no/", "https://avskjerming.no/"],
+            "note": "plugin variant without a close button; the decline click does not reload the page"
+        },
+        {
+            "sites": ["https://broerby.no/", "https://sorliebygg.no/"],
+            "note": "newer plugin variant with a close button; the decline click reloads the page, so the self-test result is never sent",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

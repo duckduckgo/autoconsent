@@ -1,0 +1,10 @@
+{
+    "cmp": "similarsites",
+    "tests": [
+        {
+            "sites": ["https://www.similarsites.com/"],
+            "note": "notice-only banner whose single control is an acknowledge ('Got it') button; consent is kept in localStorage, so there is no self-test",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

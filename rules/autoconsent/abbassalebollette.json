@@ -1,0 +1,22 @@
+{
+    "name": "abbassalebollette",
+    "vendorUrl": "https://www.abbassalebollette.it/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?abbassalebollette\\.it/" },
+    "prehideSelectors": ["#cookiebanner"],
+    "detectCmp": [{ "exists": "#cookiebanner #ke-banner" }],
+    "detectPopup": [{ "visible": "#cookiebanner" }],
+    "optIn": [{ "waitForThenClick": "#ke-banner .ke-foot-default .ke-btn-primary" }],
+    "optOut": [
+        { "waitForThenClick": "#ke-banner .ke-foot-default .ke-btn-ghost" },
+        { "waitForVisible": "#ke-choice" },
+        { "if": { "exists": "#cookieanalitici:checked" }, "then": [{ "click": "#cookieanalitici" }] },
+        { "if": { "exists": "#cookieprofilazione:checked" }, "then": [{ "click": "#cookieprofilazione" }] },
+        {
+            "if": { "exists": "#ke-choice input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": "#ke-choice input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        { "waitForThenClick": "#ke-banner .ke-foot-save .ke-btn-ghost" }
+    ],
+    "test": [{ "cookieContains": "cookie_notice_accepted=cookietecnici" }, { "cookieContains": "cookietecnici,", "negated": true }]
+}
