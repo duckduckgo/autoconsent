@@ -1,0 +1,17 @@
+{
+    "name": "musik-akademie-basel",
+    "vendorUrl": "https://www.musik-akademie.ch/",
+    "cosmetic": false,
+    "prehideSelectors": ["#cookie_alert"],
+    "detectCmp": [{ "exists": "#cookie_alert #ca_accept_selected" }],
+    "detectPopup": [{ "visible": "#cookie_alert" }],
+    "optIn": [{ "waitForThenClick": "#ca_accept_all" }],
+    "optOut": [
+        {
+            "if": { "exists": "#cookie_alert input[type=checkbox]:not(#necessary_cookies):checked" },
+            "then": [{ "click": "#cookie_alert input[type=checkbox]:not(#necessary_cookies):checked", "all": true }]
+        },
+        { "waitForThenClick": "#ca_accept_selected" }
+    ],
+    "test": [{ "cookieContains": "-statistics-cookies-accepted=false" }]
+}

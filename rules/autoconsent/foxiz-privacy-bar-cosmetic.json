@@ -1,0 +1,26 @@
+{
+    "name": "foxiz-privacy-bar-cosmetic",
+    "vendorUrl": "https://themeruby.com/",
+    "cosmetic": true,
+    "prehideSelectors": ["#rb-privacy"],
+    "detectCmp": [
+        {
+            "exists": "#rb-privacy #privacy-trigger"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#rb-privacy"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#rb-privacy #privacy-trigger"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#rb-privacy"
+        }
+    ]
+}

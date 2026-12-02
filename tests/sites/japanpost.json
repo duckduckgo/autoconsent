@@ -1,0 +1,9 @@
+{
+    "cmp": "japanpost.jp",
+    "note": "notice with only an accept button and a close icon; opt-out clicks the close icon, which hides the notice for 24h",
+    "tests": [
+        {
+            "sites": ["https://www.japanpost.jp/", "https://www.japanpost.jp/ir/"]
+        }
+    ]
+}
