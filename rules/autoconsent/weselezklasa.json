@@ -1,0 +1,16 @@
+{
+    "name": "weselezklasa.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?weselezklasa\\.pl/" },
+    "prehideSelectors": ["#rodo-modal"],
+    "detectCmp": [{ "exists": "#rodo-modal" }],
+    "detectPopup": [{ "visible": "#rodo-modal .body" }],
+    "optIn": [{ "waitForThenClick": "#rodo-modal .body:not([hidden]) button.rodo-buttons" }],
+    "optOut": [
+        { "waitForThenClick": "#rodo-modal .body:not([hidden]) button.rodo-link" },
+        { "waitForVisible": "#rodo-modal .body + .body .toggle[data-consent]" },
+        { "click": "#rodo-modal .body + .body .toggle.active:not(.disabled)", "all": true, "optional": true },
+        { "click": "#rodo-modal .body + .body button.rodo-link" },
+        { "waitForVisible": "#rodo-modal", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "ad_storage=denied" }, { "cookieContains": "analytics_storage=denied" }]
+}
