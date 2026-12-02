@@ -1,0 +1,10 @@
+{
+    "cmp": "i-web",
+    "tests": [
+        {
+            "note": "Swiss sites built on the i-web CMS with the web statistics opt-in banner; sion.ch is the French variant",
+            "sites": ["https://www.bremgarten.ch/", "https://www.ur.ch/", "https://www.sion.ch/"],
+            "options": { "onlyRegions": ["CH", "DE", "GB", "US"] }
+        }
+    ]
+}
