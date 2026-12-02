@@ -1,0 +1,17 @@
+{
+    "cmp": "wordpress-gdpr",
+    "tests": [
+        {
+            "note": "decline button in the first layer",
+            "sites": ["https://uatp.com/", "https://www.parishabitat.fr/", "https://fancyproductdesigner.com/"]
+        },
+        {
+            "note": "decline button only in the privacy settings modal",
+            "sites": ["https://matematycznyswiat.pl/"]
+        },
+        {
+            "note": "accept-only popup without a close button, hidden",
+            "sites": ["https://www.lurtis.com/"]
+        }
+    ]
+}

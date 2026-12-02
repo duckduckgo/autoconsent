@@ -1,0 +1,89 @@
+{
+    "name": "wordpress-gdpr",
+    "vendorUrl": "https://www.welaunch.io/en/product/wordpress-gdpr/",
+    "prehideSelectors": [".wordpress-gdpr-popup"],
+    "detectCmp": [
+        {
+            "exists": ".wordpress-gdpr-popup .wordpress-gdpr-popup-container"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".wordpress-gdpr-popup .wordpress-gdpr-popup-container"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".wordpress-gdpr-popup-container .wordpress-gdpr-popup-agree"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".wordpress-gdpr-popup-container .wordpress-gdpr-popup-decline"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".wordpress-gdpr-popup-container .wordpress-gdpr-popup-decline"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "exists": ".wordpress-gdpr-privacy-settings-popup .wordpress-gdpr-popup-decline"
+                    },
+                    "then": [
+                        {
+                            "click": ".wordpress-gdpr-popup-container .wordpress-gdpr-open-privacy-settings-modal",
+                            "optional": true
+                        },
+                        {
+                            "waitForThenClick": ".wordpress-gdpr-privacy-settings-popup .wordpress-gdpr-popup-decline"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "if": {
+                                "exists": ".wordpress-gdpr-popup-container .wordpress-gdpr-popup-close"
+                            },
+                            "then": [
+                                {
+                                    "click": ".wordpress-gdpr-popup-container .wordpress-gdpr-popup-close"
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "hide": ".wordpress-gdpr-popup, .wordpress-gdpr-popup-container"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "waitForVisible": ".wordpress-gdpr-popup-container, .wordpress-gdpr-privacy-settings-popup",
+            "check": "none",
+            "timeout": 5000,
+            "optional": true
+        }
+    ],
+    "test": [
+        {
+            "if": {
+                "exists": ".wordpress-gdpr-popup-decline"
+            },
+            "then": [
+                {
+                    "cookieContains": "wordpress_gdpr_cookies_declined=true"
+                }
+            ],
+            "else": [
+                {
+                    "visible": ".wordpress-gdpr-popup-container",
+                    "check": "none"
+                }
+            ]
+        }
+    ]
+}
