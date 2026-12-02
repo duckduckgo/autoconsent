@@ -212,6 +212,8 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
             '当サイトはサービス改善のためCookieを使用しています。',
             '当ウェブサイトではクッキーを利用しています',
             'このサイトはクッキー（Cookie）を使用しています',
+            'プライバシーポリシーに基づいたクッキー（Cookie）の取得と利用に同意をお願いいたします。',
+            'Cookieの使用に同意してください',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -220,6 +222,7 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
 
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('利用規約に同意してください').patterns).to.have.length(0);
     });
 });
 
@@ -922,6 +925,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('同意しない')).to.equal('reject');
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
+        expect(classifyButtonTextRegex('必要最小限')).to.equal('reject');
+        expect(classifyButtonTextRegex('必要最小限のみ')).to.equal('reject');
+        expect(classifyButtonTextRegex('必要なCookieのみ許可')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須のみ')).to.equal('reject');
+        expect(classifyButtonTextRegex('必要')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('全て同意')).not.to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });
 
