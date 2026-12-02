@@ -1,0 +1,15 @@
+{
+    "name": "ztm-gda-pl",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?ztm\\.gda\\.pl/"
+    },
+    "prehideSelectors": ["#acceptRodo"],
+    "detectCmp": [{ "exists": "#acceptRodo .modal-header [data-dismiss=modal]" }],
+    "detectPopup": [{ "visible": "#acceptRodo .modal-dialog" }],
+    "optIn": [{ "waitForThenClick": "#acceptRodo .modal-footer [data-dismiss=modal]" }],
+    "optOut": [
+        { "waitForThenClick": "#acceptRodo .modal-header [data-dismiss=modal]" },
+        { "waitForVisible": "#acceptRodo .modal-dialog", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "acceptRodo=" }]
+}

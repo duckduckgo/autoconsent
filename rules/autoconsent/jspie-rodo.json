@@ -1,0 +1,16 @@
+{
+    "name": "jspie-rodo",
+    "vendorUrl": "https://multimediagdansk.pl/",
+    "cosmetic": true,
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": ["#acceptRodo"],
+    "detectCmp": [{ "exists": "#acceptRodo" }, { "exists": "#acceptRodo .modal-header [data-dismiss=modal]", "negated": true }],
+    "detectPopup": [{ "visible": "#acceptRodo .modal-dialog" }],
+    "optIn": [{ "waitForThenClick": "#acceptRodo .modal-footer [data-dismiss=modal]" }],
+    "optOut": [
+        { "hide": "#acceptRodo, #acceptRodo + .modal-backdrop" },
+        { "removeClass": "modal-open", "selector": "body", "optional": true },
+        { "addStyle": "padding-right: 0 !important", "selector": "body[style*=padding-right]", "optional": true }
+    ],
+    "test": [{ "visible": "#acceptRodo .modal-dialog", "check": "none" }]
+}

@@ -1,0 +1,9 @@
+{
+    "cmp": "jspie-rodo",
+    "note": "RODO (GDPR) notice modal from the Gdańsk municipal CMS without a close X; its only button means agreement, so the rule hides the modal",
+    "tests": [
+        {
+            "sites": ["https://gzd.gda.pl/", "https://gzz.gda.pl/"]
+        }
+    ]
+}
