@@ -382,8 +382,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
     // Chinese (ZH), traditional and simplified
-    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie"
-    /(?:我們|我们|網站|网站|本站)(?:會|会)?使用\s?cookies?/gi,
+    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie", "我们利用cookies和类似的技术"
+    /(?:我們|我们|網站|网站|本站)(?:會|会)?(?:使用|利用)\s?cookies?/gi,
 
     // Danish (DA)
     // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies"
@@ -704,6 +704,11 @@ const REJECT_PATTERNS_JAPANESE = [
     '同意しません',
 ];
 
+const REJECT_PATTERNS_CHINESE = [
+    // e.g. "拒绝", "拒绝所有", "全部拒绝", "拒絕所有 cookie"
+    /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
+];
+
 /**
  * @type {Array<string|RegExp>}
  */
@@ -729,6 +734,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
+    ...REJECT_PATTERNS_CHINESE,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [

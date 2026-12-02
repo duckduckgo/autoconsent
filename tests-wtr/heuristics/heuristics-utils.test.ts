@@ -246,6 +246,7 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
             '我們使用Cookies為您提供更好的體驗，繼續使用我們的網站即表示您同意我們的《Cookie聲明》',
             '我们使用 cookie 来改善您的浏览体验',
             '本网站使用cookie',
+            '我们利用cookies和类似的技术识别您的重复访问和偏好',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -956,6 +957,16 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
+    });
+
+    it('matches Chinese reject buttons', () => {
+        expect(classifyButtonTextRegex('拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('全部拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒絕所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {
