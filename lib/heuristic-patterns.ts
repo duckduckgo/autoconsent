@@ -277,7 +277,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /przechowywać i uzyskiwać dostęp do informacji na twoich urządzeniach/gi,
     /przetwarzamy.{0,80} cookie/gi,
     /strona.{0,50} używa (ciasteczek|cookie)/gi,
-    /ta strona korzysta z ciasteczek/gi,
+    /\b(?:strona|serwis|witryna)(?: internetowa)? korzysta z ciasteczek/gi,
     /uzyskujemy dostęp i przechowujemy informacje na urządzeniu/gi,
     /używa(?:ją)? plik[ió]w? cookie/gi,
     /używamy plików.{0,20}cookie/gi,
