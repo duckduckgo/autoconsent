@@ -1,0 +1,29 @@
+{
+    "name": "dorcel-disclaimer",
+    "vendorUrl": "https://www.dorcel.com/",
+    "prehideSelectors": [],
+    "detectCmp": [
+        { "exists": "script[src^=\"https://ga.dorcel.com/disclaimer\"]" },
+        { "exists": "body > iframe[style*=\"z-index: 10000\"]" }
+    ],
+    "detectPopup": [{ "visible": "body > iframe[style*=\"z-index: 10000\"]" }, { "cookieContains": "gen_cookies=", "negated": true }],
+    "optIn": [
+        {
+            "waitForThenClick": [
+                "body > iframe[style*=\"z-index: 10000\"]",
+                "body.disclaimer .step-1 .actions button.agree, a.button[onclick*=\"_d_.hide(\"]"
+            ],
+            "timeout": 25000
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": [
+                "body > iframe[style*=\"z-index: 10000\"]",
+                "body.disclaimer .step-1 .actions button.out[onclick*=\"accept([])\"], a[onclick*=\"_d_.hide('ta'\"]"
+            ],
+            "timeout": 25000
+        }
+    ],
+    "test": [{ "any": [{ "cookieContains": "gen_cookies=t;" }, { "cookieContains": "gen_cookies=ta;" }] }]
+}

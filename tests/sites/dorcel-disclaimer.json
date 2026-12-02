@@ -1,0 +1,9 @@
+{
+    "cmp": "dorcel-disclaimer",
+    "note": "Dorcel group 18+ disclaimer with the cookie choice, in a script-built about:blank iframe; when ga.dorcel.com loads slowly, the page shows a simpler fallback with 'ENTER and refuse all cookies' after about 10s. Same in all tested regions",
+    "tests": [
+        {
+            "sites": ["https://www.dorcelclub.com/", "https://www.dorceltv.com/", "https://www.dorcelvision.com/"]
+        }
+    ]
+}
