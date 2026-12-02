@@ -1,0 +1,22 @@
+{
+    "name": "cookies-tabs-modal",
+    "vendorUrl": "https://san.edu.pl/",
+    "cosmetic": false,
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".cookies.modal #cookiesTab2 .cookies__button--save" }],
+    "detectPopup": [{ "visible": ".cookies.modal:not([tabindex='-1']) .cookies__button--allow" }],
+    "optIn": [{ "waitForThenClick": ".cookies.modal .cookies__button--allow" }],
+    "optOut": [
+        {
+            "if": { "exists": ".cookies.modal .cookies__button--deny" },
+            "then": [{ "waitForThenClick": ".cookies.modal .cookies__button--deny" }],
+            "else": [
+                { "waitForThenClick": ".cookies.modal .cookies__button--nav[data-target='#cookiesTab2']" },
+                { "waitForVisible": "#cookiesTab2 .cookies__button--save" },
+                { "click": "#cookiesTab2 .cookies__group-input:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": "#cookiesTab2 .cookies__button--save" }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": ".cookies.modal", "check": "none", "timeout": 2000 }, { "cookieContains": "cookieConsent=" }]
+}

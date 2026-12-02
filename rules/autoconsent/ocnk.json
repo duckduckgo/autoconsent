@@ -1,0 +1,10 @@
+{
+    "name": "ocnk",
+    "vendorUrl": "https://www.ocnk.net/",
+    "prehideSelectors": [".popup_confirmation_bar"],
+    "detectCmp": [{ "exists": ".popup_confirmation_bar .popup_confirmation_bar_button" }],
+    "detectPopup": [{ "visible": ".popup_confirmation_bar" }],
+    "optIn": [{ "waitForThenClick": ".popup_confirmation_bar .popup_confirmation_bar_button" }],
+    "optOut": [{ "waitForThenClick": ".popup_confirmation_bar .popup_confirmation_bar_button" }],
+    "test": [{ "waitForVisible": ".popup_confirmation_bar", "check": "none", "timeout": 1000 }]
+}

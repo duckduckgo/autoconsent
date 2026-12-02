@@ -1,0 +1,26 @@
+{
+    "name": "aomei",
+    "vendorUrl": "https://www.aomeitech.com/",
+    "cosmetic": true,
+    "prehideSelectors": [".ensureCookie"],
+    "detectCmp": [
+        {
+            "exists": ".ensureCookie > div > div > span.button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".ensureCookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".ensureCookie span.button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".ensureCookie"
+        }
+    ]
+}

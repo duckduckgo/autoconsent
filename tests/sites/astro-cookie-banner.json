@@ -1,0 +1,9 @@
+{
+    "cmp": "astro-cookie-banner",
+    "tests": [
+        {
+            "sites": ["https://fysioklinikenorebro.se/", "https://bio-kult.pl/", "https://noclegiparzenica.pl/", "https://plexiplock.pl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

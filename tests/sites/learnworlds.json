@@ -1,0 +1,13 @@
+{
+    "cmp": "learnworlds",
+    "tests": [
+        {
+            "note": "reject all button disabled in the site settings: opt-out saves the settings layer with only necessary cookies",
+            "sites": ["https://hirncoach.ch/", "https://pflegewiki.de/"]
+        },
+        {
+            "note": "reject all button enabled in the site settings",
+            "sites": ["https://appliedjung.com/", "https://zeropointsecurity.co.uk/"]
+        }
+    ]
+}
