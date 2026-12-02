@@ -1,0 +1,12 @@
+{
+    "name": "grundheim.ch",
+    "runContext": { "urlPattern": "^https?://(www\\.)?grundheim\\.ch/" },
+    "prehideSelectors": ["#root > div.fixed.bottom-0.z-50:has(a[href$='/datenschutz'])"],
+    "detectCmp": [{ "exists": "#root > div.fixed.bottom-0.z-50 a[href$='/datenschutz']" }],
+    "detectPopup": [{ "visible": "#root > div.fixed.bottom-0.z-50 a[href$='/datenschutz']" }],
+    "optIn": [{ "waitForThenClick": "#root > div.fixed.bottom-0.z-50 div.justify-end > button:last-child" }],
+    "optOut": [
+        { "waitForThenClick": "#root > div.fixed.bottom-0.z-50 div.justify-end > button:first-child" },
+        { "waitForVisible": "#root > div.fixed.bottom-0.z-50 a[href$='/datenschutz']", "check": "none" }
+    ]
+}

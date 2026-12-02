@@ -1,0 +1,13 @@
+{
+    "name": "presseportal.ch",
+    "runContext": { "urlPattern": "^https?://(www\\.)?presseportal\\.ch/" },
+    "prehideSelectors": ["#nacc-overlay"],
+    "detectCmp": [{ "exists": "#nacc-overlay #nacc-submit" }],
+    "detectPopup": [{ "visible": "#nacc-overlay #nacc-container" }],
+    "optIn": [{ "waitForThenClick": "#nacc-overlay #nacc-all" }],
+    "optOut": [
+        { "click": "#nacc-container input[type='checkbox']:checked:not([disabled])", "all": true, "optional": true },
+        { "waitForThenClick": "#nacc-overlay #nacc-submit" },
+        { "waitForVisible": "#nacc-overlay", "check": "none" }
+    ]
+}

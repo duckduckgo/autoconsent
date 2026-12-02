@@ -1,0 +1,11 @@
+{
+    "name": "sstore",
+    "_metadata": { "vendorUrl": "https://sklepywww.pl/" },
+    "runContext": { "main": true, "frame": false },
+    "prehideSelectors": ["#privacy-block", "#privacy-message"],
+    "detectCmp": [{ "exists": "#privacy-message button[onclick^='privacy_none']" }],
+    "detectPopup": [{ "visible": "#privacy-message" }],
+    "optIn": [{ "waitForThenClick": "#privacy-message button[onclick^='privacy_all']" }],
+    "optOut": [{ "waitForThenClick": "#privacy-message button[onclick^='privacy_none']" }],
+    "test": [{ "waitForVisible": "#privacy-message", "check": "none", "timeout": 2000 }, { "cookieContains": "privacy=null" }]
+}

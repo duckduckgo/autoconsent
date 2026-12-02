@@ -1,0 +1,37 @@
+{
+    "name": "sprawdziany.pl",
+    "vendorUrl": "https://sprawdziany.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?(sprawdziany|otoszkola)\\.pl/"
+    },
+    "prehideSelectors": [".js-cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": ".js-cookie-banner .js-cookie-settings"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".js-cookie-banner .js-cookie-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".js-cookie-banner .js-cookie-settings"
+        },
+        {
+            "comment": "category toggles are off by default",
+            "waitForThenClick": ".cookie-settings-panel .js-cookie-save"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22analytics%22%3Afalse%2C%22marketing%22%3Afalse"
+        }
+    ]
+}
