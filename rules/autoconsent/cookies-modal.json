@@ -1,0 +1,9 @@
+{
+    "name": "cookies-modal",
+    "prehideSelectors": ["#cookies-modal.cookies-modal--open"],
+    "detectCmp": [{ "exists": "#cookies-modal #cookies-modal-reject" }],
+    "detectPopup": [{ "visible": "#cookies-modal .cookies-modal__content" }],
+    "optIn": [{ "waitForThenClick": "#cookies-modal #cookies-modal-button-accept" }],
+    "optOut": [{ "waitForThenClick": "#cookies-modal #cookies-modal-reject" }],
+    "test": [{ "visible": "#cookies-modal .cookies-modal__content", "check": "none" }]
+}

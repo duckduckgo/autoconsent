@@ -1,0 +1,10 @@
+{
+    "cmp": "sstore",
+    "tests": [
+        {
+            "note": "saving the choice POSTs to the shop and reloads the page, so the self-test cannot run; shop-schlauch.de covers the German translation",
+            "sites": ["https://dragoneye.pl/", "https://superwiatrowki.pl/", "https://shop-schlauch.de/", "https://agro-vital.pl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

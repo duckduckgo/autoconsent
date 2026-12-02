@@ -1,0 +1,10 @@
+{
+    "cmp": "sio-gov-pl",
+    "tests": [
+        {
+            "note": "The site is only reachable from Poland; other regions get an access-restriction page without a cookie banner.",
+            "sites": ["https://sio.gov.pl/"],
+            "options": { "onlyRegions": ["PL"] }
+        }
+    ]
+}

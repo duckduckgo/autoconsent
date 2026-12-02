@@ -1,0 +1,13 @@
+{
+    "name": "tatitotu.ch",
+    "runContext": { "urlPattern": "^https?://([a-z0-9-]+\\.)?tatitotu\\.ch/" },
+    "prehideSelectors": [".analytics-consent-backdrop"],
+    "detectCmp": [{ "exists": ".analytics-consent-dialog .analytics-consent-decline" }],
+    "detectPopup": [{ "visible": ".analytics-consent-dialog" }],
+    "optIn": [{ "waitForThenClick": ".analytics-consent-dialog .analytics-consent-accept", "retry": 10, "retryInterval": 500 }],
+    "optOut": [
+        { "waitForThenClick": ".analytics-consent-dialog .analytics-consent-decline", "retry": 10, "retryInterval": 500 },
+        { "waitForVisible": ".analytics-consent-dialog", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "tatitotu_analytics_consent=refused" }]
+}
