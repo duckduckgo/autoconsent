@@ -1,0 +1,9 @@
+{
+    "cmp": "krogguiden.se",
+    "tests": [
+        {
+            "sites": ["https://www.krogguiden.se/"],
+            "note": "the site's consent endpoint sometimes returns HTTP 500, and then no banner is shown at all"
+        }
+    ]
+}

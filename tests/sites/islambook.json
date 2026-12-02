@@ -1,0 +1,12 @@
+{
+    "cmp": "islambook",
+    "tests": [
+        {
+            "sites": ["https://www.islambook.com/"],
+            "note": "site cookie notice with only an OK button; in GDPR regions a Google Funding Choices dialog follows a few seconds later and the rule rejects it too",
+            "options": {
+                "testOptIn": false
+            }
+        }
+    ]
+}

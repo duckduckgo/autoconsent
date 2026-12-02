@@ -1,0 +1,37 @@
+{
+    "name": "isybank",
+    "vendorUrl": "https://www.isybank.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?isybank\\.com/"
+    },
+    "prehideSelectors": ["#cookieModal"],
+    "detectCmp": [
+        {
+            "exists": "#cookieModal button.close-cookieModal"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieModal button.close-cookieModal"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieModal [data-cta-id=BC_CTA_Acconsento]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookieModal button.close-cookieModal"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "IsybankDateBannerClosure=1"
+        },
+        {
+            "cookieContains": "IsybankTracciatura=1",
+            "negated": true
+        }
+    ]
+}

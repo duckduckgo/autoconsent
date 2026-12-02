@@ -1,0 +1,10 @@
+{
+    "name": "azurpromilia.jp",
+    "runContext": { "urlPattern": "^https?://(www\\.)?azurpromilia\\.jp/" },
+    "prehideSelectors": [".mj_optionsMask_cookieTips", ".mj_cookie:has(.mj_optionsMask_cookieTips_okBtn)"],
+    "detectCmp": [{ "exists": ".mj_optionsMask_cookieTips_okBtn" }],
+    "detectPopup": [{ "visible": ".mj_optionsMask_cookieTips_okBtn" }],
+    "optIn": [{ "waitForThenClick": ".mj_optionsMask_cookieTips_okBtn" }],
+    "optOut": [{ "waitForThenClick": ".mj_optionsMask_cookieTips_okBtn" }],
+    "test": [{ "waitForVisible": ".mj_optionsMask_cookieTips_okBtn", "check": "none", "timeout": 2000 }]
+}
