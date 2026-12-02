@@ -1,0 +1,10 @@
+{
+    "name": "i-web",
+    "vendorUrl": "https://www.i-web.ch/",
+    "prehideSelectors": [".optin-stats"],
+    "detectCmp": [{ "exists": ".optin-stats .optin-stats-nobutton" }],
+    "detectPopup": [{ "visible": ".optin-stats" }],
+    "optIn": [{ "waitForThenClick": ".optin-stats .optin-stats-yesbutton" }],
+    "optOut": [{ "waitForThenClick": ".optin-stats .optin-stats-nobutton" }],
+    "test": [{ "cookieContains": "enable_stats=false" }]
+}
