@@ -1,0 +1,9 @@
+{
+    "cmp": "i-web",
+    "tests": [
+        {
+            "note": "i-web CMS sites only show the banner when stats consent is enabled (meta cms:stats-type=optin); sion.ch is the French variant",
+            "sites": ["https://www.muttenz.ch/", "https://www.waedenswil.ch/", "https://www.oberriet.ch/", "https://www.sion.ch/"]
+        }
+    ]
+}
