@@ -1,0 +1,33 @@
+{
+    "name": "fotomuseum.ch",
+    "vendorUrl": "https://www.fotomuseum.ch/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?fotomuseum\\.ch/"
+    },
+    "prehideSelectors": [".cf_modal_container"],
+    "detectCmp": [
+        {
+            "exists": "#Cookiebot, .cf_modal_container"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": [".cf_modal_container", ".cf_consent-buttons"]
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": [".cf_modal_container", "#cf_consent-buttons__accept-all"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": [".cf_modal_container", "#cf_consent-buttons__reject-all"]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"psNm\":false"
+        }
+    ]
+}
