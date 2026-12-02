@@ -1,0 +1,93 @@
+{
+    "name": "e-file",
+    "vendorUrl": "https://www.e-file.pl/",
+    "prehideSelectors": ["#cookiemodal", "div.fixed:has(a[href*='e-file.pl/polityka-cookies'])"],
+    "detectCmp": [
+        {
+            "any": [
+                {
+                    "exists": "#cookiemodal #cookie-accepted-form"
+                },
+                {
+                    "exists": "xpath///div[contains(@class,'fixed')][.//a[contains(@href,'e-file.pl/polityka-cookies')]]//button[contains(.,'Ustawienia zaawansowane')]"
+                }
+            ]
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [
+                {
+                    "visible": "#cookiemodal #cookie-change-desc"
+                },
+                {
+                    "visible": "xpath///div[contains(@class,'fixed')][.//a[contains(@href,'e-file.pl/polityka-cookies')]]//button[contains(.,'Ustawienia zaawansowane')]"
+                }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "#cookiemodal #cookie-accepted-form"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#cookiemodal #cookie-accepted-all"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///div[contains(@class,'fixed')][.//a[contains(@href,'e-file.pl/polityka-cookies')]]//button[contains(.,'Akceptuję wszystkie')]"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookiemodal #cookie-accepted-form"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#cookiemodal #cookie-change-desc"
+                },
+                {
+                    "waitForVisible": "#cookiemodal #cookie-accepted-form"
+                },
+                {
+                    "click": "#cookiemodal .cookie-form input[type=checkbox]:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": "#cookiemodal #cookie-accepted-form"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///div[contains(@class,'fixed')][.//a[contains(@href,'e-file.pl/polityka-cookies')]]//button[contains(.,'Ustawienia zaawansowane')]"
+                },
+                {
+                    "waitForVisible": "button[role=checkbox]#cbx_denied"
+                },
+                {
+                    "click": "div.fixed:has(#cbx_denied) button[role=checkbox][aria-checked=true]:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "xpath///div[contains(@class,'fixed')][.//button[@id='cbx_denied']]//button[contains(.,'Akceptuję wybrane')]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "analytics_storage=false"
+        },
+        {
+            "cookieContains": "ad_storage=false"
+        }
+    ]
+}

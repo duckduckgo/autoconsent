@@ -1,0 +1,18 @@
+{
+    "cmp": "i3w-cookie-notice",
+    "note": "notice-only banner from the i3w site template with a single \"accept\" link and no reject or dismiss control, so opt-out hides it",
+    "tests": [
+        {
+            "note": "Bootstrap variant inside a fixed footer",
+            "sites": ["http://cfr.toscana.it/", "https://www.sir.toscana.it/", "https://www.i3w.it/"]
+        },
+        {
+            "note": "older variant: the banner div itself is fixed at the bottom with inline styles",
+            "sites": ["https://www.dedizioni.it/"]
+        },
+        {
+            "note": "navbar-fixed-bottom variant with a \"Continua\" link; its settings link only opens an informational modal",
+            "sites": ["https://www.oasisport.it/"]
+        }
+    ]
+}

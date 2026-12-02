@@ -1,0 +1,15 @@
+{
+    "cmp": "bigcrunch",
+    "tests": [
+        {
+            "sites": [
+                "https://tvtropes.org/",
+                "https://www.mlbtraderumors.com/",
+                "https://www.alternet.org/",
+                "https://www.hoopsrumors.com/",
+                "https://crooksandliars.com/"
+            ],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

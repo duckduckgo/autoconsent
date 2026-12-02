@@ -1,0 +1,9 @@
+{
+    "name": "kakevarsel-vmn",
+    "prehideSelectors": ["#kakevarselvmn-notice-wrapper"],
+    "detectCmp": [{ "exists": "#kakevarselvmn-notice-wrapper #kakevarselvmn-notice" }],
+    "detectPopup": [{ "visible": "#kakevarselvmn-notice" }],
+    "optIn": [{ "waitForThenClick": "#kakevarselvmn-accept" }],
+    "optOut": [{ "waitForThenClick": "#kakevarselvmn-decline" }],
+    "test": [{ "cookieContains": "kakevarselvmn_cookie=declined" }]
+}

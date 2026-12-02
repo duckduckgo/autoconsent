@@ -1,0 +1,10 @@
+{
+    "name": "jbi-framework",
+    "vendorUrl": "https://kodeks.no/",
+    "cosmetic": true,
+    "prehideSelectors": ["#gdpr-banner:has(#gdpr-consent)"],
+    "detectCmp": [{ "exists": "#gdpr-banner #gdpr-consent" }, { "exists": "script[src*=\"/plugins/jbi-framework/\"]" }],
+    "detectPopup": [{ "visible": "#gdpr-banner" }],
+    "optIn": [{ "waitForThenClick": "#gdpr-banner #gdpr-consent" }],
+    "optOut": [{ "hide": "#gdpr-banner" }]
+}

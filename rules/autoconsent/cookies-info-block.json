@@ -1,0 +1,9 @@
+{
+    "name": "cookies-info-block",
+    "prehideSelectors": [".block-cookies-info-block"],
+    "detectCmp": [{ "exists": ".block-cookies-info-block .cookies-actions .actions-cookies--close" }],
+    "detectPopup": [{ "visible": ".block-cookies-info-block" }],
+    "optIn": [{ "waitForThenClick": ".block-cookies-info-block .actions-cookies--close" }],
+    "optOut": [{ "waitForThenClick": ".block-cookies-info-block .actions-cookies--close" }],
+    "test": [{ "waitForVisible": ".block-cookies-info-block", "check": "none", "timeout": 1000 }]
+}

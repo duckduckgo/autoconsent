@@ -1,0 +1,78 @@
+{
+    "name": "chefcookie",
+    "vendorUrl": "https://github.com/vielhuber/chefcookie",
+    "prehideSelectors": [".chefcookie"],
+    "detectCmp": [
+        {
+            "exists": ".chefcookie .chefcookie__buttons"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".chefcookie .chefcookie__box"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": ".chefcookie a[href=\"#chefcookie__accept_all\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".chefcookie a[href=\"#chefcookie__accept_all\"]"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".chefcookie .chefcookie__buttons a[href=\"#chefcookie__accept\"]"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".chefcookie .chefcookie__buttons a[href=\"#chefcookie__decline\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".chefcookie .chefcookie__buttons a[href=\"#chefcookie__decline\"]"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "exists": ".chefcookie .chefcookie__settings-container:not(.chefcookie__settings-container--visible)"
+                    },
+                    "then": [
+                        {
+                            "click": ".chefcookie .chefcookie__buttons a[href=\"#chefcookie__settings\"]"
+                        },
+                        {
+                            "waitFor": ".chefcookie .chefcookie__settings-container--visible",
+                            "timeout": 2000
+                        }
+                    ]
+                },
+                {
+                    "click": ".chefcookie .chefcookie__group-checkbox:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": ".chefcookie .chefcookie__script-checkbox:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": ".chefcookie .chefcookie__buttons a[href=\"#chefcookie__accept\"]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "hide_prompt=1"
+        }
+    ]
+}

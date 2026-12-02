@@ -1,0 +1,41 @@
+{
+    "name": "silktide",
+    "vendorUrl": "https://silktide.com/consent-manager/",
+    "prehideSelectors": ["#silktide-banner", "#silktide-backdrop", "#stcm-banner"],
+    "detectCmp": [{ "exists": "#silktide-banner, #stcm-banner" }],
+    "detectPopup": [{ "visible": "#silktide-banner, #stcm-banner", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "#silktide-banner .accept-all, #stcm-banner .stcm-accept-all" }],
+    "optOut": [
+        {
+            "if": { "exists": "#stcm-banner" },
+            "then": [{ "waitForThenClick": "#stcm-banner .stcm-reject-all" }],
+            "else": [
+                {
+                    "if": { "exists": "#silktide-banner .reject-all" },
+                    "then": [{ "click": "#silktide-banner .reject-all" }],
+                    "else": [
+                        { "click": "#silktide-banner .preferences" },
+                        { "waitForVisible": "#silktide-modal" },
+                        {
+                            "if": { "exists": "#silktide-modal .preferences-reject-all" },
+                            "then": [{ "click": "#silktide-modal .preferences-reject-all" }],
+                            "else": [
+                                {
+                                    "click": "#silktide-modal #cookie-preferences input[type=checkbox]:checked:not(:disabled)",
+                                    "all": true,
+                                    "optional": true
+                                },
+                                {
+                                    "if": { "exists": "#silktide-modal .save-preferences" },
+                                    "then": [{ "click": "#silktide-modal .save-preferences" }],
+                                    "else": [{ "click": "#silktide-modal .modal-close" }]
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": "#silktide-banner, #stcm-banner", "check": "none", "timeout": 2000 }]
+}

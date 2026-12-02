@@ -1,0 +1,26 @@
+{
+    "name": "cookie-consent-li-jp",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///*[contains(concat(' ', @class, ' '), ' cookie_consent ')]//*[contains(concat(' ', @class, ' '), ' cookie_reject ') or (contains(concat(' ', @class, ' '), ' cookie_agree ') and normalize-space()='閉じる')]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///*[contains(concat(' ', @class, ' '), ' cookie_consent ')]//*[contains(concat(' ', @class, ' '), ' cookie_reject ') or (contains(concat(' ', @class, ' '), ' cookie_agree ') and normalize-space()='閉じる')]"
+        }
+    ],
+    "optIn": [{ "waitForThenClick": ".cookie_consent .cookie_agree" }],
+    "optOut": [
+        {
+            "if": { "exists": ".cookie_consent .cookie_reject" },
+            "then": [{ "waitForThenClick": ".cookie_consent .cookie_reject" }],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///*[contains(concat(' ', @class, ' '), ' cookie_consent ')]//*[contains(concat(' ', @class, ' '), ' cookie_agree ') and normalize-space()='閉じる']"
+                }
+            ]
+        }
+    ]
+}
