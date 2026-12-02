@@ -1,0 +1,43 @@
+{
+    "name": "codashop",
+    "vendorUrl": "https://www.codashop.com/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?codashop\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "[data-testid=cookie-banner] .cookie-banner-link"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-testid=cookie-banner]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-testid=cookie-banner] [data-testid=accept-all-cookies]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-testid=cookie-banner] .cookie-banner-link"
+        },
+        {
+            "waitForThenClick": ".manage-preference__footer button[data-variant=secondary]"
+        },
+        {
+            "waitForVisible": "[data-testid=cookie-banner]",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookieManagerUpdated="
+        },
+        {
+            "cookieContains": "C0004%3A0"
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "name": "lenecrologie-it",
+    "vendorUrl": "https://www.lenecrologie.it/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?lenecrologie\\.it/"
+    },
+    "prehideSelectors": [".elementor-popup-modal:has(a[href*=\"/Cookie/\"])"],
+    "detectCmp": [
+        {
+            "exists": ".elementor-popup-modal a[href*=\"/Cookie/\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".elementor-popup-modal a[href*=\"/Cookie/\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".elementor-popup-modal:has(a[href*=\"/Cookie/\"]) a.elementor-button[href*=\"popup%3Aclose\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".elementor-popup-modal:has(a[href*=\"/Cookie/\"])"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".elementor-popup-modal a[href*=\"/Cookie/\"]",
+            "check": "none"
+        }
+    ]
+}

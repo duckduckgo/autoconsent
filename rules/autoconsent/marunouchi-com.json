@@ -1,0 +1,31 @@
+{
+    "name": "marunouchi-com",
+    "_metadata": {
+        "vendorUrl": "https://www.marunouchi.com/"
+    },
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?marunouchi\\.com/"
+    },
+    "prehideSelectors": ["body > div.fixed:has(> div > button.agree-button)"],
+    "detectCmp": [
+        {
+            "exists": "body > div.fixed > div > button.agree-button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "body > div.fixed:has(> div > button.agree-button)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "body > div.fixed > div > button.agree-button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "body > div.fixed:has(> div > button.agree-button)"
+        }
+    ]
+}

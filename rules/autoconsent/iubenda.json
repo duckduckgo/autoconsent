@@ -27,7 +27,8 @@
                             "waitForThenClick": ".iub-btn-reject"
                         },
                         {
-                            "waitForThenClick": "#iubFooterBtn"
+                            "if": { "exists": "#iubFooterBtn" },
+                            "then": [{ "waitForThenClick": "#iubFooterBtn" }]
                         }
                     ],
                     "else": [

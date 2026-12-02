@@ -1,0 +1,13 @@
+{
+    "name": "sio-gov-pl",
+    "vendorUrl": "https://sio.gov.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?sio\\.gov\\.pl/"
+    },
+    "prehideSelectors": ["app-cookie-law-banner .cookie-banner-wrapper"],
+    "detectCmp": [{ "exists": "app-cookie-law-banner button.dismiss" }],
+    "detectPopup": [{ "visible": "app-cookie-law-banner .cookie-banner-wrapper" }],
+    "optIn": [{ "waitForThenClick": "app-cookie-law-banner button.dismiss" }],
+    "optOut": [{ "waitForThenClick": "app-cookie-law-banner button.dismiss" }],
+    "test": [{ "waitFor": "app-cookie-law-banner[seen=\"true\"]", "timeout": 2000 }, { "cookieContains": "cookieLawSeen=true" }]
+}

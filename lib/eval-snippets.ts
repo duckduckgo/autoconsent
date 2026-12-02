@@ -224,7 +224,6 @@ export const snippets = {
         window.OneTrust.RejectAll();
         return true;
     },
-    EVAL_NHNIEUWS_TEST: () => !!localStorage.getItem('psh:cookies-seen'),
     EVAL_OSANO_DETECT: () => !!window.Osano?.cm?.dialogOpen,
     EVAL_PANDECTES_TEST: () =>
         document.cookie.includes('_pandectes_gdpr=') &&
@@ -251,6 +250,14 @@ export const snippets = {
                         .split('=')[1],
                 ),
             ).purposes.a === false),
+    EVAL_SKYSCANNER_TEST: () => {
+        const value = document.cookie.match(/_ketch_consent_v1_=([^;]+)/)?.[1];
+        try {
+            return JSON.parse(atob(decodeURIComponent(value))).advertising_and_related_technologies.status === 'denied';
+        } catch (e) {
+            return false;
+        }
+    },
     EVAL_SIRDATA_UNBLOCK_SCROLL: () => {
         document.documentElement.classList.forEach((cls) => {
             if (cls.startsWith('sd-cmp-')) document.documentElement.classList.remove(cls);
@@ -302,6 +309,17 @@ export const snippets = {
     EVAL_TESTCMP_STEP: () => !!document.querySelector('#reject-all'),
     EVAL_TESTCMP_0: () => window.results.results[0] === 'button_clicked',
     EVAL_TESTCMP_COSMETIC_0: () => window.results.results[0] === 'banner_hidden',
+    EVAL_TRANSCEND_POPUP_OPEN: () => {
+        // without the API, rely on the DOM check alone
+        if (typeof window.transcend?.getViewState !== 'function') return true;
+        return !['Hidden', 'Closed', 'Collapsed'].includes(window.transcend.getViewState());
+    },
+    // hide through the Transcend API, so the site can still reopen its consent settings
+    EVAL_TRANSCEND_HIDE: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        window.transcend.hideConsentManager();
+        return true;
+    },
     // Same handler the banner buttons call; which button refuses differs per template.
     EVAL_TRUSTCOMMANDER_BANNER_SHOWN: () => {
         const wrapper = document.getElementById('tc-privacy-wrapper');
