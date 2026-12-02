@@ -1,0 +1,13 @@
+{
+    "cmp": "i-web",
+    "tests": [
+        {
+            "note": "German web statistics opt-in banner (Ja / Nein)",
+            "sites": ["https://www.meilen.ch/", "https://www.ur.ch/", "https://www.stadt-schaffhausen.ch/"]
+        },
+        {
+            "note": "French variant of the same banner (Oui / Non)",
+            "sites": ["https://www.sion.ch/"]
+        }
+    ]
+}
