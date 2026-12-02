@@ -1,0 +1,23 @@
+{
+    "cmp": "Termly",
+    "tests": [
+        {
+            "sites": [
+                "https://itsalovelylife.com/",
+                "https://www.iccsafe.org/",
+                "https://cooper.edu/",
+                "https://www.chateauelan.com/",
+                "https://www.bentley.edu/"
+            ]
+        },
+        {
+            "sites": ["https://visualsbyimpulse.com/"],
+            "options": { "skipRegions": ["DE"] }
+        },
+        {
+            "note": "with GPC in the US, Termly shows only a \"global privacy preferences have been applied\" notice; it is not a consent popup",
+            "sites": ["https://www.uservoice.com/", "https://www.komando.com/"],
+            "options": { "onlyRegions": ["US"], "gpc": true, "expectPopupOpen": false, "testOptIn": false, "testOptOut": false }
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "cookie-consent-li-jp",
+    "tests": [
+        {
+            "note": "notice with a single \"閉じる\" (close) control and no reject",
+            "sites": ["https://www.amed.go.jp/"]
+        },
+        {
+            "note": "\"同意する\" / \"拒否する\" list-item buttons",
+            "sites": ["https://www.geolocation.co.jp/", "https://www.surfpoint.jp/", "https://www.docodocoad.jp/"]
+        }
+    ]
+}

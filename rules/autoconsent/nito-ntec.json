@@ -1,0 +1,29 @@
+{
+    "name": "nito-ntec",
+    "vendorUrl": "https://ntec.nito.co.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://ntec\\.nito\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#cok_banner"],
+    "detectCmp": [
+        {
+            "exists": "#cok_banner #cok_button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cok_banner .cok_bannerarea"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cok_banner #cok_button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cok_banner"
+        }
+    ]
+}

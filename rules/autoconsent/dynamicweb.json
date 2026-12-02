@@ -1,0 +1,55 @@
+{
+    "name": "dynamicweb",
+    "vendorUrl": "https://www.dynamicweb.com/",
+    "cosmetic": false,
+    "prehideSelectors": [
+        "#dwCookieBanner:has([onclick*=\"setOptInCookie(\"])",
+        "#cookieWarningContainer:has([onclick*=\"setOptInCookie(\"])",
+        "#cookieWarningDiv:has([onclick*=\"setOptInCookie(\"])"
+    ],
+    "detectCmp": [
+        {
+            "exists": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *), :is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(0)\"]:not(.modal.fade:not(.show) *)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *), :is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(0)\"]:not(.modal.fade:not(.show) *)",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(2)\"]:not(.modal.fade:not(.show) *)"
+        }
+    ],
+    "optOut": [
+        {
+            "click": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) input[name=OptInCategory]:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "if": {
+                "exists": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *)"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *)"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(0)\"]:not(.modal.fade:not(.show) *)"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ":is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(1)\"]:not(.modal.fade:not(.show) *), :is(#dwCookieModal, #dwCookieBanner, #cookieWarningContainer, #cookieWarningDiv, #CookieForm) [onclick*=\"setOptInCookie(0)\"]:not(.modal.fade:not(.show) *)",
+            "check": "none",
+            "timeout": 3000
+        }
+    ]
+}

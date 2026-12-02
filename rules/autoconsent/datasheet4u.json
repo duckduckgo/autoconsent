@@ -1,0 +1,29 @@
+{
+    "name": "datasheet4u",
+    "vendorUrl": "https://datasheet4u.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?datasheet4u\\.com/"
+    },
+    "prehideSelectors": [".cookies-eu-banner"],
+    "detectCmp": [
+        {
+            "exists": ".cookies-eu-banner"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookies-eu-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookies-eu-banner button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookies-eu-banner"
+        }
+    ]
+}

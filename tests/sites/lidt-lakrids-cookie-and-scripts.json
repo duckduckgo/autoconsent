@@ -1,0 +1,14 @@
+{
+    "cmp": "lidt-lakrids-cookie-and-scripts",
+    "note": "Danish WordPress plugin \"Cookie_and_scripts\"; the reject path is \"Cookie indstillinger\" then \"Gem indstillinger\" with every category unchecked",
+    "tests": [
+        {
+            "note": "soft variant: bottom bar with only settings and accept buttons",
+            "sites": ["https://forlagetdelta.dk/", "https://blackbox.as/", "https://raskierejendomme.dk/"]
+        },
+        {
+            "note": "hard variant: category checkboxes and \"Accepter valgte\" in the banner",
+            "sites": ["https://frandsen-sondergaard.dk/", "https://selvbyggerplus.dk/"]
+        }
+    ]
+}

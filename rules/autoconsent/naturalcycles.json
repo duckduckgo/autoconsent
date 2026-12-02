@@ -1,0 +1,39 @@
+{
+    "name": "naturalcycles",
+    "vendorUrl": "https://www.naturalcycles.com/",
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?naturalcycles\\.com/"
+    },
+    "prehideSelectors": ["cookie-monster"],
+    "detectCmp": [
+        {
+            "exists": ["cookie-monster", "main-view", ".CookieMonster__mainBanner"]
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ["cookie-monster", "main-view", ".CookieMonster__mainBanner"]
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ["cookie-monster", "main-view", "themed-button[data-action='acceptAll']"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ["cookie-monster", "main-view", "themed-button[data-action='settings']"],
+            "comment": "no reject button on the first layer; optional categories are unchecked by default"
+        },
+        {
+            "waitForThenClick": ["cookie-monster", "main-view", "settings-view", "themed-button[data-action='save']"]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "marketing%22%3Afalse"
+        }
+    ]
+}

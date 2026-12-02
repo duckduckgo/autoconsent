@@ -1,0 +1,19 @@
+{
+    "cmp": "chefcookie",
+    "tests": [
+        {
+            "note": "Popups with a decline button",
+            "sites": [
+                "https://www.unibo.it/",
+                "https://www.unife.it/",
+                "https://www.ehiweb.it/",
+                "https://www.purizon-petfood.de/",
+                "https://www.close2.de/"
+            ]
+        },
+        {
+            "note": "Popups without a decline button: opt-out saves the settings with all optional groups unchecked",
+            "sites": ["http://economia.uniroma2.it/", "https://www.ceistorvergata.it/", "https://www.agentur-alberts.de/"]
+        }
+    ]
+}

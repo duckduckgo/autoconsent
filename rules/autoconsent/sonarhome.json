@@ -1,0 +1,18 @@
+{
+    "name": "sonarhome",
+    "vendorUrl": "https://sonarhome.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?sonarhome\\.pl/"
+    },
+    "prehideSelectors": ["aside:has(> form .cookies-scrollbar)"],
+    "detectCmp": [{ "exists": "aside form .cookies-scrollbar" }],
+    "detectPopup": [{ "visible": "aside form .cookies-scrollbar" }],
+    "optIn": [{ "waitForThenClick": "aside form button[type=submit]" }],
+    "optOut": [
+        { "waitForThenClick": "aside form button[aria-controls][aria-expanded=false]" },
+        { "waitFor": "aside form input[data-testid='Input--ad_storage']", "timeout": 2000 },
+        { "click": "aside form input[type=checkbox][data-testid^='Input--']:checked:not([disabled])", "all": true, "optional": true },
+        { "click": "aside form button[type=submit]" }
+    ],
+    "test": [{ "cookieContains": "sonar-cookies=true" }]
+}

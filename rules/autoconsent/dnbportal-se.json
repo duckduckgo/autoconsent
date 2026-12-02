@@ -1,0 +1,35 @@
+{
+    "name": "dnbportal-se",
+    "vendorUrl": "https://dnbportal.se/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?dnbportal\\.se/"
+    },
+    "prehideSelectors": ["#cookie-consent .dnb-info-card"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-consent .dnb-info-card"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-consent .dnb-info-card"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-consent button.dnb-button--primary"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-consent .dnb-info-card"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookie-consent .dnb-info-card",
+            "check": "none"
+        }
+    ]
+}
