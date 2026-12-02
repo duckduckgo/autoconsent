@@ -1,0 +1,13 @@
+{
+    "cmp": "i-web-optin-stats",
+    "note": "i-web CMS web statistics opt-in banner; sites configured with stats always on render it hidden and never show it",
+    "tests": [
+        {
+            "sites": ["https://www.widnau.ch/", "https://www.oberriet.ch/", "https://www.ur.ch/", "https://www.waedenswil.ch/"]
+        },
+        {
+            "note": "French-language site",
+            "sites": ["https://www.sion.ch/"]
+        }
+    ]
+}
