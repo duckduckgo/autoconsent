@@ -1,0 +1,10 @@
+{
+    "name": "yootheme",
+    "vendorUrl": "https://yootheme.com/",
+    "prehideSelectors": [".tm-cookie-banner:has(.js-reject)"],
+    "detectCmp": [{ "exists": ".tm-cookie-banner .js-reject" }],
+    "detectPopup": [{ "visible": ".tm-cookie-banner .js-reject" }],
+    "optIn": [{ "waitForThenClick": ".tm-cookie-banner .js-accept" }],
+    "optOut": [{ "waitForThenClick": ".tm-cookie-banner .js-reject" }],
+    "test": [{ "cookieContains": "_cookieAllowed=false" }]
+}

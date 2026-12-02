@@ -1,0 +1,35 @@
+{
+    "name": "brother-support",
+    "vendorUrl": "https://support.brother.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://support\\.brother\\.com/"
+    },
+    "prehideSelectors": ["#cookieLawBar"],
+    "detectCmp": [
+        {
+            "exists": "#cookieLawBar[data-cookie-container]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieLawBar"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieLawBar [data-cookie-btn]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookieLawBar"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookieLawBar",
+            "check": "none"
+        }
+    ]
+}

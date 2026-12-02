@@ -1,0 +1,21 @@
+{
+    "name": "moneyfarm",
+    "vendorUrl": "https://www.moneyfarm.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?moneyfarm\\.com/"
+    },
+    "prehideSelectors": ["aside.cookies-container"],
+    "detectCmp": [{ "exists": "aside.cookies-container" }],
+    "detectPopup": [{ "visible": "aside.cookies-container" }],
+    "optIn": [{ "waitForThenClick": "aside.cookies-container div.mt-8 > button:last-child" }],
+    "optOut": [
+        { "waitForThenClick": "aside.cookies-container div.mt-8 > button:first-child" },
+        { "waitFor": "aside.cookies-container input[type=checkbox]" },
+        {
+            "if": { "exists": "aside.cookies-container input[type=checkbox]:checked" },
+            "then": [{ "click": "aside.cookies-container input[type=checkbox]:checked", "all": true }]
+        },
+        { "waitForThenClick": "aside.cookies-container div.mt-10 > a:first-child" }
+    ],
+    "test": [{ "cookieContains": "consent_ad_storage=denied" }]
+}

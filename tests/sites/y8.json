@@ -1,0 +1,10 @@
+{
+    "cmp": "y8",
+    "tests": [
+        {
+            "note": "notice-only banner with a single \"Got it\" acknowledge button; US, GB and EEA visitors get Sourcepoint instead",
+            "sites": ["https://www.y8.com/"],
+            "options": { "onlyRegions": ["AU", "JP"] }
+        }
+    ]
+}

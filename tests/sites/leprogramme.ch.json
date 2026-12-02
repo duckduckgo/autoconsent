@@ -1,0 +1,10 @@
+{
+    "cmp": "leprogramme.ch",
+    "tests": [
+        {
+            "note": "the choice is saved server-side and the page reloads, so there is no self-test",
+            "sites": ["https://leprogramme.ch/"],
+            "options": { "testSelfTest": false, "expectedRuns": 2 }
+        }
+    ]
+}

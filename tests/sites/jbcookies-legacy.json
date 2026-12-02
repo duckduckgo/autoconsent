@@ -1,0 +1,13 @@
+{
+    "cmp": "jbcookies-legacy",
+    "tests": [
+        {
+            "note": "Older module markup (.jb.cookie / .jb.accept)",
+            "sites": ["https://ospitalitareligiosa.it/", "https://www.wwfroma.it/", "https://www.sushitalia.com/"]
+        },
+        {
+            "note": "Newer module markup (.jb-cookie / .jb-accept)",
+            "sites": ["https://www.consultaplantas.com/", "https://www.elherbolario.com/", "https://www.noteprives.es/"]
+        }
+    ]
+}

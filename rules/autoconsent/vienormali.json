@@ -1,0 +1,28 @@
+{
+    "name": "vienormali",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?(vienormali|3000dolomiti)\\.it/"
+    },
+    "prehideSelectors": ["div.info:has(a[href*=\"index.asp?c=all\"])"],
+    "detectCmp": [
+        {
+            "exists": "div.info a[href*=\"index.asp?c=all\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.info a[href*=\"index.asp?c=all\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.info a[href*=\"index.asp?c=all\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.info:has(a[href*=\"index.asp?c=all\"])"
+        }
+    ]
+}
