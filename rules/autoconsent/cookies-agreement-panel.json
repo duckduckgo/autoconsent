@@ -1,0 +1,13 @@
+{
+    "name": "cookies-agreement-panel",
+    "vendorUrl": "https://www.verksamhetslokaler.se/",
+    "prehideSelectors": ["#modal_prerender:has(#cookies_agreement_panel)"],
+    "detectCmp": [{ "exists": "#cookies_agreement_panel #cookies_agreement_form" }],
+    "detectPopup": [{ "visible": "#cookies_agreement_panel input[name=UpdateSelected]" }],
+    "optIn": [{ "waitForThenClick": "#cookies_agreement_panel input[name=ApproveAll]" }],
+    "optOut": [
+        { "click": "#cookies_agreement_panel input[name=types]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cookies_agreement_panel input[name=UpdateSelected]" }
+    ],
+    "test": [{ "cookieContains": "Acceptedcookies=none" }]
+}

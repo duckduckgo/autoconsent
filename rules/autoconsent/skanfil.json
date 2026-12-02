@@ -1,0 +1,48 @@
+{
+    "name": "skanfil",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?skanfil\\.no/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".consent-overlay[x-data='consentHandler()']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".consent-overlay.show .consent-container"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".consent-overlay .action-matter button[x-on\\:click='handleConfirm']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".consent-overlay .action-matter button[x-on\\:click='handleShowMore']"
+        },
+        {
+            "waitForVisible": ".consent-overlay #pixel"
+        },
+        {
+            "if": {
+                "exists": ".consent-overlay #pixel:checked"
+            },
+            "then": [
+                {
+                    "click": ".consent-overlay #pixel"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": ".consent-overlay .action-matter button[x-on\\:click='handleConfirm']"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22pixel%22%3Afalse"
+        }
+    ]
+}

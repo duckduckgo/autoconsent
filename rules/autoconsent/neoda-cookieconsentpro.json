@@ -1,0 +1,35 @@
+{
+    "name": "neoda-cookieconsentpro",
+    "_metadata": {
+        "vendorUrl": "https://neoda.de/cookie-consent-pro"
+    },
+    "prehideSelectors": [".CookieConsentProBannerWrapper", ".neodaCookieBannerWrapper"],
+    "detectCmp": [
+        {
+            "exists": ".CookieConsentProBannerWrapper .CookieConsentProButtonBox, .neodaCookieBannerWrapper .neodaCookieButtonBox"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".CookieConsentProBannerWrapper, .neodaCookieBannerWrapper",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".CookieConsentProButtonBox .CookieConsentProbuttongreen, .neodaCookieButtonBox .neodaCookiebuttongreen"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".CookieConsentProButtonBox .CookieConsentProbutton:not(.CookieConsentProbuttongreen):not(.CookieConsentProbuttonDetails), .neodaCookieButtonBox .neodaCookiebutton:not(.neodaCookiebuttongreen):not(.neodaCookiebuttonDetails)"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".CookieConsentProBannerWrapper, .neodaCookieBannerWrapper",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

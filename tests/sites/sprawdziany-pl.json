@@ -1,0 +1,12 @@
+{
+    "cmp": "sprawdziany.pl",
+    "tests": [
+        {
+            "sites": ["https://sprawdziany.pl/", "https://otoszkola.pl/"],
+            "note": "the site reloads the page after saving cookie preferences, so the self-test cannot run",
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

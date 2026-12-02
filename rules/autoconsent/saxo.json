@@ -1,0 +1,10 @@
+{
+    "name": "saxo",
+    "vendorUrl": "https://www.home.saxo/",
+    "prehideSelectors": ["[data-test-id=\"cookies-dialog-modal-overlay\"]"],
+    "detectCmp": [{ "exists": "[data-test-id=\"cookies-dialog-modal\"] [data-test-id=\"cookies-dialog-accept-necessary-button\"]" }],
+    "detectPopup": [{ "visible": "[data-test-id=\"cookies-dialog-modal\"]" }],
+    "optIn": [{ "waitForThenClick": "[data-test-id=\"cookies-dialog-modal\"] [data-test-id=\"cookies-dialog-accept-all-button\"]" }],
+    "optOut": [{ "waitForThenClick": "[data-test-id=\"cookies-dialog-modal\"] [data-test-id=\"cookies-dialog-accept-necessary-button\"]" }],
+    "test": [{ "cookieContains": "cookie_preference=essential" }]
+}

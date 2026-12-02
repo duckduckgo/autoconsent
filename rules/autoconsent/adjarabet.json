@@ -1,0 +1,13 @@
+{
+    "name": "adjarabet",
+    "runContext": { "urlPattern": "^https?://(www\\.)?adjarabet\\.(am|com)/" },
+    "prehideSelectors": ["[data-test-id=\"cookie-banner-root\"]"],
+    "detectCmp": [{ "exists": "[data-test-id=\"cookie-banner-root\"] [data-test-id=\"cookieClose\"]" }],
+    "detectPopup": [{ "visible": "[data-test-id=\"cookie-banner-root\"]" }],
+    "optIn": [{ "waitForThenClick": "[data-test-id=\"cookie-banner-root\"] [data-test-id=\"cookieAccept\"]" }],
+    "optOut": [
+        { "waitForThenClick": "[data-test-id=\"cookie-banner-root\"] [data-test-id=\"cookieClose\"]" },
+        { "waitForVisible": "[data-test-id=\"cookie-banner-root\"]", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "hideCookieBanner=true" }]
+}
