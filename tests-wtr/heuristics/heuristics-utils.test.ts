@@ -735,6 +735,14 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup('Alleen voor 18 jaar of ouder.\nIk ben 18+\nIk ben onder 18\nMeer opties')).to.be.true;
     });
 
+    it('flags an age gate whose leave button names the website', () => {
+        const gate = 'Sie müssen über 18 Jahre alt sein.\nAn dem ich ein berechtigtes Interesse habe.\nICH STIMME ZU\n';
+        expect(isExcludedPopup(`${gate}Website verlassen`)).to.be.true;
+        expect(isExcludedPopup(`${gate}Webseite verlassen`)).to.be.true;
+        expect(isExcludedPopup('Alleen voor 18 jaar of ouder.\nGerechtvaardigd belang.\nAkkoord\nWebsite verlaten')).to.be.true;
+        expect(isExcludedPopup(`${gate}Cookies verwalten`)).to.be.false;
+    });
+
     it('flags an age gate whose OK sits next to a leave button', () => {
         expect(isExcludedPopup('You must be over 18. We use cookies. Accept all\nOK\nLeave')).to.be.true;
     });
