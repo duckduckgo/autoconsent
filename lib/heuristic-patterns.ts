@@ -279,7 +279,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /strona.{0,50} używa (ciasteczek|cookie)/gi,
     /ta strona korzysta z ciasteczek/gi,
     /uzyskujemy dostęp i przechowujemy informacje na urządzeniu/gi,
-    /używa(?:ją)? plik[ió]w? cookie/gi,
+    // e.g. "używa danych osobowych (...) oraz sesyjnych plików cookie"
+    /używa(?:ją)?.{0,100} plik[ió]w? cookie/gi,
     /używamy plików.{0,20}cookie/gi,
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
@@ -1057,6 +1058,8 @@ export const ACCEPT_PATTERNS = [
     'akceptuję ustawienia cookies',
     'akceptuję wszystkie i korzystam z usług',
     'akceptuję!',
+    // "I understand and accept"
+    /^rozumiem,? i (za)?akceptuj[eę]$/,
     'ok, zgadzam się',
     'potwierdzam wszystkie',
     'tak',
