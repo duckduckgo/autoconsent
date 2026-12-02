@@ -235,6 +235,10 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).status === 'deny',
+    EVAL_PERSPEKTYWY_TEST: () => {
+        const consent = JSON.parse(localStorage.getItem('cookieConsent'));
+        return !consent.analytics && !consent.functional && !consent.marketing;
+    },
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>
         document.cookie.includes('euconsent-v2') &&

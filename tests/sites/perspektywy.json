@@ -1,0 +1,13 @@
+{
+    "cmp": "perspektywy",
+    "tests": [
+        {
+            "note": "popup without a reject button: opt-out saves the settings with all toggles off",
+            "sites": ["https://ranking.perspektywy.pl/"]
+        },
+        {
+            "note": "popup with a reject button wired with onclick (perspektywy.pl) or data-cmp-action (salonmaturzystow.pl)",
+            "sites": ["https://perspektywy.pl/", "https://salonmaturzystow.pl/", "https://engirank.eu/"]
+        }
+    ]
+}

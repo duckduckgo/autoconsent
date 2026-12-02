@@ -1,0 +1,58 @@
+{
+    "name": "perspektywy",
+    "vendorUrl": "https://perspektywy.pl/",
+    "prehideSelectors": ["#cmp-overlay:has(#cmp-settings #cmp-marketing)"],
+    "detectCmp": [
+        {
+            "exists": "#cmp-overlay #cmp-settings #cmp-marketing"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cmp-overlay #cmp-main"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cmp-main [onclick^=\"acceptAll\"], #cmp-main [data-cmp-action=\"accept-all\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cmp-main [onclick^=\"declineAll\"], #cmp-main [data-cmp-action=\"decline-all\"]" },
+            "then": [
+                {
+                    "waitForThenClick": "#cmp-main [onclick^=\"declineAll\"], #cmp-main [data-cmp-action=\"decline-all\"]"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#cmp-main [onclick^=\"showSettings\"]"
+                },
+                {
+                    "waitForVisible": "#cmp-settings"
+                },
+                {
+                    "if": { "exists": "#cmp-analytics:checked" },
+                    "then": [{ "click": "#cmp-analytics" }]
+                },
+                {
+                    "if": { "exists": "#cmp-functional:checked" },
+                    "then": [{ "click": "#cmp-functional" }]
+                },
+                {
+                    "if": { "exists": "#cmp-marketing:checked" },
+                    "then": [{ "click": "#cmp-marketing" }]
+                },
+                {
+                    "waitForThenClick": "#cmp-settings [onclick^=\"saveSelected\"]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_PERSPEKTYWY_TEST"
+        }
+    ]
+}
