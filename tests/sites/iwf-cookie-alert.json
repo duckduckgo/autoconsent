@@ -1,0 +1,17 @@
+{
+    "cmp": "iwf-cookie-alert",
+    "tests": [
+        {
+            "note": "Bootstrap 5 variant",
+            "sites": ["https://www.bratschi.ch/", "https://www.notar.ch/"]
+        },
+        {
+            "note": "Bootstrap 4 variant (data-toggle instead of data-bs-toggle)",
+            "sites": ["https://www.augustaraurica.ch/"]
+        },
+        {
+            "note": "storage keys suffixed with the alert's data-site value",
+            "sites": ["https://www.flotteflotte.ch/"]
+        }
+    ]
+}

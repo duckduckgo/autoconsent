@@ -1,0 +1,11 @@
+{
+    "name": "iwf-cookie-alert",
+    "detectCmp": [{ "exists": "#cookieAlert .save-cookies" }, { "exists": "#cookieModal input[name=\"cookiePreference\"]" }],
+    "detectPopup": [{ "visible": "#cookieAlert" }],
+    "optIn": [{ "waitForThenClick": "#cookieAlert .save-cookies" }],
+    "optOut": [
+        { "click": "#cookieModal input[name=\"cookiePreference\"]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cookieModal .save-cookies" }
+    ],
+    "test": [{ "eval": "EVAL_IWF_COOKIE_ALERT_TEST" }]
+}

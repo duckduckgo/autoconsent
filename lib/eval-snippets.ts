@@ -182,6 +182,11 @@ export const snippets = {
             if (x.checked) x.click();
         }) || true,
     EVAL_IUBENDA_1: () => !!document.cookie.match(/_iub_cs-\d+=/),
+    EVAL_IWF_COOKIE_ALERT_TEST: () => {
+        // some sites suffix the storage keys with the alert's data-site value
+        const site = (document.querySelector('#cookieAlert') as HTMLElement | null)?.dataset.site ?? '';
+        return localStorage.getItem(`cookieConsent${site}`) === 'true' && localStorage.getItem(`cookiePreferences${site}`) === 'required';
+    },
     EVAL_KALLES_THEME_TEST: () => {
         const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
         return consent.marketing === 'no' && consent.analytics === 'no';
