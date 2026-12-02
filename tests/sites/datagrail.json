@@ -14,8 +14,11 @@
             "sites": ["https://www.getmyperks.com/"]
         },
         {
-            "note": "dg-bottom position variant; in US/CA the preference layer only has \"Confirm My Choices\", toggles must be unchecked first",
-            "sites": ["https://www.fortinet.com/"]
+            "note": "dg-bottom position variant; in US/CA the preference layer only has \"Confirm My Choices\", toggles must be unchecked first; no banner is shown in CH",
+            "sites": ["https://www.fortinet.com/"],
+            "options": {
+                "skipRegions": ["CH"]
+            }
         },
         {
             "note": "same preference layer without a reject button",
