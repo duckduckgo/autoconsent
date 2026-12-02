@@ -1,0 +1,14 @@
+{
+    "cmp": "cookies-info-block",
+    "note": "Drupal cookie notice block with only \"Détails\" (policy link) and \"Fermer\" (close) buttons",
+    "tests": [
+        {
+            "note": "spn_cookies module variant",
+            "sites": ["https://www.ghi.ch/", "https://www.lausannecites.ch/"]
+        },
+        {
+            "note": "cancer_screening_cookies module variant",
+            "sites": ["https://www.depistagecolon-vd.ch/", "https://www.depistagesein-vd.ch/"]
+        }
+    ]
+}

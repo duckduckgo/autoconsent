@@ -1,0 +1,43 @@
+{
+    "name": "strikingly",
+    "vendorUrl": "https://www.strikingly.com/",
+    "cosmetic": false,
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".s-cookie-notification-bar .operation-area .cancel-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".s-cookie-notification-bar .operation-area"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".s-cookie-notification-bar .operation-area > :first-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".s-cookie-notification-bar .operation-area .cancel-btn"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".s-cookie-notification-bar .operation-area",
+            "check": "none",
+            "timeout": 3000
+        },
+        {
+            "wait": 1000
+        },
+        {
+            "cookieContains": "__strk_cookie_notification=1"
+        },
+        {
+            "cookieContains": "__is_open_strk_analytics_cookie=true",
+            "negated": true
+        }
+    ]
+}

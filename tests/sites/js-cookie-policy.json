@@ -1,0 +1,13 @@
+{
+    "cmp": "js-cookie-policy",
+    "tests": [
+        {
+            "note": "accept-only banner with a link to the cookie policy",
+            "sites": ["https://bank.82group.jp/", "https://www.furukawakk.co.jp/"]
+        },
+        {
+            "note": "the \"同意しない\" (decline) link only navigates to a 404 page, so the banner is hidden instead",
+            "sites": ["https://www.eurus-energy.com/"]
+        }
+    ]
+}

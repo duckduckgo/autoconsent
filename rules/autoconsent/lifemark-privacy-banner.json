@@ -1,0 +1,10 @@
+{
+    "name": "lifemark-privacy-banner",
+    "vendorUrl": "https://www.lifemark.ca/",
+    "prehideSelectors": ["#privacy-banner:has(#privacy-banner-close-button)"],
+    "detectCmp": [{ "exists": "#privacy-banner #privacy-banner-close-button" }],
+    "detectPopup": [{ "visible": "#privacy-banner" }],
+    "optIn": [{ "waitForThenClick": "#privacy-banner #privacy-banner-close-button" }],
+    "optOut": [{ "waitForThenClick": "#privacy-banner #privacy-banner-close-button" }],
+    "test": [{ "cookieContains": "privacyBannerClosed=true" }]
+}

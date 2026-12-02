@@ -19,6 +19,11 @@
             "note": "custom template (#ameConsentUI) that locks body scrolling until its banner callbacks run",
             "sites": ["https://www.nostrofiglio.it/neonato/cura-e-salute/pianto-ininterrotto-neonato", "https://www.soldionline.it/"],
             "options": { "skipRegions": ["AU"] }
+        },
+        {
+            "note": "preferences panel whose reject button saves and closes at once, without the #iubFooterBtn save step",
+            "sites": ["https://www.segugio.it/", "https://www.mutuionline.it/"],
+            "options": { "skipRegions": ["AU"] }
         }
     ]
 }

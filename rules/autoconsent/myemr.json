@@ -1,0 +1,17 @@
+{
+    "name": "myemr.ch",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?my(emr|rme)\\.ch/" },
+    "prehideSelectors": ["app-cookiebanner .modal"],
+    "detectCmp": [{ "exists": "app-cookiebanner #accept_webstat" }],
+    "detectPopup": [{ "visible": "app-cookiebanner .modal.show" }],
+    "optIn": [{ "waitForThenClick": "app-cookiebanner .modal.show .modal-footer .btn-brand" }],
+    "optOut": [
+        {
+            "if": { "exists": "app-cookiebanner #accept_webstat:checked" },
+            "then": [{ "click": "app-cookiebanner #accept_webstat" }]
+        },
+        { "waitForThenClick": "app-cookiebanner .modal.show .modal-footer .btn-outline-secondary" },
+        { "waitForVisible": "app-cookiebanner .modal.show", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "matomoConsent=false" }]
+}
