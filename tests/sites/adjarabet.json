@@ -1,0 +1,10 @@
+{
+    "cmp": "adjarabet.com",
+    "tests": [
+        {
+            "note": "the site is geoblocked in most regions (US, GB and the EEA show a \"not available\" page); it is reachable from JP",
+            "sites": ["https://www.adjarabet.com/"],
+            "options": { "onlyRegions": ["JP"] }
+        }
+    ]
+}

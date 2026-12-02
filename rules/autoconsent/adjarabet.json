@@ -1,0 +1,32 @@
+{
+    "name": "adjarabet.com",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?adjarabet\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "[data-test-id='cookieClose']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-test-id='cookieClose']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-test-id='cookieAccept']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-test-id='cookieClose']"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "hideCookieBanner=true"
+        }
+    ]
+}
