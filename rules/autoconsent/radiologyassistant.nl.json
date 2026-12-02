@@ -1,0 +1,22 @@
+{
+    "name": "radiologyassistant.nl",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?radiologyassistant\\.nl/"
+    },
+    "prehideSelectors": [".react-gdr-page-overlay", ".react-gdr-page-modal-container"],
+    "detectCmp": [{ "exists": ".react-gdr-page-modal" }],
+    "detectPopup": [{ "visible": ".react-gdr-page-modal" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'react-gdr-page-modal')]//div[contains(@class, 'level')][.//h4[starts-with(normalize-space(), 'Optimal')]]"
+        },
+        { "waitForThenClick": ".react-gdr-page-modal .buttonBar button:not([disabled])" }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'react-gdr-page-modal')]//div[contains(@class, 'level')][.//h4[starts-with(normalize-space(), 'Minimal')]]"
+        },
+        { "waitForThenClick": ".react-gdr-page-modal .buttonBar button:not([disabled])" }
+    ],
+    "test": [{ "cookieContains": "cookieConsent=1" }]
+}

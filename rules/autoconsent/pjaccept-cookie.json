@@ -1,0 +1,9 @@
+{
+    "name": "pjaccept-cookie",
+    "prehideSelectors": ["#pjAcceptCookieBar"],
+    "detectCmp": [{ "exists": "#pjAcceptCookieBar .pjDenyCookieBarBtn" }],
+    "detectPopup": [{ "visible": "#pjAcceptCookieBar" }],
+    "optIn": [{ "waitForThenClick": "#pjAcceptCookieBar .pjAcceptCookieBarBtn" }],
+    "optOut": [{ "waitForThenClick": "#pjAcceptCookieBar .pjDenyCookieBarBtn" }],
+    "test": [{ "visible": "#pjAcceptCookieBar", "check": "none" }]
+}

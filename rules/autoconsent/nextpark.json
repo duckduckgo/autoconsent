@@ -1,0 +1,21 @@
+{
+    "name": "nextpark",
+    "prehideSelectors": [".cookie-consent-banner:has(> .cookie-consent-banner__dialog > .v-card)"],
+    "detectCmp": [{ "exists": ".cookie-consent-banner > .cookie-consent-banner__dialog > .v-card .v-card-actions button" }],
+    "detectPopup": [{ "visible": ".cookie-consent-banner > .cookie-consent-banner__dialog > .v-card" }],
+    "optIn": [{ "waitForThenClick": ".cookie-consent-banner__dialog .v-card-actions button.v-btn--variant-elevated", "retry": 10 }],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-consent-banner__dialog .v-card-actions button.v-btn--variant-elevated ~ button.v-btn--variant-outlined",
+            "retry": 10
+        },
+        { "waitFor": ".cookie-consent-banner__dialog input[type=checkbox][value=marketing]" },
+        {
+            "click": ".cookie-consent-banner__dialog input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".cookie-consent-banner__dialog .v-card-actions button.v-btn--variant-outlined" }
+    ],
+    "test": [{ "cookieContains": "cookie:consent=necessary" }, { "cookieContains": "cookie:consent=necessary,", "negated": true }]
+}

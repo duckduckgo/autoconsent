@@ -1,0 +1,9 @@
+{
+    "name": "cookie-consent-necessary",
+    "prehideSelectors": ["article.cookie-consent:has(> .cookie-consent__button-wrapper > .cookie-consent__button.-necessary)"],
+    "detectCmp": [{ "exists": "article.cookie-consent > .cookie-consent__button-wrapper > .cookie-consent__button.-necessary" }],
+    "detectPopup": [{ "visible": "article.cookie-consent > .cookie-consent__button-wrapper > .cookie-consent__button.-necessary" }],
+    "optIn": [{ "waitForThenClick": "article.cookie-consent > .cookie-consent__button-wrapper > .cookie-consent__button.-accept-all" }],
+    "optOut": [{ "waitForThenClick": "article.cookie-consent > .cookie-consent__button-wrapper > .cookie-consent__button.-necessary" }],
+    "test": [{ "cookieContains": "consent%3Anecessary" }]
+}

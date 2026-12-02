@@ -1,0 +1,15 @@
+{
+    "cmp": "silktide-cookieconsent-v1",
+    "tests": [
+        {
+            "note": "Banner with optional category checkboxes (hidden until 'change settings'), unchecked before saving. Self-test disabled: the plugin's refreshOnConsent option reloads the page right after saving.",
+            "sites": ["https://ascii.co.uk/", "https://nostrum.es/", "https://croweb.host/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Banner listing only the necessary category. Self-test disabled: the plugin's refreshOnConsent option reloads the page right after saving.",
+            "sites": ["https://www.etraspa.it/", "https://hausundgrundhessen.de/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

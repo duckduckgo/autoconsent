@@ -1,0 +1,30 @@
+{
+    "name": "vevor",
+    "vendorUrl": "https://www.vevor.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?vevor\\.[a-z.]+/"
+    },
+    "cosmetic": true,
+    "prehideSelectors": [".cookieConfirm:has(.js-btnConfirmCookie)", ".cookiePolicy:has(a.agree_privacy):not(:has(.js-rejectAll))"],
+    "detectCmp": [
+        {
+            "exists": ".cookieConfirm .js-btnConfirmCookie, .cookiePolicy a.agree_privacy:not(.js-acceptAll, .js-rejectAll)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookieConfirm:has(.js-btnConfirmCookie), .cookiePolicy:has(a.agree_privacy):not(:has(.js-rejectAll))",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookieConfirm .js-btnConfirmCookie, .cookiePolicy a.agree_privacy:not(.js-acceptAll, .js-rejectAll)"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookieConfirm:has(.js-btnConfirmCookie), .cookiePolicy:has(a.agree_privacy):not(:has(.js-rejectAll))"
+        }
+    ]
+}
