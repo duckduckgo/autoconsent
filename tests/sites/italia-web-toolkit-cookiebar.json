@@ -5,10 +5,19 @@
         {
             "note": "only reachable from Italy: other regions get a 401 page or time out",
             "sites": ["https://cupweb.sardegnasalute.it/", "https://www.calabriasuap.it/"],
-            "options": { "onlyRegions": ["IT"] }
+            "options": {
+                "onlyRegions": ["IT"]
+            }
         },
         {
-            "sites": ["https://www.calabriasue.it/", "https://www.iacpmessina.it/", "http://biblioteca.comune.terlizzi.ba.it/"]
+            "sites": ["https://www.calabriasue.it/", "http://biblioteca.comune.terlizzi.ba.it/"]
+        },
+        {
+            "sites": ["https://www.iacpmessina.it/"],
+            "options": {
+                "skipRegions": ["AU"]
+            },
+            "note": "proxy errors in AU"
         }
     ]
 }
