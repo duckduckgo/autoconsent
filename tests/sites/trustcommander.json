@@ -41,6 +41,13 @@
             "options": {
                 "onlyRegions": ["DE"]
             }
+        },
+        {
+            "note": "templates without a banner open the privacy center iframe as the first layer",
+            "sites": ["https://www.construction-sfs.ch/", "https://www.hoffmann-group.com/", "https://www.btelligent.com/"],
+            "options": {
+                "onlyRegions": ["DE"]
+            }
         }
     ]
 }

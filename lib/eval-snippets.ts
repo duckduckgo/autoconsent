@@ -324,6 +324,20 @@ export const snippets = {
         window.tC.privacy.clickBanner('optout');
         return true;
     },
+    EVAL_TRUSTCOMMANDER_PC_OPTIN: () => {
+        const privacy = window.tC?.privacy;
+        if (typeof privacy?.optinAll !== 'function' || typeof privacy?.close !== 'function') return false;
+        privacy.optinAll();
+        privacy.close();
+        return true;
+    },
+    EVAL_TRUSTCOMMANDER_PC_OPTOUT: () => {
+        const privacy = window.tC?.privacy;
+        if (typeof privacy?.optoutAll !== 'function' || typeof privacy?.close !== 'function') return false;
+        privacy.optoutAll();
+        privacy.close();
+        return true;
+    },
     EVAL_USERCENTRICS_API_0: () => typeof UC_UI === 'object',
     EVAL_USERCENTRICS_API_1: () => !!UC_UI.closeCMP(),
     EVAL_USERCENTRICS_API_2: () => !!UC_UI.denyAllConsents(),

@@ -1,36 +1,77 @@
 {
     "name": "trustcommander",
     "vendorUrl": "https://www.commandersact.com/en/solutions/trustcommander/",
-    "prehideSelectors": ["#tc-privacy-wrapper"],
+    "prehideSelectors": ["#tc-privacy-wrapper", "#privacy-container.tc-privacy-center-container", "#privacy-overlay.tc-privacy-overlay"],
     "detectCmp": [
         {
-            "exists": "#tc-privacy-wrapper > [id$=_tc_privacy]"
-        },
-        {
-            "eval": "EVAL_TRUSTCOMMANDER_BANNER_SHOWN",
-            "comment": "some sites hide the TrustCommander banner and show their own dialog instead"
+            "if": { "exists": "#tc-privacy-wrapper > [id$=_tc_privacy]" },
+            "then": [
+                {
+                    "eval": "EVAL_TRUSTCOMMANDER_BANNER_SHOWN",
+                    "comment": "some sites hide the TrustCommander banner and show their own dialog instead"
+                }
+            ],
+            "else": [
+                {
+                    "exists": "#privacy-container.tc-privacy-center-container",
+                    "comment": "templates without a banner open the privacy center as the first layer"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": "#tc-privacy-wrapper > [id$=_tc_privacy]",
-            "check": "any"
+            "any": [
+                {
+                    "visible": "#tc-privacy-wrapper > [id$=_tc_privacy]",
+                    "check": "any"
+                },
+                {
+                    "visible": "#privacy-container.tc-privacy-center-container"
+                }
+            ]
         }
     ],
     "optIn": [
         {
-            "eval": "EVAL_TRUSTCOMMANDER_OPTIN"
+            "if": { "visible": "#privacy-container.tc-privacy-center-container" },
+            "then": [
+                {
+                    "eval": "EVAL_TRUSTCOMMANDER_PC_OPTIN"
+                }
+            ],
+            "else": [
+                {
+                    "eval": "EVAL_TRUSTCOMMANDER_OPTIN"
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "eval": "EVAL_TRUSTCOMMANDER_OPTOUT",
-            "comment": "the refuse button's position and label differ per template, so use the banner's own optout action"
-        },
-        {
-            "waitForVisible": "#tc-privacy-wrapper > [id$=_tc_privacy]",
-            "check": "none",
-            "timeout": 2000
+            "if": { "visible": "#privacy-container.tc-privacy-center-container" },
+            "then": [
+                {
+                    "eval": "EVAL_TRUSTCOMMANDER_PC_OPTOUT",
+                    "comment": "the privacy center is a cross-origin iframe, so use the TrustCommander API"
+                },
+                {
+                    "waitForVisible": "#privacy-container.tc-privacy-center-container",
+                    "check": "none",
+                    "timeout": 2000
+                }
+            ],
+            "else": [
+                {
+                    "eval": "EVAL_TRUSTCOMMANDER_OPTOUT",
+                    "comment": "the refuse button's position and label differ per template, so use the banner's own optout action"
+                },
+                {
+                    "waitForVisible": "#tc-privacy-wrapper > [id$=_tc_privacy]",
+                    "check": "none",
+                    "timeout": 2000
+                }
+            ]
         }
     ]
 }
