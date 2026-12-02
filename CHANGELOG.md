@@ -1,3 +1,19 @@
+# v18.16.0 (Wed Dec 02 2026)
+
+#### Rules
+
+- Rule sweep: remove 3, merge 1, fix 1, update specs of 7 rules [#3460](https://github.com/duckduckgo/autoconsent/pull/3460) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule sweep: remove 5, merge 1, fix 1, update specs of 7 rules [#3459](https://github.com/duckduckgo/autoconsent/pull/3459) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 9, fix 1, update specs of 1 rules [#3458](https://github.com/duckduckgo/autoconsent/pull/3458) ([@daxtheduck](https://github.com/daxtheduck))
+- Fold redundant rules into the generic rules that cover them [#3073](https://github.com/duckduckgo/autoconsent/pull/3073) ([@muodov](https://github.com/muodov))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+
+---
+
 # v18.15.0 (Tue Dec 01 2026)
 
 #### Rules
