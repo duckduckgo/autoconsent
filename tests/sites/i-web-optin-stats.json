@@ -1,0 +1,12 @@
+{
+    "cmp": "i-web-optin-stats",
+    "tests": [
+        {
+            "sites": ["https://www.wohlen.ch/", "https://www.oberriet.ch/", "https://www.waedenswil.ch/", "https://www.ur.ch/"]
+        },
+        {
+            "note": "French-language site, same markup",
+            "sites": ["https://www.sion.ch/"]
+        }
+    ]
+}
