@@ -6,9 +6,12 @@
             "sites": ["https://www.instantiations.com/"]
         },
         {
-            "note": "original plugin layout; the site reloads the page after the choice is saved",
-            "sites": ["https://futbolenlatele.com/"],
-            "options": { "testSelfTest": false }
+            "note": "original plugin layout; the site reloads the page after the choice is saved; the post-save reload times out in NL",
+            "options": {
+                "testSelfTest": false,
+                "skipRegions": ["NL"]
+            },
+            "sites": ["https://futbolenlatele.com/"]
         },
         {
             "note": "customized layout where the Customize control is a div instead of a button",
