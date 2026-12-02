@@ -1,0 +1,9 @@
+{
+    "cmp": "kosazukari",
+    "tests": [
+        {
+            "sites": ["https://shindan.kosazukari.com/"],
+            "note": "site's own in-page cookie banner, shown in all regions; the site skips it for browsers in the Asia/Tokyo time zone"
+        }
+    ]
+}

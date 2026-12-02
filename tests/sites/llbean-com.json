@@ -1,0 +1,9 @@
+{
+    "cmp": "llbean.com",
+    "tests": [
+        {
+            "note": "www.llbean.com shows a notice-only banner outside Europe, which is hidden because a promo modal's focus trap can block clicks on its close button; European visitors are redirected to global.llbean.com, whose consent dialog has a close button that declines consent",
+            "sites": ["https://www.llbean.com/"]
+        }
+    ]
+}

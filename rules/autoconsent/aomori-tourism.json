@@ -1,0 +1,29 @@
+{
+    "name": "aomori-tourism",
+    "vendorUrl": "https://aomori-tourism.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?aomori-tourism\\.com/"
+    },
+    "prehideSelectors": ["#cookiePolicy"],
+    "detectCmp": [
+        {
+            "exists": "#cookiePolicy .wrap > button.linkBut"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookiePolicy"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookiePolicy .wrap > button.linkBut"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookiePolicy"
+        }
+    ]
+}

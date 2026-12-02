@@ -1,0 +1,28 @@
+{
+    "name": "cookieagree-jp",
+    "cosmetic": true,
+    "prehideSelectors": ["div#cookieAgree"],
+    "detectCmp": [
+        {
+            "exists": "div#cookieAgree button"
+        },
+        {
+            "exists": "xpath///div[@id='cookieAgree'][count(.//button)=1]//button[normalize-space()='同意する']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div#cookieAgree"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div#cookieAgree button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div#cookieAgree"
+        }
+    ]
+}
