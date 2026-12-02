@@ -1,0 +1,9 @@
+{
+    "cmp": "i-web-stats",
+    "tests": [
+        {
+            "note": "Swiss municipal sites on the i-web CMS with the statistics opt-in banner enabled; many other i-web sites ship the markup hidden",
+            "sites": ["https://www.lenzburg.ch/", "https://www.sion.ch/", "https://www.ur.ch/", "https://www.waedenswil.ch/"]
+        }
+    ]
+}
