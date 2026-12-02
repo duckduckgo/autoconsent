@@ -7,10 +7,13 @@
                 "https://www.finegardening.com/",
                 "https://www.finehomebuilding.com/",
                 "https://www.finewoodworking.com/",
-                "https://www.threadsmagazine.com/",
-                "https://www.keepcraftalive.org/",
-                "https://www.tauntonstore.com/"
+                "https://www.threadsmagazine.com/"
             ]
+        },
+        {
+            "note": "the site shows no consent popup in the US",
+            "sites": ["https://www.keepcraftalive.org/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }

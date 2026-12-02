@@ -89,6 +89,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe have cookies\b/gi,
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
+    // short mobile notices: "Cookies for visit statistics."
+    { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
@@ -375,9 +377,13 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
+    // Chinese (ZH), traditional and simplified
+    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie"
+    /(?:我們|我们|網站|网站|本站)(?:會|会)?使用\s?cookies?/gi,
+
     // Danish (DA)
-    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ..."
-    /\b(?:bruger|anvender|benytter) cookies\b/gi,
+    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies"
+    /\b(?:bruger|anvender|benytter) (?:\S+ ){0,2}?\S*cookies\b/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
@@ -1190,4 +1196,7 @@ export const ACKNOWLEDGE_PATTERNS = [
     // e.g. "閉じる" (close), "確認" / "確認しました" (confirmed), "了解" (understood), "確認して閉じる";
     // not "同意して閉じる" (agree and close) or the verb "確認する" (confirm)
     /^(確認|了解)(しました)?$|^((確認|了解)して)?閉じる$/,
+
+    // Chinese (ZH), e.g. "我知道了" / "知道了" (got it), "我了解了" (understood)
+    /^(我)?(知道了|了解了?|明白了?)[!！.。]*$/,
 ];

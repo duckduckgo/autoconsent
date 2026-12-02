@@ -1,0 +1,9 @@
+{
+    "cmp": "nortic",
+    "tests": [
+        {
+            "sites": ["https://tickets.nortic.se/", "https://hub.nortic.se/"],
+            "note": "Nortic's own cookie consent web component (@nortic/citronkaka-ui), rendered in an open shadow root. hub.nortic.se redirects to login.nortic.se, which shows the same dialog."
+        }
+    ]
+}

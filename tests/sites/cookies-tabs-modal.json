@@ -1,0 +1,17 @@
+{
+    "cmp": "cookies-tabs-modal",
+    "tests": [
+        {
+            "note": "no reject on the first layer: opt-out saves the default (unchecked) preferences from the second tab",
+            "sites": ["https://san.edu.pl/", "https://wsbinoz.edu.pl/", "https://artbp.pl/"]
+        },
+        {
+            "note": "same as above, but the modal is server-rendered already shown, before the site's handlers are attached",
+            "sites": ["https://holtex.pl/"]
+        },
+        {
+            "note": "variant with a \"Tylko niezbędne\" (deny) button on the first layer",
+            "sites": ["https://grupa-sbs.pl/", "https://ics.pl/", "https://dartex.pl/"]
+        }
+    ]
+}

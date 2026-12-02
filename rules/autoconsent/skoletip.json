@@ -1,0 +1,29 @@
+{
+    "name": "skoletip",
+    "vendorUrl": "https://skoletip.dk/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(dansktip|supermatematik|megamatematik|mattip|sprogtip|loltip|danskhaven|skoletip)\\.dk/"
+    },
+    "prehideSelectors": ["div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"],
+    "detectCmp": [
+        {
+            "exists": "div.position-fixed.bg-dark > a[href=\"/page/cookiepolitik\"] ~ button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.position-fixed.bg-dark > a[href=\"/page/cookiepolitik\"] ~ button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.position-fixed.bg-dark:has(> a[href=\"/page/cookiepolitik\"])"
+        }
+    ]
+}

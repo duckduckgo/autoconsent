@@ -1,0 +1,33 @@
+{
+    "name": "italiarail.com",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?italiarail\\.com/"
+    },
+    "prehideSelectors": [".jsIOC2"],
+    "detectCmp": [
+        {
+            "exists": ".jsIOC2 .jsCloseIOC2"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".jsIOC2"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".jsIOC2 .jsCloseIOC2"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".jsIOC2 .jsCloseIOC2",
+            "comment": "notice-only banner, OK acknowledges it"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "rk_cons=app_cons_"
+        }
+    ]
+}
