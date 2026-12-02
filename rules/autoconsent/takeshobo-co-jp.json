@@ -1,0 +1,13 @@
+{
+    "name": "takeshobo-co-jp",
+    "vendorUrl": "https://www.takeshobo.co.jp/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?takeshobo\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#cookie:has(> .btn)"],
+    "detectCmp": [{ "exists": "#cookie > .btn" }],
+    "detectPopup": [{ "visible": "#cookie > .btn" }],
+    "optIn": [{ "waitForThenClick": "#cookie > .btn" }],
+    "optOut": [{ "waitForThenClick": "#cookie > .btn" }, { "waitForVisible": "#cookie", "check": "none", "timeout": 3000 }],
+    "test": [{ "cookieContains": "cookie=1" }]
+}

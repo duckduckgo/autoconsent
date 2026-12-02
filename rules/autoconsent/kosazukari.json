@@ -1,0 +1,39 @@
+{
+    "name": "kosazukari",
+    "vendorUrl": "https://shindan.kosazukari.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?kosazukari\\.com/"
+    },
+    "prehideSelectors": ["[data-cookie-notice]"],
+    "detectCmp": [
+        {
+            "exists": "[data-cookie-notice]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-cookie-notice]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-cookie-notice] button:last-of-type",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-cookie-notice] button:first-of-type",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[data-cookie-notice]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}
