@@ -1174,6 +1174,8 @@ export const ACKNOWLEDGE_PATTERNS = [
     'w porządku',
     /^zamknij informację o( plikach)? cookies$/,
     'zapisz i zamknij',
+    // "I have read the cookie information"; "zapoznałem/am" loses its slash in cleanButtonText
+    /^zapoznał(em|am|emam) się( z informacją o( plikach)? cookies?)?[ .!]*$/,
 
     // Greek (EL), e.g. "εντάξει", "το κατάλαβα", "κλείσιμο", "συνέχεια", "αποθήκευση επιλογών"
     /^(εντ[αά]ξει|(το\s+)?κατ[αά]λαβα|κλε[ιί]σιμο|συν[εέ]χεια|επιβεβα[ιί]ωση)[ !.]*$/is,
