@@ -21,7 +21,8 @@ PR Verification:
 npm run lint
 npm run rule-syntax-check
 npm run test:lib
-npx playwright test tests/<cmp>.spec.ts --project webkit
+npm run rule-sites-check
+SPECS=<name> npx playwright test tests/rule-sites.spec.ts --project webkit
 ```
 
 If any check fails, fix the issue and re-run before proceeding.
@@ -30,7 +31,7 @@ If any check fails, fix the issue and re-run before proceeding.
 
 ### JSON rule PRs
 
-- [ ] Test spec exists in `tests/` with reachable URLs
+- [ ] Test file exists in `tests/sites/` (`tests/sites/generated/` for generated rules) with reachable URLs, and its `note`s explain non-obvious groups and options
 - [ ] Selectors are stable (no CSS module hashes, dynamic IDs, or framework-generated IDs)
 - [ ] `optOut` targets a reject/decline button, not a privacy policy link or close button
 - [ ] `prehideSelectors` are narrow (no `body` or full-page selectors)
@@ -47,7 +48,7 @@ If any check fails, fix the issue and re-run before proceeding.
 
 **GitHub Actions** (`.github/workflows/checks.yml`): Runs `lint` and `test:lib`. Must pass.
 
-**Jenkins**: Runs Playwright E2E in 9 regions (US, GB, AU, CA, DE, FR, NL, CH, NO) for modified rules only. Posts a PR comment with artifact ZIP and [review tool](https://zok.pw/autoconsent-review-tool/) link for inspecting screenshots.
+**Jenkins**: Runs Playwright E2E in 9 regions (US, GB, AU, CA, DE, FR, NL, CH, NO) for modified rules only. On Chrome, tests that fail on a bot wall (navigation error, or no CMP on an error or challenge page) are rerun in an Oxylabs browser in the same region, which solves captchas, with one retry (`results-<REGION>-oxylabs.xml`, screenshots under `screenshots/oxylabs/`); a pass there counts as a pass. Posts a PR comment with artifact ZIP and [review tool](https://zok.pw/autoconsent-review-tool/) link for inspecting screenshots.
 
 ### Flaky E2E failures
 

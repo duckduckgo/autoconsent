@@ -1,0 +1,13 @@
+{
+    "name": "ludzie.nauka.gov.pl",
+    "runContext": { "urlPattern": "^https?://ludzie\\.nauka\\.gov\\.pl/" },
+    "prehideSelectors": ["ln-cookie-alert .cookie-container"],
+    "detectCmp": [{ "exists": "ln-cookie-alert .cookie-container" }],
+    "detectPopup": [{ "visible": "ln-cookie-alert .cookie-container" }],
+    "optIn": [{ "waitForThenClick": "ln-cookie-alert .cookie-container button" }],
+    "optOut": [
+        { "waitForThenClick": "ln-cookie-alert .cookie-container button", "retry": 3, "retryInterval": 500 },
+        { "waitForVisible": "ln-cookie-alert .cookie-container", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "COOKIE_INFO=1" }]
+}

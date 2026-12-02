@@ -1,0 +1,20 @@
+{
+    "cmp": "transcend",
+    "tests": [
+        {
+            "note": "closed shadow root, so the optIn click cannot reach the banner buttons",
+            "sites": ["https://www.gofundme.com/"],
+            "options": { "testOptIn": false }
+        },
+        {
+            "note": "Transcend stays in the Hidden view state outside the US, so there is no banner to handle",
+            "sites": ["https://www.verizon.com/support/account-pin-faqs/"],
+            "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "note": "banner shown under the GDPR regime, in a closed shadow root (no optIn test); elsewhere it is hidden or opens too late to be detected",
+            "sites": ["https://www.udiscovermusic.com/"],
+            "options": { "onlyRegions": ["GB", "DE", "FR", "NL", "PL"], "testOptIn": false }
+        }
+    ]
+}
