@@ -384,6 +384,26 @@ describe('checkHeuristicPatterns with Danish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Finnish popups', () => {
+    it('detects Finnish cookie notices', () => {
+        const texts = [
+            // levi.fi
+            'Käytämme evästeitä käyttökokemuksen parantamiseksi. Lue lisää evästeistä tietosuojaselosteesta.',
+            'Tämä sivusto käyttää evästeitä.',
+            'Sivustomme käyttää välttämättömiä ja analytiikkaevästeitä.',
+            'Hyväksymällä hyväksyt evästeiden käytön.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Finnish text', () => {
+        expect(checkHeuristicPatterns('Käytämme kotimaisia raaka-aineita ja leivomme omat keksimme', 'popup').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Lue lisää evästeistä tietosuojaselosteesta', 'popup').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Turkish popups', () => {
     it('detects Turkish cookie notices', () => {
         const texts = [
@@ -934,6 +954,18 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Tillad kun nødvendige cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja tak')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
+    });
+
+    it('matches Finnish reject buttons', () => {
+        expect(classifyButtonTextRegex('Hyväksy vain välttämättömät evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('HYVÄKSY VAIN VÄLTTÄMÄTTÖMÄT EVÄSTEET')).to.equal('reject');
+        expect(classifyButtonTextRegex('Vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Salli vain pakolliset evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää kaikki')).to.equal('reject');
+        expect(classifyButtonTextRegex('Kieltäydy')).to.equal('reject');
+        expect(classifyButtonTextRegex('Jatka hyväksymättä')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hyväksy kaikki evästeet')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Lue lisää välttämättömistä evästeistä')).not.to.equal('reject');
     });
 
     it('matches Turkish reject buttons', () => {

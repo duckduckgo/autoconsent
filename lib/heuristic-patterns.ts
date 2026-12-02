@@ -404,6 +404,12 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /συγκατ[αά]θεσ[ηή].{0,60}(?:cookies?|μπισκ[οό]τ)/gi,
     /αποδοχ[ηή]\s+[οό]λων/gi,
     /απ[οό]ρριψη\s+[οό]λων/gi,
+
+    // Finnish (FI); no \b next to ä or ö, which \w does not match
+    // e.g. "käytämme evästeitä", "sivusto käyttää evästeitä", "hyödynnämme analytiikkaevästeitä"
+    /\b(?:käytämme|käyttää|käyttävät|hyödynnämme|hyödyntää)(?: \S+){0,3}? \S*evästeit/gi,
+    // e.g. "evästeiden käyttö", "hyväksyt evästeiden käytön"
+    /\bevästeiden (?:käyttö|käytön|tallentami)/gi,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -689,6 +695,18 @@ const REJECT_PATTERNS_TURKISH = [
     'kabul etmiyorum',
 ];
 
+const REJECT_PATTERNS_FINNISH = [
+    // hylkää / hylkään / kieltäydy (reject verbs), e.g. "hylkää kaikki", "kieltäydy evästeistä"
+    /^(hylkää|hylkään|kieltäydy)(\s|$)/is,
+
+    // (accept/allow/use) only necessary / mandatory cookies, e.g. "hyväksy vain välttämättömät evästeet"
+    /^(hyväksy\s+|salli\s+|käytä\s+)?(vain|ainoastaan)\s+(välttämättömät|pakolliset|tarpeelliset|tekniset)(\s+evästeet)?$/is,
+
+    // continue without accepting / don't accept
+    /^jatka hyväksymättä/is,
+    /^en hyväksy$|^älä hyväksy$/is,
+];
+
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 
 const REJECT_PATTERNS_JAPANESE = [
@@ -721,6 +739,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_POLISH,
     ...REJECT_PATTERNS_RUSSIAN,
     ...REJECT_PATTERNS_TURKISH,
+    ...REJECT_PATTERNS_FINNISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
 ];
