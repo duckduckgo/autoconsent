@@ -218,6 +218,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["uzyskujemy dostęp i przechowujemy informacje na urządzeniu"],
     [" cookie"],
     ["używamy plików"],
+    ["ciasteczek","plików cookie"],
     ["wykorzystują "],
     ["za pomocą plików cookies"],
     ["zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację"],
