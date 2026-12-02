@@ -6,10 +6,10 @@
             "sites": ["https://www.instantiations.com/"]
         },
         {
-            "note": "original plugin layout; the site reloads the page after the choice is saved; the post-save reload times out in NL",
+            "note": "original plugin layout; the site reloads the page after the choice is saved, which can take over 30 s through the proxies",
             "options": {
                 "testSelfTest": false,
-                "skipRegions": ["NL"]
+                "timeout": 60000
             },
             "sites": ["https://futbolenlatele.com/"]
         },
