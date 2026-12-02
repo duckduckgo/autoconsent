@@ -1,0 +1,9 @@
+{
+    "cmp": "gdpr-area-cookie-notice",
+    "tests": [
+        {
+            "note": "accept-only notice; fukuoka-airport uses a.gdpr-accept, visit-oita uses a#gdpr-accept plus a close icon",
+            "sites": ["https://www.fukuoka-airport.jp/", "https://www.visit-oita.jp/"]
+        }
+    ]
+}
