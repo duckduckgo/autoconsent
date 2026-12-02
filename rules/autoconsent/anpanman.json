@@ -1,0 +1,12 @@
+{
+    "name": "anpanman.jp",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?anpanman\\.jp/"
+    },
+    "prehideSelectors": [".cookie:has(> .cookie_inner > .cookie_btn)"],
+    "detectCmp": [{ "exists": ".cookie > .cookie_inner > .cookie_btn" }],
+    "detectPopup": [{ "visible": ".cookie > .cookie_inner > .cookie_btn" }],
+    "optIn": [{ "waitForThenClick": ".cookie > .cookie_inner > .cookie_btn" }],
+    "optOut": [{ "waitForThenClick": ".cookie > .cookie_inner > .cookie_btn" }],
+    "test": [{ "waitForVisible": ".cookie > .cookie_inner > .cookie_btn", "check": "none", "timeout": 2000 }]
+}
