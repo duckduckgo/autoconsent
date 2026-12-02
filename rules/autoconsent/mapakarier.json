@@ -1,0 +1,17 @@
+{
+    "name": "mapakarier.org",
+    "runContext": { "urlPattern": "^https?://(www\\.)?mapakarier\\.org/" },
+    "prehideSelectors": ["div.stack:has(> label[for=\"analytics\"] input#analytics)"],
+    "detectCmp": [{ "exists": "div.stack:has(> label[for=\"analytics\"] input#analytics) button.cm-button" }],
+    "detectPopup": [{ "visible": "div.stack:has(> label[for=\"analytics\"] input#analytics)" }],
+    "optIn": [
+        { "click": "div.stack > label[for=\"analytics\"] input#analytics:not(:checked)", "optional": true },
+        { "waitForThenClick": "div.stack:has(> label[for=\"analytics\"] input#analytics) button.cm-button" }
+    ],
+    "optOut": [
+        { "click": "div.stack > label[for=\"analytics\"] input#analytics:checked", "optional": true },
+        { "waitForThenClick": "div.stack:has(> label[for=\"analytics\"] input#analytics) button.cm-button" },
+        { "waitForVisible": "div.stack:has(> label[for=\"analytics\"] input#analytics)", "check": "none" }
+    ],
+    "test": [{ "eval": "EVAL_MAPAKARIER_TEST" }]
+}

@@ -192,6 +192,10 @@ export const snippets = {
         document
             .querySelector('.consent-banner .cookie-decline')
             .dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window })) || true,
+    EVAL_MAPAKARIER_TEST: () => {
+        const settings = JSON.parse(localStorage.getItem('ked.career.map.next'));
+        return settings.cookies === false && settings.analytics === false;
+    },
     // reading a cross-origin parent's document throws
     EVAL_MERCADOLIBRE_CROSS_ORIGIN_PARENT: () => {
         try {
