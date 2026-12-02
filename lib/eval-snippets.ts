@@ -138,10 +138,6 @@ export const snippets = {
                 ).split('=')[1],
             ),
         ),
-    EVAL_COOKIEFIRST_1: () =>
-        document
-            .querySelectorAll('button[data-cookiefirst-accent-color=true][role=checkbox]:not([disabled])')
-            .forEach((i) => i.getAttribute('aria-checked') === 'true' && i.click()) || true,
     EVAL_COOKIEINFORMATION_0: () => CookieInformation.declineAllCategories() || true,
     EVAL_COOKIEINFORMATION_1: () => CookieInformation.submitAllCategories() || true,
     // banner button order and meaning are configurable per site, so set the consent levels through the public API

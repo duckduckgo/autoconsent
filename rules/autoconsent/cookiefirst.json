@@ -40,10 +40,12 @@
                                 },
                                 {
                                     "waitForVisible": "[data-cookiefirst-widget=modal]",
-                                    "timeout": 1000
+                                    "timeout": 5000
                                 },
                                 {
-                                    "eval": "EVAL_COOKIEFIRST_1"
+                                    "click": "button[data-cookiefirst-accent-color=true][role=checkbox][aria-checked=true]:not([disabled])",
+                                    "all": true,
+                                    "optional": true
                                 },
                                 {
                                     "wait": 1000

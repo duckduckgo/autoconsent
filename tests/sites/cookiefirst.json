@@ -2,7 +2,15 @@
     "cmp": "cookiefirst.com",
     "tests": [
         {
-            "sites": ["https://targetjobs.co.uk/", "https://www.pensador.com/", "https://grupovaughan.com/", "https://sqe.sra.org.uk/"]
+            "sites": ["https://targetjobs.co.uk/", "https://mym.fans/"]
+        },
+        {
+            "note": "legacy layout with #btnRejectAllCookies",
+            "sites": ["https://sqe.sra.org.uk/"]
+        },
+        {
+            "note": "no reject button on the first layer: opt-out goes through the settings modal and saves",
+            "sites": ["https://einrichten-design.de/", "https://flexikon.doccheck.com/"]
         }
     ]
 }
