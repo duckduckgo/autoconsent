@@ -1,0 +1,19 @@
+{
+    "cmp": "ga-consent-banner",
+    "note": "Hand-rolled Google Analytics consent banners sharing the #ga-consent-banner / #ga-decline / #ga-accept ids; consent is stored in localStorage under site-specific keys",
+    "tests": [
+        {
+            "note": "banner hidden with display:none after a choice, shown in every region",
+            "sites": ["https://litteraturhusetitrondheim.no/"]
+        },
+        {
+            "note": "Tailwind modal and bottom bar variants",
+            "sites": ["https://biodesignbazeny.sk/", "https://www.fyziokompas.sk/"]
+        },
+        {
+            "note": "banner injected by script and removed after a choice; only shown to EEA and UK visitors",
+            "sites": ["https://sneat.co/"],
+            "options": { "skipRegions": ["US", "AU", "CA", "JP", "CH"] }
+        }
+    ]
+}

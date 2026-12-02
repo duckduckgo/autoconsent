@@ -1,0 +1,35 @@
+{
+    "name": "ausbildung-weiterbildung-ch",
+    "vendorUrl": "https://www.ausbildung-weiterbildung.ch/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ausbildung-weiterbildung\\.ch/"
+    },
+    "prehideSelectors": [".cookie-hint-container"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-hint-container .accept-cookie-hint-button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-hint-container"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-hint-container .accept-cookie-hint-button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-hint-container"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookie-hint-container",
+            "check": "none"
+        }
+    ]
+}

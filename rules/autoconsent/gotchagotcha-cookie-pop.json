@@ -1,0 +1,31 @@
+{
+    "name": "gotchagotcha-cookie-pop",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie-pop-bn.cookie-pop"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-pop-bn.cookie-pop .btns button.accept"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-pop-bn.cookie-pop"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-pop-bn .btns button.accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-pop-bn"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookie-pop-bn",
+            "check": "none"
+        }
+    ]
+}

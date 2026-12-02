@@ -2,7 +2,7 @@
     "name": "Termly",
     "prehideSelectors": ["#termly-code-snippet-support"],
     "detectCmp": [{ "exists": "#termly-code-snippet-support" }],
-    "detectPopup": [{ "visible": "#termly-code-snippet-support div" }],
+    "detectPopup": [{ "visible": "#termly-code-snippet-support [data-tid=\"banner-accept\"]" }],
     "optIn": [{ "waitForThenClick": "[data-tid=\"banner-accept\"]" }],
     "optOut": [
         {

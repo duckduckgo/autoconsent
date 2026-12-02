@@ -1,0 +1,9 @@
+{
+    "name": "nk-cookie-banner",
+    "cosmetic": true,
+    "prehideSelectors": [".nk-cookie-banner:not(:has(button:not([onclick*=\"nk_hideCookieBanner\"])))"],
+    "detectCmp": [{ "exists": ".nk-cookie-banner:not(:has(button:not([onclick*=\"nk_hideCookieBanner\"])))" }],
+    "detectPopup": [{ "visible": ".nk-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": ".nk-cookie-banner [onclick*=\"nk_hideCookieBanner\"]" }],
+    "optOut": [{ "hide": ".nk-cookie-banner" }]
+}

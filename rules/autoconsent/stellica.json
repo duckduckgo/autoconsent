@@ -1,0 +1,35 @@
+{
+    "name": "stellica",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?stellica\\.jp/"
+    },
+    "prehideSelectors": ["aside[class*='AnalyticsConsent_banner__']"],
+    "detectCmp": [{ "exists": "aside[class*='AnalyticsConsent_banner__'], aside[class*='AnalyticsConsent_notice__']" }],
+    "detectPopup": [{ "visible": "aside[class*='AnalyticsConsent_banner__'], aside[class*='AnalyticsConsent_notice__']", "check": "any" }],
+    "optIn": [
+        {
+            "if": { "exists": "aside[class*='AnalyticsConsent_banner__']" },
+            "then": [{ "waitForThenClick": "aside[class*='AnalyticsConsent_banner__'] button[class*='AnalyticsConsent_primaryButton__']" }],
+            "else": [
+                { "waitForThenClick": "aside[class*='AnalyticsConsent_notice__'] button[class*='AnalyticsConsent_noticeCloseButton__']" }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "aside[class*='AnalyticsConsent_banner__']" },
+            "then": [
+                { "waitForThenClick": "aside[class*='AnalyticsConsent_banner__'] button[class*='AnalyticsConsent_secondaryButton__']" }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "aside[class*='AnalyticsConsent_notice__'] button[class*='AnalyticsConsent_noticeSettingsButton__']"
+                },
+                { "waitForVisible": "[class*='AnalyticsConsent_settingsDialog__'] [role=switch]" },
+                { "click": "[class*='AnalyticsConsent_settingsDialog__'] [role=switch][aria-checked=true]", "all": true, "optional": true },
+                { "waitForThenClick": "[class*='AnalyticsConsent_settingsDialog__'] button[class*='AnalyticsConsent_primaryButton__']" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "stellica_analytics_denied=" }]
+}

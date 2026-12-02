@@ -1,0 +1,24 @@
+{
+    "cmp": "wbd-legal-terms",
+    "tests": [
+        {
+            "note": "shown only in some US states",
+            "sites": [
+                "https://www.food.com/recipe/best-banana-bread-2886",
+                "https://www.foodnetwork.com/how-to/packages/shopping/product-reviews/best-food-processors",
+                "https://www.hgtv.com/",
+                "https://www.golfdigest.com/",
+                "https://www.tlc.com/",
+                "https://www.discovery.com/",
+                "https://bleacherreport.com/",
+                "https://bleacherreport.com/nba"
+            ],
+            "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false }
+        },
+        {
+            "note": "inline-styled modal variant without ids, shown only in some US states",
+            "sites": ["https://www.cnn.com/"],
+            "options": { "onlyRegions": ["US"], "gpc": true, "testOptIn": false, "testSelfTest": false }
+        }
+    ]
+}

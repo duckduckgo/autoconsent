@@ -1,0 +1,13 @@
+{
+    "cmp": "cookiepolicy-agreebtn-jp",
+    "tests": [
+        {
+            "note": "#cookiePolicy container variant",
+            "sites": ["https://www.keisei.co.jp/", "https://www.keiseicard.jp/"]
+        },
+        {
+            "note": ".cookiePolicy container variant",
+            "sites": ["https://www.miramare.co.jp/", "https://www.nd-s.co.jp/"]
+        }
+    ]
+}

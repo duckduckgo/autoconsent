@@ -1,0 +1,19 @@
+{
+    "name": "nokportalen.se",
+    "_metadata": {
+        "vendorUrl": "https://nokportalen.se/"
+    },
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?nokportalen\\.se/"
+    },
+    "cosmetic": true,
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": [".x-backdrop:has(.x-dialog-content a[href*=\"Kakor-cookies\"])"],
+    "detectCmp": [{ "exists": ".x-backdrop .x-dialog-content a[href*=\"Kakor-cookies\"]" }],
+    "detectPopup": [{ "visible": ".x-backdrop .x-dialog-content a[href*=\"Kakor-cookies\"]" }],
+    "optIn": [{ "waitForThenClick": ".x-dialog-content:has(a[href*=\"Kakor-cookies\"]) button" }],
+    "optOut": [
+        { "hide": ".x-backdrop:has(.x-dialog-content a[href*=\"Kakor-cookies\"])" },
+        { "removeClass": "overflow-hidden", "selector": "body", "optional": true }
+    ]
+}

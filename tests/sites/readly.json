@@ -1,0 +1,17 @@
+{
+    "cmp": "readly",
+    "tests": [
+        {
+            "note": "Legacy .cookie-dialog variant",
+            "sites": ["https://go.readly.com/discover"]
+        },
+        {
+            "note": "readly.co cookies-modal-banner variant",
+            "sites": ["https://www.readly.co/de/offers", "https://www.readly.co/fr/offers"]
+        },
+        {
+            "note": "Country readly.com sites with the React CookieConsentDialog variant",
+            "sites": ["https://se.readly.com/", "https://no.readly.com/", "https://fi.readly.com/"]
+        }
+    ]
+}

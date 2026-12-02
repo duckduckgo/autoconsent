@@ -1,0 +1,14 @@
+{
+    "cmp": "home-appliances.philips",
+    "tests": [
+        {
+            "note": "the reject button has the same data-cy in every locale; US visitors are redirected to us.home-appliances.philips, which shows no banner",
+            "sites": [
+                "https://www.home-appliances.philips/pl/pl/",
+                "https://www.home-appliances.philips/gb/en/",
+                "https://www.home-appliances.philips/fi/fi/"
+            ],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}
