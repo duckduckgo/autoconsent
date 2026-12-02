@@ -2,15 +2,17 @@
     "name": "aspnetcore-cookie-consent",
     "vendorUrl": "https://learn.microsoft.com/en-us/aspnet/core/security/gdpr",
     "cosmetic": true,
-    "prehideSelectors": ["#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string])))"],
+    "prehideSelectors": [
+        "#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string]))):not(:has(button[data-cookie-string] ~ button[data-cookie-string]))"
+    ],
     "detectCmp": [
         {
-            "visible": "#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string])))"
+            "visible": "xpath///*[@id=\"cookieConsent\"][not(self::dialog)][count(.//button)=1][.//button[@data-cookie-string]]"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string])))"
+            "visible": "xpath///*[@id=\"cookieConsent\"][not(self::dialog)][count(.//button)=1][.//button[@data-cookie-string]]"
         }
     ],
     "optIn": [
@@ -20,7 +22,7 @@
     ],
     "optOut": [
         {
-            "hide": "#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string])))"
+            "hide": "#cookieConsent:not(dialog):has(button[data-cookie-string]):not(:has(button:not([data-cookie-string]))):not(:has(button[data-cookie-string] ~ button[data-cookie-string]))"
         }
     ]
 }
