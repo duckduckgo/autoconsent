@@ -252,8 +252,9 @@ describe('AutoConsent: Funding Choices after an opt-out', () => {
             autoconsent.foundCmp = fundingChoices;
             const fcOptOut = sinon.spy(fundingChoices, 'optOut');
 
-            await optOutAndCheck();
+            await autoconsent.doOptOut();
 
+            expect(autoconsent.fundingChoicesCheck).to.be.undefined;
             expect(fcOptOut.calledOnce).to.be.true;
             expect(wait.called).to.be.false;
         });

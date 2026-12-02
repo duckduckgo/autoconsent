@@ -475,7 +475,7 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
-        if (optOutResult && this.foundCmp && isTopFrame() && !this.fundingChoicesCheck) {
+        if (optOutResult && this.foundCmp && this.foundCmp.name !== 'funding-choices' && isTopFrame() && !this.fundingChoicesCheck) {
             // not awaited, so it delays neither the result nor the focus restore
             this.fundingChoicesCheck = this.optOutFundingChoices(this.foundCmp);
         }
@@ -497,7 +497,7 @@ export default class AutoConsent {
 
         const logsConfig = this.config.logs;
         const fundingChoices = this.rules.find((cmp) => cmp.name === ruleName);
-        if (!fundingChoices || fundingChoices === handledCmp) {
+        if (!fundingChoices) {
             return;
         }
         try {
