@@ -1,0 +1,10 @@
+{
+    "cmp": "abacus.ai",
+    "tests": [
+        {
+            "sites": ["https://abacus.ai/"],
+            "options": { "skipRegions": ["US", "AU", "CA", "JP"] },
+            "note": "The banner is shown on desktop to UK and EEA visitors only, and not in the mobile layout"
+        }
+    ]
+}

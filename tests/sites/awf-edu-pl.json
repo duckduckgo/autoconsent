@@ -1,0 +1,10 @@
+{
+    "cmp": "awf-edu-pl",
+    "tests": [
+        {
+            "note": "notice with only an accept link, so opt-out hides it; the site refuses connections from US IP addresses",
+            "sites": ["https://www.awf.edu.pl/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

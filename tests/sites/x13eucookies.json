@@ -1,0 +1,18 @@
+{
+    "cmp": "x13eucookies",
+    "tests": [
+        {
+            "note": "Box and infobar layouts with a Reject (deny) button",
+            "sites": ["https://dlaelektrykow.pl/", "https://1lazienka.pl/"]
+        },
+        {
+            "note": "Reject button; these sites reload the page after saving consent, so the self-test result is lost",
+            "sites": ["https://avstore.pl/", "https://studiohifi.pl/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "No Reject button: optional consents are unchecked and saved with Accept selected",
+            "sites": ["https://belmeb.pl/", "https://x13.pl/", "https://cjcfurniture.co.uk/", "https://matrace-market.cz/"]
+        }
+    ]
+}

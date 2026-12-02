@@ -1,0 +1,26 @@
+{
+    "name": "gdpr-tools",
+    "vendorUrl": "https://wordpress.org/plugins/gdpr-tools/",
+    "cosmetic": true,
+    "prehideSelectors": [".GDPR-tools-consent"],
+    "detectCmp": [
+        {
+            "exists": ".GDPR-tools-consent .GDPR-tools-consent__btn.accept_btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".GDPR-tools-consent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".GDPR-tools-consent .GDPR-tools-consent__btn.accept_btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".GDPR-tools-consent"
+        }
+    ]
+}

@@ -2,11 +2,19 @@
     "cmp": "setupad",
     "tests": [
         {
-            "sites": ["https://www.filmsite.org/boxoffice.html", "https://ezgif.com/", "https://pdfresizer.com/"]
+            "note": "Setupad shows no popup in the US.",
+            "sites": [
+                "https://www.filmsite.org/boxoffice.html",
+                "https://ezgif.com/",
+                "https://pdfresizer.com/",
+                "https://www.ascii-code.com/"
+            ],
+            "options": { "skipRegions": ["US"] }
         },
         {
-            "note": "no \"Reject all\" button, opt-out goes through the settings screen",
-            "sites": ["https://www.fakenamegenerator.com/", "https://www.worlddata.info/"]
+            "note": "no \"Reject all\" button, opt-out goes through the settings screen. Setupad shows no popup in the US.",
+            "sites": ["https://www.worlddata.info/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }

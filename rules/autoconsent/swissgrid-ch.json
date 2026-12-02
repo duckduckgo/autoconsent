@@ -1,0 +1,10 @@
+{
+    "name": "swissgrid.ch",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?swissgrid\\.ch/" },
+    "prehideSelectors": [".overlay-cookie"],
+    "detectCmp": [{ "exists": ".overlay-cookie .overlay-cookie__close" }],
+    "detectPopup": [{ "visible": ".overlay-cookie.overlay-cookie--visible" }],
+    "optIn": [{ "waitForThenClick": ".overlay-cookie .overlay-cookie__close" }],
+    "optOut": [{ "waitForThenClick": ".overlay-cookie .overlay-cookie__close" }, { "waitForVisible": ".overlay-cookie", "check": "none" }],
+    "test": [{ "cookieContains": "acceptedCookie=true" }]
+}

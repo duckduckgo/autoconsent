@@ -1,0 +1,18 @@
+{
+    "name": "instytutkryptografii.pl",
+    "vendorUrl": "https://instytutkryptografii.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?instytutkryptografii\\.pl/"
+    },
+    "prehideSelectors": ["#CybotCookiebotDialog"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-law-info-bar, #CybotCookiebotDialog",
+            "comment": "the site CSS-hides its cookie-law-info bar and shows a late-loading Cookiebot dialog instead"
+        }
+    ],
+    "detectPopup": [{ "visible": "#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonDecline" }],
+    "optIn": [{ "waitForThenClick": "#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonAccept" }],
+    "optOut": [{ "waitForThenClick": "#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonDecline" }],
+    "test": [{ "wait": 500 }, { "cookieContains": "marketing:false" }]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "canmake",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?canmake\\.com/"
+    },
+    "prehideSelectors": [".c-cookie"],
+    "detectCmp": [
+        {
+            "exists": ".c-cookie .js-cookie"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".c-cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".c-cookie .js-cookie"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".c-cookie"
+        }
+    ]
+}
