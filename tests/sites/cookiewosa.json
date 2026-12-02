@@ -1,0 +1,14 @@
+{
+    "cmp": "cookiewosa",
+    "note": "notice-only banner whose only control is a close icon, which sets the hidecookiewosa cookie",
+    "tests": [
+        {
+            "note": "banner inside body",
+            "sites": ["https://www.mylust.ch/", "https://www.gotasex.com/"]
+        },
+        {
+            "note": "banner appended to html outside body, which the visible step reports as hidden",
+            "sites": ["https://www.lusthuette.ch/", "https://www.villa-amore.ch/"]
+        }
+    ]
+}
