@@ -15,6 +15,11 @@
             "options": { "skipRegions": ["US"] }
         },
         {
+            "note": "these sites also keep a hidden cookieCuttr banner, which must not be detected instead of Quantcast",
+            "sites": ["https://www.maidenhead-advertiser.co.uk/", "https://www.windsorexpress.co.uk/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
             "note": "US \"Do Not Process My Personal Information\" (USP/MSPA) dialog; footyheadlines renders the opt-out list collapsed",
             "sites": ["https://www.motor16.com/", "https://www.quotev.com/", "https://www.footyheadlines.com/"],
             "options": { "testOptIn": false, "onlyRegions": ["US"] }
