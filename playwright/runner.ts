@@ -23,7 +23,7 @@ const testRegion = (process.env.REGION || 'NA').trim();
 // CI sets these to cut the number of tests per run (see Jenkinsfile).
 // SKIP_OPT_IN=1 does not define optIn tests.
 const skipOptIn = process.env.SKIP_OPT_IN === '1';
-// CI_REGIONS lists the regions the CI run covers. Each spec then runs in at most MAX_CI_REGIONS of them.
+// CI_REGIONS lists the regions the CI run covers (playwright/ci-regions.json). Each spec then runs in at most MAX_CI_REGIONS of them.
 const ciRegions = (process.env.CI_REGIONS || '')
     .split(',')
     .map((r) => r.trim().toUpperCase())
@@ -99,6 +99,8 @@ const defaultOptions: TestOptions = {
 
 const contentScript = fs.readFileSync(path.join(__dirname, '../dist/autoconsent.playwright.js'), 'utf8');
 const screenshotsDir = path.join(__dirname, '../test-results/screenshots', useOxylabs ? 'oxylabs' : '');
+// One JSON object per failed attempt; a file per region and provider, so CI can archive each run's file without clobbering another's.
+const failureStatsFile = path.join(__dirname, '../test-results/failure-stats', `${testRegion}-${useOxylabs ? 'oxylabs' : 'local'}.jsonl`);
 const deduplicatedRuleLookup = (
     JSON.parse(fs.readFileSync(path.join(__dirname, '../rules/rules.json'), 'utf-8')) as RuleBundle
 ).autoconsent.reduce((acc, rule) => {
@@ -207,6 +209,12 @@ class TestRun {
                 };
                 // log the full url in the error message, this will be parsed by the review tool
                 console.error(`Autoconsent test failed on ${this.url} failure stats: ${JSON.stringify(failureStats)}`);
+                try {
+                    fs.mkdirSync(path.dirname(failureStatsFile), { recursive: true });
+                    fs.appendFileSync(failureStatsFile, `${JSON.stringify(failureStats)}\n`);
+                } catch (statsError: any) {
+                    console.error('Failed to write failure stats', statsError.message);
+                }
             }
             try {
                 await this.takeScreenshot(`${this.screenshotCounter++}-failure`);

@@ -12,6 +12,7 @@ def runPlaywrightTests(resultDir, browser, specIds) {
         def summary = junit skipMarkingBuildUnstable: true, skipPublishingChecks: true, allowEmptyResults: true, testResults: junitFile
         archiveArtifacts artifacts: "test-results/screenshots/**/*.jpg", fingerprint: true, allowEmptyArchive: true
         archiveArtifacts artifacts: junitFile, fingerprint: true, allowEmptyArchive: true
+        archiveArtifacts artifacts: "test-results/failure-stats/*.jsonl", fingerprint: true, allowEmptyArchive: true
         return summary
     }
 }
@@ -36,6 +37,7 @@ def runOxylabsTests(candidatesFile, specIds) {
         def summary = junit skipMarkingBuildUnstable: true, skipPublishingChecks: true, allowEmptyResults: true, testResults: junitFile
         archiveArtifacts artifacts: "test-results/screenshots/oxylabs/**/*.jpg", fingerprint: true, allowEmptyArchive: true
         archiveArtifacts artifacts: junitFile, fingerprint: true, allowEmptyArchive: true
+        archiveArtifacts artifacts: "test-results/failure-stats/*.jsonl", fingerprint: true, allowEmptyArchive: true
         return summary
     }
 }
@@ -110,10 +112,14 @@ pipeline {
                 npx playwright install
                 '''
                 script {
+                    // Jenkins merges the target branch into the PR head, so HEAD^1 is the PR head when that made a merge commit.
+                    // When the PR is already up to date with the target branch, there is no merge and HEAD is the PR head.
+                    env.PR_HEAD_SHA = sh(script: "if git rev-parse -q --verify HEAD^2 >/dev/null; then git rev-parse HEAD^1; else git rev-parse HEAD; fi", returnStdout: true).trim()
                     if (env.BRANCH_NAME == null) {
                         currentBuild.description = "${params.BRANCH} - ${params.BROWSER}"
                     } else {
-                        currentBuild.description = "${env.GIT_COMMIT}"
+                        // the PR head SHA, so a build can be found from the commit GitHub shows
+                        currentBuild.description = "${env.PR_HEAD_SHA}"
                     }
                 }
             }
@@ -134,7 +140,8 @@ pipeline {
                     if (testsToRun.isEmpty()) {
                         echo "No tests to run for this change"
                     } else {
-                        def regions = ['us', 'gb', 'au', 'ca', 'de', 'fr', 'nl', 'ch', 'no']
+                        // also read by scripts/validate-rule-sites.js
+                        def regions = readJSON(file: 'playwright/ci-regions.json').collect { it.toString().toLowerCase() }
                         // Skip optIn tests, and run each spec in at most 3 of these regions, seeded by the PR number (see playwright/runner.ts)
                         def ciEnv = ["SKIP_OPT_IN=1", "CI_REGIONS=${regions.join(',').toUpperCase()}", "CI_SEED=${env.CHANGE_ID ?: env.BUILD_NUMBER}"]
                         withEnv(ciEnv) {
@@ -166,6 +173,8 @@ pipeline {
                         description = "${testsFailed}/${testsTotal} failed"
                         if (testsFailed > 0) {
                             status = 'FAILURE'
+                            // junit runs with skipMarkingBuildUnstable, so mark the build from the count left after the Oxylabs pass
+                            currentBuild.result = 'UNSTABLE'
                         }
                         if (env.CHANGE_ID) {
                             def artifactsUrl = "${env.BUILD_URL}artifact/*zip*/archive.zip"
@@ -175,14 +184,12 @@ pipeline {
                         }
                     }
 
-                    // Apply the status to the PR head commit. Jenkins merges the target branch into the PR head, so HEAD^1 is the PR head
-                    // when that made a merge commit. When the PR is already up to date with the target branch, there is no merge and HEAD is the PR head.
-                    def prCommitSha = sh(script: "if git rev-parse -q --verify HEAD^2 >/dev/null; then git rev-parse HEAD^1; else git rev-parse HEAD; fi", returnStdout: true).trim()
+                    // Apply the status to the PR head commit (see the Build stage)
                     githubNotify(
                         account: 'duckduckgo',
                         repo: 'autoconsent',
                         context: 'Tests / Changed files',
-                        sha: "${prCommitSha}",
+                        sha: "${env.PR_HEAD_SHA}",
                         description: description,
                         status: status,
                         credentialsId: 'autoconsent-rw'

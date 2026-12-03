@@ -75,6 +75,7 @@ SPECS=onetrust,generated/auto_AU_acetool.com_n0w REGION=DE npx playwright test t
 - URLs are valid
 - no group both runs and skips a region
 - no two groups define the same test (same rule, URL, action and form factor in an overlapping region): Playwright refuses to load duplicate test names
+- no group without `onlyRegions` skips every CI region (listed in [`playwright/ci-regions.json`](../playwright/ci-regions.json)), so CI would never run it. A group whose `onlyRegions` are all outside the CI regions is fine: it runs only locally, through a proxy
 
 `npm run create-rule` writes a file with an empty `sites` list, which fails this check until you add sites.
 
@@ -96,3 +97,26 @@ node scripts/convert-spec-to-json.js tests/<name>.spec.ts
 ```
 
 The script writes `tests/sites/<name>.json`, deletes the spec, and turns comments into `note`s. It drops commented-out URLs and lists them, so you can decide whether to keep them.
+
+## CI results
+
+The CI regions are listed once, in [`playwright/ci-regions.json`](../playwright/ci-regions.json). The `Jenkinsfile` reads it, and `npm run rule-sites-check` and `scripts/skip-site.js` check against it.
+
+A PR build that has failed tests (after the Oxylabs pass) is marked UNSTABLE, and the `Tests / Changed files` status turns red. The build description is the PR head commit SHA, the commit that status is set on, so a build can be found from the commit.
+
+Besides the `failure stats:` line in the console log, each failed attempt appends the same JSON object to `test-results/failure-stats/<REGION>-<local|oxylabs>.jsonl`. CI archives these files with the JUnit XML and the screenshots, so failure reasons can be read without the console log:
+
+```bash
+jq -r '[.region, .provider, .retry, .testName, .reason] | @tsv' failure-stats/*.jsonl
+```
+
+## Skipping a site in some regions
+
+To take one site out of some regions, or out of a file, without touching the other sites in its group:
+
+```bash
+node scripts/skip-site.js tests/sites/<name>.json <site URL> DE,FR "no popup in the EU"
+node scripts/skip-site.js tests/sites/<name>.json <site URL> DROP "the site dropped the CMP"
+```
+
+The site moves into a group of its own that keeps its old group's options and note. The regions then go into `skipRegions`, or come out of `onlyRegions` when the group has one. `DROP` removes the site instead. The reason is appended to the group's `note`, and the file is formatted with Prettier. The script refuses a skip that would leave the site no region, or no CI region: use `DROP` then, or replace the site.

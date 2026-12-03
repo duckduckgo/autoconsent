@@ -6,6 +6,8 @@ const schemaGenerator = require('ts-json-schema-generator');
 const { listRuleSiteIds, readRuleSiteSpec } = require('../playwright/rule-sites');
 
 const repoRoot = path.join(__dirname, '..');
+// The regions Jenkins runs the site tests in
+const ciRegions = require('../playwright/ci-regions.json');
 
 function createSchema() {
     try {
@@ -62,6 +64,10 @@ for (const id of listRuleSiteIds()) {
         const both = onlyRegions.filter((r) => skipRegions.includes(r));
         if (both.length > 0) {
             errors.push(`${file}: tests[${i}] both runs and skips ${both.join(', ')}`);
+        }
+        // onlyRegions outside the CI regions is fine: those sites are tested locally through a proxy
+        if (onlyRegions.length === 0 && ciRegions.every((r) => skipRegions.includes(r))) {
+            errors.push(`${file}: tests[${i}] skips every CI region (${ciRegions.join(', ')}), so CI never runs it`);
         }
         for (const url of group.sites) {
             if (!URL.canParse(url)) {
