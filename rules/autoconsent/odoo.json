@@ -1,0 +1,13 @@
+{
+    "name": "odoo",
+    "_metadata": {
+        "vendorUrl": "https://www.odoo.com/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": ["#website_cookies_bar"],
+    "detectCmp": [{ "visible": "#website_cookies_bar #cookies-consent-essential" }],
+    "detectPopup": [{ "visible": "#website_cookies_bar #cookies-consent-essential" }],
+    "optIn": [{ "waitForThenClick": "#website_cookies_bar #cookies-consent-all" }],
+    "optOut": [{ "waitForThenClick": "#website_cookies_bar #cookies-consent-essential" }],
+    "test": [{ "cookieContains": "\"optional\": false" }]
+}
