@@ -4,11 +4,11 @@
     "runContext": {
         "main": false,
         "frame": true,
-        "urlPattern": "^https://cf\\.clym-widget\\.net/latest/"
+        "urlPattern": "^https://(cf\\.clym-widget\\.net|widget-next\\.clym-sdk\\.net)/latest/"
     },
     "prehideSelectors": [],
-    "detectCmp": [{ "exists": "#clym-app-layout #handle-reject" }],
-    "detectPopup": [{ "visible": "#clym-app-layout #handle-reject" }],
-    "optIn": [{ "waitForThenClick": "#clym-app-layout #handle-accept-all" }],
-    "optOut": [{ "waitForThenClick": "#clym-app-layout #handle-reject" }]
+    "detectCmp": [{ "exists": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }],
+    "detectPopup": [{ "visible": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }],
+    "optIn": [{ "waitForThenClick": "#clym-app-layout :is(#handle-accept-all, #handle-accept, #handle-continue)" }],
+    "optOut": [{ "waitForThenClick": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }]
 }
