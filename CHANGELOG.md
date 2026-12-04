@@ -1,3 +1,21 @@
+# v18.18.0 (Fri Dec 04 2026)
+
+#### Rules
+
+- Rule update: consentiam [#3094](https://github.com/duckduckgo/autoconsent/pull/3094) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: italia-web-toolkit-cookiebar [#3211](https://github.com/duckduckgo/autoconsent/pull/3211) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: just-good-cookies [#3278](https://github.com/duckduckgo/autoconsent/pull/3278) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: odoo [#3417](https://github.com/duckduckgo/autoconsent/pull/3417) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: willer [#3467](https://github.com/duckduckgo/autoconsent/pull/3467) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM crawl cluster #4929: fortinet.com (datagrail|stuck, 4 sites) [#3554](https://github.com/duckduckgo/autoconsent/pull/3554) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.17.0 (Thu Dec 03 2026)
 
 #### Rules
