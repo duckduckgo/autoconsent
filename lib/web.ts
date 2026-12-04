@@ -49,6 +49,7 @@ export default class AutoConsent {
     domActions: DomActions;
     sendContentMessage: MessageSender;
     protected focusedElement?: HTMLElement;
+    fundingChoicesCheck?: Promise<void>; // the background check started after the first successful opt-out
 
     constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
         evalState.sendContentMessage = sendContentMessage;
@@ -474,8 +475,49 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
+        if (optOutResult && this.foundCmp && this.foundCmp.name !== 'funding-choices' && isTopFrame() && !this.fundingChoicesCheck) {
+            // not awaited, so it delays neither the result nor the focus restore
+            this.fundingChoicesCheck = this.optOutFundingChoices(this.foundCmp);
+        }
+
         this.restoreFocus();
         return optOutResult;
+    }
+
+    /**
+     * Opt out of a Funding Choices dialog left on screen after another CMP's opt-out.
+     * It sends no messages, and its result does not change the first CMP's result.
+     */
+    async optOutFundingChoices(handledCmp: AutoCMP): Promise<void> {
+        // Google Funding Choices can show its dialog on top of another CMP's popup, so it is checked after that CMP's opt-out
+        const ruleName = 'funding-choices';
+        // the dialog can arrive a few seconds after the first opt-out, so poll for 5 s
+        const waitAttempts = 11;
+        const waitInterval = 500;
+
+        const logsConfig = this.config.logs;
+        const fundingChoices = this.rules.find((cmp) => cmp.name === ruleName);
+        if (!fundingChoices) {
+            return;
+        }
+        try {
+            let isOpen = false;
+            for (let attempt = 0; attempt < waitAttempts && !isOpen; attempt++) {
+                if (attempt > 0) {
+                    await this.domActions.wait(waitInterval);
+                }
+                isOpen = (await fundingChoices.detectCmp()) && (await fundingChoices.detectPopup());
+            }
+            if (!isOpen) {
+                logsConfig.lifecycle && console.log(`no ${ruleName} popup after ${handledCmp.name} opt-out`);
+                return;
+            }
+            logsConfig.lifecycle && console.log(`CMP ${ruleName}: opt out after ${handledCmp.name} on ${window.location.href}`);
+            const result = await fundingChoices.optOut();
+            logsConfig.lifecycle && console.log(`${ruleName}: opt out result ${result}`);
+        } catch (e) {
+            logsConfig.errors && console.warn(`error opting out of ${ruleName}`, e);
+        }
     }
 
     async doOptIn(): Promise<boolean> {
