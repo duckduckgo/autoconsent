@@ -1,15 +1,11 @@
 /* eslint-disable camelcase */
 const timersPromises = require('node:timers/promises');
 const Asana = require('asana');
-const MarkdownIt = require('markdown-it');
 const { getLink, wrapInLi } = require('./release-utils.js');
-const md = new MarkdownIt();
 
 const ASANA_ACCESS_TOKEN = process.env.ASANA_ACCESS_TOKEN;
 const version = process.env.TAG;
 const releaseUrl = process.env.RELEASE_URL || 'https://example.com/';
-const releaseNotesRaw = process.env.RELEASE_NOTES || '<EMPTY RELEASE NOTES>';
-const releaseNotes = md.render(releaseNotesRaw);
 
 const templateTaskGid = '1206774921409831';
 const autoconsentProjectGid = '1201844467387842';
@@ -18,9 +14,9 @@ const scheduledForReleaseSectionGid = '1207140808076253';
 // "Autoconsent release task" in the CPM project: the CPM release follow-ups
 // read it to tell when a fix has reached browsers.
 const releaseTaskFieldGid = '1219539452291138';
-// Asana rejects html_notes over 65,400 bytes. Stay below that, with room for
-// the config PR link that asana-update-tasks.js adds later.
-const maxNotesBytes = 60000;
+// Asana rejects html_notes over 65,400 bytes. Once stored, a task link takes
+// about 225 bytes plus the task name, so list at most this many tasks.
+const maxListedTasks = 200;
 
 let asana;
 
@@ -72,8 +68,6 @@ const waitForJobSuccess = async (job_gid) => {
     });
 };
 
-const byteLength = (str) => Buffer.byteLength(str, 'utf8');
-
 /**
  * Fetches the incomplete tasks in the "Scheduled for Release" section.
  *
@@ -106,85 +100,30 @@ const markTasksReleased = async (tasks, releaseTaskGid) => {
 };
 
 /**
- * Estimates how large a task link gets once Asana stores it. Asana rewrites
- * each link to a task with the full URL, the task name and data-asana-*
- * attributes: about 225 bytes plus the name, twice the link we send.
- *
- * @param {{name?: string}} task
- * @returns {number}
- */
-const storedTaskLinkBytes = (task) => 230 + byteLength(task.name || '');
-
-/**
- * Generates an HTML list of the tasks included in the release. When the list
- * would exceed maxBytes once stored, it keeps as many tasks as fit and counts
- * the rest.
- *
- * @param {{name?: string, permalink_url: string}[]} tasks
- * @param {number} [maxBytes]
- * @returns {{html: string, storedBytes: number}} the list, and its estimated size once stored
- */
-const formatTaskList = (tasks, maxBytes = Infinity) => {
-    if (tasks.length === 0) {
-        return { html: '', storedBytes: 0 };
-    }
-    const head = '<strong>Tasks included in this release:</strong>\n<ul>\n';
-    const tail = '</ul>';
-    const items = tasks.map((task) => wrapInLi(getLink(task.permalink_url)) + '\n');
-    const fullSize = tasks.reduce((size, task) => size + storedTaskLinkBytes(task), byteLength(head + tail));
-    if (fullSize <= maxBytes) {
-        return { html: head + items.join('') + tail, storedBytes: fullSize };
-    }
-
-    const moreItem = (count) => wrapInLi(`... and ${count} more tasks (their "Autoconsent release task" field links here)`) + '\n';
-    let size = byteLength(head + tail + moreItem(tasks.length));
-    let kept = 0;
-    while (kept < tasks.length && size + storedTaskLinkBytes(tasks[kept]) <= maxBytes) {
-        size += storedTaskLinkBytes(tasks[kept]);
-        kept++;
-    }
-    return { html: head + items.slice(0, kept).join('') + moreItem(tasks.length - kept) + tail, storedBytes: size };
-};
-
-/**
- * Fills the template task's placeholders.
+ * Builds the release task's notes: a link to the GitHub release, which lists
+ * the release's PRs, and the tasks included in the release.
  *
  * @param {string} template
- * @param {string} notesHtml
- * @returns {string}
- */
-const fillTemplate = (template, notesHtml) =>
-    template
-        // Replacer functions, so that "$" in the notes is not read as a replacement pattern
-        .replace('[[version]]', () => version)
-        .replace('[[release_url]]', () => getLink(releaseUrl, 'Autoconsent Release'))
-        .replace('[[notes]]', () => notesHtml)
-        .replace(/<\/?p>/gi, '\n')
-        // Asana supports only h1 and h2
-        .replace(/<(h3|h4)>/gi, '<h2>')
-        .replace(/<\/(h3|h4)>/gi, '</h2>');
-
-/**
- * Builds the release task notes: the included tasks and the release notes.
- * When they are too large for Asana, the release notes are replaced with a
- * link to the GitHub release, and the task list is shortened if needed.
- *
- * @param {string} template
- * @param {{name?: string, permalink_url: string}[]} tasks
+ * @param {{permalink_url: string}[]} tasks
  * @returns {string}
  */
 const buildNotes = (template, tasks) => {
-    const taskList = formatTaskList(tasks);
-    const fullNotes = fillTemplate(template, [taskList.html, releaseNotes].filter(Boolean).join('\n\n'));
-    const fullNotesStoredBytes = byteLength(fullNotes) - byteLength(taskList.html) + taskList.storedBytes;
-    if (fullNotesStoredBytes <= maxNotesBytes) {
-        return fullNotes;
+    let notesHtml = `See the ${getLink(releaseUrl, 'GitHub release')}.`;
+    if (tasks.length > 0) {
+        const items = tasks.slice(0, maxListedTasks).map((task) => wrapInLi(getLink(task.permalink_url)));
+        if (tasks.length > maxListedTasks) {
+            const moreCount = tasks.length - maxListedTasks;
+            items.push(wrapInLi(`... and ${moreCount} more tasks (their "Autoconsent release task" field links here)`));
+        }
+        notesHtml += `\n\n<strong>Tasks included in this release:</strong>\n<ul>\n${items.join('\n')}\n</ul>`;
     }
-    console.error(`Notes are too large for Asana (about ${fullNotesStoredBytes} bytes), linking the release notes instead`);
-
-    const releaseNotesLink = `<strong>Release notes:</strong> too long for Asana, see the ${getLink(releaseUrl, 'GitHub release')}.`;
-    const taskListBudget = maxNotesBytes - byteLength(fillTemplate(template, '\n\n' + releaseNotesLink));
-    return fillTemplate(template, [formatTaskList(tasks, taskListBudget).html, releaseNotesLink].filter(Boolean).join('\n\n'));
+    return (
+        template
+            // Replacer functions, so that "$" in the values is not read as a replacement pattern
+            .replace('[[version]]', () => version)
+            .replace('[[release_url]]', () => getLink(releaseUrl, 'Autoconsent Release'))
+            .replace('[[notes]]', () => notesHtml)
+    );
 };
 
 const asanaCreateTasks = async () => {
@@ -234,20 +173,18 @@ const asanaCreateTasks = async () => {
     return { stdout: new_task.gid };
 };
 
-if (require.main === module) {
-    asanaCreateTasks()
-        .then((result) => {
-            // this log is for visibility in Github web interface
-            console.error('stage result:', result.stdout);
-            // The log is needed to read the value from the bash context
-            console.log(result.stdout);
-        })
-        .catch((e) => {
-            console.error('Failed to create asana tasks:');
-            // The Asana API returns errors in e.value.errors. If that's undefined log whatever else we got
-            console.error(e.value?.errors || e);
-            process.exit(1);
-        });
-}
+asanaCreateTasks()
+    .then((result) => {
+        // this log is for visibility in Github web interface
+        console.error('stage result:', result.stdout);
+        // The log is needed to read the value from the bash context
+        console.log(result.stdout);
+    })
+    .catch((e) => {
+        console.error('Failed to create asana tasks:');
+        // The Asana API returns errors in e.value.errors. If that's undefined log whatever else we got
+        console.error(e.value?.errors || e);
+        process.exit(1);
+    });
 
-module.exports = { asanaCreateTasks, buildNotes };
+module.exports = { asanaCreateTasks };
