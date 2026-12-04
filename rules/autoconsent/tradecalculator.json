@@ -7,41 +7,46 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "div[role=dialog][aria-labelledby=privacy-notice-title]"
+            "exists": "#privacy-notice [data-notice-choice=replay-declined]"
         }
     ],
     "detectPopup": [
         {
-            "visible": "div[role=dialog][aria-labelledby=privacy-notice-title]"
+            "visible": "#privacy-notice"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "div[aria-labelledby=privacy-notice-title] button:not([role=switch]):first-child"
+            "waitForThenClick": "#privacy-notice [data-notice-choice=replay-allowed]"
         }
     ],
     "optOut": [
         {
             "if": {
-                "exists": "div[aria-labelledby=privacy-notice-title] button[role=switch][aria-checked=true]"
+                "exists": "#privacy-notice button[role=switch][aria-checked=true]"
             },
             "then": [
                 {
-                    "click": "div[aria-labelledby=privacy-notice-title] button[role=switch][aria-checked=true]"
+                    "click": "#privacy-notice [data-notice-choice=details][aria-expanded=false]",
+                    "optional": true
                 },
                 {
-                    "waitFor": "div[aria-labelledby=privacy-notice-title] button[role=switch][aria-checked=false]",
+                    "click": "#privacy-notice button[role=switch][aria-checked=true]",
+                    "all": true
+                },
+                {
+                    "waitFor": "#privacy-notice button[role=switch][aria-checked=false]",
                     "timeout": 1000
                 }
             ]
         },
         {
-            "waitForThenClick": "div[aria-labelledby=privacy-notice-title] button:not([role=switch]):last-child"
+            "waitForThenClick": "#privacy-notice [data-notice-choice=replay-declined]"
         }
     ],
     "test": [
         {
-            "waitForVisible": "div[role=dialog][aria-labelledby=privacy-notice-title]",
+            "waitForVisible": "#privacy-notice",
             "check": "none",
             "timeout": 1000
         }

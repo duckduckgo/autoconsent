@@ -1,0 +1,30 @@
+{
+    "cmp": "Termly",
+    "tests": [
+        {
+            "sites": [
+                "https://www.iccsafe.org/",
+                "https://www.bentley.edu/",
+                "https://www.comic-con.org/",
+                "https://www.shortform.com/",
+                "https://www.designmynight.com/"
+            ]
+        },
+        {
+            "note": "the banner is only shown in North America",
+            "sites": ["https://itsalovelylife.com/"],
+            "options": {
+                "onlyRegions": ["US"]
+            }
+        },
+        {
+            "note": "with GPC, US visitors get a \"global privacy preferences have been applied\" notice with only a close button instead of the banner (also on rebrandly.com and uservoice.com, which reload themselves on the first visit and so trip the reload-loop check)",
+            "sites": ["https://blackcircles.com/", "https://www.catholic.com/", "https://www.komando.com/"],
+            "options": {
+                "onlyRegions": ["US"],
+                "gpc": true,
+                "testOptIn": false
+            }
+        }
+    ]
+}

@@ -32,7 +32,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /accept all cookies/gi,
     /\breject non-(?:essential|necessary)\b/gi,
     /\bwhich (?:types? of )?cookies (?:that )?you (?:accept|allow|want)\b/gi,
-    /\bstores? cookies on your (?:device|computer|browser)\b/gi,
+    /\b(?:stores?|places?) cookies on your (?:device|computer|browser)\b/gi,
     /\byour consent to (?:collect|use|store|process|set)\b/gi,
     /\byou agree to (?:our |the )?cookie use\b/gi,
     /\bblocking some types of cookies\b/gi,
@@ -49,6 +49,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /we are using cookies/gi,
     USE_OF_COOKIES,
     /website uses cookies to enhance your browsing experience/gi,
+    // Google's standard notice: "<site> uses cookies from Google to deliver and enhance the quality of its services"
+    /uses cookies from google to deliver/gi,
     /(?:this|our) (?:web)?site.{0,100}cookies/gi,
     /cookies (?:and|or) .{0,100} technologies/gi,
     /such as cookies/gi,
@@ -68,6 +70,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // "technologies like cookies", in each language
     /\btechnolog(?:ies|ien|ieën|ías|ie) (?:like|such as|wie|zoals|como(?: las)?|telles que(?: les)?|come(?: i)?) cookies?\b/gi,
     /\buses (?:\S+ ){0,2}cookies\b/gi,
+    // any subject: "X and the page you're visiting use cookies to keep things working"; articles explain cookies this way too
+    { pattern: /\buse cookies to (?:keep|measure|show|remember|improve|personali[sz]e|analy[sz]e|understand)\b/gi, input: 'popup' },
     /\b(?:like|want) to (?:use|set) (?:\S+ ){0,2}cookies\b/gi,
     /\b(?:optional|additional|non-essential) cookies\b/gi,
     /\bstoring of cookies\b|\bplaced cookies\b/gi,
@@ -89,8 +93,14 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe have cookies\b/gi,
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
+    // short mobile notices: "Cookies for visit statistics."
+    { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
+    // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
+    /\bcontinue without accepting\b/gi,
+    // "choose between essential cookies that are required for the site to work or all cookies"
+    /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
 
     // it might be tempting to add the patterns below, but they cause too many false positives. Don't do it :)
     // /cookies? settings/i,
@@ -259,6 +269,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // examples:
     //  wykorzystuje pliki cookie (uses cookies)
     //  Wykorzystujemy informacje w plikach cookie (We use information in cookies)
+    //  akceptujesz użycie ciasteczek (you accept the use of cookies)
     /(używamy|stosujemy|stosuje|wykorzystujemy|wykorzyst(uje|ywane))( są)?.{0,20} plik(i|ów|ach) [„"]?cookie/gi,
     /(używać|używamy).{0,80} (ciasteczek|cookie)/gi,
     /cele przetwarzania twoich danych przez zaufanych partnerów iab/gi,
@@ -275,8 +286,9 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /strona.{0,50} używa (ciasteczek|cookie)/gi,
     /ta strona korzysta z ciasteczek/gi,
     /uzyskujemy dostęp i przechowujemy informacje na urządzeniu/gi,
-    /używa plik[ió]w? cookie/gi,
+    /używa(?:ją)? plik[ió]w? cookie/gi,
     /używamy plików.{0,20}cookie/gi,
+    /(użyci[ea]|używani[ea]|wykorzystywani[ea]|stosowani[ea]) (ciasteczek|plików cookie)/gi,
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
@@ -318,6 +330,9 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:файл[а-яё]*[\s-]+(?:cookie|куки)|(?:cookie|куки)[\s-]+файл[а-яё]*)/gi,
     // cookies described without the word: "файлов, сохраняемых в браузере пользователя"
     /файл[а-яё]*,?\s+(?:сохраня[а-яё]*|хран[а-яё]*)[а-яё\s]{0,30}браузер/gi,
+    // e.g. "продолжая работу, ты принимаешь cookie", "вы принимаете куки"
+    /продолжая.{0,100}(?:cookie|куки)/gi,
+    /принима[а-яё]*\s+(?:cookie|куки)/gi,
 
     // Italian (IT)
     // e.g. "usiamo i cookie", "utilizziamo cookie tecnici", "questo sito utilizza i cookie", "noi e i nostri partner utilizziamo i cookie"
@@ -368,15 +383,35 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
+    // Chinese (ZH), traditional and simplified
+    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie", "我们利用cookies和类似的技术"
+    /(?:我們|我们|網站|网站|本站)(?:會|会)?(?:使用|利用)\s?cookies?/gi,
+
     // Danish (DA)
-    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ..."
-    /\b(?:bruger|anvender|benytter) cookies\b/gi,
+    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies"
+    /\b(?:bruger|anvender|benytter) (?:\S+ ){0,2}?\S*cookies\b/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
     /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
+
+    // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
+    // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
+    /(?:çerez|cookie|tan[ıI]mlama b[iİ]lg[iİ])[^.]{0,200}(?:kullan|yararlan|faydalan)(?:[ıI]yor|makta|[ıI]lmakta|[ıI]l[ıI]yor|[ıI]l[ıI]r|[ıI]r)/gi,
+    // e.g. "kullandığımız çerezler"
+    /kulland[ıI]ğ[ıI]m[ıI]z (?:çerez|cookie|tan[ıI]mlama b[iİ]lg[iİ])/gi,
+    // e.g. "Detaylı bilgi için Çerez Politikamızı inceleyebilirsiniz", "çerez aydınlatma metninden ulaşabilirsiniz"
+    /çerez (?:pol[iİ]t[iİ]ka|ayd[ıI]nlatma)[^.]{0,40}(?:[iİ]ncele|ula[şŞ]|oku)/gi,
+    // Greek (EL); accented vowels are matched with and without tonos, since all-caps Greek drops it
+    // e.g. "χρησιμοποιούμε cookies", "η ιστοσελίδα χρησιμοποιεί cookies", "χρησιμοποιεί αρχεία cookie"
+    /χρησιμοποι\S{0,6}\s(?:\S+\s){0,3}?(?:cookies?|μπισκ[οό]τα)/gi,
+    // e.g. "cookies και άλλες παρόμοιες τεχνολογίες"
+    /(?:cookies?|μπισκ[οό]τα).{0,40}παρ[οό]μοιε[σς]\s+τεχνολογ/gi,
+    /συγκατ[αά]θεσ[ηή].{0,60}(?:cookies?|μπισκ[οό]τ)/gi,
+    /αποδοχ[ηή]\s+[οό]λων/gi,
+    /απ[οό]ρριψη\s+[οό]λων/gi,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -398,9 +433,10 @@ const REJECT_PATTERNS_ENGLISH = [
     /^\s*(i\s+)?(want\s+to\s+)?only\s+(strictly\s+)?(necessary|essential|essentials|functional|required|minimal)\s*(cookies)?\s*(continue|only)?\s*$/is,
     /^\s*(strictly\s+)?(necessary|essential|essentials|functional|required|minimal)\s+((cookies\s+)?only|only\s+cookies)\s*$/is,
 
-    // e.g. "do not sell or share my personal information", "do not share my personal information", "opt out of sale ..." (CCPA)
+    // e.g. "do not sell or share my personal information", "do not share my personal information", "opt out of sale ..." (CCPA),
+    // "reject – do not share/sell" (the slash is stripped)
     // "do not sell page" is a link; "do not sellcookie settings" is two concatenated buttons
-    /do\s+not\s+sell(?!\s*(page|cookie settings))|do\s+not\s+share\s+my\s+(personal\s+)?(information|info|data)|opt\s+out\s+of\s+sale/is,
+    /do\s+not\s+sell(?!\s*(page|cookie settings))|do\s+not\s+share\s*(or\s+|and\s+)?sell|do\s+not\s+share\s+my\s+(personal\s+)?(information|info|data)|opt\s+out\s+of\s+sale/is,
 
     // e.g. "opt-out of sale/share or targeted advertising", "opt-out of advertising/social media cookies"
     /^opt[ -]?out of /is,
@@ -587,6 +623,22 @@ const REJECT_PATTERNS_NORWEGIAN = [
     /^nei(,?\s+takk)?$/is,
 ];
 
+const REJECT_PATTERNS_GREEK = [
+    // απόρριψη / απορρίπτω / απόρριψε (reject); not "απόρρητο" (privacy)
+    /(^|\s)απ[οό]ρρ[ιί](ψ|πτ)/is,
+    /^[αά]ρνηση/is,
+
+    // (accept) only necessary / mandatory / functional, e.g. "αποδοχή υποχρεωτικών", "μόνο τα απαραίτητα cookies"
+    /^(αποδοχ[ηή]\s+|αποδ[εέ]χομαι\s+|επιτρ[εέ]ψτε\s+)?(μ[οό]νο\s+)?(των\s+|τα\s+)?(απαρα[ιί]τητ\S*|υποχρεωτικ\S*|αναγκα[ιί]\S*|λειτουργικ\S*|τεχνικ\S*)(\s+(cookies?|μπισκ[οό]τα))?$/is,
+
+    // continue without accepting / consent
+    /^συν[εέ]χεια\s+χωρ[ιί][σς]\s+(αποδοχ|συγκατ[αά]θεση)/is,
+
+    // refusals: "δεν αποδέχομαι", "δε συμφωνώ", "όχι, ευχαριστώ"
+    /^δεν?\s+(αποδ[εέ]χομαι|συμφων[ωώ]|συναιν[ωώ])/is,
+    /^[οό]χι(,?\s+ευχαριστ[ωώ])?$/is,
+];
+
 const REJECT_PATTERNS_CATALAN = [
     /(^|\s)rebutj/is,
     'no accepto',
@@ -639,7 +691,12 @@ const REJECT_PATTERNS_RUSSIAN = [
     /^\s*(не\s+(принима[а-яё]+|соглас[а-яё]+|разреша[а-яё]+|хочу)|нет(,?\s+спасибо)?)\s*$/is,
 ];
 
-const REJECT_PATTERNS_TURKISH = ['reddet', 'çerezleri reddet'];
+const REJECT_PATTERNS_TURKISH = [
+    // e.g. "tümünü reddet", "isteğe bağlı çerezleri reddet"; [ıi] because text in capitals lowercases I to i
+    /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
+    'reddediyorum',
+    'kabul etmiyorum',
+];
 
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 
@@ -648,6 +705,11 @@ const REJECT_PATTERNS_JAPANESE = [
     /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
     '同意しない',
     '同意しません',
+];
+
+const REJECT_PATTERNS_CHINESE = [
+    // e.g. "拒绝", "拒绝所有", "全部拒绝", "拒絕所有 cookie"
+    /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
 ];
 
 /**
@@ -664,6 +726,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_SWEDISH,
     ...REJECT_PATTERNS_DANISH,
     ...REJECT_PATTERNS_NORWEGIAN,
+    ...REJECT_PATTERNS_GREEK,
     ...REJECT_PATTERNS_CATALAN,
     ...REJECT_PATTERNS_GALICIAN,
     ...REJECT_PATTERNS_BASQUE,
@@ -674,6 +737,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
+    ...REJECT_PATTERNS_CHINESE,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [
@@ -879,8 +943,17 @@ export const SETTINGS_PATTERNS = [
     /^\s*(управл[а-яё]+|измен[а-яё]+|выбрать|персонализ[а-яё]+|расширенн[а-яё]+|индивидуальн[а-яё]+)[\s-]+.{0,20}(настройк[а-яё]*|парамет[а-яё]*|предпочтени[а-яё]*|категори[а-яё]*|файл[а-яё]*|cookie|куки[а-яё]*|согласи[а-яё]*|конфиденциальност[а-яё]*)\s*$/is,
     'подробные настройки',
 
+    // Turkish (TR)
+    // e.g. "çerez ayarları", "seçenekler", "tercihleri yönet", "çerez tercihlerini yapılandır", "kişiselleştir"
+    /^((çerez|tan[ıi]mlama bilgisi) )?(ayarlar[ıi]?|tercihler[ıi]?|seçenekler)$/,
+    /^(çerezleri|çerez ayarlar[ıi]n[ıi]|çerez tercihlerini|ayarlar[ıi]|tercihleri) (yönet|düzenle|özelleştir|yap[ıi]land[ıi]r)([ıi]n)?$/,
+    /^kişiselleştir(in)?$/,
+
     // Italian (IT)
     'personalizza cookie',
+
+    // Greek (EL), e.g. "ρυθμίσεις", "πληροφορίες και ρυθμίσεις", "διαχείριση cookies", "περισσότερες επιλογές"
+    /^(πληροφορ[ιί]ε[σς]\s+και\s+)?(ρυθμ[ιί]σει[σς]|προτιμ[ηή]σει[σς]|προσαρμογ[ηή]|διαχε[ιί]ριση|επιλογ[εέ][σς]|περισσ[οό]τερε[σς]\s+επιλογ[εέ][σς])(\s+(των\s+|για\s+)?(cookies?|μπισκ[οό]των|επιλογ[ωώ]ν|προτιμ[ηή]σεων|συγκατ[αά]θεσης))?$/is,
 
     // English (EN)
     'advanced settings',
@@ -1038,6 +1111,9 @@ export const ACCEPT_PATTERNS = [
     // Turkish (TR)
     'kabul et',
 
+    // Greek (EL), e.g. "αποδοχή", "αποδοχή όλων", "αποδέχομαι όλα τα cookies", "να επιτρέπονται όλα", "επιτρέπεται η επιλογή"
+    /^(ναι,?\s+)?(αποδοχ[ηή]|αποδ[εέ]χομαι|αποδεχτε[ιί]τε|συμφων[ωώ]|συναιν[ωώ]|επιτρ[εέ]ψτε|(να\s+)?επιτρ[εέ]π(ονται|εται))(\s+(τα\s+|η\s+)?([οό]λ(α|ων)|επιλεγμ[εέ]ν(α|ων)|επιλογ[ηή]))?(\s+(τα\s+|των\s+)?(cookies?|μπισκ[οό]τ(α|ων)))?(\s+(και|&)\s+(κλε[ιί]σιμο|συν[εέ]χεια))?$/is,
+
     // Italian (IT)
     'accetta',
     'accetta tutti i cookie',
@@ -1090,8 +1166,16 @@ export const ACKNOWLEDGE_PATTERNS = [
     'vale',
     '¡vamos!',
 
+    // Portuguese (PT)
+    'prosseguir',
+
     // Catalan (CA)
     /^(ho )?(entenc|entès|entesos)[ !.]*$/s,
+
+    // Portuguese (PT)
+    // e.g. "ciente" / "estou ciente" (I'm aware), "entendi" (got it)
+    /^(estou )?ciente[ !.]*$/s,
+    /^entendi[ !.]*$/s,
 
     // Polish (PL)
     'kontynuuj',
@@ -1105,6 +1189,10 @@ export const ACKNOWLEDGE_PATTERNS = [
     'w porządku',
     /^zamknij informację o( plikach)? cookies$/,
     'zapisz i zamknij',
+
+    // Greek (EL), e.g. "εντάξει", "το κατάλαβα", "κλείσιμο", "συνέχεια", "αποθήκευση επιλογών"
+    /^(εντ[αά]ξει|(το\s+)?κατ[αά]λαβα|κλε[ιί]σιμο|συν[εέ]χεια|επιβεβα[ιί]ωση)[ !.]*$/is,
+    /^αποθ[ηή]κευση\s+(των\s+)?(επιλογ[ωώ]ν|ρυθμ[ιί]σεων|προτιμ[ηή]σεων)$/is,
 
     // Russian (RU)
     // e.g. "понятно", "всё понятно", "хорошо", "ясно"; \w does not match Cyrillic
@@ -1121,4 +1209,7 @@ export const ACKNOWLEDGE_PATTERNS = [
     // e.g. "閉じる" (close), "確認" / "確認しました" (confirmed), "了解" (understood), "確認して閉じる";
     // not "同意して閉じる" (agree and close) or the verb "確認する" (confirm)
     /^(確認|了解)(しました)?$|^((確認|了解)して)?閉じる$/,
+
+    // Chinese (ZH), e.g. "我知道了" / "知道了" (got it), "我了解了" (understood)
+    /^(我)?(知道了|了解了?|明白了?)[!！.。]*$/,
 ];

@@ -1,0 +1,29 @@
+{
+    "name": "airchina",
+    "vendorUrl": "https://www.airchina.com.cn/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?airchina\\.com\\.cn/"
+    },
+    "prehideSelectors": ["[class^=\"cookies_container__\"]"],
+    "detectCmp": [
+        {
+            "exists": "[class^=\"cookies_container__\"] button[clstag*=\"_cookie\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class^=\"cookies_container__\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[class^=\"cookies_container__\"] button[clstag*=\"_cookie\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "[class^=\"cookies_container__\"]"
+        }
+    ]
+}

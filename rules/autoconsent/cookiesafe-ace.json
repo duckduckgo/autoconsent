@@ -1,0 +1,32 @@
+{
+    "name": "cookiesafe-ace",
+    "vendorUrl": "https://matton.se/",
+    "cosmetic": false,
+    "prehideSelectors": ["#consentBanner:has(#acceptAllBtn)", "#consentBanner2:has(#acceptSelectedBtn)"],
+    "detectCmp": [{ "exists": "#consentBanner #acceptAllBtn" }, { "exists": "#consentBanner2 #acceptSelectedBtn" }],
+    "detectPopup": [{ "visible": "#consentBanner #acceptAllBtn" }],
+    "optIn": [{ "waitForThenClick": "#consentBanner #acceptAllBtn" }],
+    "optOut": [
+        {
+            "if": { "visible": "#consentBanner #rejectAllBtn" },
+            "then": [{ "click": "#consentBanner #rejectAllBtn" }],
+            "else": [
+                { "click": "#consentBanner [data-bs-target='#consentBanner2']" },
+                { "waitForVisible": "#consentBanner2 #acceptSelectedBtn" },
+                {
+                    "if": { "exists": "#consentBanner2 #rejectAllSettingsBtn" },
+                    "then": [{ "click": "#consentBanner2 #rejectAllSettingsBtn" }],
+                    "else": [
+                        {
+                            "click": "#consentBanner2 input.form-check-input:checked:not(:disabled)",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": "#consentBanner2 #acceptSelectedBtn" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "%22analytics_storage%22%3Afalse%2C%22ad_storage%22%3Afalse" }]
+}
