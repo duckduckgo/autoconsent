@@ -1,11 +1,14 @@
 {
     "name": "cookieconsent3",
     "vendorUrl": "https://www.github.com/orestbida/cookieconsent",
-    "comment": "supports v3.x.x of the library",
+    "comment": "supports v3.x.x of the library; banners without a reject or preferences control are left to the heuristic",
     "prehideSelectors": ["#cc-main"],
     "detectCmp": [
         {
             "exists": "#cc-main .cm-wrapper"
+        },
+        {
+            "exists": "#cc-main .cm .cm__btn[data-role=necessary], #cc-main .cm .cm__btn[data-role=show], #cc-main .cm [data-cc=show-preferencesModal]"
         }
     ],
     "detectPopup": [
