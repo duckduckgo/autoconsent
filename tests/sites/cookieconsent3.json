@@ -5,6 +5,15 @@
             "note": "consent may be stored in localStorage (odprentals) or arrive late (bookboon), so the cookie self-test is unreliable",
             "sites": ["https://bookboon.com/", "https://odprentals.co.za/"],
             "options": { "testSelfTest": false }
+        },
+        {
+            "note": "banners hidden from navigator.webdriver (hideFromBots), so they need the chrome project's automation masking",
+            "sites": ["https://playground.cookieconsent.orestbida.com/", "https://www.seroundtable.com/"]
+        },
+        {
+            "note": "CCPA notice whose only way to opt out is a data-cc=show-preferencesModal link; also hidden from navigator.webdriver",
+            "sites": ["https://www.cinemark.com/"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }
