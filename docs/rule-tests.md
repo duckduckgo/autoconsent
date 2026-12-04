@@ -87,6 +87,37 @@ Jenkins runs `scripts/get-tests-to-run.js` with the files a PR changes. It selec
 
 It passes the selection to `tests/rule-sites.spec.ts` in `SPECS`.
 
+### Regions
+
+CI covers nine regions (US, GB, AU, CA, DE, FR, NL, CH, NO), but each group of sites runs in at most three of them (`pickCIRegions` in `playwright/runner.ts`): US, then the group's `onlyRegions` in the order written, then regions picked with the PR number as seed. Regions in `skipRegions` are never picked. So a PR always tests the same regions, and skipping one makes CI pick the next: a site that failed in AU may then run, and fail, in NO.
+
+### Retries and the Oxylabs pass
+
+Playwright retries a failed test twice on CI. After the local pass in each region, a test whose last attempt hit a bot wall (the page didn't load, or a challenge page with nothing detected) reruns once more through Oxylabs, Chrome only. A test that passes there counts as passed.
+
+The `Tests / Changed files` status reads "N/M failed" and turns red when N > 0. The Jenkins build result itself stays SUCCESS either way. The build's JUnit report holds the last attempt of each test, plus one entry per Oxylabs rerun under the same name. A test failed only when none of its entries passed.
+
+### Reading a failure
+
+Each failed attempt logs one line to the console:
+
+```text
+Autoconsent test failed on <url> failure stats: {"reason": "...", "region": "DE", "testName": "...", "retry": 0, "provider": "local", ...}
+```
+
+A test with no such line timed out before it could log one. Screenshots are archived as `test-results/screenshots/<test name>-<n>-<step>.jpg` (`test-results/screenshots/oxylabs/…` for the Oxylabs pass): `cmpDetected`, `popupFound`, the numbered steps of the opt-out, and `failure`. Look at them before changing anything: a rule can fail on a site that has a bot wall, a regional block, a different CMP, or no banner at all, and none of those are the rule's fault.
+
+| Reason | Common causes | Usual change |
+|---|---|---|
+| `no CMP detected`, only in some regions | the site shows no popup, another CMP, or a bot wall there | `skipRegions` for those regions |
+| `no CMP detected`, in every region | the site dropped the CMP or blocks the proxies, or the rule's detection is broken | replace the site (see "Keep test sites current" in `AGENTS.md`), or fix the rule |
+| `detected a wrong CMP` | another rule matches the same site | fix the overlap between the rules |
+| `autoconsentDone not received` | the site reloads the page while the opt-out runs, or the opt-out hangs | `testSelfTest: false` if it reloads, `timeout` if it's slow; otherwise fix the rule |
+| `optOutResult received, but failed` | an opt-out step failed | fix the rule, unless the screenshots show the popup handled |
+| `selfTestResult … failed` | the self-test can't confirm the choice, often after a reload | `testSelfTest: false` if the popup is handled |
+
+When you take a site out of some regions, give it its own group so the other sites in its group keep running there, and say why in the group's `note`.
+
 ## Converting old `.spec.ts` files
 
 A branch that still adds `tests/<name>.spec.ts` files with `generateCMPTests` calls can convert them with:
