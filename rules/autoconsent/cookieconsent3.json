@@ -15,7 +15,7 @@
     ],
     "optIn": [
         {
-            "waitForThenClick": ".cm__btn[data-role=all]"
+            "waitForThenClick": ".cm__btn[data-role=all], #cc-main .cm [data-cc=accept-all]"
         }
     ],
     "optOut": [
@@ -28,7 +28,7 @@
             ],
             "else": [
                 {
-                    "waitForThenClick": ".cm__btn[data-role=show]"
+                    "waitForThenClick": ".cm__btn[data-role=show], #cc-main .cm [data-cc=show-preferencesModal]"
                 },
                 {
                     "waitFor": "#cc-main .pm__btn"
