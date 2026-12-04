@@ -321,6 +321,16 @@ export const snippets = {
         window.transcend.hideConsentManager();
         return true;
     },
+    // some sites keep the page inert until Transcend emits a closed view state, and re-lock it on in-app navigation
+    EVAL_TRANSCEND_HIDE_ON_LOCK: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        const isLocked = () => !!document.querySelector('body > [inert]');
+        if (isLocked()) window.transcend.hideConsentManager();
+        new MutationObserver(() => {
+            if (isLocked()) window.transcend.hideConsentManager();
+        }).observe(document.body, { attributes: true, attributeFilter: ['inert'], subtree: true });
+        return true;
+    },
     // Same handler the banner buttons call; which button refuses differs per template.
     EVAL_TRUSTCOMMANDER_BANNER_SHOWN: () => {
         const wrapper = document.getElementById('tc-privacy-wrapper');

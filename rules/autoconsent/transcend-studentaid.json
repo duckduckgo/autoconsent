@@ -1,7 +1,7 @@
 {
     "name": "transcend-studentaid",
     "vendorUrl": "https://transcend.io/",
-    "comment": "Transcend banner in a closed shadow root, so it can only be hidden. The site sets inert on the page until Transcend reports a closed view state, so the banner is also closed via the Transcend API once that lock is in place.",
+    "comment": "Transcend banner in a closed shadow root, so it can only be hidden. The site sets inert on the page until Transcend reports a closed view state, so the banner is also closed via the Transcend API whenever that lock is applied, including on in-app navigation.",
     "cosmetic": true,
     "minimumRuleStepVersion": 2,
     "runContext": {
@@ -28,12 +28,7 @@
             "selector": "#transcend-consent-manager"
         },
         {
-            "waitFor": "body > [inert]",
-            "timeout": 10000,
-            "optional": true
-        },
-        {
-            "eval": "EVAL_TRANSCEND_HIDE"
+            "eval": "EVAL_TRANSCEND_HIDE_ON_LOCK"
         }
     ]
 }
