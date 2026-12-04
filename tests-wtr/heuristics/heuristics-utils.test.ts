@@ -901,6 +901,8 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Do Not Sell or Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do Not Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not share my data')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject – do not share/sell')).to.equal('reject');
+        expect(classifyButtonTextRegex('Cookie preferences do not share')).to.equal('other');
     });
 
     it('matches German continue-without-accepting variants', () => {
