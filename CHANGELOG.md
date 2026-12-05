@@ -1,3 +1,43 @@
+# v18.19.0 (Sat Dec 05 2026)
+
+#### Rules
+
+- Rule update: transcend-studentaid [#3569](https://github.com/duckduckgo/autoconsent/pull/3569) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: Cookie Popup on peoplefinders.com [#3571](https://github.com/duckduckgo/autoconsent/pull/3571) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 6, fix 1, update specs of 1 rules [#3568](https://github.com/duckduckgo/autoconsent/pull/3568) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 5, fix 1, update specs of 5 rules [#3567](https://github.com/duckduckgo/autoconsent/pull/3567) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: livejasmin [#3564](https://github.com/duckduckgo/autoconsent/pull/3564) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Enhancements
+
+- Fix AutoConsentCMP returning true on empty optIn/optOut/openCmp arrays [#2811](https://github.com/duckduckgo/autoconsent/pull/2811) ([@orarch](https://github.com/orarch) [@muodov](https://github.com/muodov))
+
+#### Dependencies
+
+- Bump the dev-dependencies group across 1 directory with 5 updates [#3461](https://github.com/duckduckgo/autoconsent/pull/3461) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### CI / Release Automation
+
+- Playwright: mask navigator.webdriver in the chrome project [#3565](https://github.com/duckduckgo/autoconsent/pull/3565) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Documentation
+
+- Document how CI picks regions and how to read site test failures [#3558](https://github.com/duckduckgo/autoconsent/pull/3558) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Test Infrastructure
+
+- Add Raptive sites to consentmanager.net tests [#3566](https://github.com/duckduckgo/autoconsent/pull/3566) ([@muodov](https://github.com/muodov))
+
+#### Authors: 5
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Or Cohen ([@orarch](https://github.com/orarch))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.18.0 (Fri Dec 04 2026)
 
 #### Rules
