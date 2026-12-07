@@ -18,7 +18,8 @@
     ],
     "optIn": [
         {
-            "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]"
+            "comment": "Only click the client-rendered banner: the server-rendered one is replaced after hydration and loses clicks. Client-rendered inline styles are serialized with spaces.",
+            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]"
         },
         {
             "waitForThenClick": "button[aria-label=\"acceptAll button\"]"
@@ -26,7 +27,8 @@
     ],
     "optOut": [
         {
-            "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]",
+            "comment": "Only click the client-rendered banner: the server-rendered one is replaced after hydration and loses clicks. Client-rendered inline styles are serialized with spaces.",
+            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]",
             "retry": 10,
             "retryInterval": 1000
         },
