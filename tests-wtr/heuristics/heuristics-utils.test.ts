@@ -891,6 +891,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject All (except Necessary)')).to.equal('reject');
     });
 
+    it('matches plural "non-essentials"', () => {
+        expect(classifyButtonTextRegex('Reject non-essentials')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
+    });
+
     it('matches "do not accept" variants', () => {
         expect(classifyButtonTextRegex('I do not accept')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not accept cookies')).to.equal('reject');
@@ -1627,6 +1632,7 @@ describe('checkHeuristicPatterns without bare accept-all / reject-all labels', (
             'By clicking "Accept all", you agree to the storing of cookies on your device to improve your experience.',
             'By clicking "OK" you allow cookies that help us improve the site.',
             'Settings\nReject non-essential\nAccept all',
+            'Accept all\nReject non-essentials\nManage cookie settings',
             'Accept all cookies',
             'You can choose which cookies you accept.',
             'Example Corp stores cookies on your device to analyse traffic.',

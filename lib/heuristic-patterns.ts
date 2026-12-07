@@ -30,7 +30,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bby clicking\b.{0,80}?\byou (?:allow|accept|agree|consent)\w*\b.{0,100}?\b(?:cookies?|technologies)\b/gi,
     // button labels count only with the cookie noun: bare "accept all" / "reject all" also label bulk actions in page content
     /accept all cookies/gi,
-    /\breject non-(?:essential|necessary)\b/gi,
+    /\breject non-(?:essentials?|necessary)\b/gi,
     /\bwhich (?:types? of )?cookies (?:that )?you (?:accept|allow|want)\b/gi,
     /\b(?:stores?|places?) cookies on your (?:device|computer|browser)\b/gi,
     /\byour consent to (?:collect|use|store|process|set)\b/gi,
@@ -418,7 +418,7 @@ const REJECT_PATTERNS_ENGLISH = [
     // e.g. "reject", "reject all", "reject all cookies", "reject cookie", "deny all", "refuse cookies", "decline", "disallow cookies",
     // "reject non-essential cookies", "reject unnecessary cookies", "reject all but necessary", "reject all and close"
     // note that "reject and subscribe" and "reject and pay" are excluded via BUTTON_NEVER_MATCH_PATTERNS
-    /^\s*(no,?\s*)?(i\s+)?(reject|deny|refuse|decline|disable|disallow)\s*(all)?\s*(but|except)?\s*(non[- ]?essential|un(necessary|required)|optional|additional|targeting|analytics|marketing|non[- ]?necessary|extra|tracking|advertising|necessary|essential)?\s*(cookies?)?\s*(and\s+close)?\s*$/is,
+    /^\s*(no,?\s*)?(i\s+)?(reject|deny|refuse|decline|disable|disallow)\s*(all)?\s*(but|except)?\s*(non[- ]?essentials?|un(necessary|required)|optional|additional|targeting|analytics|marketing|non[- ]?necessary|extra|tracking|advertising|necessary|essential)?\s*(cookies?)?\s*(and\s+close)?\s*$/is,
 
     // e.g. "i do not accept", "do not accept cookies", "i do not accept the use of cookies", "do not allow cookies", "dont allow"
     /^\s*(no,?\s*)?(i\s+)?(do\s+not|dont)\s+(accept|allow)\s*(the\s+use\s+of\s+)?(any\s+)?(cookies)?\s*$/is,
