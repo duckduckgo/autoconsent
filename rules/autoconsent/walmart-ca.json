@@ -18,8 +18,27 @@
     ],
     "optIn": [
         {
-            "comment": "Only click the client-rendered banner: the server-rendered one is replaced after hydration and loses clicks. Client-rendered inline styles are serialized with spaces.",
-            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]"
+            "comment": "The server-rendered banner (compact inline styles) is replaced after hydration and loses clicks: wait for the client-rendered one, and fall back to any banner if the swap never shows.",
+            "if": {
+                "exists": "a[href=\"https://www.walmartcanada.ca/cookie-notice\"] i[style]:not([style*=\": \"])"
+            },
+            "then": [
+                {
+                    "any": [
+                        {
+                            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]"
+                        },
+                        {
+                            "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]"
+                        }
+                    ]
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]"
+                }
+            ]
         },
         {
             "waitForThenClick": "button[aria-label=\"acceptAll button\"]"
@@ -27,10 +46,33 @@
     ],
     "optOut": [
         {
-            "comment": "Only click the client-rendered banner: the server-rendered one is replaced after hydration and loses clicks. Client-rendered inline styles are serialized with spaces.",
-            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]",
-            "retry": 10,
-            "retryInterval": 1000
+            "comment": "The server-rendered banner (compact inline styles) is replaced after hydration and loses clicks: wait for the client-rendered one, and fall back to any banner if the swap never shows.",
+            "if": {
+                "exists": "a[href=\"https://www.walmartcanada.ca/cookie-notice\"] i[style]:not([style*=\": \"])"
+            },
+            "then": [
+                {
+                    "any": [
+                        {
+                            "waitForThenClick": ":is([data-privacy-banner], [role=\"dialog\"]):has(i[style*=\": \"]) button[data-dca-intent=\"open\"][role=\"link\"]",
+                            "retry": 10,
+                            "retryInterval": 1000
+                        },
+                        {
+                            "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]",
+                            "retry": 10,
+                            "retryInterval": 1000
+                        }
+                    ]
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "button[data-dca-intent=\"open\"][role=\"link\"]",
+                    "retry": 10,
+                    "retryInterval": 1000
+                }
+            ]
         },
         {
             "waitFor": "#advertisingCookies"
