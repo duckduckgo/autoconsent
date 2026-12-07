@@ -229,6 +229,8 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
             '当サイトはサービス改善のためCookieを使用しています。',
             '当ウェブサイトではクッキーを利用しています',
             'このサイトはクッキー（Cookie）を使用しています',
+            '当サイト内のクッキー (Cookies) は、皆さまにより便利に応用地質のWebサイトをご利用いただけるよう、利用者の動向を把握するために使われています。',
+            '本サイトではCookieが使用されています',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -237,6 +239,8 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
 
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
+        // cookie wording and a passive verb in different sentences
+        expect(checkHeuristicPatterns('クッキーの詳細はこちら。この製品は工場で使用されています').patterns).to.have.length(0);
     });
 });
 

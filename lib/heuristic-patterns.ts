@@ -380,6 +380,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // Japanese (JA)
     // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"
     /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
+    // passive voice in the same sentence, e.g. "クッキー (Cookies) は、…利用者の動向を把握するために使われています"
+    /(?:cookie|クッキー)[^。\n]{0,100}(?:使われて|使用されて|利用されて)(?:い|お)/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
