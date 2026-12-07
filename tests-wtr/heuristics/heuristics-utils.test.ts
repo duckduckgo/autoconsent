@@ -543,6 +543,15 @@ describe('checkHeuristicPatterns with more English wording', () => {
         expectDetected(['By continuing, you agree to our User Agreement and acknowledge our Privacy Policy and use of cookies.\nOK']);
     });
 
+    it('detects "use cookies and other tracking tools to <purpose>" in popups only', () => {
+        const text =
+            'When you click "Accept" you agree that Example and our partners may use cookies and other tracking tools to personalize content and advertise to your interests.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expect(detectsPopup('Sites use cookies and similar technologies to remember your preferences.')).to.be.true;
+        expectNotDetected(['How to use cookies and other tools to decorate a cake']);
+    });
+
     it('does not detect unrelated English text', () => {
         expectNotDetected([
             'We use cookiecutter templates',

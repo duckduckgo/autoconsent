@@ -39,7 +39,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["partner"],
     ["technolog"],
     ["cookies"],
-    ["use cookies to "],
+    ["use cookies "],
     ["cookies"],
     ["optional","additional","non-essential"],
     ["storing of cookies","placed cookies"],
