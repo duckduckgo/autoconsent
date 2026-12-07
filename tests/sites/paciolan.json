@@ -1,0 +1,14 @@
+{
+    "cmp": "paciolan",
+    "note": "notice-only banner on Paciolan eVenue ticketing sites, with just a close button; it is shown once per browser. Detection uses the server-rendered theme stylesheet, because Transcend is also on these pages and is detected before the banner renders",
+    "tests": [
+        {
+            "sites": [
+                "https://kwtickets.evenue.net/events/BOM",
+                "https://foxtheatre.evenue.net/",
+                "https://gofrogs.evenue.net/list/TCU",
+                "https://uh.evenue.net/list/ATH"
+            ]
+        }
+    ]
+}
