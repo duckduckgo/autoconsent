@@ -1,0 +1,38 @@
+{
+    "name": "wakeyinternet-ca",
+    "vendorUrl": "https://wakeyinternet.ca/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?wakeyinternet\\.ca/"
+    },
+    "prehideSelectors": ["#wakey-cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": "#wakey-cookie-banner #wakey-reject-optional"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#wakey-cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#wakey-cookie-banner #wakey-accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#wakey-cookie-banner #wakey-reject-optional"
+        },
+        {
+            "comment": "the banner only closes once the Zaraz consent API loads, which the site does not serve in some regions",
+            "hide": "#wakey-cookie-banner"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#wakey-cookie-banner",
+            "check": "none"
+        }
+    ]
+}
