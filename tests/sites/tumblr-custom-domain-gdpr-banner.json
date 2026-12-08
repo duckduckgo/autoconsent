@@ -1,0 +1,14 @@
+{
+    "cmp": "tumblr-custom-domain-gdpr-banner",
+    "tests": [
+        {
+            "sites": [
+                "https://scumbagsandcavaliers.com/",
+                "https://thisisnthappiness.com/",
+                "https://sarahcandersen.com/",
+                "https://mcmansionhell.com/"
+            ],
+            "options": { "mobile": true, "onlyRegions": ["CA"], "testOptIn": false }
+        }
+    ]
+}

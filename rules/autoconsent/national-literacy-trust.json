@@ -1,0 +1,17 @@
+{
+    "name": "national-literacy-trust",
+    "_metadata": {
+        "vendorUrl": "https://literacytrust.org.uk/"
+    },
+    "cosmetic": true,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?(literacytrust|wordsforlife)\\.org\\.uk/"
+    },
+    "prehideSelectors": [".cookies-banner"],
+    "detectCmp": [{ "exists": ".cookies-banner .cookies-banner__options .cookies-banner__button" }],
+    "detectPopup": [{ "visible": ".cookies-banner" }],
+    "optIn": [{ "waitForThenClick": ".cookies-banner .cookies-banner__button" }],
+    "optOut": [{ "hide": ".cookies-banner" }]
+}

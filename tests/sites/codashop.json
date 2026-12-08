@@ -1,0 +1,9 @@
+{
+    "cmp": "codashop",
+    "tests": [
+        {
+            "note": "The bare domain redirects to a country picker without a banner, so test localized pages.",
+            "sites": ["https://www.codashop.com/sv-se/", "https://www.codashop.com/en-gb/"]
+        }
+    ]
+}

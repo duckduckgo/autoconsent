@@ -1,0 +1,15 @@
+{
+    "name": "cph-classic",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?cph-classic\\.com/"
+    },
+    "prehideSelectors": ["#cookieModal"],
+    "detectCmp": [{ "exists": "#cookieModal .cookiereadmore" }],
+    "detectPopup": [{ "visible": "#cookieModal .modal-dialog" }],
+    "optIn": [{ "waitForThenClick": "#cookieModal button[onclick*='setCookieConsent']" }],
+    "optOut": [
+        { "waitForThenClick": "#cookieModal .cookiereadmore" },
+        { "waitForThenClick": "#cookieModal button[onclick*='consentReject']" }
+    ],
+    "test": [{ "cookieContains": "CookieConsent=2" }]
+}

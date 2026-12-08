@@ -1,0 +1,12 @@
+{
+    "cmp": "sex.com",
+    "tests": [
+        {
+            "note": "UK visitors are sent to another site without this popup",
+            "sites": ["https://www.sex.com/"],
+            "options": {
+                "skipRegions": ["GB"]
+            }
+        }
+    ]
+}

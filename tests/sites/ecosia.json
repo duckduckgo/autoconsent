@@ -1,0 +1,10 @@
+{
+    "cmp": "ecosia",
+    "tests": [
+        {
+            "note": "In GB and DE the site shows a Didomi popup instead, which the didomi rule handles",
+            "sites": ["https://www.ecosia.org/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

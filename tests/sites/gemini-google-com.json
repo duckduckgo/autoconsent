@@ -1,0 +1,12 @@
+{
+    "cmp": "gemini.google.com",
+    "tests": [
+        {
+            "note": "no popup in the US",
+            "sites": ["https://gemini.google.com/app"],
+            "options": {
+                "skipRegions": ["US"]
+            }
+        }
+    ]
+}

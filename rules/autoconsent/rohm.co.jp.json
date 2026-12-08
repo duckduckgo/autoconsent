@@ -1,0 +1,10 @@
+{
+    "name": "rohm.co.jp",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?rohm\\.co\\.jp/" },
+    "prehideSelectors": ["#showcookiealert"],
+    "detectCmp": [{ "exists": "#showcookiealert #closecookiealert" }],
+    "detectPopup": [{ "visible": "#showcookiealert" }],
+    "optIn": [{ "waitForThenClick": "#showcookiealert #closecookiealert" }],
+    "optOut": [{ "waitForThenClick": "#showcookiealert #closecookiealert" }, { "waitForVisible": "#showcookiealert", "check": "none" }],
+    "test": [{ "cookieContains": "displayCookie" }]
+}
