@@ -1,0 +1,9 @@
+{
+    "cmp": "pt-cookie-notification",
+    "tests": [
+        {
+            "note": "notice with a single Accept button, so opt-out only hides it",
+            "sites": ["https://fresh.se/", "https://pax.se/", "https://fresh.no/", "https://codabears.com/"]
+        }
+    ]
+}

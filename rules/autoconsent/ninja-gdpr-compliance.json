@@ -1,0 +1,36 @@
+{
+    "name": "ninja-gdpr-compliance",
+    "vendorUrl": "https://wordpress.org/plugins/ninja-gdpr-compliance/",
+    "prehideSelectors": [".njt-gdpr"],
+    "detectCmp": [
+        {
+            "exists": ".njt-gdpr .njt-gdpr-btns .decline-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".njt-gdpr"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".njt-gdpr .njt-gdpr-btns .accept-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".njt-gdpr .njt-gdpr-btns .decline-btn"
+        },
+        {
+            "waitForVisible": ".njt-gdpr",
+            "check": "none",
+            "timeout": 5000,
+            "optional": true
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "njt_gdpr_allow_permissions=eyJjb29raWUiOiIw"
+        }
+    ]
+}

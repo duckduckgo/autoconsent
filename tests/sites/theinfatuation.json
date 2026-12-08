@@ -2,7 +2,9 @@
     "cmp": "theinfatuation",
     "tests": [
         {
-            "sites": ["https://www.theinfatuation.com/south-jersey"]
+            "note": "the close-only notice shows in the US; GDPR regions get a OneTrust banner instead",
+            "sites": ["https://www.theinfatuation.com/south-jersey"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }

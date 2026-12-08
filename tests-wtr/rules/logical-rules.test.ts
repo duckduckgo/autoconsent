@@ -28,6 +28,7 @@ describe('AutoConsentCMP', () => {
                 detectPopup: [],
                 optOut: [],
                 optIn: [],
+                openCmp: [],
                 test: [],
             },
             autoconsentMock,
@@ -285,6 +286,20 @@ describe('AutoConsentCMP', () => {
             const result = await cmp._runRulesSequentially([{ addStyle: 'overflow: auto', selector: 'body' }, { cookieContains: 'test' }]);
             expect(result).to.equal(false);
             expect(domActionsMock.cookieContains.called).to.be.false;
+        });
+    });
+
+    describe('empty step arrays', () => {
+        it('optOut() returns false', async () => {
+            expect(await cmp.optOut()).to.equal(false);
+        });
+
+        it('optIn() returns false', async () => {
+            expect(await cmp.optIn()).to.equal(false);
+        });
+
+        it('openCmp() returns false', async () => {
+            expect(await cmp.openCmp()).to.equal(false);
         });
     });
 });

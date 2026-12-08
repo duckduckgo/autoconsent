@@ -1,0 +1,13 @@
+{
+    "cmp": "nexta",
+    "tests": [
+        {
+            "note": "older banner layout: settings button opens the drawer via aria-haspopup, no data-cookie-banner attribute",
+            "sites": ["https://jspec.se/", "https://tipro.se/", "https://rustikunik.se/"]
+        },
+        {
+            "note": "newer banner layout with data-cookie-banner and aria-labelledby=cookie-dialog-heading",
+            "sites": ["https://attimo.se/", "https://nexta.se/", "https://linck.se/", "https://ihrman.dk/"]
+        }
+    ]
+}
