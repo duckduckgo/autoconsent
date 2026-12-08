@@ -546,16 +546,16 @@ const REJECT_PATTERNS_ITALIAN = [
 
 const REJECT_PATTERNS_BRAZILIAN_PORTUGUESE = [
     // (deny)
-    /^\s*(rejeitar|recusar|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*$/is,
+    /^\s*(rejeitar|rejeito|recusar|recuso|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*$/is,
 
     // (proceed) (without accepting)
     /^\s*(continuar|prosseguir|seguir)\s*(sem\s*aceitar)\s*$/is,
 
     // (deny) (everything) (optional)
-    /^\s*(rejeitar|recusar|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*(tudo|o)?\s*(opcional|(não[-\s](essencial|funcional|obrigatório|necessário)))?\s*$/is,
+    /^\s*(rejeitar|rejeito|recusar|recuso|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*(tudo|o)?\s*(opcional|(não[-\s](essencial|funcional|obrigatório|necessário)))?\s*$/is,
 
     // (deny) (all) (the) (optional) (cookies)
-    /^\s*(rejeitar|recusar|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*(todos)?\s*(os)?\s*(cookies)?\s*(opcionais|(não[-\s](essenciais|funcionais|obrigatórios|necessários)))?\s*$/is,
+    /^\s*(rejeitar|rejeito|recusar|recuso|desativar|bloquear|negar|não\s*aceito|não \s*aceitar)\s*(todos)?\s*(os)?\s*(cookies)?\s*(opcionais|(não[-\s](essenciais|funcionais|obrigatórios|necessários)))?\s*$/is,
 
     // (accept) (only) (the) (essential)
     /^\s*(aceitar|utilizar)?\s*(apenas|somente|só)?\s*(o)?\s*(essencial|funcional|obrigatório|necessário)\s*$/is,
