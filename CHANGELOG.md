@@ -1,3 +1,88 @@
+# v18.20.0 (Tue Dec 08 2026)
+
+#### Rules
+
+- cookieconsent3: hide banners without a reject or preferences control [#3579](https://github.com/duckduckgo/autoconsent/pull/3579) ([@muodov](https://github.com/muodov))
+- Rule sweep: remove 4, fix 1, update specs of 4 rules [#3582](https://github.com/duckduckgo/autoconsent/pull/3582) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 6, fix 1, add 1, update specs of 3 rules [#3581](https://github.com/duckduckgo/autoconsent/pull/3581) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 3, fix 1, update specs of 4 rules [#3580](https://github.com/duckduckgo/autoconsent/pull/3580) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: cookieconsent3 [#3572](https://github.com/duckduckgo/autoconsent/pull/3572) ([@sammacbeth](https://github.com/sammacbeth))
+- Rule update: oyo-co-jp [#3574](https://github.com/duckduckgo/autoconsent/pull/3574) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: Cookie Popup on reddit.com [#3575](https://github.com/duckduckgo/autoconsent/pull/3575) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: ddg_android (usc) CPM magic report: kwtickets.evenue.net [#3578](https://github.com/duckduckgo/autoconsent/pull/3578) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: ddg_android (usc) CPM magic report: www.walmart.com [#3576](https://github.com/duckduckgo/autoconsent/pull/3576) ([@daxtheduck](https://github.com/daxtheduck))
+- walmart-ca: click only the client-rendered banner [#3577](https://github.com/duckduckgo/autoconsent/pull/3577) ([@muodov](https://github.com/muodov))
+
+#### CI / Release Automation
+
+- Release task: link the GitHub release instead of embedding its notes [#3570](https://github.com/duckduckgo/autoconsent/pull/3570) ([@muodov](https://github.com/muodov))
+
+#### Authors: 3
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
+# v18.19.0 (Sat Dec 05 2026)
+
+#### Rules
+
+- Rule update: transcend-studentaid [#3569](https://github.com/duckduckgo/autoconsent/pull/3569) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: Cookie Popup on peoplefinders.com [#3571](https://github.com/duckduckgo/autoconsent/pull/3571) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 6, fix 1, update specs of 1 rules [#3568](https://github.com/duckduckgo/autoconsent/pull/3568) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 5, fix 1, update specs of 5 rules [#3567](https://github.com/duckduckgo/autoconsent/pull/3567) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: livejasmin [#3564](https://github.com/duckduckgo/autoconsent/pull/3564) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Enhancements
+
+- Fix AutoConsentCMP returning true on empty optIn/optOut/openCmp arrays [#2811](https://github.com/duckduckgo/autoconsent/pull/2811) ([@orarch](https://github.com/orarch) [@muodov](https://github.com/muodov))
+
+#### Dependencies
+
+- Bump the dev-dependencies group across 1 directory with 5 updates [#3461](https://github.com/duckduckgo/autoconsent/pull/3461) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### CI / Release Automation
+
+- Playwright: mask navigator.webdriver in the chrome project [#3565](https://github.com/duckduckgo/autoconsent/pull/3565) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Documentation
+
+- Document how CI picks regions and how to read site test failures [#3558](https://github.com/duckduckgo/autoconsent/pull/3558) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Test Infrastructure
+
+- Add Raptive sites to consentmanager.net tests [#3566](https://github.com/duckduckgo/autoconsent/pull/3566) ([@muodov](https://github.com/muodov))
+
+#### Authors: 5
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Or Cohen ([@orarch](https://github.com/orarch))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
+# v18.18.0 (Fri Dec 04 2026)
+
+#### Rules
+
+- Rule update: consentiam [#3094](https://github.com/duckduckgo/autoconsent/pull/3094) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: italia-web-toolkit-cookiebar [#3211](https://github.com/duckduckgo/autoconsent/pull/3211) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: just-good-cookies [#3278](https://github.com/duckduckgo/autoconsent/pull/3278) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: odoo [#3417](https://github.com/duckduckgo/autoconsent/pull/3417) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: willer [#3467](https://github.com/duckduckgo/autoconsent/pull/3467) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM crawl cluster #4929: fortinet.com (datagrail|stuck, 4 sites) [#3554](https://github.com/duckduckgo/autoconsent/pull/3554) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.17.0 (Thu Dec 03 2026)
 
 #### Rules

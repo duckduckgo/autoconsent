@@ -536,6 +536,13 @@ describe('checkHeuristicPatterns with more English wording', () => {
         expectNotDetected(['How to use cookies to bake a cheesecake crust', 'Do not use cookies to store passwords']);
     });
 
+    it('does not detect sign-in notices about a user agreement and privacy policy without consent wording', () => {
+        expectNotDetected([
+            'close\nLog In\n\nBy continuing, you agree to our User Agreement and acknowledge that you understand the Privacy Policy.\n\nContinue with Phone Number\nEmail me a one-time link\nOR\nEmail or username\nPassword\nForgot password?',
+        ]);
+        expectDetected(['By continuing, you agree to our User Agreement and acknowledge our Privacy Policy and use of cookies.\nOK']);
+    });
+
     it('does not detect unrelated English text', () => {
         expectNotDetected([
             'We use cookiecutter templates',
@@ -891,6 +898,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject All (except Necessary)')).to.equal('reject');
     });
 
+    it('matches plural "non-essentials"', () => {
+        expect(classifyButtonTextRegex('Reject non-essentials')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
+    });
+
     it('matches "do not accept" variants', () => {
         expect(classifyButtonTextRegex('I do not accept')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not accept cookies')).to.equal('reject');
@@ -901,6 +913,8 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Do Not Sell or Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do Not Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not share my data')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject – do not share/sell')).to.equal('reject');
+        expect(classifyButtonTextRegex('Cookie preferences do not share')).to.equal('other');
     });
 
     it('matches German continue-without-accepting variants', () => {
@@ -1625,6 +1639,7 @@ describe('checkHeuristicPatterns without bare accept-all / reject-all labels', (
             'By clicking "Accept all", you agree to the storing of cookies on your device to improve your experience.',
             'By clicking "OK" you allow cookies that help us improve the site.',
             'Settings\nReject non-essential\nAccept all',
+            'Accept all\nReject non-essentials\nManage cookie settings',
             'Accept all cookies',
             'You can choose which cookies you accept.',
             'Example Corp stores cookies on your device to analyse traffic.',
