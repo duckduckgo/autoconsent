@@ -26,8 +26,15 @@
             "comment": "the settings iframe is cross-origin here, mercadolibre-frame unchecks the toggles and saves from inside it",
             "waitForVisible": ".cookie-consent-banner-opt-out__modal",
             "check": "none",
-            "timeout": 15000
-        }
+            "timeout": 15000,
+            "optional": true
+        },
+        {
+            "comment": "if mercadolibre-frame could not save (e.g. a client without frame support), close the modal so it does not block the page",
+            "click": [".cookie-consent-banner-opt-out__modal[open]", "andes-modal-close-button", ".andes-modal__close"],
+            "optional": true
+        },
+        { "comment": "fail unless the opt-out was actually saved", "cookieContains": "%22advertising%22%3Afalse" }
     ],
     "test": [{ "cookieContains": "%22advertising%22%3Afalse" }, { "cookieContains": "%22traceability%22%3Afalse" }]
 }
