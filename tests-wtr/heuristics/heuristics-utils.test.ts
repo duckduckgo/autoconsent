@@ -917,6 +917,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookie preferences do not share')).to.equal('other');
     });
 
+    it('matches Brazilian Portuguese first-person reject variants', () => {
+        expect(classifyButtonTextRegex('Rejeito')).to.equal('reject');
+        expect(classifyButtonTextRegex('Recuso')).to.equal('reject');
+        expect(classifyButtonTextRegex('Rejeito todos os cookies')).to.equal('reject');
+    });
+
     it('matches German continue-without-accepting variants', () => {
         expect(classifyButtonTextRegex('Ohne Akzeptieren fortfahren')).to.equal('reject');
         expect(classifyButtonTextRegex('Ohne zu akzeptieren fortfahren')).to.equal('reject');
