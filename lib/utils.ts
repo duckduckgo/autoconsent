@@ -120,6 +120,7 @@ export function normalizeConfig(providedConfig: any): Config {
             updatedConfig[key] = providedConfig[key];
         }
     }
+    updatedConfig.performanceLoggingEnabled = true; // CPM measurement branch: forced on regardless of config
     return updatedConfig;
 }
 

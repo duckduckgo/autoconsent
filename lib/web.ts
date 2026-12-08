@@ -1,3 +1,5 @@
+// CPM measurement: must stay the first import so evalStart is taken before the other modules evaluate.
+import { cpmPerf, cpmMark, cpmNow, cpmIsSettled, CpmSettledReason, CpmFindCmpStage } from './cpm-perf';
 import { MessageSender, AutoCMP, RuleBundle, Config, ConsentState } from './types';
 import { AutoConsentCMPRule, SUPPORTED_RULE_STEP_VERSION } from './rules';
 import { BackgroundMessage, InitMessage } from './messages';
@@ -51,6 +53,7 @@ export default class AutoConsent {
     protected focusedElement?: HTMLElement;
 
     constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
+        cpmMark('ctorStart');
         evalState.sendContentMessage = sendContentMessage;
         this.sendContentMessage = sendContentMessage;
         this.rules = [];
@@ -67,7 +70,9 @@ export default class AutoConsent {
             const initMsg: InitMessage = {
                 type: 'init',
                 url: window.location.href,
+                instanceId: this.id, // CPM measurement: lets native match init timing to this frame's reports
             };
+            cpmMark('initSent');
             sendContentMessage(initMsg);
             this.updateState({ lifecycle: 'waitingForInitResponse' });
         }
@@ -87,6 +92,8 @@ export default class AutoConsent {
         this.#config = normalizedConfig;
         if (!normalizedConfig.enabled) {
             normalizedConfig.logs.lifecycle && console.log('autoconsent is disabled');
+            this.cpmReportPerf('initResp');
+            this.cpmSettle('disabled');
             return;
         }
 
@@ -120,6 +127,8 @@ export default class AutoConsent {
             this.start();
         }
         this.updateState({ lifecycle: 'initialized' });
+        cpmMark('initialized');
+        this.cpmReportPerf('initResp');
     }
 
     get shouldPrehide() {
@@ -154,6 +163,8 @@ export default class AutoConsent {
     parseDeclarativeRules(declarativeRules: RuleBundle) {
         const perfEnabled = this.#config?.performanceLoggingEnabled;
         perfEnabled && performance.mark('parseDeclarativeRulesStart');
+        cpmMark('parseStart');
+        const rulesBefore = this.rules.length;
 
         if (declarativeRules.autoconsent) {
             declarativeRules.autoconsent.forEach((ruleset) => {
@@ -163,13 +174,20 @@ export default class AutoConsent {
 
         if (declarativeRules.compact) {
             try {
+                cpmMark('decodeStart');
                 const rules = decodeRules(declarativeRules.compact);
+                cpmMark('decodeEnd');
+                cpmPerf.rules.compact = rules.length;
                 rules.forEach(this.addDeclarativeCMP.bind(this));
             } catch (e) {
                 this.#config?.logs.errors && console.error(e);
             }
         }
         perfEnabled && performance.mark('parseDeclarativeRulesEnd');
+        cpmMark('parseEnd');
+        cpmPerf.rules.declarative = declarativeRules.autoconsent?.length || 0;
+        cpmPerf.rules.total = this.rules.length;
+        cpmPerf.rules.added = this.rules.length - rulesBefore;
         perfEnabled && performance.measure('parseDeclarativeRules', 'parseDeclarativeRulesStart', 'parseDeclarativeRulesEnd');
     }
 
@@ -182,14 +200,22 @@ export default class AutoConsent {
 
     // start the detection process, possibly with a delay
     start() {
+        cpmMark('startScheduled');
         scheduleWhenIdle(() => this._start());
     }
 
     async _start() {
         const logsConfig = this.config.logs;
         logsConfig.lifecycle && console.log(`Detecting CMPs on ${window.location.href}`);
+        cpmMark('detectStart');
         this.updateState({ lifecycle: 'started' });
-        const foundCmps = await this.findCmp(this.config.detectRetries);
+        let foundCmps: AutoCMP[];
+        try {
+            foundCmps = await this.findCmp(this.config.detectRetries);
+        } catch (e) {
+            this.cpmSettle('error');
+            throw e;
+        }
         this.updateState({ detectedCmps: foundCmps.map((c) => c.name) });
         if (this.config.performanceLoggingEnabled) {
             this.updateState({ performance: this.measurePerformance() });
@@ -201,6 +227,7 @@ export default class AutoConsent {
             }
 
             this.updateState({ lifecycle: 'nothingDetected' });
+            this.cpmSettle(this.cpmMutationTimeout ? 'mutationTimeout' : 'nothingDetected');
             return false;
         }
 
@@ -234,6 +261,7 @@ export default class AutoConsent {
             if (this.shouldPrehide) {
                 this.undoPrehide();
             }
+            this.cpmSettle('noPopup');
             return false;
         }
 
@@ -283,6 +311,15 @@ export default class AutoConsent {
             ['generic', genericRules],
             ['heuristic', heuristicRules],
         ];
+        const cpmAttempt = {
+            attempt: this.state.findCmpAttempts,
+            start: cpmNow(),
+            end: 0,
+            rulesTried: 0,
+            found: 0,
+            stages: [] as CpmFindCmpStage[],
+        };
+        cpmPerf.findCmp.push(cpmAttempt);
         const runDetectCmp = async (cmp: AutoCMP) => {
             try {
                 const result = await cmp.detectCmp();
@@ -311,7 +348,10 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
+            const cpmStageStart = cpmNow();
             await Promise.all(ruleGroup.map(runDetectCmp));
+            cpmAttempt.stages.push({ name: stageName, rules: ruleGroup.length, start: cpmStageStart, end: cpmNow() });
+            cpmAttempt.rulesTried += ruleGroup.length;
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
@@ -323,6 +363,9 @@ export default class AutoConsent {
         }
 
         this.detectHeuristics(); // run heuristics after trying rules
+        cpmAttempt.end = cpmNow();
+        cpmAttempt.found = foundCMPs.length;
+        this.cpmReportPerf('attempt'); // static pages can take 60 s to settle, so report every attempt
 
         if (foundCMPs.length === 0 && retries > 0) {
             // if we didn't find a CMP, try again
@@ -338,6 +381,7 @@ export default class AutoConsent {
                 await Promise.all(waitFor);
             } catch (e) {
                 // timeout waiting for mutation - break out of detection
+                this.cpmMutationTimeout = true;
                 return [];
             }
 
@@ -411,6 +455,14 @@ export default class AutoConsent {
     }
 
     async handlePopup(cmp: AutoCMP): Promise<boolean> {
+        try {
+            return await this._handlePopup(cmp);
+        } finally {
+            this.cpmSettle('popupHandled');
+        }
+    }
+
+    async _handlePopup(cmp: AutoCMP): Promise<boolean> {
         this.updateState({ lifecycle: 'openPopupDetected', startTime: Date.now() });
         if (this.shouldPrehide && !this.state.prehideOn) {
             // prehide might have timeouted by this time, apply it again
@@ -624,6 +676,7 @@ export default class AutoConsent {
         }
         switch (message.type) {
             case 'initResp':
+                cpmMark('initRespReceived');
                 this.initialize(message.config, message.rules);
                 break;
             case 'optIn':
@@ -642,6 +695,31 @@ export default class AutoConsent {
                 this.updateState({ performance: this.measurePerformance() });
                 break;
         }
+    }
+
+    cpmMutationTimeout = false;
+
+    // CPM measurement: settle once per frame, then send the perf snapshot to native.
+    cpmSettle(reason: CpmSettledReason) {
+        if (cpmIsSettled()) {
+            return;
+        }
+        cpmMark('settled');
+        cpmPerf.settledReason = reason;
+        this.cpmReportPerf('settled');
+    }
+
+    // CPM measurement: a `report` message carrying the perf snapshot. Native logs only reports with `cpmPerf`.
+    cpmReportPerf(milestone: 'initResp' | 'attempt' | 'settled') {
+        cpmPerf.milestone = milestone;
+        this.sendContentMessage({
+            type: 'report',
+            instanceId: this.id,
+            url: window.location.href,
+            mainFrame: isTopFrame(),
+            state: this.state,
+            cpmPerf,
+        });
     }
 
     measurePerformance() {

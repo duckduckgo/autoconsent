@@ -1,3 +1,4 @@
+import type { CpmPerf } from './cpm-perf';
 import { snippets } from './eval-snippets';
 import { Config, ConsentState, RuleBundle } from './types';
 
@@ -24,6 +25,7 @@ export type DevtoolsMessage = DevtoolsInitMessage;
 export type InitMessage = {
     type: 'init';
     url: string;
+    instanceId?: string; // CPM measurement branch only
 };
 
 export type EvalMessage = {
@@ -117,6 +119,7 @@ export type ReportMessage = {
     url: string; // Current frame URL
     mainFrame: boolean; // `true` iff this frame is the top frame.
     state: ConsentState;
+    cpmPerf?: CpmPerf; // CPM measurement branch only
 };
 
 export type DevtoolsAuditMessage = ReportMessage & { tabId: number; frameId: number };
