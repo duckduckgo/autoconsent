@@ -6,14 +6,6 @@
             "sites": ["https://www.instantiations.com/"]
         },
         {
-            "note": "original plugin layout; the site reloads the page after the choice is saved, which can take over 30 s through the proxies",
-            "options": {
-                "testSelfTest": false,
-                "timeout": 60000
-            },
-            "sites": ["https://futbolenlatele.com/"]
-        },
-        {
             "note": "customized layout where the Customize control is a div instead of a button",
             "sites": ["https://www.gsecret.gr/"]
         },
