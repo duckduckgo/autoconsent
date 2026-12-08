@@ -1,0 +1,23 @@
+{
+    "name": "autozone",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?autozone\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        { "exists": "xpath///button[@data-testid='st-link-st-actionable'][starts-with(normalize-space(.), 'Reject All')]" },
+        { "exists": "#onetrust-banner-sdk" }
+    ],
+    "detectPopup": [
+        { "visible": "xpath///button[@data-testid='st-link-st-actionable'][starts-with(normalize-space(.), 'Reject All')]" },
+        { "exists": "#onetrust-banner-sdk" },
+        { "cookieContains": "OptanonAlertBoxClosed", "negated": true }
+    ],
+    "optIn": [
+        { "waitForThenClick": "xpath///button[@data-testid='st-link-st-actionable'][starts-with(normalize-space(.), 'Accept All')]" }
+    ],
+    "optOut": [
+        { "waitForThenClick": "xpath///button[@data-testid='st-link-st-actionable'][starts-with(normalize-space(.), 'Reject All')]" }
+    ],
+    "test": [{ "eval": "EVAL_ONETRUST_1" }]
+}

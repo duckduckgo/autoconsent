@@ -1,0 +1,16 @@
+{
+    "cmp": "autozone",
+    "note": "custom banner on top of OneTrust, whose own banner the site hides; the site reloads after Reject All",
+    "tests": [
+        {
+            "note": "the banner is only shown with the US OneTrust template; other regions get a template without a banner",
+            "sites": ["https://www.autozone.com/"],
+            "options": { "onlyRegions": ["US"], "testSelfTest": false }
+        },
+        {
+            "note": "same banner in the mobile layout",
+            "sites": ["https://www.autozone.com/"],
+            "options": { "onlyRegions": ["US"], "testSelfTest": false, "mobile": true }
+        }
+    ]
+}
