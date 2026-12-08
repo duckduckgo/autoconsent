@@ -83,6 +83,14 @@ describe('checkHeuristicPatterns', () => {
         expect(snippets).to.include('website uses cookies to enhance your browsing experience');
     });
 
+    it('detects Google cookie notices', () => {
+        const { patterns } = checkHeuristicPatterns(
+            'go.dev uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic. Learn more.',
+        );
+
+        expect(patterns.length).to.be.greaterThan(0);
+    });
+
     it('detects short "cookies for statistics" popup notices', () => {
         const text = 'Cookies for visit statistics. Privacy notice Decline Accept';
         const { snippets } = checkHeuristicPatterns(text, 'popup');
@@ -238,6 +246,7 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
             '我們使用Cookies為您提供更好的體驗，繼續使用我們的網站即表示您同意我們的《Cookie聲明》',
             '我们使用 cookie 来改善您的浏览体验',
             '本网站使用cookie',
+            '我们利用cookies和类似的技术识别您的重复访问和偏好',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -431,6 +440,22 @@ describe('checkHeuristicPatterns with Turkish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Polish popups', () => {
+    it('detects Polish "use of cookies" notices', () => {
+        const texts = [
+            'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
+            'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Polish text', () => {
+        expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Norwegian popups', () => {
     it('detects Norwegian cookie notices', () => {
         const texts = [
@@ -502,6 +527,20 @@ describe('checkHeuristicPatterns with more English wording', () => {
         expect(detectsPopup(text)).to.be.true;
         expect(detectsPage(text)).to.be.false;
         expect(detectsPage(`${text}\nAlle akzeptieren\nAblehnen`)).to.be.true;
+    });
+
+    it('detects "use cookies to <purpose>" with any subject in popups only', () => {
+        const text = "Linkme and the page you're visiting use cookies to keep things working, measure visits and show relevant ads.";
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['How to use cookies to bake a cheesecake crust', 'Do not use cookies to store passwords']);
+    });
+
+    it('does not detect sign-in notices about a user agreement and privacy policy without consent wording', () => {
+        expectNotDetected([
+            'close\nLog In\n\nBy continuing, you agree to our User Agreement and acknowledge that you understand the Privacy Policy.\n\nContinue with Phone Number\nEmail me a one-time link\nOR\nEmail or username\nPassword\nForgot password?',
+        ]);
+        expectDetected(['By continuing, you agree to our User Agreement and acknowledge our Privacy Policy and use of cookies.\nOK']);
     });
 
     it('does not detect unrelated English text', () => {
@@ -859,6 +898,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject All (except Necessary)')).to.equal('reject');
     });
 
+    it('matches plural "non-essentials"', () => {
+        expect(classifyButtonTextRegex('Reject non-essentials')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
+    });
+
     it('matches "do not accept" variants', () => {
         expect(classifyButtonTextRegex('I do not accept')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not accept cookies')).to.equal('reject');
@@ -869,6 +913,8 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Do Not Sell or Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do Not Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not share my data')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject – do not share/sell')).to.equal('reject');
+        expect(classifyButtonTextRegex('Cookie preferences do not share')).to.equal('other');
     });
 
     it('matches German continue-without-accepting variants', () => {
@@ -932,6 +978,16 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
+    });
+
+    it('matches Chinese reject buttons', () => {
+        expect(classifyButtonTextRegex('拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('全部拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒絕所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {
@@ -1583,6 +1639,7 @@ describe('checkHeuristicPatterns without bare accept-all / reject-all labels', (
             'By clicking "Accept all", you agree to the storing of cookies on your device to improve your experience.',
             'By clicking "OK" you allow cookies that help us improve the site.',
             'Settings\nReject non-essential\nAccept all',
+            'Accept all\nReject non-essentials\nManage cookie settings',
             'Accept all cookies',
             'You can choose which cookies you accept.',
             'Example Corp stores cookies on your device to analyse traffic.',

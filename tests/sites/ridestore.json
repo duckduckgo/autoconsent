@@ -1,0 +1,20 @@
+{
+    "cmp": "ridestore",
+    "tests": [
+        {
+            "note": "consent modal with a settings layer in GDPR regions",
+            "sites": ["https://dopesnow.com/", "https://www.ridestore.com/", "https://www.montecwear.com/"],
+            "options": {
+                "skipRegions": ["US", "CA"]
+            }
+        },
+        {
+            "note": "notice-only bar with a close button in the US and Canada, where consent is granted by default so the self-test cannot pass; ridestore.com shows no popup there",
+            "sites": ["https://dopesnow.com/", "https://www.montecwear.com/"],
+            "options": {
+                "onlyRegions": ["US", "CA"],
+                "testSelfTest": false
+            }
+        }
+    ]
+}

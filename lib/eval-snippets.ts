@@ -235,6 +235,7 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).status === 'deny',
+    EVAL_PORSCHE_USERCENTRICS_TEST: () => JSON.parse(localStorage.getItem('uc_settings')).services.some((s) => !s.status),
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>
         document.cookie.includes('euconsent-v2') &&
@@ -318,6 +319,16 @@ export const snippets = {
     EVAL_TRANSCEND_HIDE: () => {
         if (typeof window.transcend?.hideConsentManager !== 'function') return false;
         window.transcend.hideConsentManager();
+        return true;
+    },
+    // some sites keep the page inert until Transcend emits a closed view state, and re-lock it on in-app navigation
+    EVAL_TRANSCEND_HIDE_ON_LOCK: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        const isLocked = () => !!document.querySelector('body > [inert]');
+        if (isLocked()) window.transcend.hideConsentManager();
+        new MutationObserver(() => {
+            if (isLocked()) window.transcend.hideConsentManager();
+        }).observe(document.body, { attributes: true, attributeFilter: ['inert'], subtree: true });
         return true;
     },
     // Same handler the banner buttons call; which button refuses differs per template.
