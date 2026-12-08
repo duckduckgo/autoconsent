@@ -1,3 +1,30 @@
+# v18.20.0 (Tue Dec 08 2026)
+
+#### Rules
+
+- cookieconsent3: hide banners without a reject or preferences control [#3579](https://github.com/duckduckgo/autoconsent/pull/3579) ([@muodov](https://github.com/muodov))
+- Rule sweep: remove 4, fix 1, update specs of 4 rules [#3582](https://github.com/duckduckgo/autoconsent/pull/3582) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 6, fix 1, add 1, update specs of 3 rules [#3581](https://github.com/duckduckgo/autoconsent/pull/3581) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 3, fix 1, update specs of 4 rules [#3580](https://github.com/duckduckgo/autoconsent/pull/3580) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: cookieconsent3 [#3572](https://github.com/duckduckgo/autoconsent/pull/3572) ([@sammacbeth](https://github.com/sammacbeth))
+- Rule update: oyo-co-jp [#3574](https://github.com/duckduckgo/autoconsent/pull/3574) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: Cookie Popup on reddit.com [#3575](https://github.com/duckduckgo/autoconsent/pull/3575) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: ddg_android (usc) CPM magic report: kwtickets.evenue.net [#3578](https://github.com/duckduckgo/autoconsent/pull/3578) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: ddg_android (usc) CPM magic report: www.walmart.com [#3576](https://github.com/duckduckgo/autoconsent/pull/3576) ([@daxtheduck](https://github.com/daxtheduck))
+- walmart-ca: click only the client-rendered banner [#3577](https://github.com/duckduckgo/autoconsent/pull/3577) ([@muodov](https://github.com/muodov))
+
+#### CI / Release Automation
+
+- Release task: link the GitHub release instead of embedding its notes [#3570](https://github.com/duckduckgo/autoconsent/pull/3570) ([@muodov](https://github.com/muodov))
+
+#### Authors: 3
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.19.0 (Sat Dec 05 2026)
 
 #### Rules
