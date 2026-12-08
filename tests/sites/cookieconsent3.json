@@ -1,0 +1,35 @@
+{
+    "cmp": "cookieconsent3",
+    "tests": [
+        {
+            "note": "consent may be stored in localStorage (odprentals) or arrive late (bookboon), so the cookie self-test is unreliable",
+            "sites": ["https://bookboon.com/", "https://odprentals.co.za/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "banners hidden from navigator.webdriver (hideFromBots), so they need the chrome project's automation masking",
+            "sites": ["https://playground.cookieconsent.orestbida.com/", "https://www.seroundtable.com/"]
+        },
+        {
+            "note": "CCPA notice whose only way to opt out is a data-cc=show-preferencesModal link; also hidden from navigator.webdriver",
+            "sites": ["https://www.cinemark.com/"],
+            "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "note": "banners whose only button accepts all categories, whatever its label (Accept, Ok, Close), are hidden, so no consent cookie is set",
+            "sites": [
+                "https://www.buildzoom.com/",
+                "https://www.breastcancer.org/",
+                "https://www.kan.org.il/",
+                "https://www.zaansmedischcentrum.nl/",
+                "https://www.lu.ch/"
+            ],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "banner with only a close icon, which keeps the default categories, is hidden too; it has no accept button for the opt-in test",
+            "sites": ["https://www.p1.nl/"],
+            "options": { "testSelfTest": false, "testOptIn": false }
+        }
+    ]
+}

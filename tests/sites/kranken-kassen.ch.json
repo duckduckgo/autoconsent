@@ -1,0 +1,10 @@
+{
+    "cmp": "kranken-kassen.ch",
+    "tests": [
+        {
+            "note": "notice-only banner whose single 'Verstanden' (acknowledge) button stores consent in localStorage, so there is no self-test",
+            "sites": ["https://www.kranken-kassen.ch/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

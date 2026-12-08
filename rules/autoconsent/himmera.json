@@ -1,0 +1,31 @@
+{
+    "name": "himmera",
+    "vendorUrl": "https://www.himmera.com/",
+    "prehideSelectors": ["#ck_dv:has(#ext[onclick*=\"cl_nt\"])"],
+    "detectCmp": [
+        {
+            "exists": "#ck_dv #ext[onclick*=\"cl_nt\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#ck_dv"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#ck_dv #btnc"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#ck_dv #ext"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#ck_dv",
+            "check": "none"
+        }
+    ]
+}

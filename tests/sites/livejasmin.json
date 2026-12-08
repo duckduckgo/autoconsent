@@ -1,0 +1,20 @@
+{
+    "cmp": "livejasmin",
+    "tests": [
+        {
+            "note": "desktop, \"Manage or reject Cookies\" variant",
+            "sites": ["https://www.livejasmin.com/en/girls/?forcedesktop=1"],
+            "options": { "testOptIn": false, "skipRegions": ["GB"] }
+        },
+        {
+            "note": "desktop, \"Reject All\" variant shown in GB. The site reloads after the click, so the self-test cannot run",
+            "sites": ["https://www.livejasmin.com/en/girls/?forcedesktop=1"],
+            "options": { "testOptIn": false, "onlyRegions": ["GB"], "testSelfTest": false }
+        },
+        {
+            "note": "mobile site: \"Reject All\" variant in GB, manage panel elsewhere. The site navigates after saving, so the self-test cannot run",
+            "sites": ["https://m.livejasmin.com/en/girls/girl"],
+            "options": { "testOptIn": false, "onlyRegions": ["GB", "DE", "US", "CA", "JP"], "mobile": true, "testSelfTest": false }
+        }
+    ]
+}

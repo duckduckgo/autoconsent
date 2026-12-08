@@ -1,0 +1,17 @@
+{
+    "cmp": "cookie-popup-cookieok",
+    "tests": [
+        {
+            "sites": [
+                "https://speisekartenweb.de/",
+                "https://schuhhaus-sieling.de/",
+                "https://www.digitprint.ch/",
+                "https://www.topreflex.de/"
+            ]
+        },
+        {
+            "note": "Variant with a separate #cookie-page backdrop next to the popup",
+            "sites": ["https://welli.net/"]
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+{
+    "name": "polskitorrent.pl",
+    "_metadata": {
+        "vendorUrl": "https://polskitorrent.pl/"
+    },
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?polskitorrent\\.pl/"
+    },
+    "prehideSelectors": ["aside.cookie-notice"],
+    "detectCmp": [
+        {
+            "exists": "aside.cookie-notice form[action='/cookies/ukryj'] button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "aside.cookie-notice"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "aside.cookie-notice form[action='/cookies/ukryj'] button"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "notice for an essential session cookie only offers an acknowledge button",
+            "waitForThenClick": "aside.cookie-notice form[action='/cookies/ukryj'] button"
+        }
+    ],
+    "test": [
+        {
+            "visible": "aside.cookie-notice",
+            "check": "none"
+        }
+    ]
+}

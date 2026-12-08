@@ -1,0 +1,28 @@
+{
+    "cmp": "datagrail",
+    "tests": [
+        {
+            "note": "dg-left, only accept_all + open_layer visible (exercises the customize + reject fallback)",
+            "sites": ["https://konghq.com/"]
+        },
+        {
+            "note": "dg-left, direct reject_all button (\"Accept Essentials Only\" label)",
+            "sites": ["https://www.earnin.com/"]
+        },
+        {
+            "note": "dg-left, direct reject_all with \"Reject All Cookies\" text",
+            "sites": ["https://www.getmyperks.com/"]
+        },
+        {
+            "note": "dg-bottom position variant; in US/CA the preference layer only has \"Confirm My Choices\", toggles must be unchecked first; no banner is shown in CH",
+            "sites": ["https://www.fortinet.com/"],
+            "options": {
+                "skipRegions": ["CH"]
+            }
+        },
+        {
+            "note": "same preference layer without a reject button",
+            "sites": ["https://www.aura.com/"]
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "name": "clym-tcf-frame",
+    "vendorUrl": "https://www.clym.io/",
+    "runContext": {
+        "main": false,
+        "frame": true,
+        "urlPattern": "^https://(cf\\.clym-widget\\.net|widget-next\\.clym-sdk\\.net)/latest/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }],
+    "detectPopup": [{ "visible": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }],
+    "optIn": [{ "waitForThenClick": "#clym-app-layout :is(#handle-accept-all, #handle-accept, #handle-continue)" }],
+    "optOut": [{ "waitForThenClick": "#clym-app-layout :is(#handle-reject, #handle-reject-all)" }]
+}

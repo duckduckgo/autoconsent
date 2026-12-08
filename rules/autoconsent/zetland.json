@@ -1,0 +1,27 @@
+{
+    "name": "zetland",
+    "prehideSelectors": [".z-cookie-notification"],
+    "detectCmp": [{ "exists": ".z-cookie-notification button[role=checkbox]#functionality" }],
+    "detectPopup": [{ "visible": ".z-cookie-notification" }],
+    "optIn": [{ "waitForThenClick": ".z-cookie-notification > div > div:last-child > button:last-child" }],
+    "optOut": [
+        {
+            "if": { "exists": ".z-cookie-notification > div > div:last-child > button:first-child:nth-last-child(3)" },
+            "then": [{ "waitForThenClick": ".z-cookie-notification > div > div:last-child > button:first-child:nth-last-child(3)" }],
+            "else": [
+                {
+                    "click": ".z-cookie-notification button[role=checkbox][aria-checked=true]:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForVisible": ".z-cookie-notification button[role=checkbox][aria-checked=true]:not([disabled])",
+                    "check": "none",
+                    "timeout": 1000
+                },
+                { "waitForThenClick": ".z-cookie-notification > div > div:last-child > button:nth-last-child(2)" }
+            ]
+        },
+        { "waitForVisible": ".z-cookie-notification", "check": "none", "timeout": 2000 }
+    ]
+}

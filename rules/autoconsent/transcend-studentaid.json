@@ -1,0 +1,34 @@
+{
+    "name": "transcend-studentaid",
+    "vendorUrl": "https://transcend.io/",
+    "comment": "Transcend banner in a closed shadow root, so it can only be hidden. The site sets inert on the page until Transcend reports a closed view state, so the banner is also closed via the Transcend API whenever that lock is applied, including on in-app navigation.",
+    "cosmetic": true,
+    "minimumRuleStepVersion": 2,
+    "runContext": {
+        "urlPattern": "^https?://(cri|nelnet)\\.studentaid\\.gov/"
+    },
+    "prehideSelectors": ["#transcend-consent-manager"],
+    "detectCmp": [
+        {
+            "exists": "#transcend-consent-manager"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#transcend-consent-manager"
+        },
+        {
+            "eval": "EVAL_TRANSCEND_POPUP_OPEN"
+        }
+    ],
+    "optIn": [],
+    "optOut": [
+        {
+            "setStyle": "display: none !important; z-index: -1 !important; pointer-events: none !important;",
+            "selector": "#transcend-consent-manager"
+        },
+        {
+            "eval": "EVAL_TRANSCEND_HIDE_ON_LOCK"
+        }
+    ]
+}

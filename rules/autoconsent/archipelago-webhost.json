@@ -1,0 +1,10 @@
+{
+    "name": "archipelago-webhost",
+    "vendorUrl": "https://github.com/ArchipelagoMW/Archipelago",
+    "prehideSelectors": ["#cookie-notice:has(> span#close-button)"],
+    "detectCmp": [{ "exists": "#cookie-notice > span#close-button" }],
+    "detectPopup": [{ "visible": "#cookie-notice > span#close-button" }],
+    "optIn": [{ "waitForThenClick": "#cookie-notice > span#close-button" }],
+    "optOut": [{ "waitForThenClick": "#cookie-notice > span#close-button" }],
+    "test": [{ "visible": "#cookie-notice", "check": "none" }]
+}
