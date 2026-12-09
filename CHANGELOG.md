@@ -1,3 +1,18 @@
+# v18.22.0 (Wed Dec 09 2026)
+
+#### Rules
+
+- Rule update: CPM crawl #5889: dollargeneral.com [#3563](https://github.com/duckduckgo/autoconsent/pull/3563) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: CPM crawl cluster #12260: tokopedia.com (tiktok.com|inert, 3 sites) [#3590](https://github.com/duckduckgo/autoconsent/pull/3590) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 9, merge 1, fix 2 rules [#3586](https://github.com/duckduckgo/autoconsent/pull/3586) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 3, fix 1, update specs of 3 rules [#3588](https://github.com/duckduckgo/autoconsent/pull/3588) ([@daxtheduck](https://github.com/daxtheduck))
+
+#### Authors: 1
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+
+---
+
 # v18.21.0 (Wed Dec 09 2026)
 
 #### Rules
