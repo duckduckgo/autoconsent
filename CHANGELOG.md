@@ -1,3 +1,20 @@
+# v18.21.0 (Wed Dec 09 2026)
+
+#### Rules
+
+- Rule update: CPM crawl #8813: parcelsapp.com [#3560](https://github.com/duckduckgo/autoconsent/pull/3560) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM crawl #12463: santander.com.br [#3583](https://github.com/duckduckgo/autoconsent/pull/3583) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: jquery-gdpr-cookie [#3123](https://github.com/duckduckgo/autoconsent/pull/3123) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM feedback: cnn.com [#3561](https://github.com/duckduckgo/autoconsent/pull/3561) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM crawl #8843: heyzine.com [#3562](https://github.com/duckduckgo/autoconsent/pull/3562) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.20.0 (Tue Dec 08 2026)
 
 #### Rules
