@@ -2,7 +2,9 @@
     "cmp": "pmc",
     "tests": [
         {
-            "sites": ["https://www.rollingstone.com/", "https://www.hollywoodreporter.com/"]
+            "note": "the PMC notice is only shown in the US; other regions get OneTrust",
+            "sites": ["https://www.rollingstone.com/", "https://www.hollywoodreporter.com/"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }
