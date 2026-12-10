@@ -1,0 +1,14 @@
+{
+    "cmp": "vienormali",
+    "tests": [
+        {
+            "note": "Desktop banner: the reject link leads to a page that locks the user out of the site, so the rule hides the banner.",
+            "sites": ["https://www.vienormali.it/", "https://www.3000dolomiti.it/"]
+        },
+        {
+            "note": "Mobile site (/mobile/) shows a variant with only OK and Cookie Policy links.",
+            "sites": ["https://www.vienormali.it/mobile/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "name": "cezanne-jp",
+    "vendorUrl": "https://www.cezanne.co.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?cezanne\\.(co\\.jp|pro)/"
+    },
+    "prehideSelectors": [".cookie-area"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-area #cookie-confirmed-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-area"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-confirmed-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-area"
+        }
+    ]
+}

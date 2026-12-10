@@ -1,0 +1,22 @@
+{
+    "name": "jurabibliotek-dk",
+    "vendorUrl": "https://www.jurabibliotek.dk/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?jurabibliotek\\.dk/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#cookie_banner" }],
+    "detectPopup": [{ "visible": "#cookie_banner" }],
+    "optIn": [{ "waitForThenClick": "#cookie_banner button[title='Accepter cookies']" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie_banner button[title='Cookieindstillinger']" },
+        { "waitFor": "#cookie_banner #statistical_cookies", "timeout": 2000 },
+        {
+            "if": { "exists": "#cookie_banner #statistical_cookies:checked" },
+            "then": [{ "click": "#cookie_banner #statistical_cookies" }]
+        },
+        { "waitForThenClick": "xpath///div[@id='cookie_banner']//button[contains(., 'Accepter valgte')]" }
+    ],
+    "test": [{ "cookieContains": "cookieConsent=%5B%22functional%22%5D" }]
+}

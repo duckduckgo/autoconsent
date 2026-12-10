@@ -1,0 +1,14 @@
+{
+    "name": "bokhandlerforeningen.no",
+    "vendorUrl": "https://bokhandlerforeningen.no/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?bokhandlerforeningen\\.no/"
+    },
+    "prehideSelectors": [".cookie-popup-backdrop"],
+    "detectCmp": [{ "exists": ".cookie-popup-backdrop .cookie-popup .close-cookie" }],
+    "detectPopup": [{ "visible": ".cookie-popup-backdrop .cookie-popup" }],
+    "optIn": [{ "waitForThenClick": ".cookie-popup-backdrop .cookie-btn a" }],
+    "optOut": [{ "waitForThenClick": ".cookie-popup-backdrop .close-cookie" }],
+    "test": [{ "waitForVisible": ".cookie-popup-backdrop .cookie-popup", "check": "none", "timeout": 2000 }]
+}

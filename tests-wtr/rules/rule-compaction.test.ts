@@ -272,4 +272,26 @@ describe('AutoConsent', () => {
         });
         expect(autoconsent.rules).to.have.length(dynamicRuleCount + 1);
     });
+
+    it('decoded compact rules have no opt-in steps, so optIn() returns false', async () => {
+        const autoconsent = new AutoConsent(() => Promise.resolve());
+        autoconsent.parseDeclarativeRules({
+            compact: encodeRules(
+                [
+                    {
+                        name: 'compact_strips_optin',
+                        detectCmp: [{ exists: '#cmp' }],
+                        detectPopup: [{ visible: '#cmp' }],
+                        optOut: [{ click: '#opt-out' }],
+                        optIn: [{ click: '#opt-in' }],
+                    },
+                ],
+                null,
+            ),
+        });
+
+        const compactDecoded = autoconsent.rules.find((r) => r.name === 'compact_strips_optin');
+        expect(compactDecoded).to.exist;
+        expect(await compactDecoded!.optIn()).to.be.false;
+    });
 });

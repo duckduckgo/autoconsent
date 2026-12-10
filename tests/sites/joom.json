@@ -1,0 +1,12 @@
+{
+    "cmp": "joom",
+    "tests": [
+        {
+            "note": "the banner is localized per region; the reject control is an inline \"reject non-essential cookies\" link in the text",
+            "sites": ["https://www.joom.com/"],
+            "options": {
+                "skipRegions": ["NO"]
+            }
+        }
+    ]
+}

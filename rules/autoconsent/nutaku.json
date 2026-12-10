@@ -1,0 +1,13 @@
+{
+    "name": "nutaku",
+    "runContext": { "urlPattern": "^https?://(www\\.)?nutaku\\.(net|com)/" },
+    "prehideSelectors": [".js-cookie-prompt"],
+    "detectCmp": [{ "exists": ".js-modal-cookies-settings" }],
+    "detectPopup": [{ "visible": ".js-cookie-prompt" }],
+    "optIn": [{ "waitForThenClick": ".js-cookie-prompt button[data-option='all']" }],
+    "optOut": [
+        { "waitForThenClick": ".js-cookie-prompt .js-btn-modal" },
+        { "waitForThenClick": ".js-modal-cookies-settings.open button[data-option='none']" }
+    ],
+    "test": [{ "cookieContains": "Nutaku_cookiesConsent=0" }]
+}

@@ -1,0 +1,41 @@
+{
+    "name": "contao-eclipse-privacy-popup",
+    "comment": "Privacy settings popup of the Eclipse theme for Contao. Privacy level 1 allows only necessary cookies.",
+    "prehideSelectors": [".mod_cookiebar_optin.open"],
+    "detectCmp": [
+        {
+            "exists": ".mod_cookiebar_optin form[name=\"user_privacy_settings\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".mod_cookiebar_optin.open .cookiebar_popup"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".mod_cookiebar_optin.open .item:last-child input[name=\"privacy\"]"
+        },
+        {
+            "waitForThenClick": ".mod_cookiebar_optin.open input[name=\"save_settings\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".mod_cookiebar_optin.open input[name=\"privacy\"][value=\"1\"]"
+        },
+        {
+            "waitForThenClick": ".mod_cookiebar_optin.open input[name=\"save_settings\"]"
+        },
+        {
+            "hide": "div.cookiebar.open",
+            "comment": "some sites also show the theme's cookie notice bar",
+            "optional": true
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "user_privacy_settings=1"
+        }
+    ]
+}

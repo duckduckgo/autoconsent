@@ -1,0 +1,17 @@
+{
+    "cmp": "okno-cookie-consent",
+    "tests": [
+        {
+            "note": "\"Dostosuj\" opens the settings view, where the toggles are unchecked and saved",
+            "sites": ["https://swiatsupli.pl/", "https://taliz.pl/", "https://tubefittings.eu/"]
+        },
+        {
+            "note": "settings view outside the #cookieConsent container",
+            "sites": ["https://doktortusz.pl/"]
+        },
+        {
+            "note": "reject button on the first view",
+            "sites": ["https://promaker.eu/"]
+        }
+    ]
+}

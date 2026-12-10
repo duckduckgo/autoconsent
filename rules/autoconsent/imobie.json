@@ -1,0 +1,10 @@
+{
+    "name": "imobie",
+    "runContext": { "urlPattern": "^https?://(www\\.)?imobie\\.(com|de|jp)/" },
+    "prehideSelectors": [".fixedbot"],
+    "detectCmp": [{ "exists": ".fixedbot .prvagree" }],
+    "detectPopup": [{ "visible": ".fixedbot .prvagree" }],
+    "optIn": [{ "waitForThenClick": ".fixedbot .prvagree" }],
+    "optOut": [{ "waitForThenClick": ".fixedbot .prvagree" }, { "waitForVisible": ".fixedbot", "check": "none" }],
+    "test": [{ "cookieContains": "prvag=true" }]
+}

@@ -93,10 +93,11 @@ export const snippets = {
     EVAL_TRUSTARC_FRAME_GTM: () => window && window.QueryString && window.QueryString.gtm === '1',
 
     // declarative rules
+    EVAL_ACCEPTRICS_TEST: () =>
+        Object.values(JSON.parse(localStorage.getItem('__acceptrics_settings')).purposes).every((purpose) => purpose === 'rejected'),
     EVAL_ADOPT_TEST: () => !!localStorage.getItem('adoptConsentMode'),
     EVAL_ADULTFRIENDFINDER_TEST: () => !!localStorage.getItem('cookieConsent'),
     EVAL_AYLO_COOKIE_MANAGER_READY: () => !!(window.wl_cookie_consent_manager || window._Cookie_Consent_Manager_brand),
-    EVAL_BAHN_TEST: () => utag.gdpr.getSelectedCategories().length === 1,
     // the close handler listens for mouseup, which element.click() does not dispatch
     EVAL_BING_NOTICE_CLOSE: () => {
         const close = document.querySelector('#bnp_ttc_close');
@@ -115,6 +116,19 @@ export const snippets = {
             ),
         ).consents.statistics,
     EVAL_CC_BANNER2_0: () => !!document.cookie.match(/sncc=[^;]+D%3Dtrue/),
+    // saves the CMP's own "always active" (necessary only) value, as its dismiss/deny/GPC handlers do
+    EVAL_CLARIP_OPT_OUT: () => {
+        const m = window.claripCookieManager;
+        if (!m || typeof m.saveCookiePreferences !== 'function' || !m.$cookieAlwaysActiveValue) {
+            return false;
+        }
+        m.saveCookiePreferences('banner', m.$cookieAlwaysActiveValue);
+        return true;
+    },
+    EVAL_CLARIP_TEST: () => {
+        const m = window.claripCookieManager;
+        return !!m && !!m.$cookieAlwaysActiveValue && m.getCookie(m.$claripCookieName) === m.$cookieAlwaysActiveValue;
+    },
     // the close icon is an SVG, which has no click() method
     EVAL_COOKIE_POPUP_CLOSE: () =>
         document.querySelector('#cookie-popup #close-cookies').dispatchEvent(new MouseEvent('click', { bubbles: true })) || true,
@@ -180,12 +194,26 @@ export const snippets = {
             if (x.checked) x.click();
         }) || true,
     EVAL_IUBENDA_1: () => !!document.cookie.match(/_iub_cs-\d+=/),
+    EVAL_KALLES_THEME_TEST: () => {
+        const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
+        return consent.marketing === 'no' && consent.analytics === 'no';
+    },
     EVAL_KROWN_COOKIE_BANNER_TEST: () => localStorage.getItem('krown-cookie-banner') === 'true',
     // the decline handler listens for mouseup/touchend, which element.click() does not dispatch
     EVAL_LETHPOLYTECH_DECLINE: () =>
         document
             .querySelector('.consent-banner .cookie-decline')
             .dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window })) || true,
+    // reading a cross-origin parent's document throws
+    EVAL_MERCADOLIBRE_CROSS_ORIGIN_PARENT: () => {
+        try {
+            return !window.parent.document;
+        } catch (e) {
+            return true;
+        }
+    },
+    // the embedded preferences page saves its current toggles on this message, normally sent by the parent's Save button
+    EVAL_MERCADOLIBRE_SAVE: () => window.postMessage({ eventName: 'saveCookiesPreference' }, '*') || true,
     EVAL_MICROSOFT_0: () =>
         Array.from(document.querySelectorAll('div > button'))
             .filter((el) => el.innerText.match('Reject|Ablehnen'))[0]
@@ -199,7 +227,15 @@ export const snippets = {
         document.querySelectorAll('#moove_gdpr_cookie_modal input').forEach((i) => {
             if (!i.disabled) i.checked = i.name === 'moove_gdpr_strict_cookies' || i.id === 'moove_gdpr_strict_cookies';
         }) || true,
-    EVAL_NHNIEUWS_TEST: () => !!localStorage.getItem('psh:cookies-seen'),
+    // the site reloads on banner button clicks, which can abort the SDK's deferred save
+    EVAL_NFL_ONETRUST_ALLOW_ALL: () => {
+        window.OneTrust.AllowAll();
+        return true;
+    },
+    EVAL_NFL_ONETRUST_REJECT_ALL: () => {
+        window.OneTrust.RejectAll();
+        return true;
+    },
     EVAL_OSANO_DETECT: () => !!window.Osano?.cm?.dialogOpen,
     EVAL_PANDECTES_TEST: () =>
         document.cookie.includes('_pandectes_gdpr=') &&
@@ -211,7 +247,7 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).status === 'deny',
-    EVAL_POSTHOG_TEST: () => localStorage.getItem('cookie_consent') === 'acknowledged',
+    EVAL_PORSCHE_USERCENTRICS_TEST: () => JSON.parse(localStorage.getItem('uc_settings')).services.some((s) => !s.status),
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>
         document.cookie.includes('euconsent-v2') &&
@@ -227,6 +263,14 @@ export const snippets = {
                         .split('=')[1],
                 ),
             ).purposes.a === false),
+    EVAL_SKYSCANNER_TEST: () => {
+        const value = document.cookie.match(/_ketch_consent_v1_=([^;]+)/)?.[1];
+        try {
+            return JSON.parse(atob(decodeURIComponent(value))).advertising_and_related_technologies.status === 'denied';
+        } catch (e) {
+            return false;
+        }
+    },
     EVAL_SIRDATA_UNBLOCK_SCROLL: () => {
         document.documentElement.classList.forEach((cls) => {
             if (cls.startsWith('sd-cmp-')) document.documentElement.classList.remove(cls);
@@ -253,6 +297,8 @@ export const snippets = {
         });
         return true;
     },
+    EVAL_SS_COM_OPT_OUT: () => _gdpr_confirm(false) || true,
+    EVAL_SS_COM_TEST: () => /-necessary$/.test(localStorage.getItem('ss_cc')),
     EVAL_STEAMPOWERED_0: () =>
         JSON.parse(
             decodeURIComponent(
@@ -276,6 +322,27 @@ export const snippets = {
     EVAL_TESTCMP_STEP: () => !!document.querySelector('#reject-all'),
     EVAL_TESTCMP_0: () => window.results.results[0] === 'button_clicked',
     EVAL_TESTCMP_COSMETIC_0: () => window.results.results[0] === 'banner_hidden',
+    EVAL_TRANSCEND_POPUP_OPEN: () => {
+        // without the API, rely on the DOM check alone
+        if (typeof window.transcend?.getViewState !== 'function') return true;
+        return !['Hidden', 'Closed', 'Collapsed'].includes(window.transcend.getViewState());
+    },
+    // hide through the Transcend API, so the site can still reopen its consent settings
+    EVAL_TRANSCEND_HIDE: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        window.transcend.hideConsentManager();
+        return true;
+    },
+    // some sites keep the page inert until Transcend emits a closed view state, and re-lock it on in-app navigation
+    EVAL_TRANSCEND_HIDE_ON_LOCK: () => {
+        if (typeof window.transcend?.hideConsentManager !== 'function') return false;
+        const isLocked = () => !!document.querySelector('body > [inert]');
+        if (isLocked()) window.transcend.hideConsentManager();
+        new MutationObserver(() => {
+            if (isLocked()) window.transcend.hideConsentManager();
+        }).observe(document.body, { attributes: true, attributeFilter: ['inert'], subtree: true });
+        return true;
+    },
     // Same handler the banner buttons call; which button refuses differs per template.
     EVAL_TRUSTCOMMANDER_BANNER_SHOWN: () => {
         const wrapper = document.getElementById('tc-privacy-wrapper');
@@ -299,6 +366,7 @@ export const snippets = {
     EVAL_USERCENTRICS_API_5: () => UC_UI.areAllConsentsAccepted() === true,
     EVAL_USERCENTRICS_API_6: () => UC_UI.areAllConsentsAccepted() === false,
     EVAL_WBD_LTP_CLOSE: () => document.querySelector('dialog#ltp-dialog').close() || true,
+    EVAL_WBD_LTP_REMOVE_INERT: () => document.querySelectorAll('body > [inert]').forEach((e) => e.removeAttribute('inert')) || true,
     EVAL_ZOHO_TEST: () => localStorage.getItem('zglobal_Acookie_optOut') === '3',
 };
 
