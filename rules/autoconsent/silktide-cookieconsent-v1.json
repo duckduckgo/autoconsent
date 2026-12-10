@@ -1,0 +1,16 @@
+{
+    "name": "silktide-cookieconsent-v1",
+    "vendorUrl": "https://silktide.com/",
+    "prehideSelectors": ["#cc-notification"],
+    "detectCmp": [{ "exists": "#cc-notification #cc-approve-button-thissite" }],
+    "detectPopup": [{ "visible": "#cc-notification" }],
+    "optIn": [
+        { "click": "#cc-notification-permissions input[type=checkbox]:not(:checked):not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cc-approve-button-thissite" }
+    ],
+    "optOut": [
+        { "click": "#cc-notification-permissions input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cc-approve-button-thissite" }
+    ],
+    "test": [{ "waitForVisible": "#cc-notification", "check": "none", "timeout": 2000 }]
+}

@@ -1,0 +1,12 @@
+{
+    "cmp": "shein.com",
+    "tests": [
+        {
+            "sites": ["https://nl.shein.com/", "https://us.shein.com/", "https://br.shein.com/"]
+        },
+        {
+            "note": "SHEIN country sites on their own ccTLDs instead of shein.com subdomains",
+            "sites": ["https://www.shein.se/", "https://www.shein.co.uk/"]
+        }
+    ]
+}

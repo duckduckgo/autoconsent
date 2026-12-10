@@ -1,0 +1,44 @@
+{
+    "name": "berwaldhallen.se",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?berwaldhallen\\.se/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": ["#berwaldhallen-cookie-dialog"],
+    "detectCmp": [
+        {
+            "exists": "#berwaldhallen-cookie-dialog"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#berwaldhallen-cookie-dialog"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#berwaldhallen-cookie-dialog .Cookie-consent__button--all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#berwaldhallen-cookie-dialog .Cookie-consent__buttons button:not(.Cookie-consent__button--all)"
+        },
+        {
+            "waitFor": "#berwaldhallen-cookie-dialog .Cookie-consent__toggle-bar"
+        },
+        {
+            "click": "#berwaldhallen-cookie-dialog .Cookie-consent__toggle-bar input:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#berwaldhallen-cookie-dialog .Cookie-consent__toggle-bar ~ .Cookie-consent__buttons button:not(.Cookie-consent__button--all)"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"stats\":\"denied\""
+        }
+    ]
+}

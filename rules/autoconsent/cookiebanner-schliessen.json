@@ -1,0 +1,11 @@
+{
+    "name": "cookiebanner-schliessen",
+    "prehideSelectors": ["#cookiebanner.cookiebanner"],
+    "detectCmp": [{ "exists": "#cookiebanner.cookiebanner > a.schliessen" }, { "exists": ".fc-consent-root", "negated": true }],
+    "detectPopup": [{ "visible": "#cookiebanner.cookiebanner" }, { "exists": ".fc-consent-root", "negated": true }],
+    "optIn": [{ "waitForThenClick": "#cookiebanner.cookiebanner > a.schliessen" }],
+    "optOut": [
+        { "waitForThenClick": "#cookiebanner.cookiebanner > a.schliessen", "comment": "notice-only banner, close is the only control" }
+    ],
+    "test": [{ "cookieContains": "bHideBanner=true" }]
+}

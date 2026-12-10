@@ -1,0 +1,13 @@
+{
+    "cmp": "cookieval",
+    "tests": [
+        {
+            "note": "Compact layout without a reject button: opt-out opens the settings and saves with optional categories unchecked",
+            "sites": ["https://www.svensktskolfoto.se/", "https://www.novair.se/", "https://www.kreditkortsidan.se/"]
+        },
+        {
+            "note": "Layouts with an Avvisa (reject) button",
+            "sites": ["https://www.statensarkiv.se/", "https://fjallen.nu/", "https://faktabanken.nu/"]
+        }
+    ]
+}

@@ -1,0 +1,54 @@
+{
+    "name": "tradecalculator.co.uk",
+    "vendorUrl": "https://tradecalculator.co.uk/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?tradecalculator\\.co\\.uk/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#privacy-notice [data-notice-choice=replay-declined]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#privacy-notice"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#privacy-notice [data-notice-choice=replay-allowed]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#privacy-notice button[role=switch][aria-checked=true]"
+            },
+            "then": [
+                {
+                    "click": "#privacy-notice [data-notice-choice=details][aria-expanded=false]",
+                    "optional": true
+                },
+                {
+                    "click": "#privacy-notice button[role=switch][aria-checked=true]",
+                    "all": true
+                },
+                {
+                    "waitFor": "#privacy-notice button[role=switch][aria-checked=false]",
+                    "timeout": 1000
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#privacy-notice [data-notice-choice=replay-declined]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#privacy-notice",
+            "check": "none",
+            "timeout": 1000
+        }
+    ]
+}

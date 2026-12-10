@@ -1,0 +1,16 @@
+{
+    "name": "lucua.jp",
+    "vendorUrl": "https://www.lucua.jp/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?lucua\\.jp/"
+    },
+    "prehideSelectors": ["#floating-popup-cookie-notice"],
+    "detectCmp": [{ "exists": "#floating-popup-cookie-notice" }],
+    "detectPopup": [{ "visible": "#floating-popup-cookie-notice" }],
+    "optIn": [{ "waitForThenClick": "#floating-popup-cookie-notice .c-cookie__close" }],
+    "optOut": [
+        { "waitForThenClick": "#floating-popup-cookie-notice .c-cookie__close" },
+        { "waitForVisible": "#floating-popup-cookie-notice", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "lucua_cookie_notice_closed_v1=1" }]
+}

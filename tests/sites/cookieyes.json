@@ -1,0 +1,24 @@
+{
+    "cmp": "cookieyes",
+    "tests": [
+        {
+            "sites": ["https://www.cookieyes.com/", "https://prezi.com/", "https://www.truenas.com/", "https://corbettmaths.com/"]
+        },
+        {
+            "note": "shows no banner to US visitors",
+            "sites": ["https://nl.flaminfitness.com/products/30l-tactical-backpack"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "CCPA \"Do Not Share My Personal Information\" variant (US visitors only)",
+            "sites": [
+                "https://www.quantamagazine.org/at-17-hannah-cairo-solved-a-major-math-mystery-20250801/",
+                "https://taxfoundation.org/"
+            ]
+        },
+        {
+            "note": "classic bar variant with preference center that renders no category toggles",
+            "sites": ["https://www.langoly.com/french-learning-apps/"]
+        }
+    ]
+}

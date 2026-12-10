@@ -1,0 +1,14 @@
+{
+    "cmp": "clarip",
+    "tests": [
+        {
+            "note": "opt-in banners with only an accept button, or an accept button and a link to the preference center iframe",
+            "sites": ["https://www.asplundh.com/", "https://www.jrgm.com/", "https://www.perrinbrewing.com/"]
+        },
+        {
+            "note": "the site rejects non-US visitors",
+            "sites": ["https://www.dollargeneral.com/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

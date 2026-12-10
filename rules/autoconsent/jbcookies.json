@@ -1,0 +1,34 @@
+{
+    "name": "jbcookies",
+    "vendorUrl": "https://www.joomball.com/",
+    "prehideSelectors": ["#jb-privacy", "#jb-privacy-preferences"],
+    "detectCmp": [
+        {
+            "exists": "#jb-privacy .jb-settings"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#jb-privacy .jb-settings",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#jb-privacy .jb-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#jb-privacy .jb-settings"
+        },
+        {
+            "waitForThenClick": "#jb-privacy-preferences .jb-reject-all"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22status%22%3A%22deny%22"
+        }
+    ]
+}

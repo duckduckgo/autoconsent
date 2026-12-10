@@ -1,0 +1,9 @@
+{
+    "cmp": "himmera",
+    "note": "custom cookie bar shared by the himmera.com and turism-zone.ro sites; the X button only removes the bar without storing consent, so it shows again on every load",
+    "tests": [
+        {
+            "sites": ["http://no.avstander.himmera.com/", "http://de.entfernung.himmera.com/", "https://distante-rutiere.turism-zone.ro/"]
+        }
+    ]
+}
