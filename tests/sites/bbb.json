@@ -2,7 +2,9 @@
     "cmp": "bbb.org",
     "tests": [
         {
-            "sites": ["https://www.bbb.org/"]
+            "note": "bbb.org shows its cookie notice only to US visitors",
+            "sites": ["https://www.bbb.org/"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }

@@ -2,11 +2,14 @@
     "cmp": "aliexpress",
     "tests": [
         {
-            "sites": ["https://es.aliexpress.com/", "https://nl.aliexpress.com/", "https://pl.aliexpress.com/"]
+            "note": "AliExpress shows no consent popup in the US",
+            "sites": ["https://es.aliexpress.com/", "https://nl.aliexpress.com/", "https://pl.aliexpress.com/"],
+            "options": { "skipRegions": ["US"] }
         },
         {
+            "note": "AliExpress shows no consent popup in the US",
             "sites": ["https://pl.aliexpress.com/", "https://nl.aliexpress.com/"],
-            "options": { "mobile": true }
+            "options": { "mobile": true, "skipRegions": ["US"] }
         }
     ]
 }

@@ -2,7 +2,9 @@
     "cmp": "imdb",
     "tests": [
         {
-            "sites": ["https://www.imdb.com/", "https://m.imdb.com/title/tt0113277/fullcredits/"]
+            "note": "IMDb shows no consent banner in the US",
+            "sites": ["https://www.imdb.com/", "https://m.imdb.com/title/tt0113277/fullcredits/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }

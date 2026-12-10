@@ -2,11 +2,15 @@
     "cmp": "workday",
     "tests": [
         {
+            "sites": ["https://oreillyauto.wd1.myworkdayjobs.com/oreilly/job/Store-02642-Phoenix-AZ/Delivery-Specialist_R124502/apply"]
+        },
+        {
+            "note": "these career sites show no cookie banner in the US",
             "sites": [
-                "https://oreillyauto.wd1.myworkdayjobs.com/oreilly/job/Store-02642-Phoenix-AZ/Delivery-Specialist_R124502/apply",
                 "https://sanofi.wd3.myworkdayjobs.com/SanofiCareers",
                 "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site"
-            ]
+            ],
+            "options": { "skipRegions": ["US"] }
         },
         {
             "note": "Workday also serves career sites from myworkdaysite.com, so the rule must not be host-scoped.",
