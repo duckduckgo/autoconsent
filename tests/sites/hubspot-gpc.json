@@ -1,0 +1,10 @@
+{
+    "cmp": "hubspot-gpc",
+    "tests": [
+        {
+            "note": "HubSpot shows this notice instead of its consent banner when the browser sends the GPC signal",
+            "sites": ["https://app.hubspot.com/", "https://www.kff.org/", "https://www.hubspot.com/"],
+            "options": { "gpc": true, "testOptIn": false }
+        }
+    ]
+}

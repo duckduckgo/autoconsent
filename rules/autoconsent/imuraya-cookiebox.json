@@ -1,0 +1,26 @@
+{
+    "name": "imuraya-cookiebox",
+    "vendorUrl": "https://www.imuraya.co.jp/",
+    "cosmetic": true,
+    "prehideSelectors": ["div.cookiebox:has(> p.cookiebox-text + p.cookiebox-btn)"],
+    "detectCmp": [
+        {
+            "exists": "div.cookiebox > p.cookiebox-text + p.cookiebox-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.cookiebox:has(> p.cookiebox-text + p.cookiebox-btn)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.cookiebox > p.cookiebox-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.cookiebox:has(> p.cookiebox-text + p.cookiebox-btn)"
+        }
+    ]
+}

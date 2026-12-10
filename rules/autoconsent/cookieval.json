@@ -1,0 +1,20 @@
+{
+    "name": "cookieval",
+    "prehideSelectors": [".cval-root .cval-banner"],
+    "detectCmp": [{ "exists": ".cval-root .cval-banner" }],
+    "detectPopup": [{ "visible": ".cval-root .cval-banner" }],
+    "optIn": [{ "waitForThenClick": ".cval-root [data-action=accept]" }],
+    "optOut": [
+        {
+            "if": { "exists": ".cval-root [data-action=reject]" },
+            "then": [{ "waitForThenClick": ".cval-root [data-action=reject]" }],
+            "else": [
+                { "waitForThenClick": ".cval-root [data-action=toggle-settings]" },
+                { "waitForVisible": ".cval-root .cval-cats" },
+                { "click": ".cval-root .cval-cats input[data-cat]:checked:not(:disabled)", "all": true, "optional": true },
+                { "waitForThenClick": ".cval-root [data-action=save]" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "%22analytics%22%3Afalse%2C%22marketing%22%3Afalse" }]
+}

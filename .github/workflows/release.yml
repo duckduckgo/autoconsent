@@ -91,7 +91,6 @@ jobs:
         env:
             TAG: ${{ needs.release.outputs.tag_name }}
             RELEASE_URL: ${{ needs.get_release_info.outputs.release-url }}
-            RELEASE_NOTES: ${{ needs.get_release_info.outputs.release-notes }}
         steps:
             # --- Setup ---
             - uses: actions/checkout@v3

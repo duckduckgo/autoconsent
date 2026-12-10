@@ -14,13 +14,26 @@
                 "https://www.ifrap.org/",
                 "https://www.cre.fr/",
                 "https://www.euroairport.com/",
-                "https://www.leforem.be/"
+                "https://www.leforem.be/",
+                "https://www.cite-sciences.fr/fr/accueil"
             ]
+        },
+        {
+            "note": "K-Sup variant: the notice has no decline button, only a 'Continuer sans accepter' link",
+            "sites": ["https://www.skolengo.com/", "https://www.kosmos-education.com/", "https://www.ens-rennes.fr/"]
         },
         {
             "note": "page reloads after the choice is saved, so the self-test cannot run",
             "sites": ["https://www.naval-group.com/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "sites": ["https://www.lesprosdelapetiteenfance.fr/"],
+            "options": {
+                "onlyRegions": ["FR"]
+            }
         }
     ]
 }

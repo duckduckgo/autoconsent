@@ -1,0 +1,17 @@
+{
+    "name": "godtlevert",
+    "vendorUrl": "https://www.godtlevert.no/",
+    "cosmetic": false,
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "[role=dialog] #cookies #accept-selected-cookies-btn" }],
+    "detectPopup": [{ "visible": "[role=dialog] #cookies #accept-selected-cookies-btn" }],
+    "optIn": [{ "waitForThenClick": "[role=dialog] #cookies #accept-all-cookies-btn" }],
+    "optOut": [
+        {
+            "click": "[role=dialog] li button[role=checkbox][aria-checked=true]:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "[role=dialog] #cookies #accept-selected-cookies-btn" }
+    ]
+}

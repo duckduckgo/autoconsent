@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Autoconsent",
-  "version": "2026.11.24",
+  "version": "2026.12.9",
   "background": {
     "service_worker": "background.bundle.js"
   },
@@ -13,7 +13,6 @@
       "js": [
         "content.bundle.js"
       ],
-      "match_origin_as_fallback": true,
       "run_at": "document_start",
       "all_frames": true
     }

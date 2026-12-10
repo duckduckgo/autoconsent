@@ -1,0 +1,9 @@
+{
+    "cmp": "e-kul-pl",
+    "tests": [
+        {
+            "note": "notice-only alert with just a close button; pracownik.kul.pl redirects to the e-KUL login page",
+            "sites": ["https://e.kul.pl/", "http://pracownik.kul.pl/"]
+        }
+    ]
+}

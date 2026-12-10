@@ -3,31 +3,46 @@
     "_metadata": {
         "vendorUrl": "https://www.shopware.com/"
     },
-    "prehideSelectors": [".page-wrap--cookie-permission[data-cookie-permission]:not(.spx-cookie-wrapper)"],
+    "prehideSelectors": ["[data-cookie-permission]:not(.spx-cookie-wrapper)"],
     "detectCmp": [
         {
-            "comment": "the spx theme's variant is handled by shopware5-spx",
-            "exists": ".page-wrap--cookie-permission[data-cookie-permission]:not(.spx-cookie-wrapper) .cookie-permission--decline-button"
+            "comment": "the spx theme's variant is handled by shopware5-spx; some themes render the banner in a <dialog> instead of .page-wrap--cookie-permission",
+            "any": [
+                {
+                    "exists": "[data-cookie-permission]:not(.spx-cookie-wrapper) .cookie-permission--decline-button"
+                },
+                {
+                    "exists": "[data-cookie-permission]:not(.spx-cookie-wrapper) .cookie-permission--configure-button[data-openconsentmanager]"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": ".page-wrap--cookie-permission[data-cookie-permission]"
+            "comment": "some themes show the banner's content in a modal instead",
+            "any": [
+                {
+                    "visible": "[data-cookie-permission]"
+                },
+                {
+                    "visible": ".js--modal.cookiePermissions"
+                }
+            ]
         }
     ],
     "optIn": [
         {
             "if": {
-                "exists": ".page-wrap--cookie-permission .cookie-permission--accept-button"
+                "exists": "[data-cookie-permission] .cookie-permission--accept-button"
             },
             "then": [
                 {
-                    "waitForThenClick": ".page-wrap--cookie-permission .cookie-permission--accept-button"
+                    "waitForThenClick": "[data-cookie-permission] .cookie-permission--accept-button"
                 }
             ],
             "else": [
                 {
-                    "waitForThenClick": ".page-wrap--cookie-permission .cookie-permission--configure-button"
+                    "waitForThenClick": "[data-cookie-permission] .cookie-permission--configure-button"
                 },
                 {
                     "waitForVisible": ".cookie-consent--save-button"
@@ -46,27 +61,38 @@
     "optOut": [
         {
             "if": {
-                "visible": ".page-wrap--cookie-permission .cookie-permission--decline-button"
+                "visible": "[data-cookie-permission] .cookie-permission--decline-button"
             },
             "then": [
                 {
-                    "waitForThenClick": ".page-wrap--cookie-permission .cookie-permission--decline-button"
+                    "waitForThenClick": "[data-cookie-permission] .cookie-permission--decline-button"
                 }
             ],
             "else": [
                 {
                     "comment": "non-essential groups are unchecked by default in the consent manager",
-                    "waitForThenClick": ".page-wrap--cookie-permission .cookie-permission--configure-button"
+                    "waitForThenClick": ".js--modal.cookiePermissions .cookie-permission--configure-button, [data-cookie-permission]:not(.is--hidden) .cookie-permission--configure-button"
                 },
                 {
                     "waitForThenClick": ".cookie-consent--save-button"
+                },
+                {
+                    "comment": "some themes keep the consent manager open after saving",
+                    "if": {
+                        "visible": "#cookie-consent.is--open .cookie-consent--close"
+                    },
+                    "then": [
+                        {
+                            "click": "#cookie-consent.is--open .cookie-consent--close"
+                        }
+                    ]
                 }
             ]
         }
     ],
     "test": [
         {
-            "waitForVisible": ".page-wrap--cookie-permission[data-cookie-permission]",
+            "waitForVisible": "[data-cookie-permission], .js--modal.cookiePermissions",
             "timeout": 2000,
             "check": "none"
         },

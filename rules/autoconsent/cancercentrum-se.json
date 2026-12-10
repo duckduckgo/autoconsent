@@ -1,0 +1,18 @@
+{
+    "name": "cancercentrum.se",
+    "vendorUrl": "https://kunskapsbanken.cancercentrum.se/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?cancercentrum\\.se/"
+    },
+    "prehideSelectors": ["#cookie-modal"],
+    "detectCmp": [{ "exists": "#cookie-modal #cookie-consent-settings" }],
+    "detectPopup": [{ "visible": "#cookie-modal #cookie-consent-settings" }],
+    "optIn": [{ "waitForThenClick": "#cookie-modal #cookie-consent-all" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie-modal #cookie-consent-settings" },
+        { "waitForVisible": "#cookie-modal #cookie-consent-save" },
+        { "click": "#cookie-consent-options input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "click": "#cookie-modal #cookie-consent-save" }
+    ],
+    "test": [{ "cookieContains": "analyticalConsent=false" }]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "dlrn-cookie-manager",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [".dlrn-cm-banner", ".dlrn-cm-settings"],
+    "detectCmp": [{ "exists": "#cookie-manager .dlrn-cm-banner" }],
+    "detectPopup": [{ "visible": "#cookie-manager .dlrn-cm-banner" }],
+    "optIn": [{ "waitForThenClick": "#cookie-manager .dlrn-cm-banner .dlrn-cm-accept-button" }],
+    "optOut": [
+        {
+            "if": { "exists": "#cookie-manager .dlrn-cm-banner .dlrn-cm-reject-button" },
+            "then": [{ "waitForThenClick": "#cookie-manager .dlrn-cm-banner .dlrn-cm-reject-button" }],
+            "else": [
+                { "waitForThenClick": "#cookie-manager .dlrn-cm-banner .dlrn-cm-open-settings-button" },
+                { "waitForThenClick": ".dlrn-cm-settings .dlrn-cm-confirm-settings-button" }
+            ]
+        },
+        { "waitForVisible": ".dlrn-cm-banner", "check": "none" }
+    ],
+    "test": [{ "visible": "#cookie-manager .dlrn-cm-banner", "check": "none" }]
+}

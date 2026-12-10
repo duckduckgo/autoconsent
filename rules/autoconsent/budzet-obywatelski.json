@@ -1,0 +1,52 @@
+{
+    "name": "budzet-obywatelski",
+    "vendorUrl": "https://sbo.szczecin.eu/",
+    "prehideSelectors": ["#full_cookie_info_wrapper"],
+    "detectCmp": [
+        {
+            "exists": "#full_cookie_info_wrapper #cookie-save-all"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#full_cookie_info_wrapper"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#full_cookie_info_wrapper #cookie-save-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#full_cookie_info_wrapper #cookies-settings"
+        },
+        {
+            "waitForVisible": "#full_cookie_info_wrapper #cookie-step-2"
+        },
+        {
+            "if": {
+                "exists": "#cookie-settings-form input[type=checkbox]:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookie-settings-form input[type=checkbox]:checked + label",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#full_cookie_info_wrapper #cookie-save-settings"
+        },
+        {
+            "waitForVisible": "#full_cookie_info_wrapper",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#full_cookie_info_wrapper",
+            "check": "none"
+        }
+    ]
+}
