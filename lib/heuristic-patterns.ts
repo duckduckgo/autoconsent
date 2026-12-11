@@ -48,6 +48,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // first-person notices on single-author sites: "I use cookies to keep the site free"
     /\bi use cookies to\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,
+    /\bcookies and similar tools\b/gi,
     /we are using cookies/gi,
     USE_OF_COOKIES,
     /website uses cookies to enhance your browsing experience/gi,
