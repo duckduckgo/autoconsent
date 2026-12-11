@@ -1,0 +1,9 @@
+{
+    "cmp": "national-literacy-trust",
+    "tests": [
+        {
+            "note": "Banner has only Accept and a link to a separate settings page, so the rule hides it; consent defaults to deny",
+            "sites": ["https://literacytrust.org.uk/", "https://www.wordsforlife.org.uk/"]
+        }
+    ]
+}

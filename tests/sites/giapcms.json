@@ -1,0 +1,13 @@
+{
+    "cmp": "giapcms",
+    "tests": [
+        {
+            "note": "first layer with a visible \"Rifiuta Tutti\" button",
+            "sites": ["https://giapcms.it/", "https://www.weddingdj.it/", "https://forensiclabservice.it/"]
+        },
+        {
+            "note": "settings panel opens directly and the site hides the reject buttons; behind a Cloudflare challenge for some proxies",
+            "sites": ["https://euroborsa.it/"]
+        }
+    ]
+}

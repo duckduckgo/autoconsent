@@ -1,0 +1,12 @@
+{
+    "name": "close-cookie-directive",
+    "prehideSelectors": [".cookie-directive:has(> a.close-cookie-directive)"],
+    "detectCmp": [{ "exists": ".cookie-directive > a.close-cookie-directive" }],
+    "detectPopup": [{ "visible": ".cookie-directive > a.close-cookie-directive" }],
+    "optIn": [{ "waitForThenClick": ".cookie-directive > a.close-cookie-directive" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-directive > a.close-cookie-directive" },
+        { "waitForVisible": ".cookie-directive", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "cookiesDirective=1" }]
+}

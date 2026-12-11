@@ -21,7 +21,6 @@ function createMockCMP(name: string, isCosmetic: boolean = false): AutoCMP {
         detectPopup: async () => false,
         optOut: async () => false,
         optIn: async () => false,
-        openCmp: async () => false,
         test: async () => false,
     };
 }

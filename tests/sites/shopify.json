@@ -1,0 +1,10 @@
+{
+    "cmp": "shopify",
+    "tests": [
+        {
+            "note": "Shopify now stores the choice in an HttpOnly cookie, which the self-test cannot read",
+            "sites": ["https://store.leviton.com/collections/smart-load-center", "https://snaprevise.co.uk/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

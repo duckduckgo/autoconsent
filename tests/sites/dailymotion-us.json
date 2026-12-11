@@ -1,0 +1,10 @@
+{
+    "cmp": "dailymotion-us",
+    "tests": [
+        {
+            "note": "the US notice only shows in the US; elsewhere the site shows a Sourcepoint popup",
+            "sites": ["https://www.dailymotion.com/us"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}
