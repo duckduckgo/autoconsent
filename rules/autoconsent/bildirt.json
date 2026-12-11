@@ -19,30 +19,6 @@
                 },
                 { "click": ["#bc-shadow-host", "[data-bc-tag=detail-save-button]"] }
             ]
-        },
-        {
-            "if": {
-                "exists": ".fc-consent-root,script[src*=\"fundingchoicesmessages.google.com\"],script[src*=\"pagead2.googlesyndication.com\"]"
-            },
-            "then": [
-                { "waitFor": ".fc-consent-root .fc-dialog-container", "timeout": 4000, "optional": true },
-                {
-                    "if": { "exists": ".fc-consent-root .fc-dialog-container" },
-                    "then": [
-                        {
-                            "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
-                            "then": [{ "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" }],
-                            "else": [{ "exists": ".fc-li-only-placeholder" }]
-                        },
-                        {
-                            "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
-                            "all": true,
-                            "optional": true
-                        },
-                        { "click": ".fc-confirm-choices", "optional": true }
-                    ]
-                }
-            ]
         }
     ],
     "test": [{ "cookieContains": "analytics:no,advertisement:no" }]
