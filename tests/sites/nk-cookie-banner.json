@@ -1,0 +1,9 @@
+{
+    "cmp": "nk-cookie-banner",
+    "note": "notice-only banner copied from a common snippet; its only button accepts, so the rule hides it",
+    "tests": [
+        {
+            "sites": ["https://forkortelse.dk/", "https://hvad-betyder.dk/", "https://checknfly.co.uk/", "https://controle.net/"]
+        }
+    ]
+}

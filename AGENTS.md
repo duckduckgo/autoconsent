@@ -63,6 +63,8 @@ For the complete rule syntax reference (all step types, element selectors, condi
 ### Rule test files
 Each rule's E2E test sites live in `tests/sites/<name>.json` (`tests/sites/generated/<name>.json` for generated rules): the rule name, groups of sites, and per-group test options such as `onlyRegions`, `skipRegions`, `mobile` or `testSelfTest: false`. Explain each non-obvious group or option in its `note` field, since JSON has no comments. Do not write new `tests/*.spec.ts` files. The format, the options and how CI picks the files to run are in [docs/rule-tests.md](docs/rule-tests.md).
 
+When a PR's site tests (`Tests / Changed files`) fail, read the failure reasons and screenshots before changing anything. Many failures come from the site or the proxy, not the rule: see [Reading a failure](docs/rule-tests.md#reading-a-failure). Don't add `skipRegions` or remove a site to hide a rule that doesn't work.
+
 ### Regional Differences
 
 CMPs behave differently by region:

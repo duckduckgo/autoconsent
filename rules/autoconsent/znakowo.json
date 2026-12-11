@@ -1,0 +1,17 @@
+{
+    "name": "znakowo",
+    "vendorUrl": "https://www.znakowo.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?znakowo\\.pl/"
+    },
+    "prehideSelectors": ["#cookiesOverlay"],
+    "detectCmp": [{ "exists": "#cookiesOverlay #acceptRequiredCookies" }],
+    "detectPopup": [{ "visible": "#cookiesModal" }],
+    "optIn": [{ "waitForThenClick": "#acceptAllCookies" }],
+    "optOut": [
+        { "click": "#requiredContent input.checkboxCookies:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#acceptRequiredCookies" },
+        { "waitForVisible": "#cookiesModal", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookiesAcceptedM=0" }]
+}

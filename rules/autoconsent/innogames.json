@@ -1,0 +1,30 @@
+{
+    "name": "innogames",
+    "vendorUrl": "https://www.innogames.com/",
+    "prehideSelectors": ["[class*=\"overlayBackground__\"]:has(#pop-up_cookie_button_decline)"],
+    "detectCmp": [
+        {
+            "exists": "#pop-up_cookie_button_decline"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#pop-up_cookie_button_decline"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#pop-up_cookie_button_accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#pop-up_cookie_button_decline"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "CookieNotification=0"
+        }
+    ]
+}

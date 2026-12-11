@@ -4,25 +4,31 @@
     "prehideSelectors": ["#hu.hu-wrapper"],
     "detectCmp": [
         {
-            "exists": "#hu.hu-visible"
+            "exists": "#hu.hu-wrapper .hu-levels"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#hu.hu-visible"
+            "visible": "#hu.hu-wrapper .hu-panel"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "[data-hu-action=cookies-notice-consent-choices-3]"
-        },
-        {
-            "waitForThenClick": "#hu-cookies-save"
+            "waitForThenClick": "#hu .hu-levels label.hu-level-3"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#hu-cookies-save"
+            "waitForThenClick": "#hu .hu-levels label.hu-level-1"
+        }
+    ],
+    "test": [
+        {
+            "waitFor": "body.hu-level-1",
+            "timeout": 2000
+        },
+        {
+            "cookieContains": "\"consentLevel\":1,"
         }
     ]
 }

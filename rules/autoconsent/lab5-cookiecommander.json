@@ -1,0 +1,26 @@
+{
+    "name": "lab5-cookiecommander",
+    "vendorUrl": "https://lab5.ch/jpowertools",
+    "prehideSelectors": ["#ccommander-bar"],
+    "detectCmp": [{ "exists": "#ccommander-bar" }],
+    "detectPopup": [{ "visible": "#ccommander-bar" }],
+    "optIn": [{ "waitForThenClick": "#ccommander-bar .cb-enable" }],
+    "optOut": [
+        {
+            "if": { "exists": "#ccommander-bar .cb-disable" },
+            "then": [{ "click": "#ccommander-bar .cb-disable" }],
+            "else": [
+                {
+                    "if": { "exists": "#ccommander-bar .cc_popup_open" },
+                    "then": [
+                        { "click": "#ccommander-bar .cc_popup_open" },
+                        { "waitForVisible": "#cc_popup [type=submit]" },
+                        { "click": "#cc_popup input[type=radio][value='0']", "all": true, "optional": true },
+                        { "click": "#cc_popup [type=submit]" }
+                    ],
+                    "else": [{ "hide": "#ccommander-bar" }]
+                }
+            ]
+        }
+    ]
+}
