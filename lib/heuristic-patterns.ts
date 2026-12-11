@@ -80,6 +80,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bstoring of cookies\b|\bplaced cookies\b/gi,
     /\b(?:store|stores) and access (?:data|information) on your device\b|\baccess and store (?:data|information) on your device\b/gi,
     /\bwe use (?:\S+ ){1,4}cookies\b/gi,
+    /\bwe only use (?:\S+ ){0,3}cookies\b/gi,
     // US privacy notices: opt-out sentences, not the footer link labels
     /\byou (?:can|may) opt[- ]out of (?:the |this )?(?:sale|sharing|use|selling)\b/gi,
     /\b(?:if you wish to|to) opt[- ]out of the sale\b/gi,
