@@ -1,3 +1,24 @@
+# v18.23.0 (Fri Dec 11 2026)
+
+#### Rules
+
+- Rule update: CPM crawl #1251: farflung.game [#3592](https://github.com/duckduckgo/autoconsent/pull/3592) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+- Rule update: CPM crawl #3896: barstoolsports.com [#3591](https://github.com/duckduckgo/autoconsent/pull/3591) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth))
+
+#### CI / Release Automation
+
+- feat(ci): accept the Asana: prefix for PR task links [#3595](https://github.com/duckduckgo/autoconsent/pull/3595) (malmstein@Davids-MacBook-Pro.local [@malmstein](https://github.com/malmstein))
+- Release on demand, with optional propagation and config auto-merge [#3589](https://github.com/duckduckgo/autoconsent/pull/3589) ([@sammacbeth](https://github.com/sammacbeth))
+
+#### Authors: 4
+
+- David González ([@malmstein](https://github.com/malmstein))
+- David Gonzalez (malmstein@Davids-MacBook-Pro.local)
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v18.22.0 (Wed Dec 09 2026)
 
 #### Rules
