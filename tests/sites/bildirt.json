@@ -1,0 +1,13 @@
+{
+    "cmp": "bildirt",
+    "tests": [
+        {
+            "note": "Banner with a Reject button",
+            "sites": ["https://www.karar.com/", "https://www.olaymedya.com/", "https://www.bdturkey.com/"]
+        },
+        {
+            "note": "Banner without a Reject button: opt-out saves the preferences with all categories off",
+            "sites": ["https://www.medyahaber.com/", "https://www.patronlardunyasi.com/"]
+        }
+    ]
+}

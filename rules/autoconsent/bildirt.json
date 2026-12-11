@@ -1,0 +1,25 @@
+{
+    "name": "bildirt",
+    "vendorUrl": "https://bildirt.com/cerez-yonetimi/",
+    "prehideSelectors": ["#bc-shadow-host"],
+    "detectCmp": [{ "exists": "#bc-shadow-host" }],
+    "detectPopup": [{ "visible": ["#bc-shadow-host", "[data-bc-tag=notice]"] }],
+    "optIn": [{ "waitForThenClick": ["#bc-shadow-host", "[data-bc-tag=accept-button]"] }],
+    "optOut": [
+        {
+            "if": { "visible": ["#bc-shadow-host", "[data-bc-tag=reject-button]"] },
+            "then": [{ "click": ["#bc-shadow-host", "[data-bc-tag=reject-button]"] }],
+            "else": [
+                { "click": ["#bc-shadow-host", "[data-bc-tag=settings-button]"] },
+                { "waitForVisible": ["#bc-shadow-host", "[data-bc-tag=detail-save-button]"], "timeout": 2000 },
+                {
+                    "click": ["#bc-shadow-host", "[data-bc-tag=detail-categories] input:checked:not(:disabled)"],
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ["#bc-shadow-host", "[data-bc-tag=detail-save-button]"] }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "analytics:no,advertisement:no" }]
+}
