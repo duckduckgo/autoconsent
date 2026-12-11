@@ -115,10 +115,6 @@ export default class AutoConsentCMPBase implements AutoCMP, DomActionsProvider {
         throw new Error('Not Implemented');
     }
 
-    openCmp(): Promise<boolean> {
-        throw new Error('Not Implemented');
-    }
-
     async test(): Promise<boolean> {
         // try IAB by default
         return Promise.resolve(true);
@@ -297,13 +293,6 @@ export class AutoConsentCMP extends AutoConsentCMPBase {
         const logsConfig = this.autoconsent.config.logs;
         logsConfig.lifecycle && console.log('Initiated optIn()', this.rule.optIn);
         return this._runRulesSequentially(this.rule.optIn, logsConfig.rulesteps);
-    }
-
-    async openCmp() {
-        if (!this.rule.openCmp?.length) {
-            return false;
-        }
-        return this._runRulesSequentially(this.rule.openCmp, this.autoconsent.config.logs.rulesteps);
     }
 
     async test() {
@@ -498,10 +487,6 @@ export class AutoConsentHeuristicCMP extends AutoConsentCMPBase {
     }
 
     optIn(): Promise<boolean> {
-        throw new Error('Not Implemented');
-    }
-
-    openCmp(): Promise<boolean> {
         throw new Error('Not Implemented');
     }
 
