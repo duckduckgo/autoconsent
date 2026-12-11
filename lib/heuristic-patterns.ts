@@ -139,6 +139,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:stocker|stockons) et\/ou (?:accéder|accédons)\b/gi,
     /\bnos partenaires demandent votre consentement\b/gi,
     /\bconsentez à l.utilisation (?:de |des )?cookies\b|\bdépôt (?:de|des) cookies\b/gi,
+    // the site or its tools set cookies: "ces technologies déposent des cookies"; not the infinitive, which browser help uses
+    /\b(?:dépose|déposent|déposons)(?: des| nos| ses)? cookies\b/gi,
     /\bles cookies nous permettent\b|\bnos partenaires et nous(?:-mêmes)?\b/gi,
     /\baccepter (?:&|et) fermer\b/gi,
     // up to two qualifiers, as in English: "nous utilisons nos propres cookies", "nous utilisons des cookies tiers"

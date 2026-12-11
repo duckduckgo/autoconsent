@@ -17,6 +17,17 @@
             "options": {
                 "skipRegions": ["US"]
             }
+        },
+        {
+            "note": "the settings drawer is open by default",
+            "sites": ["https://www.nordea.se/", "https://www.nordea.fi/", "https://www.nordea.no/", "https://www.nordea.dk/"]
+        },
+        {
+            "note": "the settings drawer is open by default, on mobile",
+            "sites": ["https://www.nordea.se/"],
+            "options": {
+                "mobile": true
+            }
         }
     ]
 }
