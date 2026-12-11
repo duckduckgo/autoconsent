@@ -1,0 +1,16 @@
+{
+    "name": "start.ru",
+    "vendorUrl": "https://start.ru/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?start\\.ru/"
+    },
+    "prehideSelectors": ["[data-testid=cookie_banner]"],
+    "detectCmp": [{ "exists": "[data-testid=cookie_banner]" }],
+    "detectPopup": [{ "visible": "[data-testid=cookie_banner]" }],
+    "optIn": [{ "waitForThenClick": "[data-testid=cookie_banner] button", "retry": 5, "retryInterval": 500 }],
+    "optOut": [
+        { "waitForThenClick": "[data-testid=cookie_banner] button", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": "[data-testid=cookie_banner]", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "startCookieAgreement=true" }]
+}

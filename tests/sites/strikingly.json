@@ -1,0 +1,15 @@
+{
+    "cmp": "strikingly",
+    "note": "Strikingly site builder banner, shown about 8 seconds after page load",
+    "tests": [
+        {
+            "sites": ["https://www.narcon.se/", "https://kanzlei-langbein.de/", "https://www.organacademy.se/"],
+            "options": { "timeout": 90000 }
+        },
+        {
+            "note": "buttons styled with the s-button-package classes instead of accept-btn",
+            "sites": ["https://bonsai-regional.de/"],
+            "options": { "timeout": 90000 }
+        }
+    ]
+}

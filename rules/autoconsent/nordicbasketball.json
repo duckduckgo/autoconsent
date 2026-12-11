@@ -1,0 +1,9 @@
+{
+    "name": "nordicbasketball",
+    "prehideSelectors": ["[x-show='cookie_concent']"],
+    "detectCmp": [{ "exists": "[x-show='cookie_concent'] [\\@click*=\"setCookie('nb_cookie_content',0\"]" }],
+    "detectPopup": [{ "visible": "[x-show='cookie_concent']" }],
+    "optIn": [{ "waitForThenClick": "[x-show='cookie_concent'] [\\@click*=\"setCookie('nb_cookie_content',1\"]" }],
+    "optOut": [{ "waitForThenClick": "[x-show='cookie_concent'] [\\@click*=\"setCookie('nb_cookie_content',0\"]" }],
+    "test": [{ "cookieContains": "nb_cookie_content=0" }]
+}

@@ -43,6 +43,8 @@ const config: PlaywrightTestConfig = {
             use: {
                 ...devices['Desktop Chrome'],
                 proxy,
+                // Some CMPs (e.g. CookieConsent v3) hide their banner when navigator.webdriver is true.
+                launchOptions: { args: ['--disable-blink-features=AutomationControlled'] },
             },
         },
     ],

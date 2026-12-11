@@ -1,0 +1,37 @@
+{
+    "name": "bootstrap-italia-cookiebar",
+    "vendorUrl": "https://italia.github.io/bootstrap-italia/docs/componenti/cookiebar/",
+    "cosmetic": true,
+    "prehideSelectors": [
+        ".cookiebar:has([data-accept='cookiebar'], [data-bs-accept='cookiebar']):not(:has([data-reject], .denyAllCookie, .cookiebar-denied, [data-bs-accept='cookiebar'] ~ [data-bs-accept='cookiebar']))"
+    ],
+    "detectCmp": [
+        {
+            "exists": ".cookiebar:has([data-accept='cookiebar'], [data-bs-accept='cookiebar']):not(:has([data-reject], .denyAllCookie, .cookiebar-denied, [data-bs-accept='cookiebar'] ~ [data-bs-accept='cookiebar']))"
+        },
+        {
+            "exists": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' cookiebar ')]//*[@data-accept='cookiebar' or @data-bs-accept='cookiebar'][starts-with(translate(normalize-space(.), 'ACEPTI', 'acepti'), 'accett') or starts-with(translate(normalize-space(.), 'ACEPTI', 'acepti'), 'accept') or starts-with(translate(normalize-space(.), 'ACEPTI', 'acepti'), 'i accept')]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebar:has([data-accept='cookiebar'], [data-bs-accept='cookiebar'])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiebar [data-accept='cookiebar'], .cookiebar [data-bs-accept='cookiebar']"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookiebar:has([data-accept='cookiebar'], [data-bs-accept='cookiebar'])"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".cookiebar:has([data-accept='cookiebar'], [data-bs-accept='cookiebar'])",
+            "check": "none"
+        }
+    ]
+}

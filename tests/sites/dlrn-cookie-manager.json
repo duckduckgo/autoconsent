@@ -1,0 +1,13 @@
+{
+    "cmp": "dlrn-cookie-manager",
+    "tests": [
+        {
+            "note": "Banner with a reject button",
+            "sites": ["https://sweden.se/", "https://sharingsweden.se/"]
+        },
+        {
+            "note": "Banner without a reject button: opt-out confirms the settings panel with optional categories off",
+            "sites": ["https://si.se/", "https://studyinsweden.se/"]
+        }
+    ]
+}

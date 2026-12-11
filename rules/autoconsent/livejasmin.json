@@ -1,0 +1,102 @@
+{
+    "name": "livejasmin",
+    "vendorUrl": "https://m.livejasmin.com/",
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.|m\\.)?livejasmin\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#consent_modal .over-18__manage-cookies-link, #legalAgreementModal #manage-cookies-link"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#consent_modal .over-18__manage-cookies-link, #legalAgreementModal.open #manage-cookies-link",
+            "check": "any"
+        }
+    ],
+    "optIn": [],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#legalAgreementModal"
+            },
+            "then": [
+                {
+                    "waitFor": "#modals-container[class]",
+                    "timeout": 20000,
+                    "comment": "the mobile site drops clicks made before its app has mounted"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#consent_modal #reject-all-cookies-btn, #legalAgreementModal #reject-all-cookies-btn"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#consent_modal #reject-all-cookies-btn, #legalAgreementModal.open #reject-all-cookies-btn",
+                    "retry": 5,
+                    "retryInterval": 1000,
+                    "comment": "Reject All"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "exists": "#consent_modal .over-18__manage-cookies-link"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": "#consent_modal .over-18__manage-cookies-link",
+                            "retry": 10,
+                            "retryInterval": 1000,
+                            "comment": "Manage or reject Cookies"
+                        },
+                        {
+                            "waitForVisible": "[data-testid='PrivacyPreferenceCenterWithConsentCookieContent']"
+                        },
+                        {
+                            "click": "[data-testid='PrivacyPreferenceCenterWithConsentCookieContent'] input[data-testid='PrivacyPreferenceCenterWithConsentCookieSwitch']:checked",
+                            "all": true,
+                            "optional": true
+                        },
+                        {
+                            "waitForThenClick": "xpath/(//*[@data-testid='PrivacyPreferenceCenterWithConsentCookieContent']//button[@data-testid='ButtonStyledButton'])[last()]",
+                            "comment": "Confirm My Choices"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "waitForThenClick": "#legalAgreementModal #manage-cookies-link",
+                            "comment": "Manage or reject Cookies"
+                        },
+                        {
+                            "waitForVisible": "#ManageCookies [data-test-id='confirm-my-choices']",
+                            "timeout": 10000
+                        },
+                        {
+                            "click": "#ManageCookies input[type='checkbox']:checked:not([disabled])",
+                            "all": true,
+                            "optional": true
+                        },
+                        {
+                            "waitForThenClick": "#ManageCookies [data-test-id='confirm-my-choices']",
+                            "comment": "Confirm My Choices"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[data-testid='PrivacyPreferenceCenterWithConsentCookieContent'], #legalAgreementModal.open, #ManageCookies [data-test-id='confirm-my-choices']",
+            "timeout": 2000,
+            "check": "none"
+        }
+    ]
+}

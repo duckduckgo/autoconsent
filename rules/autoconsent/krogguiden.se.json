@@ -1,0 +1,17 @@
+{
+    "name": "krogguiden.se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?krogguiden\\.se/"
+    },
+    "prehideSelectors": [".bottom-dialog"],
+    "detectCmp": [{ "exists": ".bottom-dialog .buttons a.button.bordered" }],
+    "detectPopup": [{ "visible": ".bottom-dialog .buttons" }],
+    "optIn": [{ "waitForThenClick": ".bottom-dialog .buttons a.button.green" }],
+    "optOut": [
+        { "waitForThenClick": ".bottom-dialog .buttons a.button.bordered" },
+        { "waitFor": "#cookie-settings-form button.green", "timeout": 2000 },
+        { "click": "#cookie-settings-form input.toggleBox:checked", "all": true, "optional": true },
+        { "click": "#cookie-settings-form button.green" }
+    ],
+    "test": [{ "waitForVisible": ".bottom-dialog", "check": "none", "timeout": 3000 }]
+}

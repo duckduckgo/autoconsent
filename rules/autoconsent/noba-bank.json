@@ -1,0 +1,40 @@
+{
+    "name": "noba-bank",
+    "prehideSelectors": ["[data-testid=cntCookieBanner]"],
+    "detectCmp": [
+        {
+            "exists": "[data-testid=cntCookieBanner] [data-testid=btnManageCookiePreferences]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-testid=cntCookieBanner]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-testid=cntCookieBanner] [data-testid=btnApproveAllCookies]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-testid=cntCookieBanner] [data-testid=btnManageCookiePreferences]"
+        },
+        {
+            "waitForVisible": "[data-testid=dlgCookieModal] [data-testid=btnSavePreferences]"
+        },
+        {
+            "click": "[data-testid=dlgCookieModal] input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "[data-testid=dlgCookieModal] [data-testid=btnSavePreferences]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "allowMarketing%22%3Afalse"
+        }
+    ]
+}

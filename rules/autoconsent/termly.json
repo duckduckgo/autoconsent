@@ -2,21 +2,32 @@
     "name": "Termly",
     "prehideSelectors": ["#termly-code-snippet-support"],
     "detectCmp": [{ "exists": "#termly-code-snippet-support" }],
-    "detectPopup": [{ "visible": "#termly-code-snippet-support div" }],
+    "detectPopup": [
+        {
+            "visible": "#termly-code-snippet-support [data-termly-part=\"consent-banner\"], #termly-code-snippet-support [role=\"status\"]",
+            "check": "any"
+        }
+    ],
     "optIn": [{ "waitForThenClick": "[data-tid=\"banner-accept\"]" }],
     "optOut": [
         {
-            "if": { "exists": "[data-tid=\"banner-decline\"]" },
-            "then": [{ "click": "[data-tid=\"banner-decline\"]" }],
+            "if": { "exists": "#termly-code-snippet-support [role=\"status\"] [class*=\"termly-styles-closeButton\"]" },
+            "then": [{ "click": "#termly-code-snippet-support [role=\"status\"] [class*=\"termly-styles-closeButton\"]" }],
             "else": [
-                { "waitForThenClick": ".t-preference-button,[data-testid=\"preferences-link\"]" },
-                { "waitFor": ".t-declineAllButton", "timeout": 700 },
                 {
-                    "if": { "exists": ".t-declineAllButton" },
-                    "then": [{ "click": ".t-declineAllButton" }],
+                    "if": { "exists": "[data-tid=\"banner-decline\"]" },
+                    "then": [{ "click": "[data-tid=\"banner-decline\"]" }],
                     "else": [
-                        { "waitForThenClick": ".t-preference-modal input[type=checkbox][checked]:not([disabled])", "all": true },
-                        { "waitForThenClick": ".t-saveButton" }
+                        { "waitForThenClick": ".t-preference-button,[data-testid=\"preferences-link\"]" },
+                        { "waitFor": ".t-declineAllButton,.t-saveButton", "timeout": 5000 },
+                        {
+                            "if": { "exists": ".t-declineAllButton" },
+                            "then": [{ "click": ".t-declineAllButton" }],
+                            "else": [
+                                { "waitForThenClick": ".t-preference-modal input[type=checkbox][checked]:not([disabled])", "all": true },
+                                { "waitForThenClick": ".t-saveButton" }
+                            ]
+                        }
                     ]
                 }
             ]
