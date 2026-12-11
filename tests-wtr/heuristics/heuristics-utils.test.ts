@@ -266,6 +266,24 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Arabic popups', () => {
+    it('detects Arabic cookie notices', () => {
+        const texts = [
+            'نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة الزيارات؛ يمكنك اختيار ما تسمح به.',
+            'يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربتك',
+            'نحن نستخدم الكوكيز لتحسين تجربة التصفح',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Arabic text', () => {
+        expect(checkHeuristicPatterns('نستخدم أحدث التقنيات في التعليم').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('سياسة ملفات تعريف الارتباط').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -1023,6 +1041,17 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
         expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
+    });
+
+    it('matches Arabic reject buttons', () => {
+        expect(classifyButtonTextRegex('رفض')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكلّ')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكل')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض جميع ملفات تعريف الارتباط')).to.equal('reject');
+        expect(classifyButtonTextRegex('الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الكل')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('تخصيص')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {

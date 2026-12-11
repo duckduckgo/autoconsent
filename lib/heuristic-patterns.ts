@@ -419,6 +419,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /συγκατ[αά]θεσ[ηή].{0,60}(?:cookies?|μπισκ[οό]τ)/gi,
     /αποδοχ[ηή]\s+[οό]λων/gi,
     /απ[οό]ρριψη\s+[οό]λων/gi,
+    // Arabic "we use cookies" / "this site uses cookies"
+    /(?:نستخدم|يستخدم (?:هذا الموقع|موقعنا)) (?:\S+ ){0,2}(?:ملفات تعريف الارتباط|الكوكيز)/g,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -719,6 +721,13 @@ const REJECT_PATTERNS_CHINESE = [
     /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
 ];
 
+const REJECT_PATTERNS_ARABIC = [
+    // "رفض" / "رفض الكل" / "رفض جميع ملفات تعريف الارتباط" (reject (all) (cookies)); \u0651 is an optional shadda
+    /^(رفض|ارفض)( (الكل\u0651?|الجميع|جميع ملفات تعريف الارتباط|ملفات تعريف الارتباط))?$/,
+    // "الضرورية فقط" / "قبول الضرورية فقط" / "ملفات تعريف الارتباط الضرورية فقط" (necessary only)
+    /^((قبول|السماح ب) ?)?(ملفات تعريف الارتباط )?(الضرورية|الضروري) فقط$/,
+];
+
 /**
  * @type {Array<string|RegExp>}
  */
@@ -745,6 +754,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
     ...REJECT_PATTERNS_CHINESE,
+    ...REJECT_PATTERNS_ARABIC,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [
