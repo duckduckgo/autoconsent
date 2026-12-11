@@ -2,11 +2,11 @@
     "cmp": "optum",
     "tests": [
         {
-            "sites": ["https://www.optum.com/", "https://www.optum.com/es/", "https://business.optum.com/"],
+            "sites": ["https://www.optum.com/", "https://www.optum.com/es/", "https://www.optum.com/en/about-us.html"],
             "options": { "mobile": true }
         },
         {
-            "sites": ["https://www.optum.com/", "https://www.optum.com/es/", "https://business.optum.com/"],
+            "sites": ["https://www.optum.com/", "https://www.optum.com/es/", "https://www.optum.com/en/about-us.html"],
             "options": { "mobile": false }
         }
     ]
