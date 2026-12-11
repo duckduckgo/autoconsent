@@ -111,6 +111,27 @@ jobs:
                   echo "ASANA_OUTPUT=$JSON_STRING" >> $GITHUB_OUTPUT
 
     # ------------------------------------------------------------------------------
+    # Wait until npm serves the release, which can lag behind the publish
+    # ------------------------------------------------------------------------------
+    wait_for_npm:
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+        steps:
+            - name: Wait for the version on npm
+              run: |
+                  VERSION="${TAG#v}"
+                  for i in $(seq 1 60); do
+                      if [ "$(npm view "@duckduckgo/autoconsent@$VERSION" version 2>/dev/null)" = "$VERSION" ]; then
+                          echo "npm serves $VERSION"
+                          exit 0
+                      fi
+                      echo "npm doesn't serve $VERSION yet, waiting"
+                      sleep 10
+                  done
+                  echo "npm still doesn't serve $VERSION after 10 minutes"
+                  exit 1
+
+    # ------------------------------------------------------------------------------
     # Create PR with updated autoconsent on Android
     # ------------------------------------------------------------------------------
 
@@ -120,6 +141,7 @@ jobs:
         needs:
             - get_release_info
             - create_asana_tasks
+            - wait_for_npm
         outputs:
             pull-request-url: ${{ steps.create-pr.outputs.pull-request-url }}
         env:
@@ -185,6 +207,7 @@ jobs:
         needs:
             - get_release_info
             - create_asana_tasks
+            - wait_for_npm
         env:
             RELEASE_URL: ${{ needs.get_release_info.outputs.release-url }}
         steps:
@@ -261,6 +284,7 @@ jobs:
         needs:
             - get_release_info
             - create_asana_tasks
+            - wait_for_npm
         env:
             RELEASE_URL: ${{ needs.get_release_info.outputs.release-url }}
         steps:
@@ -320,6 +344,7 @@ jobs:
         needs:
             - get_release_info
             - create_asana_tasks
+            - wait_for_npm
         outputs:
             pull-request-url: ${{ steps.create-pr.outputs.pull-request-url }}
         env:
