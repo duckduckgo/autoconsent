@@ -39,37 +39,6 @@
     "optOut": [
         {
             "hide": ".cookie-consent:has(> .cookie-text + .cookie-agree:last-child)"
-        },
-        {
-            "waitFor": ".fc-cta-do-not-consent,.fc-cta-manage-options,.fc-li-only-placeholder",
-            "timeout": 8000,
-            "optional": true
-        },
-        {
-            "if": {
-                "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options,.fc-li-only-placeholder"
-            },
-            "then": [
-                {
-                    "if": {
-                        "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options"
-                    },
-                    "then": [
-                        {
-                            "waitForThenClick": ".fc-cta-do-not-consent,.fc-cta-manage-options"
-                        }
-                    ]
-                },
-                {
-                    "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
-                    "all": true,
-                    "optional": true
-                },
-                {
-                    "click": ".fc-confirm-choices",
-                    "optional": true
-                }
-            ]
         }
     ]
 }

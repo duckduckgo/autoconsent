@@ -5,7 +5,7 @@
         "urlPattern": "^https?://(\\w+\\.)?myhora\\.com/"
     },
     "prehideSelectors": [],
-    "detectCmp": [{ "visible": ".cookies-policy .cookies-policy-close" }, { "visible": ".fc-dialog-container", "check": "none" }],
+    "detectCmp": [{ "visible": ".cookies-policy .cookies-policy-close" }],
     "detectPopup": [{ "visible": ".cookies-policy .cookies-policy-close" }],
     "optIn": [{ "waitForThenClick": ".cookies-policy .cookies-policy-accept" }],
     "optOut": [{ "waitForThenClick": ".cookies-policy .cookies-policy-close" }],
