@@ -82,13 +82,19 @@ function decodeNullableBoolean(value: CompactNullableBoolean): boolean | undefin
     return undefined;
 }
 
+export type EncodeOptions = {
+    // false: encode every rule's self-test as an empty list, so its steps and strings are not shipped
+    selfTests?: boolean;
+};
+
 /**
  * Builds a map of strings to their indices, preserving the indices of existing strings, when possible.
  * @param existingStrings - The strings array from the previous version of the ruleset.
  * @param rules - The rules to collect strings from.
+ * @param options - Encoding options; strings used only by self-tests are skipped when `selfTests` is false.
  * @returns A new strings array.
  */
-export function buildStrings(existingStrings: string[], rules: AutoConsentCMPRule[]): string[] {
+export function buildStrings(existingStrings: string[], rules: AutoConsentCMPRule[], options: EncodeOptions = {}): string[] {
     // First pass: collect all strings that will be used
     const usedStrings = new Set<string>();
 
@@ -114,7 +120,9 @@ export function buildStrings(existingStrings: string[], rules: AutoConsentCMPRul
         rule.detectCmp.forEach(collectStrings);
         rule.detectPopup.forEach(collectStrings);
         rule.optOut.forEach(collectStrings);
-        (rule.test || []).forEach(collectStrings);
+        if (options.selfTests !== false) {
+            (rule.test || []).forEach(collectStrings);
+        }
     });
 
     // New array of undefined, ready to be filled.
@@ -151,9 +159,14 @@ export function buildStrings(existingStrings: string[], rules: AutoConsentCMPRul
  * All indicies are inclusive of start index and exclusive of end index.
  * @param rules - The rules to encode.
  * @param existingCompactRules - The existing compact rules to use as a base.
+ * @param options - Encoding options.
  * @returns The encoded ruleset.
  */
-export function encodeRules(rules: AutoConsentCMPRule[], existingCompactRules: CompactCMPRuleset | null): IndexedCMPRuleset {
+export function encodeRules(
+    rules: AutoConsentCMPRule[],
+    existingCompactRules: CompactCMPRuleset | null,
+    options: EncodeOptions = {},
+): IndexedCMPRuleset {
     rules.sort((a, b) => {
         const isGeneric = (r: AutoConsentCMPRule) => !r.runContext?.urlPattern;
         const isFrame = (r: AutoConsentCMPRule) => r.runContext?.frame === true;
@@ -204,10 +217,10 @@ export function encodeRules(rules: AutoConsentCMPRule[], existingCompactRules: C
         frameRuleEnd = rules.length;
     }
 
-    const genericStrings = buildStrings(existingCompactRules?.s || [], rules.slice(0, genericRuleEnd));
-    const frameStrings = buildStrings(genericStrings, rules.slice(0, frameRuleEnd));
+    const genericStrings = buildStrings(existingCompactRules?.s || [], rules.slice(0, genericRuleEnd), options);
+    const frameStrings = buildStrings(genericStrings, rules.slice(0, frameRuleEnd), options);
     // add back remaining strings from existing ruleset, if any, so specific string ordering can be preserved.
-    const strings = buildStrings(frameStrings.concat(existingCompactRules?.s.slice(frameStrings.length) || []), rules);
+    const strings = buildStrings(frameStrings.concat(existingCompactRules?.s.slice(frameStrings.length) || []), rules, options);
 
     function encodeRuleStep(step: AutoConsentRuleStep): CompactCMPRuleStep {
         const clonedStep: CompactCMPRuleStep = { ...step };
@@ -244,7 +257,8 @@ export function encodeRules(rules: AutoConsentCMPRule[], existingCompactRules: C
             r.detectCmp.map(encodeRuleStep),
             r.detectPopup.map(encodeRuleStep),
             r.optOut.map(encodeRuleStep),
-            (r.test || []).map(encodeRuleStep),
+            // the slot stays even when empty: decoders read it unconditionally
+            options.selfTests === false ? [] : (r.test || []).map(encodeRuleStep),
             r.intermediate !== undefined ? { intermediate: r.intermediate } : {},
         ];
     });
