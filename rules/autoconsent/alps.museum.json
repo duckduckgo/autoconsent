@@ -1,0 +1,33 @@
+{
+    "name": "alps.museum",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?alps\\.museum/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#cookie-warning .cookie-ok"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-warning .cookie-ok"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-warning .cookie-ok"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-warning .cookie-ok",
+            "comment": "notice-only banner, OK is the only (acknowledge) control"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookieWarningBanner=noBanner"
+        }
+    ]
+}

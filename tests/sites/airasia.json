@@ -1,0 +1,14 @@
+{
+    "cmp": "airasia",
+    "note": "notice-only cookie bar with an icon-only close button and no reject option",
+    "tests": [
+        {
+            "sites": ["https://www.airasia.com/"]
+        },
+        {
+            "note": "mobile layout renders the bar under an app-install banner",
+            "sites": ["https://www.airasia.com/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

@@ -21,6 +21,17 @@
     "optOut": [
         {
             "waitForThenClick": ".modal-object--cookie [data-js-cookies-decline]"
+        },
+        {
+            "if": {
+                "visible": "#shopify-pc__banner"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#shopify-pc__banner__btn-decline",
+                    "comment": "Krown themes run on Shopify, whose own privacy banner can show at the same time"
+                }
+            ]
         }
     ],
     "test": [

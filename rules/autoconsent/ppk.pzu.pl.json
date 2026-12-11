@@ -1,0 +1,22 @@
+{
+    "name": "ppk.pzu.pl",
+    "vendorUrl": "https://ppk.pzu.pl/",
+    "runContext": {
+        "urlPattern": "^https?://ppk\\.pzu\\.pl/"
+    },
+    "prehideSelectors": [".cdk-overlay-pane.cookies-policy-panel"],
+    "detectCmp": [{ "exists": "app-cookies-policy-popup #terms-pageStd .btn-opt" }],
+    "detectPopup": [{ "visible": "app-cookies-policy-popup #terms-pageStd" }],
+    "optIn": [{ "waitForThenClick": "app-cookies-policy-popup #terms-pageStd .btn-cta" }],
+    "optOut": [
+        { "waitForThenClick": "app-cookies-policy-popup #terms-pageStd .btn-opt" },
+        { "waitForVisible": "app-cookies-policy-popup #terms-pageAdv" },
+        {
+            "click": "app-cookies-policy-popup #terms-pageAdv input[type=radio][id*='_false_']:not(:checked)",
+            "all": true,
+            "optional": true
+        },
+        { "click": "app-cookies-policy-popup #terms-pageAdv .btn-opt" }
+    ],
+    "test": [{ "cookieContains": "\"GA\":\"false\"" }, { "cookieContains": "\"FBAds\":\"false\"" }]
+}

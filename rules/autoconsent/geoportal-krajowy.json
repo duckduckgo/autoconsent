@@ -1,0 +1,43 @@
+{
+    "name": "geoportal-krajowy",
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)?geoportal-krajowy\\.pl/"
+    },
+    "prehideSelectors": ["#cookie-consent #cookies-bar"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-consent #cookies-bar #btn-bar-open-cookies-panel"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-consent #cookies-bar"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-consent #btn-bar-allow-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-consent #btn-bar-open-cookies-panel"
+        },
+        {
+            "waitForVisible": "#cookie-consent #cookies-panel"
+        },
+        {
+            "click": "#cookie-consent #cookies-panel input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#cookie-consent #cookies-panel .btn-panel-save-settings"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"cookies-marketing\":false"
+        }
+    ]
+}
