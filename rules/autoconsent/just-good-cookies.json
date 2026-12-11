@@ -1,0 +1,42 @@
+{
+    "name": "just-good-cookies",
+    "vendorUrl": "https://getgoodcookies.com/",
+    "prehideSelectors": ["#bannerContent:has(#yesCookies)"],
+    "detectCmp": [
+        {
+            "exists": "#bannerContent #yesCookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#bannerContent #yesCookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#bannerContent #yesCookies"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#bannerContent #noCookies"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#bannerContent #noCookies"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#bannerContent #jgc-close-button"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"duration\":{\"value\":\"0\""
+        }
+    ]
+}

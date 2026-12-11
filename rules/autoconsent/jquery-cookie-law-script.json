@@ -1,0 +1,26 @@
+{
+    "name": "jquery-cookie-law-script",
+    "vendorUrl": "http://danielpaul.me/projects/cookieinfo/",
+    "cosmetic": true,
+    "prehideSelectors": ["#jquery-cookie-law-script:not(:has(#cookie-law-button-reject))"],
+    "detectCmp": [
+        {
+            "exists": "#jquery-cookie-law-script:not(:has(#cookie-law-button-reject)) #cookie-law-action > #cookie-law-button-ok"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#jquery-cookie-law-script:not(:has(#cookie-law-button-reject)) #cookie-law-container"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#jquery-cookie-law-script #cookie-law-button-ok"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#jquery-cookie-law-script"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "adjarabet",
+    "tests": [
+        {
+            "sites": ["https://www.adjarabet.am/", "https://www.adjarabet.com/"],
+            "note": "Both sites geo-block US/EU/UK visitors (incl. residential IPs); the banner is reachable from JP",
+            "options": { "onlyRegions": ["JP"] }
+        }
+    ]
+}

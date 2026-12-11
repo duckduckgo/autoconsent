@@ -1,0 +1,33 @@
+{
+    "name": "cookie-policy-js",
+    "prehideSelectors": ["#cookiePolicy:has(#cookiePolicyText > #cookiePolicyClose)"],
+    "detectCmp": [
+        {
+            "exists": "#cookiePolicy #cookiePolicyWrap #cookiePolicyText > #cookiePolicyClose"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookiePolicy:has(#cookiePolicyText > #cookiePolicyClose)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookiePolicyText > #cookiePolicyClose"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookiePolicyText > #cookiePolicyClose"
+        },
+        {
+            "waitForVisible": "#cookiePolicy",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "COOKIE_POLICY=1"
+        }
+    ]
+}

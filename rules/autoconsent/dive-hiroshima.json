@@ -1,0 +1,29 @@
+{
+    "name": "dive-hiroshima",
+    "vendorUrl": "https://dive-hiroshima.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?dive-hiroshima\\.com/"
+    },
+    "prehideSelectors": ["[class*=\"gdpr_gdpr__\"]"],
+    "detectCmp": [
+        {
+            "exists": "[class*=\"gdpr_gdpr__\"] [class*=\"gdpr_close__\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class*=\"gdpr_gdpr__\"][class*=\"gdpr_show__\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[class*=\"gdpr_gdpr__\"] [class*=\"gdpr_close__\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "[class*=\"gdpr_gdpr__\"]"
+        }
+    ]
+}

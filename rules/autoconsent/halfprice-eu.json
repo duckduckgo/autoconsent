@@ -1,0 +1,15 @@
+{
+    "name": "halfprice-eu",
+    "vendorUrl": "https://halfprice.eu/",
+    "runContext": { "urlPattern": "^https://(www\\.)?halfprice\\.eu/" },
+    "prehideSelectors": ["o-cookie-consent-manager"],
+    "detectCmp": [{ "exists": "o-cookie-consent-manager > div.fixed a-button button" }],
+    "detectPopup": [{ "visible": "o-cookie-consent-manager > div.fixed" }],
+    "optIn": [{ "waitForThenClick": "o-cookie-consent-manager > div.fixed a-button:first-of-type button" }],
+    "optOut": [
+        { "waitForThenClick": "o-cookie-consent-manager > div.fixed a-button:nth-of-type(2) button" },
+        { "waitForVisible": "o-cookie-consent-manager > div:not(.fixed) div.bottom-0 a-button button" },
+        { "waitForThenClick": "o-cookie-consent-manager > div:not(.fixed) div.bottom-0 a-button button" }
+    ],
+    "test": [{ "cookieContains": "C0004:0" }]
+}

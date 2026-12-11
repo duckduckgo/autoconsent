@@ -19,7 +19,6 @@ export interface AutoCMP {
     detectPopup(): Promise<boolean>;
     optOut(): Promise<boolean>;
     optIn(): Promise<boolean>;
-    openCmp(): Promise<boolean>;
     test(): Promise<boolean>;
 }
 

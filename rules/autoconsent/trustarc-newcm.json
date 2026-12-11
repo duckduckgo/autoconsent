@@ -6,7 +6,7 @@
         {
             "exists": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
             ]
         }
     ],
@@ -14,7 +14,7 @@
         {
             "visible": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, button.trustarc-primary-btn.submit"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit"
             ],
             "check": "any"
         }
@@ -31,7 +31,10 @@
             ],
             "else": [
                 {
-                    "waitForThenClick": [".truste_popframe.trustarc_newcm_container", "button.trustarc-acceptall-btn"]
+                    "waitForThenClick": [
+                        ".truste_popframe.trustarc_newcm_container",
+                        "button.trustarc-acceptall-btn, [data-button-key=\"accept_all\"]"
+                    ]
                 }
             ]
         }
@@ -48,7 +51,10 @@
             ],
             "else": [
                 {
-                    "waitForThenClick": [".truste_popframe.trustarc_newcm_container", "button.trustarc-declineall-btn"]
+                    "waitForThenClick": [
+                        ".truste_popframe.trustarc_newcm_container",
+                        "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                    ]
                 }
             ]
         }

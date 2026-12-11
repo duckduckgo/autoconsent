@@ -85,6 +85,8 @@ export async function launchRegionalProxyBrowser(regionKey, options = {}) {
     return chromium.launch({
         headless: options.headless ?? true,
         ...(options.launchOptions ?? {}),
+        // Some CMPs (e.g. CookieConsent v3) hide their banner when navigator.webdriver is true.
+        args: ['--disable-blink-features=AutomationControlled', ...(options.launchOptions?.args ?? [])],
         proxy: buildProxyConfig(regionKey),
     });
 }

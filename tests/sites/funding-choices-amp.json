@@ -1,0 +1,15 @@
+{
+    "cmp": "funding-choices-amp",
+    "tests": [
+        {
+            "note": "AMP pages load the Funding Choices dialog in a cross-origin amp-consent iframe, shown only in the EEA, UK and CH. AMP removes the iframe after the click, so there is no frame left to self-test",
+            "sites": ["https://lyrik.antikoerperchen.de/", "https://economynext.com/"],
+            "options": { "onlyRegions": ["DE", "FR", "GB", "CH"], "testSelfTest": false }
+        },
+        {
+            "note": "Same AMP variant; these sites often skip the dialog in DE and CH, so they only run where it showed reliably",
+            "sites": ["https://turkishstylecooking.com/", "https://kevserinmutfagi.com/"],
+            "options": { "onlyRegions": ["FR", "GB"], "testSelfTest": false }
+        }
+    ]
+}

@@ -143,7 +143,7 @@ export const DETECT_CONTEXT_NEGATIVES: ContextNegative[] = [
     // terms of use need cookie or consent wording; a privacy-policy-only notice needs that or a button
     {
         name: 'terms-without-consent',
-        pattern: /\bterms\b|\bconditions\b/i,
+        pattern: /\bterms\b|\bconditions\b|\buser agreement\b/i,
         unless: CONSENT_WORDS,
         appliesTo: [BY_CONTINUING_PRIVACY],
     },
