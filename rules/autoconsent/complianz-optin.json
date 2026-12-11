@@ -3,12 +3,12 @@
     "prehideSelectors": [".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]"],
     "detectCmp": [
         {
-            "exists": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]"
+            "exists": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]:not([aria-label=\"Clarip Cookie Consent Banner\"])"
         }
     ],
     "detectPopup": [
         {
-            "visible": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]:not(.cc-invisible)"
+            "visible": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]:not(.cc-invisible):not([aria-label=\"Clarip Cookie Consent Banner\"])"
         }
     ],
     "optIn": [

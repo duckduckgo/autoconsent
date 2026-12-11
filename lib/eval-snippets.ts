@@ -98,7 +98,6 @@ export const snippets = {
     EVAL_ADOPT_TEST: () => !!localStorage.getItem('adoptConsentMode'),
     EVAL_ADULTFRIENDFINDER_TEST: () => !!localStorage.getItem('cookieConsent'),
     EVAL_AYLO_COOKIE_MANAGER_READY: () => !!(window.wl_cookie_consent_manager || window._Cookie_Consent_Manager_brand),
-    EVAL_BAHN_TEST: () => utag.gdpr.getSelectedCategories().length === 1,
     // the close handler listens for mouseup, which element.click() does not dispatch
     EVAL_BING_NOTICE_CLOSE: () => {
         const close = document.querySelector('#bnp_ttc_close');
@@ -117,6 +116,19 @@ export const snippets = {
             ),
         ).consents.statistics,
     EVAL_CC_BANNER2_0: () => !!document.cookie.match(/sncc=[^;]+D%3Dtrue/),
+    // saves the CMP's own "always active" (necessary only) value, as its dismiss/deny/GPC handlers do
+    EVAL_CLARIP_OPT_OUT: () => {
+        const m = window.claripCookieManager;
+        if (!m || typeof m.saveCookiePreferences !== 'function' || !m.$cookieAlwaysActiveValue) {
+            return false;
+        }
+        m.saveCookiePreferences('banner', m.$cookieAlwaysActiveValue);
+        return true;
+    },
+    EVAL_CLARIP_TEST: () => {
+        const m = window.claripCookieManager;
+        return !!m && !!m.$cookieAlwaysActiveValue && m.getCookie(m.$claripCookieName) === m.$cookieAlwaysActiveValue;
+    },
     // the close icon is an SVG, which has no click() method
     EVAL_COOKIE_POPUP_CLOSE: () =>
         document.querySelector('#cookie-popup #close-cookies').dispatchEvent(new MouseEvent('click', { bubbles: true })) || true,

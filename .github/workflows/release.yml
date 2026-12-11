@@ -1,9 +1,12 @@
 name: Release
 
 on:
-    schedule:
-        - cron: '0 0 * * *'
     workflow_dispatch:
+        inputs:
+            propagate:
+                description: 'Also propagate the release to the DDG apps'
+                type: boolean
+                default: false
 
 jobs:
     check-for-commits:
@@ -119,3 +122,18 @@ jobs:
         with:
             tag_name: ${{ needs.release.outputs.tag_name }}
             asana_task_gid: ${{ needs.create_asana_tasks.outputs.task-gid }}
+
+    # ------------------------------------------------------------------------------
+    # Propagate the release to the DDG apps, when asked to
+    # ------------------------------------------------------------------------------
+    propagate:
+        name: Propagate to DDG apps
+        needs:
+            - release
+            - create_asana_tasks
+        if: ${{ inputs.propagate && needs.release.outputs.tag_name != '' }}
+        uses: ./.github/workflows/ddg-release.yml
+        secrets: inherit
+        with:
+            tag_name: ${{ needs.release.outputs.tag_name }}
+            release_task_url: https://app.asana.com/1/137249556945/project/1201844467387842/task/${{ needs.create_asana_tasks.outputs.task-gid }}
