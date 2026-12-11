@@ -1,0 +1,35 @@
+{
+    "name": "kraemer-pferdesport",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(kraemer\\.(de|at)|felix-buehler\\.ch)/"
+    },
+    "prehideSelectors": ["#consentLayer"],
+    "detectCmp": [
+        {
+            "exists": "#consentLayer [onclick^='uncheckAllCheckboxes']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#consentLayer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#consentContentStartButtons [onclick^='checkAllCheckboxes']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#consentContentStartButtons [onclick^='openConsentSettings']"
+        },
+        {
+            "waitForThenClick": "#consentContentSettings [onclick^='uncheckAllCheckboxes']"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "websale_useragreement_optoutunchecked_consentAll=\"no\""
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "betterstudio-gdpr-law-cosmetic",
+    "vendorUrl": "https://betterstudio.com/",
+    "cosmetic": true,
+    "prehideSelectors": [".bs-wrap-gdpr-law"],
+    "detectCmp": [{ "exists": ".bs-wrap-gdpr-law .bs-gdpr-accept" }],
+    "detectPopup": [{ "visible": ".bs-wrap-gdpr-law-open:not(.bs-wrap-gdpr-law-close) .bs-gdpr-law" }],
+    "optIn": [{ "waitForThenClick": ".bs-wrap-gdpr-law .bs-gdpr-accept" }],
+    "optOut": [{ "hide": ".bs-wrap-gdpr-law" }]
+}

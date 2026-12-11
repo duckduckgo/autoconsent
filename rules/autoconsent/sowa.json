@@ -1,0 +1,26 @@
+{
+    "name": "sowa",
+    "vendorUrl": "https://www.sokrates.pl/",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie-agreement.cookie-disclaimer"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-agreement.cookie-disclaimer #cookie-accept"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-agreement.cookie-disclaimer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-agreement #cookie-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-agreement, #cookie-viewport"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "dsgvo-box",
+    "prehideSelectors": ["#dsgvoBox"],
+    "detectCmp": [{ "exists": "#dsgvoBox #dsgvoOK" }],
+    "detectPopup": [{ "visible": "#dsgvoBox" }],
+    "optIn": [{ "waitForThenClick": "#dsgvoBox #dsgvoOK" }],
+    "optOut": [{ "waitForThenClick": "#dsgvoBox #dsgvoOK" }],
+    "test": [{ "waitForVisible": "#dsgvoBox", "check": "none", "timeout": 2000 }]
+}

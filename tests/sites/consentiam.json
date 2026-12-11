@@ -1,0 +1,15 @@
+{
+    "cmp": "consentiam",
+    "tests": [
+        {
+            "sites": ["https://ayudagtm.com/"]
+        },
+        {
+            "note": "heavy page: the dialog renders 5-8 s after load",
+            "sites": ["https://palmacruises.com/"],
+            "options": {
+                "timeout": 60000
+            }
+        }
+    ]
+}

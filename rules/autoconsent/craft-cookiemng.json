@@ -1,0 +1,13 @@
+{
+    "name": "craft-cookiemng",
+    "vendorUrl": "https://plugins.craftcms.com/cookiemng",
+    "prehideSelectors": [".__cookiemng__"],
+    "detectCmp": [{ "exists": ".__cookiemng__ [data-cm-action=onFunctional]" }],
+    "detectPopup": [{ "visible": ".__cookiemng__.cm__active" }],
+    "optIn": [{ "waitForThenClick": ".__cookiemng__ [data-cm-view=default] [data-cm-action=onAll]" }],
+    "optOut": [
+        { "waitForThenClick": ".__cookiemng__ [data-cm-view=default] [data-cm-action=onFunctional]" },
+        { "waitForVisible": ".__cookiemng__.cm__active", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "visible": ".__cookiemng__.cm__active", "check": "none" }]
+}

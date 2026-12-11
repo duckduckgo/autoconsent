@@ -1,0 +1,13 @@
+{
+    "cmp": "concrete-gdpr-cookie-notice",
+    "tests": [
+        {
+            "note": "bar at the bottom of the page (gdpr_cookie_notice-position-bottom)",
+            "sites": ["https://krigsvidenskab.dk/", "https://icadmac.com/", "https://wiw.com.pl/"]
+        },
+        {
+            "note": "bar at the top of the page (gdpr_cookie_notice-position-top)",
+            "sites": ["https://renar.ro/", "https://kleiderreich-sig.de/"]
+        }
+    ]
+}

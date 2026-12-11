@@ -1,0 +1,10 @@
+{
+    "cmp": "region-kalmar-cookieconsent",
+    "tests": [
+        {
+            "note": "cookie modal bundled in Region Kalmar län sites; the page reloads after saving, so the self-test result is lost",
+            "sites": ["https://kalmarlanstrafik.se/", "https://www.regionkalmar.se/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
