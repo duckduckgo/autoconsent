@@ -21,7 +21,20 @@
     ],
     "optOut": [
         {
-            "waitForThenClick": [".azpp-cookie-consent", ".banner-main .button-group > button:nth-of-type(2):nth-last-of-type(2)"]
+            "if": {
+                "exists": [".azpp-cookie-consent", ".banner-main .button-group > button:nth-of-type(2):nth-last-of-type(2)"]
+            },
+            "then": [
+                {
+                    "waitForThenClick": [".azpp-cookie-consent", ".banner-main .button-group > button:nth-of-type(2):nth-last-of-type(2)"]
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": [".azpp-cookie-consent", ".banner-main .banner-close-btn"],
+                    "comment": "GPC notice: no reject button, the GPC opt-out already applies"
+                }
+            ]
         }
     ],
     "test": [
@@ -32,6 +45,9 @@
                 },
                 {
                     "cookieContains": "\"status\":\"do_not_sell\""
+                },
+                {
+                    "cookieContains": "\"status\":\"close\""
                 }
             ]
         }
