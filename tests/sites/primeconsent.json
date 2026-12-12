@@ -8,9 +8,15 @@
                 "https://www.experiencepoint.com/",
                 "https://www.valenciaautocenter.com/",
                 "https://www.upl-ltd.com/",
-                "https://www.cornhuskernissan.com/",
                 "https://privacypillar.com/"
             ]
+        },
+        {
+            "note": "The site blocks visitors from the EU.",
+            "sites": ["https://www.cornhuskernissan.com/"],
+            "options": {
+                "onlyRegions": ["US", "GB", "CA"]
+            }
         }
     ]
 }

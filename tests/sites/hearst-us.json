@@ -2,12 +2,14 @@
     "cmp": "hearst-us",
     "tests": [
         {
+            "note": "The Privacy Disclosure notice is shown to US visitors only; EU and UK visitors get a OneTrust dialog instead.",
             "sites": [
                 "https://www.menshealth.com/grooming/g38214428/best-spf-moisturizer-for-men/",
                 "https://www.womenshealthmag.com/",
                 "https://www.cosmopolitan.com/",
                 "https://www.seventeen.com/"
-            ]
+            ],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }
