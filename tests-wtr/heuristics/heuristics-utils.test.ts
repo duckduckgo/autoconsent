@@ -534,6 +534,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
             'Continue without accepting\nProtecting your privacy is our priority',
             'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
+            "Privacy Settings\nThis site uses third-party website tracking technologies to provide and continually improve our services, and to display advertisements according to users' interests.",
         ]);
     });
 
@@ -682,6 +683,7 @@ describe('checkHeuristicPatterns with more Danish, Norwegian, Italian and Japane
         expectNotDetected([
             'Du vil ansøge om at besøge, bo eller arbejde i Danmark',
             'Il sito utilizza materiali riciclati per la costruzione',
+            'Our agency audits website tracking technologies for clients',
         ]);
     });
 });
@@ -975,6 +977,17 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ohne zu akzeptieren fortfahren')).to.equal('reject');
         expect(classifyButtonTextRegex('Weiter ohne Zustimmung')).to.equal('reject');
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
+    });
+
+    it('matches bare "disable" in German, French and Dutch like English', () => {
+        expect(classifyButtonTextRegex('Deaktivieren Sie')).to.equal('reject');
+        expect(classifyButtonTextRegex('Alle deaktivieren')).to.equal('reject');
+        expect(classifyButtonTextRegex('Konto deaktivieren')).to.equal('other');
+        expect(classifyButtonTextRegex('Désactiver')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tout désactiver')).to.equal('reject');
+        expect(classifyButtonTextRegex('Désactiver mon compte')).to.equal('other');
+        expect(classifyButtonTextRegex('Uitschakelen')).to.equal('reject');
+        expect(classifyButtonTextRegex('Meldingen uitschakelen')).to.equal('other');
     });
 
     it('matches German, Italian and Swedish "I understand" acknowledgements', () => {

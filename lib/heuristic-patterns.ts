@@ -89,6 +89,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bresidents have (?:certain )?rights with regard to the sale\b/gi,
     /\bwe use technologies (?:on this website )?(?:that may )?(?:to )?collect\b/gi,
     /\bwe use third[- ]party tools to collect information\b/gi,
+    // a common consent template: "This site uses third-party website tracking technologies to provide …"
+    /\bthird[- ]party website tracking technologies\b/gi,
     // pay-or-consent walls
     /\bcontinue reading with advertising\b|\b(?:with|mit) (?:advertising|werbung) (?:and|und) tracking\b/gi,
     /\bconsent and continue\b/gi,
@@ -494,6 +496,8 @@ const REJECT_PATTERNS_DUTCH = [
     'functioneel altijd actief',
     // e.g. "ik accepteer geen cookies", "nee, ik wil geen optimale cookies"
     /^(nee,?\s+)?(ik\s+)?(wil|accepteer|aanvaard)\s+geen\s+(\S+\s+)?cookies$/is,
+    // bare "uitschakelen" (disable), as in English
+    /^\s*(alle\s+)?(cookies\s+)?uitschakelen\s*$/is,
 ];
 
 const REJECT_PATTERNS_FRENCH = [
@@ -510,6 +514,9 @@ const REJECT_PATTERNS_FRENCH = [
 
     // "non" / "non, merci"
     /^non(,?\s+merci\.?)?$/is,
+
+    // bare "désactiver" (disable), as in English
+    /^\s*(tout\s+)?d[ée]sactiver(\s+tout)?\s*$/is,
 ];
 
 const REJECT_PATTERNS_GERMAN = [
@@ -518,6 +525,9 @@ const REJECT_PATTERNS_GERMAN = [
 
     // verweigern / verweigere / verweigert (refuse)
     /verweiger/is,
+
+    // bare "deaktivieren" (disable), as in English: "Deaktivieren Sie", "Alle deaktivieren"
+    /^\s*(alle\s+)?(cookies\s+)?deaktivieren(\s+sie)?\s*$/is,
 
     // essential/necessary/functional-only variants (accepting only necessary → reject)
     /^\s*(nur|ausschließlich|lediglich|weiter\s+mit|mit|akzeptiere?n?|unbedingt|es\s+werden\s+nur)?\s*(technisch\s+)?(notwendige?[nrs]?|essenzielle?[nrs]?|essentielle?[nrs]?|erforderliche?[nrs]?|funktionale?[nrs]?|funktionelle?[nrs]?|wesentliche?[nrs]?)\s*(cookies?|technologien|funktionscookies|dienste)?\s*(akzeptieren|erlauben|zulassen|verwenden|annehmen|setzen|speichern|zustimmen|auswählen)?\.?\s*$/is,
