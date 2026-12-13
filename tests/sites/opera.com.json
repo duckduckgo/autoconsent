@@ -2,7 +2,9 @@
     "cmp": "opera.com",
     "tests": [
         {
-            "sites": ["https://www.opera.com"]
+            "note": "Opera shows no cookie popup to US visitors.",
+            "sites": ["https://www.opera.com"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }

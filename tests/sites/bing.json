@@ -1,0 +1,10 @@
+{
+    "cmp": "bing.com",
+    "tests": [
+        {
+            "note": "Bing shows this banner in Europe only: US visitors get none, and bing.com-notice handles the Canadian notice.",
+            "sites": ["https://www.bing.com/", "https://www.bing.com/news"],
+            "options": { "skipRegions": ["US", "CA"] }
+        }
+    ]
+}

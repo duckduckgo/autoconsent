@@ -3,7 +3,7 @@
     "note": "Groups with expectedRuns 2: The top-frame sourcepoint-top rule hides the message container as soon as it appears, without waiting to see whether Sourcepoint-frame can reject inside the iframe. Both rules therefore complete on sites that do offer a free reject, so two autoconsentDone messages per page is expected here rather than a sign of a reload loop.",
     "tests": [
         {
-            "sites": ["https://news.sky.com/", "https://www.economist.com/", "https://www.carwow.co.uk/"],
+            "sites": ["https://news.sky.com/", "https://www.economist.com/", "https://www.photovoltaikforum.com/"],
             "options": { "expectedRuns": 2 }
         },
         {
@@ -12,16 +12,18 @@
             "options": { "expectedRuns": 2, "skipRegions": ["GB", "DE", "FR", "IT", "ES", "NL", "PL", "SE", "NO", "DK", "CH"] }
         },
         {
-            "sites": [
-                "https://www.insider.com/",
-                "https://www.techtarget.com/searchvirtualdesktop/",
-                "https://www.independent.co.uk/",
-                "https://reitschuster.de/"
-            ],
+            "sites": ["https://www.military.com/", "https://www.newsnow.com/", "https://www.independent.co.uk/"],
             "options": { "expectedRuns": 2, "skipRegions": ["US", "GB"] }
         },
         {
-            "sites": ["https://www.sueddeutsche.de/", "https://www.derstandard.at/", "https://www.heise.de/", "https://www.n-tv.de/"],
+            "note": "\"Consent or pay\" walls: Sourcepoint-frame detects the message but bails. heise.de offers its subscription as a choice link rather than a type 9 button.",
+            "sites": [
+                "https://www.sueddeutsche.de/",
+                "https://www.derstandard.at/",
+                "https://www.heise.de/",
+                "https://www.n-tv.de/",
+                "https://www.insider.com/"
+            ],
             "options": {
                 "skipRegions": ["US", "GB", "FR"],
                 "expectPopupOpen": false,
