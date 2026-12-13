@@ -485,7 +485,8 @@ function getButtonLikeElements(el: HTMLElement, shadowHosts = findShadowHosts(el
             buttons.push(...host.shadowRoot!.querySelectorAll<HTMLElement>(BUTTON_LIKE_ELEMENT_SELECTOR));
         }
     }
-    return buttons;
+    // SVG icons (e.g. class="button__icon") have no text, and would make the button around them a container
+    return buttons.filter((b) => b instanceof HTMLElement);
 }
 
 // all open shadow hosts at or under root, including those nested in other shadow roots

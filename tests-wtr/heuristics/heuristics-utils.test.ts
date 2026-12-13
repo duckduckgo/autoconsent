@@ -1611,6 +1611,16 @@ describe('getButtonData', () => {
         expect(buttons.map((b) => b.text)).to.include('Cancel');
     });
 
+    it('ignores SVG icons whose class looks like a button', () => {
+        container.innerHTML =
+            '<button class="button"><svg class="button__icon"><path d="M0 0"></path></svg> Only Essential</button>' +
+            '<a href="#"><svg class="button-icon"></svg>Find out more</a>';
+
+        const buttons = getButtonData(container);
+
+        expect(buttons.map((b) => b.text)).to.deep.equal(['Find out more', 'Only Essential']);
+    });
+
     it('extracts link text', () => {
         container.innerHTML = '<a href="#">Click here</a>';
 
