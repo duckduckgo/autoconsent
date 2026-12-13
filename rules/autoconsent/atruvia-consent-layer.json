@@ -2,9 +2,9 @@
     "name": "atruvia-consent-layer",
     "vendorUrl": "https://www.atruvia.de/",
     "prehideSelectors": [".cookie-notice-container"],
-    "detectCmp": [{ "exists": "hra-consent-layer-ui" }],
-    "detectPopup": [{ "visible": "hra-consent-layer-ui hra-cookie-buttons" }],
-    "optIn": [{ "waitForThenClick": "hra-cookie-buttons [data-automation-id=\"consent-layer-accept-all\"]" }],
-    "optOut": [{ "waitForThenClick": "hra-cookie-buttons [data-automation-id=\"consent-layer-accept-required\"]" }],
-    "test": [{ "waitForVisible": "hra-consent-layer-ui hra-cookie-buttons", "timeout": 2000, "check": "none" }]
+    "detectCmp": [{ "exists": "cl-standard-consent" }],
+    "detectPopup": [{ "visible": ".cookie-notice-container cl-consent-actions" }],
+    "optIn": [{ "waitForThenClick": "cl-consent-actions [data-automation-id=\"consent-layer-accept-all\"]" }],
+    "optOut": [{ "waitForThenClick": "cl-consent-actions [data-automation-id=\"consent-layer-accept-required\"]" }],
+    "test": [{ "cookieContains": "%7B%22name%22%3A%22marketing%22%2C%22value%22%3A%22off%22%7D" }]
 }
