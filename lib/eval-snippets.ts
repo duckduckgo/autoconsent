@@ -46,14 +46,23 @@ export const snippets = {
     EVAL_COOKIEBOT_4: () => window.Cookiebot.hide() || true,
     EVAL_COOKIEBOT_5: () => window.Cookiebot.declined === true,
     EVAL_KLARO_1: () => {
-        const config = globalThis.klaroConfig || (globalThis.klaro?.getManager && globalThis.klaro.getManager().config);
+        // Drupal integrations render Klaro with drupalSettings.klaroConfig and register no default config
+        const explicitConfig = globalThis.klaroConfig || globalThis.drupalSettings?.klaroConfig;
+        const getManager = () => {
+            try {
+                return klaro.getManager();
+            } catch (e) {
+                return klaro.getManager(explicitConfig);
+            }
+        };
+        const config = explicitConfig || (globalThis.klaro?.getManager && getManager().config);
         if (!config) {
             // with no klaro globals, we can't test on this page
             return true;
         }
         const optionalServices = (config.services || config.apps).filter((s) => !s.required).map((s) => s.name);
-        if (klaro && klaro.getManager) {
-            const manager = klaro.getManager();
+        if (globalThis.klaro && klaro.getManager) {
+            const manager = getManager();
             return optionalServices.every((name) => !manager.consents[name]);
         } else if (klaroConfig && klaroConfig.storageMethod === 'cookie') {
             const cookieName = klaroConfig.cookieName || klaroConfig.storageName;
@@ -71,14 +80,24 @@ export const snippets = {
         }
     },
     EVAL_KLARO_OPEN_POPUP: () => {
-        klaro.show(undefined, true);
+        klaro.show(window.drupalSettings?.klaroConfig, true);
     },
     EVAL_KLARO_TRY_API_OPT_OUT: () => {
         if (window.klaro && typeof klaro.show === 'function' && typeof klaro.getManager === 'function') {
             try {
+                let manager;
+                try {
+                    manager = klaro.getManager();
+                } catch (e) {
+                    // Drupal integrations render Klaro without registering a default config
+                    if (!window.drupalSettings?.klaroConfig) {
+                        return false;
+                    }
+                    manager = klaro.getManager(window.drupalSettings.klaroConfig);
+                }
                 // opt-out directly via API
-                klaro.getManager().changeAll(false);
-                klaro.getManager().saveAndApplyConsents();
+                manager.changeAll(false);
+                manager.saveAndApplyConsents();
                 return true;
             } catch (e) {
                 console.warn(e);

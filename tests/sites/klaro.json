@@ -9,6 +9,10 @@
                 "https://www.leuphana.de/",
                 "https://www.unlv.edu/"
             ]
+        },
+        {
+            "sites": ["https://www.omida.ch/", "https://schwabepharma.ch/"],
+            "note": "Drupal simple_klaro integration: Klaro is rendered with drupalSettings.klaroConfig and has no default config, and the notice has no decline button"
         }
     ]
 }
