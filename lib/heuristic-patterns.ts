@@ -204,6 +204,11 @@ export const DETECT_PATTERNS: DetectPattern[] = [
             /\b(?:einwilligung|zustimmung)\b.{0,60}\b(?:jederzeit|widerrufen)\b|\bmit (?:ihrer|deiner) (?:einwilligung|zustimmung)\b/gi,
         input: 'popup',
     },
+    // analytics consent without the word "cookies": "Diese Seite misst Besuche mit Google Analytics, wenn du zustimmst."
+    {
+        pattern: /\b(?:analytics|matomo)\b.{0,80}\bwenn (?:du|sie) (?:zustimmst|zustimmen|einwilligst|einwilligen)\b/gi,
+        input: 'popup',
+    },
     /\bwelche cookies sie (?:zulassen|akzeptieren)\b/gi,
     /\bcookies?\b.{0,60}\bauf (?:ihrem|deinem) (?:gerät|endgerät)\b/gi,
     /\bin form von cookies\b|\bblockierung bestimmter arten von cookies\b/gi,
@@ -529,7 +534,7 @@ const REJECT_PATTERNS_GERMAN = [
     /(^|\s)(ohne\s+(zu\s+)?(einwilligung|zustimmung|einverständnis|annahme|annehmen|akzeptanz|akzeptieren)|(weiter|fortfahren)\s+ohne)/is,
 
     // negations / refusals not covered by the regexes above
-    'nein, danke',
+    /^nein,? danke\.?$/is,
     'nein, bitte nicht',
     'nein, ich stimme nicht zu',
     'nicht zustimmen',

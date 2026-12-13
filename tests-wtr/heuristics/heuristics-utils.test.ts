@@ -620,6 +620,7 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
+            'Deine Wahl\nDiese Seite misst Besuche mit Google Analytics, wenn du zustimmst. Ohne Zustimmung wird nichts geladen. Datenschutz\nNein danke\nZustimmen',
         ]);
     });
 
@@ -628,7 +629,14 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'On utilise du beurre dans nos cookies',
             'Analyse der Marketing-Strategie',
             'Durch die Nutzung unserer Webseite finden Sie schnell die neuesten Tests.',
+            'Die Analyse zeigt, wie sich die Preise entwickeln. Wenn du zustimmst, senden wir dir den Bericht per E-Mail und Rechnung.',
         ]);
+    });
+
+    it('detects German analytics consent wording in popups only', () => {
+        const text = 'Diese Seite misst Besuche mit Google Analytics, wenn du zustimmst.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
     });
 });
 
@@ -974,6 +982,8 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ohne Akzeptieren fortfahren')).to.equal('reject');
         expect(classifyButtonTextRegex('Ohne zu akzeptieren fortfahren')).to.equal('reject');
         expect(classifyButtonTextRegex('Weiter ohne Zustimmung')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nein danke')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nein, danke.')).to.equal('reject');
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
