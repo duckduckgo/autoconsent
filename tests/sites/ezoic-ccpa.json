@@ -1,0 +1,15 @@
+{
+    "cmp": "ezoic-ccpa",
+    "tests": [
+        {
+            "note": "Ezoic \"Privacy Preferences\" CCPA notice with \"Do Not Sell My Information\"; shown in the US only (other regions get the TCF dialog or nothing)",
+            "sites": [
+                "https://www.unitedstateschurches.com/",
+                "https://stattrek.com/",
+                "https://www.metric-conversions.org/",
+                "https://scrabblegocheat.com/"
+            ],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}
