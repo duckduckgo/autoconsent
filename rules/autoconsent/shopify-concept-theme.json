@@ -1,0 +1,18 @@
+{
+    "name": "shopify-concept-theme",
+    "vendorUrl": "https://themes.shopify.com/themes/concept",
+    "comment": "Cookie banner built into Maestrooo's Concept Shopify theme. It opens after a configurable delay (often 5-10s, plus up to 5s more on touch devices) when Shopify has no consent yet, so detection mirrors the theme's own check.",
+    "prehideSelectors": ["cookie-banner#CookieBanner"],
+    "detectCmp": [{ "exists": "cookie-banner#CookieBanner button[name=\"decline\"]" }],
+    "detectPopup": [
+        {
+            "any": [
+                { "visible": "cookie-banner#CookieBanner[open] button[name=\"decline\"]" },
+                { "eval": "EVAL_SHOPIFY_CONCEPT_THEME_PENDING" }
+            ]
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "cookie-banner#CookieBanner[open] button[name=\"accept\"]", "timeout": 20000 }],
+    "optOut": [{ "waitForThenClick": "cookie-banner#CookieBanner[open] button[name=\"decline\"]", "timeout": 20000 }],
+    "test": [{ "wait": 1000 }, { "eval": "EVAL_SHOPIFY_CONCEPT_THEME_TEST" }]
+}

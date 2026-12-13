@@ -1,0 +1,20 @@
+{
+    "cmp": "shopify-concept-theme",
+    "tests": [
+        {
+            "note": "The banner only opens where Shopify asks for consent, so US visitors get no popup. byjasco.com opens it after a 10s delay",
+            "sites": ["https://virpil-controls.eu/", "https://storyleather.com/", "https://byjasco.com/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "libratone.com opens the banner after a 5s delay, and shows it only to EU visitors, not in GB, NO or US",
+            "sites": ["https://libratone.com/"],
+            "options": { "onlyRegions": ["DE", "FR", "NL"] }
+        },
+        {
+            "note": "On touch devices the theme waits up to 5s before loading the consent API, so detection falls back to the consent cookie",
+            "sites": ["https://virpil-controls.eu/"],
+            "options": { "skipRegions": ["US"], "mobile": true, "timeout": 90000 }
+        }
+    ]
+}

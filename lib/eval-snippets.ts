@@ -252,6 +252,19 @@ export const snippets = {
     EVAL_PUBTECH_0: () =>
         document.cookie.includes('euconsent-v2') &&
         (document.cookie.match(/.YAAAAAAAAAAA/) || document.cookie.match(/.aAAAAAAAAAAA/) || document.cookie.match(/.YAAACFgAAAAA/)),
+    EVAL_SHOPIFY_CONCEPT_THEME_PENDING: () => {
+        const privacy = window.Shopify.customerPrivacy;
+        if (privacy) {
+            return !privacy.userCanBeTracked() && privacy.getTrackingConsent() === 'no_interaction';
+        }
+        // until the consent API loads, read the v3 consent cookie: no choices before the dot, tracking denied by default
+        const defaults = document.cookie.match(/(?:^|; )_shopify_cmp=3\.([A-Za-z]*)_/);
+        return !!defaults && /[am]/.test(defaults[1]);
+    },
+    EVAL_SHOPIFY_CONCEPT_THEME_TEST: () => {
+        const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
+        return consent.marketing === 'no' && consent.analytics === 'no';
+    },
     EVAL_SHOPIFY_TEST: () =>
         document.cookie.includes('gdpr_cookie_consent=0') ||
         (document.cookie.includes('_tracking_consent=') &&
