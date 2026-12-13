@@ -1,0 +1,23 @@
+{
+    "cmp": "efilli",
+    "note": "Efilli banners are built per site in a visual editor, so markup and button names differ between sites",
+    "tests": [
+        {
+            "note": "bottom banner with a hidden preferences popup",
+            "sites": [
+                "https://www.akakce.com/",
+                "https://www.turktelekom.com.tr/",
+                "https://www.webrazzi.com/",
+                "https://www.kuveytturk.com.tr/"
+            ]
+        },
+        {
+            "note": "layouts with an extra floating consent button that only shows after a choice is saved",
+            "sites": ["https://www.araskargo.com.tr/", "https://www.denizbank.com/", "https://www.jollytur.com/"]
+        },
+        {
+            "note": "layout whose buttons carry efl:reject-all / efl:accept-all attributes",
+            "sites": ["https://www.turkcell.com.tr/"]
+        }
+    ]
+}
