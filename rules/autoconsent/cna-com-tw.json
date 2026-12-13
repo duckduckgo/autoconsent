@@ -1,0 +1,29 @@
+{
+    "name": "cna-com-tw",
+    "vendorUrl": "https://www.cna.com.tw/",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?cna\\.com\\.tw/" },
+    "cosmetic": true,
+    "prehideSelectors": [".privacy-bar:has(.close-privacy)"],
+    "detectCmp": [{ "exists": ".privacy-bar .close-privacy" }],
+    "detectPopup": [{ "visible": ".privacy-bar.need" }],
+    "optIn": [{ "waitForThenClick": ".privacy-bar .close-privacy" }],
+    "optOut": [
+        { "hide": ".privacy-bar" },
+        { "waitFor": ".fc-consent-root", "timeout": 5000, "optional": true },
+        {
+            "if": { "exists": ".fc-consent-root" },
+            "then": [
+                {
+                    "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                    "then": [{ "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" }]
+                },
+                {
+                    "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
+    ]
+}

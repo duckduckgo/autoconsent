@@ -1,0 +1,14 @@
+{
+    "cmp": "cna-com-tw",
+    "note": "notice-only bar whose only control is a close icon labelled \"agree and close\", so opt-out hides it",
+    "tests": [
+        {
+            "sites": ["https://www.cna.com.tw/"]
+        },
+        {
+            "note": "mobile site with the same bar",
+            "sites": ["https://m.cna.com.tw/"],
+            "options": { "mobile": true }
+        }
+    ]
+}
