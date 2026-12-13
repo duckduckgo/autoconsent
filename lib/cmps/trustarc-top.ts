@@ -9,10 +9,8 @@ const shortcutOptIn = '#truste-consent-button';
 const popupContent = '#truste-consent-content';
 const bannerOverlay = '#trustarc-banner-overlay';
 const bannerContainer = '#truste-consent-track';
-const prefCenterDeclineAll = [
-    '.truste_popframe.trustarc_newcm_container',
-    'button[data-button-key="decline_all"], .trustarc-declineall-btn',
-];
+const prefCenterDeclineAll = ['.truste_popframe.trustarc_newcm_container', '[data-button-key="decline_all"], .trustarc-declineall-btn'];
+const prefCenterClose = ['.truste_popframe.trustarc_newcm_container', '[data-button-key="close"]'];
 
 export default class TrustArcTop extends AutoConsentCMPBase {
     name = 'TrustArc-top';
@@ -82,6 +80,8 @@ export default class TrustArcTop extends AutoConsentCMPBase {
         if (await this.waitForElement(prefCenterDeclineAll, 3000)) {
             this._optOutDone = true;
             await this.click(prefCenterDeclineAll);
+            // some sites confirm the choice in a dialog and others reload, so close it without delaying the result
+            this.waitForElement(prefCenterClose, 2000).then((found) => found && this.click(prefCenterClose));
         }
 
         // schedule cleanup

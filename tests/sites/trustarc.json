@@ -23,6 +23,11 @@
             "note": "banner with a hidden, unwired \"Reject All\" shortcut (implied-consent regions)",
             "sites": ["https://us.store.bambulab.com/"],
             "options": { "testOptOut": true, "testSelfTest": false, "onlyRegions": ["US"] }
+        },
+        {
+            "note": "banner without a \"Decline\" shortcut, preference center with a hidden \"Decline All\" link; other regions get TrustArc-newcm",
+            "sites": ["https://www.coldwellbankerhomes.com/"],
+            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "onlyRegions": ["US", "CA", "AU"] }
         }
     ]
 }

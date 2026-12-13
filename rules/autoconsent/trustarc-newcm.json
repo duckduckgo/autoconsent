@@ -14,7 +14,7 @@
         {
             "visible": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit, [data-button-key=\"submit\"]"
             ],
             "check": "any"
         }
@@ -51,9 +51,33 @@
             ],
             "else": [
                 {
-                    "waitForThenClick": [
-                        ".truste_popframe.trustarc_newcm_container",
-                        "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                    "if": {
+                        "visible": [
+                            ".truste_popframe.trustarc_newcm_container",
+                            "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                        ],
+                        "check": "any"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": [
+                                ".truste_popframe.trustarc_newcm_container",
+                                "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "waitForThenClick": [
+                                ".truste_popframe.trustarc_newcm_container",
+                                "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                            ]
+                        },
+                        {
+                            "waitForThenClick": [".truste_popframe.trustarc_newcm_container", "[data-button-key=\"close\"]"],
+                            "timeout": 2000,
+                            "optional": true
+                        }
                     ]
                 }
             ]

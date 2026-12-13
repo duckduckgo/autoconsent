@@ -24,6 +24,11 @@
             "note": "preference center with \"Decline All\" links marked only by data-button-key; US gets the TrustArc-top banner",
             "sites": ["https://redis.io/"],
             "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US"] }
+        },
+        {
+            "note": "preference center with a hidden \"Decline All\" link and a \"Settings Submitted\" dialog after it; US, CA and AU get the TrustArc-top banner",
+            "sites": ["https://www.coldwellbankerhomes.com/", "https://www.coldwellbanker.com/"],
+            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US", "CA", "AU"] }
         }
     ]
 }
