@@ -39,7 +39,7 @@
                             "click": ["#shadowHost", ".first-layer-card .moreButton button"]
                         },
                         {
-                            "waitForVisible": ["#shadowHost", ".v-dialog--active #saveButton"]
+                            "waitForVisible": ["#shadowHost", ".v-dialog--active #saveButton, .v-dialog--active #acceptButton"]
                         },
                         {
                             "click": [

@@ -4,9 +4,9 @@
     "tests": [
         {
             "sites": ["https://www.cyberghostvpn.com/", "https://www.privateinternetaccess.com/"],
-            "note": "Vuetify variant: first layer has only Customize (More Information in the US) and Accept; opt-out saves the second layer with all optional categories off. Non-EU regions are skipped: Usercentrics shows no banner to their datacenter IPs, and in the US the US notice renders late and the TIER2 heuristic can win the detection race",
+            "note": "Vuetify variant: first layer has only Customize (More Information in the US) and Accept; opt-out saves the second layer with all optional categories off. In the US without GPC the second layer only shows #acceptButton until the toggles are off. CA, AU and CH are skipped: Usercentrics shows no banner to their datacenter IPs",
             "options": {
-                "skipRegions": ["US", "CA", "AU", "CH"]
+                "skipRegions": ["CA", "AU", "CH"]
             }
         },
         {
