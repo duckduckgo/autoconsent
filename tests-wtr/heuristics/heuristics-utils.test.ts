@@ -563,6 +563,18 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "allow ... analytics" in popups only', () => {
+        const texts = [
+            "We don't want your data. If you'd like to help improve the site, you can allow basic analytics - we'll never sell it.",
+            'Allow anonymous analytics (Google Analytics)',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['Our dashboards allow advanced analytics of your sales data', 'Allow notifications']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
