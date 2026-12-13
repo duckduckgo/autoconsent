@@ -1,0 +1,25 @@
+{
+    "name": "askbuttontextbox",
+    "cosmetic": true,
+    "prehideSelectors": [".askbuttontextbox"],
+    "detectCmp": [
+        {
+            "exists": ".askbuttontextbox .askbuttonbutton"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".askbuttontextbox.on"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".askbuttontextbox .askbuttonbutton"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".askbuttontextbox"
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "cmp": "askbuttontextbox",
+    "tests": [
+        {
+            "note": "Notice-only banner whose single button is \"Я согласен\" (I agree), so opt-out hides it.",
+            "sites": ["https://www.profinance.ru/", "https://protrader.ru/"]
+        }
+    ]
+}
