@@ -10,6 +10,11 @@
                 "http://biketrailspfannenstiel.ch/"
             ],
             "options": { "skipRegions": ["US", "GB"] }
+        },
+        {
+            "note": "Complianz installed alongside Funding Choices, but its banner stays hidden until user interaction, so it must not block detecting Funding Choices",
+            "sites": ["https://www.hofladen-finden.de/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }
