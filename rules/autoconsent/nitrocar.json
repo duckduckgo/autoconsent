@@ -1,0 +1,16 @@
+{
+    "name": "nitrocar",
+    "vendorUrl": "https://nitrocar.app/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": true,
+        "urlPattern": "^https?://(www\\.)?(nitrocar\\.app|nitro\\.car)/"
+    },
+    "prehideSelectors": ["#analytics-consent"],
+    "detectCmp": [{ "exists": "#analytics-consent:not([hidden]) :is(#analytics-reject, #analytics-decline)" }],
+    "detectPopup": [{ "visible": "#analytics-consent" }],
+    "optIn": [{ "waitForThenClick": "#analytics-consent #analytics-accept" }],
+    "optOut": [{ "waitForThenClick": "#analytics-consent :is(#analytics-reject, #analytics-decline)" }],
+    "test": [{ "waitForVisible": "#analytics-consent", "check": "none", "timeout": 2000 }]
+}

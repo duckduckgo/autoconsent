@@ -125,6 +125,23 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
         expect(checkHeuristicPatterns('We only use butter and flour in our homemade cookies').patterns).to.have.length(0);
     });
 
+    it('detects "optional <category> cookies" labels', () => {
+        for (const text of ['Optional analytics cookies. Privacy', 'Non-essential marketing cookies are off by default.']) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('Optional chocolate cookies for the party').patterns).to.have.length(0);
+    });
+
+    it('detects "allow Google Analytics to" consent questions', () => {
+        for (const text of [
+            'Allow Google Analytics cookies to measure visits and gameplay. No player names or party codes are collected.',
+            'Allow Google Analytics to measure visits across the site? You can change your choice at any time.',
+        ]) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('Learn how to set up Google Analytics on your store').patterns).to.have.length(0);
+    });
+
     it('does not match when "cookies" is further away', () => {
         expect(
             checkHeuristicPatterns('We use the best chocolate in our cookies', undefined, {
@@ -475,6 +492,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
         const texts = [
             'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
             'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+            'Pliki cookie i statystyki\nZa Twoją zgodą mierzymy odwiedziny i kliknięcia w trybie gry. Używamy Google Analytics i Cloudflare.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -483,6 +501,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
 
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Za Twoją zgodą wyślemy Ci newsletter.').patterns).to.have.length(0);
     });
 });
 

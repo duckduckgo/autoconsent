@@ -77,6 +77,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     { pattern: /\buse cookies to (?:keep|measure|show|remember|improve|personali[sz]e|analy[sz]e|understand)\b/gi, input: 'popup' },
     /\b(?:like|want) to (?:use|set) (?:\S+ ){0,2}cookies\b/gi,
     /\b(?:optional|additional|non-essential) cookies\b/gi,
+    // a short label with one cookie category: "Optional analytics cookies."
+    /\b(?:optional|non-essential) (?:analytics?|analytical|statistics|performance|tracking|marketing|advertising) cookies\b/gi,
     /\bstoring of cookies\b|\bplaced cookies\b/gi,
     /\b(?:store|stores) and access (?:data|information) on your device\b|\baccess and store (?:data|information) on your device\b/gi,
     /\bwe use (?:\S+ ){1,4}cookies\b/gi,
@@ -97,6 +99,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe have cookies\b/gi,
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
+    // the consent question itself: "Allow Google Analytics (cookies) to measure visits?"
+    /\ballow google analytics (?:cookies )?to\b/gi,
     // short mobile notices: "Cookies for visit statistics."
     { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
@@ -299,6 +303,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // "Za Twoją zgodą mierzymy odwiedziny" (with your consent we measure visits)
+    /\bza twoją zgodą (?:\S+ ){0,3}(?:mierzymy|zbieramy|analizujemy|używamy|wykorzystujemy)\b/gi,
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,

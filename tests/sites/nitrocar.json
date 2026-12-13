@@ -1,0 +1,10 @@
+{
+    "cmp": "nitrocar",
+    "tests": [
+        {
+            "note": "in-page analytics notice, plus the embedded nitro.car game frame with its own analytics dialog, so two autoconsentDone messages; the WebGL game makes screenshots slow enough to delay the self-test past the runner's wait",
+            "sites": ["https://nitrocar.app/"],
+            "options": { "expectedRuns": 2, "timeout": 90000, "testSelfTest": false }
+        }
+    ]
+}
