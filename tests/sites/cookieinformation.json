@@ -9,6 +9,14 @@
                 "https://www.tokmanni.fi/",
                 "https://www.puuilo.fi/"
             ]
+        },
+        {
+            "note": "the site's template reloads the page right after the first consent decision: the self test cannot run, and accepting runs consent handlers that keep the page busy until the reload, so opt-in cannot report a result",
+            "sites": ["https://www.apoteket.dk/", "https://www.sde.dk/", "https://www.tekniq.dk/", "https://arn.se/"],
+            "options": {
+                "testOptIn": false,
+                "testSelfTest": false
+            }
         }
     ]
 }

@@ -19,10 +19,22 @@
     ],
     "optOut": [
         {
-            "eval": "EVAL_COOKIEINFORMATION_0"
-        },
-        {
-            "wait": 1000
+            "if": {
+                "visible": "#cookie-information-template-wrapper #declineButton"
+            },
+            "then": [
+                {
+                    "click": "#cookie-information-template-wrapper #declineButton"
+                }
+            ],
+            "else": [
+                {
+                    "eval": "EVAL_COOKIEINFORMATION_0"
+                },
+                {
+                    "wait": 1000
+                }
+            ]
         },
         {
             "if": {
