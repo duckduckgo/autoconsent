@@ -180,6 +180,13 @@ export const snippets = {
     // turn the single-button form into a decline submission, same fields as the CMP's own decline form
     EVAL_EE_CONSENT_DECLINE_0: () =>
         document.querySelectorAll('#cookieConsentFormAccept input[name^="ee:cookies_"]').forEach((i) => (i.value = 'n')) || true,
+    // banner markup is built per site, so its buttons have no common selector
+    EVAL_EFILLI_ACCEPT: () => window.efilliSdk.consentManager.acceptAll() || true,
+    EVAL_EFILLI_REJECT: () => window.efilliSdk.consentManager.rejectAll() || true,
+    EVAL_EFILLI_TEST: () => {
+        const categories = window.efilliSdk?.consentManager?.getSavedConsent()?.categories;
+        return !!categories && Object.entries(categories).every(([name, allowed]) => name === 'essential' || !allowed);
+    },
     EVAL_ETSY_0: () =>
         document.querySelectorAll('.gdpr-overlay-body input').forEach((toggle) => {
             toggle.checked = false;
