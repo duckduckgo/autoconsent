@@ -1,0 +1,37 @@
+{
+    "name": "the-joi-database",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?the-joi-database\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Only essentials']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Only essentials']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Allow all']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Only essentials']"
+        },
+        {
+            "waitForVisible": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Only essentials']",
+            "check": "none",
+            "timeout": 3000
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22watchHistory%22%3Afalse%2C%22personalizedRecommendations%22%3Afalse"
+        }
+    ]
+}
