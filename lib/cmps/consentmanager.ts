@@ -1,3 +1,4 @@
+import { waitFor } from '../utils';
 import AutoConsentCMPBase from './base';
 
 // Note: JS API is also available:
@@ -29,8 +30,13 @@ export default class ConsentManager extends AutoConsentCMPBase {
         }
     }
 
+    isBoxVisible(selector = '#cmpbox .cmpmore') {
+        return this.elementVisible(selector, 'any') || this.elementVisible(['#cmpwrapper', selector], 'any');
+    }
+
     async detectPopup() {
-        if (this.elementVisible('#cmpbox .cmpmore', 'any')) {
+        // the API can report an existing choice while an opt-out (CCPA-style) notice is still shown
+        if (this.isBoxVisible()) {
             return true;
         }
         if (!this.apiAvailable && this.elementVisible('#cmpbox', 'any')) {
@@ -49,6 +55,8 @@ export default class ConsentManager extends AutoConsentCMPBase {
     async optOut() {
         await this.wait(500);
         if (this.apiAvailable) {
+            // a notice that renders after consent is set stays open, so let it render first
+            await waitFor(() => this.isBoxVisible('#cmpbox'), 10, 200);
             return await this.mainWorldEval('EVAL_CONSENTMANAGER_3');
         }
 

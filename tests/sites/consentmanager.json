@@ -19,6 +19,10 @@
             "options": {
                 "onlyRegions": ["GB", "DE", "FR", "NL", "CH", "NO"]
             }
+        },
+        {
+            "note": "LGPD/CCPA-style opt-out notice (OK + 'do not sell') in a shadow root on #cmpwrapper; the API already reports a choice while it is shown",
+            "sites": ["https://www.eventim.com.br/"]
         }
     ]
 }
