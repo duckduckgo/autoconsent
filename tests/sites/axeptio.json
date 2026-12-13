@@ -22,6 +22,15 @@
             "note": "Newer widget layout (ax-widget-relifted): \"Continuer sans accepter\" is an unlabelled header button",
             "sites": ["https://www.savelys.fr/"],
             "options": { "onlyRegions": ["FR"] }
+        },
+        {
+            "note": "ax-widget-relifted layout with the \"continue without consent\" button directly below the heading; the self-test fails because strictly necessary vendors are stored as authorized",
+            "sites": ["https://hetcoachhuis.nl/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "ax-widget-relifted layout with the \"continue without consent\" button outside the widget, as its next sibling",
+            "sites": ["https://www.mutuelledesmotards.fr/"]
         }
     ]
 }
