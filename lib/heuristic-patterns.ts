@@ -99,6 +99,11 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
     // short mobile notices: "Cookies for visit statistics."
     { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
+    // analytics consent without the cookie noun: "With your permission Google Analytics records usage information"
+    {
+        pattern: /\bwith your (?:permission|consent),? (?:google )?analytics (?:records|collects|measures|tracks)\b/gi,
+        input: 'popup',
+    },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"

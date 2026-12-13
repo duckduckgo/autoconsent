@@ -99,6 +99,16 @@ describe('checkHeuristicPatterns', () => {
         expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
     });
+
+    it('detects analytics permission popups without the cookie noun', () => {
+        const text =
+            'Analytics? With your permission Google Analytics records usage information so we can improve the listings. How we use it. No thanks Allow';
+        const { snippets } = checkHeuristicPatterns(text, 'popup');
+
+        expect(snippets).to.include('With your permission Google Analytics records');
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('With your permission, we will email you a receipt', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
