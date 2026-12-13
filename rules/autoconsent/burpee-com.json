@@ -20,6 +20,17 @@
                     "negated": true
                 }
             ]
+        },
+        {
+            "any": [
+                {
+                    "visible": "#notice-cookie-block"
+                },
+                {
+                    "exists": ".notice-popup[data-bind*=\"manage-notice-modal\"]",
+                    "negated": true
+                }
+            ]
         }
     ],
     "detectPopup": [
@@ -86,11 +97,31 @@
                                     "waitForThenClick": "#btn-cookie-manage"
                                 },
                                 {
-                                    "click": "#notice-cookie-block input:checked",
-                                    "all": true
-                                },
-                                {
-                                    "click": "#btn-cookie-save"
+                                    "if": {
+                                        "exists": ".manage-notice-modal .notice-popup"
+                                    },
+                                    "then": [
+                                        {
+                                            "waitForVisible": ".manage-notice-modal .notice-popup button.save"
+                                        },
+                                        {
+                                            "click": ".manage-notice-modal .notice-popup input[type=\"checkbox\"]:checked",
+                                            "all": true,
+                                            "optional": true
+                                        },
+                                        {
+                                            "waitForThenClick": ".manage-notice-modal .notice-popup button.save"
+                                        }
+                                    ],
+                                    "else": [
+                                        {
+                                            "click": "#notice-cookie-block input:checked",
+                                            "all": true
+                                        },
+                                        {
+                                            "click": "#btn-cookie-save"
+                                        }
+                                    ]
                                 }
                             ],
                             "else": [

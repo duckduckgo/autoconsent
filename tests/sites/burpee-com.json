@@ -19,6 +19,10 @@
             "sites": ["https://www.hobbies.co.uk/"]
         },
         {
+            "note": "Manage Cookies button opening a Magento modal with category toggles and Save Preferences (Zsdev cookie policy module); the banner is shown late, so detectCmp waits for it to be visible. planetasport.rs blocks most datacenter proxies",
+            "sites": ["https://eplaneta.rs/", "https://planetasport.rs/"]
+        },
+        {
             "note": "Allow button only: the banner is hidden",
             "sites": ["https://www.oxfordproducts.com/", "https://www.testequipmentdepot.com/"]
         },
