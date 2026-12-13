@@ -1,0 +1,14 @@
+{
+    "cmp": "asp-cookie-banner",
+    "note": "banner only offers accept and a link to a separate settings page, so the rule hides it",
+    "tests": [
+        {
+            "sites": [
+                "https://www.avonandsomerset.police.uk/",
+                "https://www.lighthousevictimcare.org/",
+                "https://www.isab-avonandsomerset.org/",
+                "https://www.avonandsomerset-iags.org/"
+            ]
+        }
+    ]
+}
