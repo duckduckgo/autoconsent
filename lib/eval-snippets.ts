@@ -40,6 +40,11 @@ export const snippets = {
         window.__npcmp('save');
         return true;
     },
+    EVAL_CONTAO_COOKIEBAR_TEST: () =>
+        Object.keys(localStorage)
+            .filter((k) => k.startsWith('ccb_contao_token_'))
+            .map((k) => JSON.parse(localStorage.getItem(k)))
+            .some((s) => s.saved > 0 && s.cookies.length === 0),
     EVAL_COOKIEBOT_1: () => !!window.Cookiebot,
     EVAL_COOKIEBOT_2: () => !window.Cookiebot.hasResponse && window.Cookiebot.dialog?.visible === true,
     EVAL_COOKIEBOT_3: () => window.Cookiebot.withdraw() || true,

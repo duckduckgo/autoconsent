@@ -1,0 +1,47 @@
+{
+    "name": "contao-cookiebar",
+    "comment": "Contao Cookiebar extension by Oveleon. The variant with only an Accept button is left out.",
+    "prehideSelectors": [".contao-cookiebar.cc-active"],
+    "detectCmp": [
+        {
+            "exists": ".contao-cookiebar :is([data-deny-all], [data-save])"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".contao-cookiebar.cc-active:not(.cc-saved) .cc-inner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".contao-cookiebar [data-accept-all]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".contao-cookiebar [data-deny-all]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".contao-cookiebar [data-deny-all]"
+                }
+            ],
+            "else": [
+                {
+                    "click": ".contao-cookiebar input[name=\"cookie[]\"]:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": ".contao-cookiebar [data-save]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_CONTAO_COOKIEBAR_TEST"
+        }
+    ]
+}

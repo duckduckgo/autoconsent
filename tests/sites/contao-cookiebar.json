@@ -1,0 +1,13 @@
+{
+    "cmp": "contao-cookiebar",
+    "tests": [
+        {
+            "note": "Save selection and Accept all buttons only, some with optional cookies pre-checked",
+            "sites": ["https://teilauto.net/", "https://myhomeismyhome.com/", "https://berliner-tafel.de/", "https://balz.ch/"]
+        },
+        {
+            "note": "Variant with a Deny all button",
+            "sites": ["https://www.krebsgesellschaft.de/", "https://ddbst.com/"]
+        }
+    ]
+}
