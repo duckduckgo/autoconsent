@@ -99,6 +99,27 @@ describe('checkHeuristicPatterns', () => {
         expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
     });
+
+    it('detects short popup notices that name cookies and Google Analytics', () => {
+        const texts = [
+            'Count your visit with Google Analytics (cookies)? Privacy\n\nNO\nYES',
+            // innerText keeps non-breaking spaces
+            'Un cookie pour la route\u00a0?\n\nIl compte les joueurs. Google\u00a0Analytics, zéro pub.\n\nNON MERCI\nOUI, MIAM',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+            expect(checkHeuristicPatterns(text, 'page').patterns, text).to.have.length(0);
+        }
+        expect(checkHeuristicPatterns('Google Analytics dashboard: track your visits. Sign in', 'popup').patterns).to.have.length(0);
+    });
+
+    it('detects ad consent popup notices without the cookie noun', () => {
+        const text =
+            'Advertising choice\n\nWe keep our guides free by showing third-party advertising. You can accept or reject advertising at any time.\n\nReject\nAccept advertising';
+        expect(checkHeuristicPatterns(text, 'popup').snippets).to.include('accept or reject advertising');
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Learn to accept or reject pull requests faster.', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
