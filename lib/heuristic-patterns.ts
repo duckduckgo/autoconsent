@@ -48,6 +48,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // first-person notices on single-author sites: "I use cookies to keep the site free"
     /\bi use cookies to\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,
+    // "Allow Google Analytics cookies to measure page visits?"; help pages ask "how do I allow cookies to …?" too
+    { pattern: /\ballow (?:\S+ ){0,2}cookies to [^.?!\n]{1,100}\?/gi, input: 'popup' },
     /\bcookies and similar tools\b/gi,
     /we are using cookies/gi,
     USE_OF_COOKIES,
