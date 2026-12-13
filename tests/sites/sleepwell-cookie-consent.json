@@ -1,0 +1,9 @@
+{
+    "cmp": "sleepwell-cookie-consent",
+    "tests": [
+        {
+            "note": "sibling sites that share the same /js/consent.js banner",
+            "sites": ["https://coffeenerds.co.uk/", "https://sleepreview.co.uk/"]
+        }
+    ]
+}

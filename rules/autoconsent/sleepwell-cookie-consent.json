@@ -1,0 +1,9 @@
+{
+    "name": "sleepwell-cookie-consent",
+    "prehideSelectors": [".cookie-consent[role=dialog]:has(#cc-reject)"],
+    "detectCmp": [{ "exists": ".cookie-consent[role=dialog] .cookie-consent-buttons > #cc-reject" }],
+    "detectPopup": [{ "visible": ".cookie-consent[role=dialog] .cookie-consent-buttons > #cc-reject" }],
+    "optIn": [{ "waitForThenClick": ".cookie-consent[role=dialog] .cookie-consent-buttons > #cc-accept-all" }],
+    "optOut": [{ "waitForThenClick": ".cookie-consent[role=dialog] .cookie-consent-buttons > #cc-reject" }],
+    "test": [{ "eval": "EVAL_SLEEPWELL_COOKIE_CONSENT_TEST" }]
+}

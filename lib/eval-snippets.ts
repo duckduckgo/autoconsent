@@ -297,6 +297,7 @@ export const snippets = {
         });
         return true;
     },
+    EVAL_SLEEPWELL_COOKIE_CONSENT_TEST: () => JSON.parse(localStorage.getItem('sleepwell_cookie_consent')).choice === 'necessary',
     EVAL_SS_COM_OPT_OUT: () => _gdpr_confirm(false) || true,
     EVAL_SS_COM_TEST: () => /-necessary$/.test(localStorage.getItem('ss_cc')),
     EVAL_STEAMPOWERED_0: () =>
