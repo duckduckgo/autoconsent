@@ -563,6 +563,13 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects a "yes or no on the cookies" choice in popups only', () => {
+        const text = 'We do yes or no on the cookies. Yes turns on analytics, session recordings and ad measurement.\nYes\nNo\nSettings';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Say yes to cookies and milk at our holiday bake sale!', 'Yes or no: are these cookies vegan?']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
