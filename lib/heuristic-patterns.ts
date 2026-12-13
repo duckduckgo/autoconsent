@@ -719,6 +719,8 @@ const REJECT_PATTERNS_JAPANESE = [
 const REJECT_PATTERNS_CHINESE = [
     // e.g. "拒绝", "拒绝所有", "全部拒绝", "拒絕所有 cookie"
     /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
+    // necessary only, e.g. "仅必要", "仅限必要", "仅接受必要 cookies", "只允許必要的 cookie"
+    /^(仅|僅|只)(限)?(接受|允许|允許|使用)?(必要|必需)(的)?\s?(cookies?)?$/,
 ];
 
 const REJECT_PATTERNS_ARABIC = [

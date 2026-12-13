@@ -1039,7 +1039,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('全部拒绝')).to.equal('reject');
         expect(classifyButtonTextRegex('拒絕所有')).to.equal('reject');
         expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('仅必要')).to.equal('reject');
+        expect(classifyButtonTextRegex('仅限必要')).to.equal('reject');
+        expect(classifyButtonTextRegex('仅接受必要 cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('僅接受必要的 Cookie')).to.equal('reject');
         expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('接受全部')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('必要')).not.to.equal('reject');
         expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
     });
 
