@@ -1,0 +1,17 @@
+{
+    "cmp": "eu-cookie-compliance-notice",
+    "tests": [
+        {
+            "note": "\"default\" consent method: the banner only has an acknowledge/agree button",
+            "sites": ["https://www.santander.es/", "https://europaportalen.se/", "https://www.uvm.edu/"]
+        },
+        {
+            "note": "custom banner template without the .eu-cookie-compliance-banner wrapper",
+            "sites": ["https://www.benevol-jobs.ch/"]
+        },
+        {
+            "note": "\"categories\" method whose banner has no reject button, only a link to a settings page",
+            "sites": ["https://www.canterbury.gov.uk/"]
+        }
+    ]
+}

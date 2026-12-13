@@ -1,6 +1,12 @@
 {
     "name": "eu-cookie-compliance-banner",
-    "detectCmp": [{ "exists": "body.eu-cookie-compliance-popup-open" }],
+    "vendorUrl": "https://www.drupal.org/project/eu_cookie_compliance",
+    "detectCmp": [
+        { "exists": "body.eu-cookie-compliance-popup-open" },
+        {
+            "exists": "#sliding-popup :is(.eu-cookie-compliance-reject-button, .decline-button, .accept-necessary, .eu-cookie-compliance-save-preferences-button)"
+        }
+    ],
     "detectPopup": [{ "exists": "body.eu-cookie-compliance-popup-open" }],
     "optIn": [
         {
@@ -9,7 +15,13 @@
     ],
     "optOut": [
         {
-            "click": ".eu-cookie-compliance-banner .decline-button, .eu-cookie-compliance-banner .accept-necessary, .eu-cookie-compliance-save-preferences-button"
+            "if": { "exists": "#sliding-popup .eu-cookie-compliance-reject-button" },
+            "then": [{ "click": "#sliding-popup .eu-cookie-compliance-reject-button" }],
+            "else": [
+                {
+                    "click": "#sliding-popup :is(.decline-button, .accept-necessary, .eu-cookie-compliance-save-preferences-button)"
+                }
+            ]
         }
     ],
     "test": [

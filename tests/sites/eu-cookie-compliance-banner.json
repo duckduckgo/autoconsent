@@ -5,9 +5,21 @@
             "sites": ["https://publichealth.jhu.edu/"]
         },
         {
-            "note": "the site blocks visitors from the US",
+            "note": "the site blocks visitors from the US; its \"accept necessary only\" button stores cookie-agreed=2 with only the necessary category, which the self-test cannot tell from accept-all",
             "sites": ["https://bibliotheek.be/"],
-            "options": { "skipRegions": ["US"] }
+            "options": { "skipRegions": ["US"], "testSelfTest": false }
+        },
+        {
+            "note": "\"opt-in\" method with a decline button",
+            "sites": ["https://www.eastlothian.gov.uk/", "https://www.churchofengland.org/"]
+        },
+        {
+            "note": "custom banner template without the .eu-cookie-compliance-banner wrapper",
+            "sites": ["https://umweltberatung-luzern.ch/"]
+        },
+        {
+            "note": "\"categories\" method with a dedicated reject-all button",
+            "sites": ["https://www.bto.org/"]
         }
     ]
 }
