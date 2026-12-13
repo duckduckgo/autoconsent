@@ -115,6 +115,8 @@ export const snippets = {
                     .split('=', 2)[1],
             ),
         ).consents.statistics,
+    // false when the site disables the Borlabs dialog and shows its own banner
+    EVAL_BORLABS_DIALOG_ENABLED: () => window.borlabsCookieConfig?.settings?.dialogShowDialog !== false,
     EVAL_CC_BANNER2_0: () => !!document.cookie.match(/sncc=[^;]+D%3Dtrue/),
     // saves the CMP's own "always active" (necessary only) value, as its dismiss/deny/GPC handlers do
     EVAL_CLARIP_OPT_OUT: () => {

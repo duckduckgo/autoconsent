@@ -4,6 +4,10 @@
     "detectCmp": [
         {
             "exists": "#BorlabsCookieBox,._brlbs-block-content,.brlbs-cmpnt-dialog"
+        },
+        {
+            "eval": "EVAL_BORLABS_DIALOG_ENABLED",
+            "comment": "some sites disable the Borlabs dialog and show their own banner instead"
         }
     ],
     "detectPopup": [
