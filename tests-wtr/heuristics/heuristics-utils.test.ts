@@ -578,6 +578,14 @@ describe('checkHeuristicPatterns with more English wording', () => {
         expectNotDetected(['How to use cookies to bake a cheesecake crust', 'Do not use cookies to store passwords']);
     });
 
+    it('detects "erst nach Ihrer Zustimmung" in popups only', () => {
+        const text =
+            'Datenschutz-Einstellungen\nAnalyse und Werbung werden erst nach Ihrer Zustimmung geladen. Notwendige Funktionen arbeiten ohne diese Dienste.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Die Bestellung wird nach Ihrer Zustimmung versendet.']);
+    });
+
     it('does not detect sign-in notices about a user agreement and privacy policy without consent wording', () => {
         expectNotDetected([
             'close\nLog In\n\nBy continuing, you agree to our User Agreement and acknowledge that you understand the Privacy Policy.\n\nContinue with Phone Number\nEmail me a one-time link\nOR\nEmail or username\nPassword\nForgot password?',

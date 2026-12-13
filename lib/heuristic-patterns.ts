@@ -201,7 +201,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bbenötigen wir (?:ihre|deine) (?:einwilligung|zustimmung)\b/gi,
     {
         pattern:
-            /\b(?:einwilligung|zustimmung)\b.{0,60}\b(?:jederzeit|widerrufen)\b|\bmit (?:ihrer|deiner) (?:einwilligung|zustimmung)\b/gi,
+            /\b(?:einwilligung|zustimmung)\b.{0,60}\b(?:jederzeit|widerrufen)\b|\b(?:mit|erst nach) (?:ihrer|deiner) (?:einwilligung|zustimmung)\b/gi,
         input: 'popup',
     },
     /\bwelche cookies sie (?:zulassen|akzeptieren)\b/gi,
