@@ -156,6 +156,14 @@ export const snippets = {
             .forEach((i) => i.getAttribute('aria-checked') === 'true' && i.click()) || true,
     EVAL_COOKIEINFORMATION_0: () => CookieInformation.declineAllCategories() || true,
     EVAL_COOKIEINFORMATION_1: () => CookieInformation.submitAllCategories() || true,
+    // with implied consent on, a click on the banner's Preferences button is saved as an outside click (accept all)
+    EVAL_CONSENTMO_DECLINE_ALL: () => {
+        if (typeof window.Consentmo?.declineAll !== 'function') {
+            return false;
+        }
+        window.Consentmo.declineAll();
+        return true;
+    },
     // banner button order and meaning are configurable per site, so set the consent levels through the public API
     EVAL_COOKIEREPORTS_OPT_OUT: () => {
         const cr = window._cookiereports;

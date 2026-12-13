@@ -13,6 +13,20 @@
                 "https://marshallsgarden.com/"
             ],
             "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "only Preferences and Accept, declined through the Consentmo SDK because clicking Preferences can be saved as implied consent; these sites show the banner only to Canadian visitors",
+            "sites": ["https://shopbentley.com/", "https://herschel.ca/"],
+            "options": { "onlyRegions": ["CA"] }
+        },
+        {
+            "note": "mobile layout of the same Preferences and Accept banner",
+            "sites": ["https://shopbentley.com/"],
+            "options": { "onlyRegions": ["CA"], "mobile": true }
+        },
+        {
+            "note": "Preferences and Accept only (nutritiongeeks uses the smart banner layout), shown in every region",
+            "sites": ["http://www.nutritiongeeks.co/", "http://www.bonnersmusic.co.uk/"]
         }
     ]
 }

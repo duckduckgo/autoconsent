@@ -47,31 +47,46 @@
                     ],
                     "else": [
                         {
-                            "waitForThenClick": [
-                                "csm-cookie-consent",
-                                ".csm-wrapper .cc-settings, .csm-wrapper [data-csm-button-type='preferences']"
-                            ]
-                        },
-                        {
-                            "waitForVisible": [
-                                "csm-cookie-consent",
-                                ".csm-wrapper .cc-deny, .csm-wrapper [data-csm-button-type='accept_selected'], .csm-wrapper [data-preferences-csm-button-type='accept_selected']"
-                            ]
-                        },
-                        {
-                            "if": {
-                                "exists": ["csm-cookie-consent", ".csm-wrapper .cc-deny"]
-                            },
-                            "then": [
+                            "comment": "with implied consent on, a Preferences click can be saved as consent, so decline through the SDK",
+                            "any": [
                                 {
-                                    "click": ["csm-cookie-consent", ".csm-wrapper .cc-deny"]
-                                }
-                            ],
-                            "else": [
+                                    "eval": "EVAL_CONSENTMO_DECLINE_ALL"
+                                },
                                 {
-                                    "click": [
-                                        "csm-cookie-consent",
-                                        ".csm-wrapper [data-csm-button-type='accept_selected'], .csm-wrapper [data-preferences-csm-button-type='accept_selected']"
+                                    "if": {
+                                        "exists": "csm-cookie-consent"
+                                    },
+                                    "then": [
+                                        {
+                                            "waitForThenClick": [
+                                                "csm-cookie-consent",
+                                                ".csm-wrapper .cc-settings, .csm-wrapper [data-csm-button-type='preferences']"
+                                            ]
+                                        },
+                                        {
+                                            "waitForVisible": [
+                                                "csm-cookie-consent",
+                                                ".csm-wrapper .cc-deny, .csm-wrapper [data-csm-button-type='accept_selected'], .csm-wrapper [data-preferences-csm-button-type='accept_selected']"
+                                            ]
+                                        },
+                                        {
+                                            "if": {
+                                                "exists": ["csm-cookie-consent", ".csm-wrapper .cc-deny"]
+                                            },
+                                            "then": [
+                                                {
+                                                    "click": ["csm-cookie-consent", ".csm-wrapper .cc-deny"]
+                                                }
+                                            ],
+                                            "else": [
+                                                {
+                                                    "click": [
+                                                        "csm-cookie-consent",
+                                                        ".csm-wrapper [data-csm-button-type='accept_selected'], .csm-wrapper [data-preferences-csm-button-type='accept_selected']"
+                                                    ]
+                                                }
+                                            ]
+                                        }
                                     ]
                                 }
                             ]
