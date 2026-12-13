@@ -40,7 +40,11 @@ export const snippets = {
         window.__npcmp('save');
         return true;
     },
-    EVAL_COOKIEBOT_1: () => !!window.Cookiebot,
+    EVAL_COOKIEBOT_1: () => {
+        const cb = window.Cookiebot;
+        // ignore DOM globals from id="Cookiebot" and plain-object stubs defined by non-Cookiebot consent scripts
+        return !!cb && !(cb instanceof Node || cb instanceof HTMLCollection) && Object.getPrototypeOf(cb) !== Object.prototype;
+    },
     EVAL_COOKIEBOT_2: () => !window.Cookiebot.hasResponse && window.Cookiebot.dialog?.visible === true,
     EVAL_COOKIEBOT_3: () => window.Cookiebot.withdraw() || true,
     EVAL_COOKIEBOT_4: () => window.Cookiebot.hide() || true,
