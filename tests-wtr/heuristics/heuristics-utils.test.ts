@@ -213,6 +213,27 @@ describe('checkHeuristicPatterns with French popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Spanish popups', () => {
+    it('detects "aceptar, rechazar o configurar las cookies" popups', () => {
+        const texts = [
+            // joinnus.com
+            'Uso de cookies Para más información, revisa nuestra Política de Privacidad y Política de Cookies. Puedes aceptar, rechazar o configurar las cookies según tus preferencias. Permitir todas Configurar Denegar todas',
+            'Puedes aceptar o rechazar las cookies',
+            'Puedes configurar o rechazar tus cookies',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect "aceptar o rechazar las cookies" in page text', () => {
+        // cookie policies and browser help also say this
+        expect(
+            checkHeuristicPatterns('Puedes aceptar o rechazar las cookies en la configuración de tu navegador.', 'page').patterns,
+        ).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Swedish popups', () => {
     it('detects Swedish cookie notices', () => {
         const texts = [

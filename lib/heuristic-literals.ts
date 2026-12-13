@@ -203,6 +203,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["cookies","necesitamos usar cookies"],
     ["al hacer clic en"],
     [" todas las cookies"],
+    ["aceptar","rechazar","configurar"],
     ["estrictamente necesarias"],
     ["almacenar o acceder a "],
     ["as de seguimiento"],
