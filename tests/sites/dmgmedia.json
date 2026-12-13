@@ -2,11 +2,12 @@
     "cmp": "dmgmedia",
     "tests": [
         {
-            "sites": ["https://www.dailymail.co.uk/", "https://metro.co.uk/"],
+            "note": "dailymail.co.uk: no direct reject on the first layer (Manage Settings flow); newscientist.com and newzit.com: first layer with a Reject button",
+            "sites": ["https://www.dailymail.co.uk/", "https://www.newscientist.com/", "https://www.newzit.com/"],
             "options": { "skipRegions": ["US"] }
         },
         {
-            "sites": ["https://www.dailymail.co.uk/", "https://metro.co.uk/"],
+            "sites": ["https://www.dailymail.co.uk/", "https://www.newscientist.com/", "https://www.newzit.com/"],
             "options": { "skipRegions": ["US"], "mobile": true }
         }
     ]
