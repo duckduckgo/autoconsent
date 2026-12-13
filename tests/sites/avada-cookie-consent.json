@@ -11,6 +11,10 @@
         {
             "note": "Deny button opens the preferences popup",
             "sites": ["https://www.outdoortechnology.com/"]
+        },
+        {
+            "note": "also loads an empty Consentmo root that must not be detected instead of Avada",
+            "sites": ["https://hskjalmp.dk/"]
         }
     ]
 }

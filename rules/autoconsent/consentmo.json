@@ -3,7 +3,7 @@
     "prehideSelectors": ["csm-cookie-consent"],
     "detectCmp": [
         {
-            "exists": ["csm-cookie-consent", ".csm-wrapper"]
+            "exists": ["csm-cookie-consent", ".csm-wrapper button"]
         }
     ],
     "detectPopup": [
