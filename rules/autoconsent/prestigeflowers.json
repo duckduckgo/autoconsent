@@ -1,8 +1,7 @@
 {
     "name": "prestigeflowers",
-    "runContext": { "urlPattern": "^https?://(www\\.)?prestigeflowers\\.co\\.uk/" },
     "prehideSelectors": ["#cookies_banner"],
-    "detectCmp": [{ "exists": "#cookies_banner #save-cookies" }],
+    "detectCmp": [{ "exists": "#cookies_banner #open-cookies ~ #save-cookies" }],
     "detectPopup": [{ "visible": "#cookies_banner" }],
     "optIn": [{ "waitForThenClick": "#accept-cookies" }],
     "optOut": [
