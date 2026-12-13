@@ -30,5 +30,5 @@
         },
         { "waitForThenClick": "#cookie-consent .cookie-selection__btn" }
     ],
-    "test": [{ "cookieContains": "cookie_consent_essential=true" }, { "cookieContains": "cookie_consent_marketing=true", "negated": true }]
+    "test": [{ "cookieContains": "cookie_consent_marketing=false" }, { "cookieContains": "cookie_consent_analytics=false" }]
 }

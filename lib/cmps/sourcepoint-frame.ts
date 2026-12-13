@@ -57,7 +57,14 @@ export default class SourcePoint extends AutoConsentCMPBase {
             '.sp_choice_type_11,.sp_choice_type_12,.sp_choice_type_13,.sp_choice_type_ACCEPT_ALL,.sp_choice_type_SAVE_AND_EXIT',
             2000,
         );
-        return !this.elementExists('.sp_choice_type_9');
+        return !this.elementExists('.sp_choice_type_9') && !this.hasSubscriptionChoice();
+    }
+
+    // some "consent or pay" walls offer the subscription as a plain choice link instead of a type 9 button
+    hasSubscriptionChoice() {
+        return Array.from(document.querySelectorAll('a[data-choice]')).some((link) =>
+            /\b(abo|abonn|subscri)/i.test(link.textContent || ''),
+        );
     }
 
     async optIn() {
