@@ -207,6 +207,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["almacenar o acceder a "],
     ["as de seguimiento"],
     ["cookie"],
+    ["wykorzystujemy informacje w plikach"],
     ["używać","używamy"],
     ["cele przetwarzania twoich danych przez zaufanych partnerów iab"],
     ["dzięki "],

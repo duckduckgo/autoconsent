@@ -484,6 +484,12 @@ describe('checkHeuristicPatterns with Polish popups', () => {
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
     });
+
+    it('detects a Polish notice cut short before "cookie" in popups only', () => {
+        const text = 'Wykorzystujemy informacje w plikach\nWięcej informacji\nZgadzam się\nOdrzucam';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Norwegian popups', () => {
