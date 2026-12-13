@@ -8,6 +8,13 @@
             "visible": "#consent-manager"
         },
         {
+            "exists": "#consent-manager button"
+        },
+        {
+            "exists": "#consent-manager button[title=\"Close\"][aria-label=\"Close\"], #consent-manager #subContentBtn",
+            "negated": true
+        },
+        {
             "eval": "EVAL_BIGCOMMERCE_CONSENT_MANAGER_DETECT"
         }
     ],

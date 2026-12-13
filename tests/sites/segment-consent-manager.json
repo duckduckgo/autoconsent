@@ -1,0 +1,19 @@
+{
+    "cmp": "segment-consent-manager",
+    "tests": [
+        {
+            "note": "banner with a close button and a preferences link (#subContentBtn), no accept or reject buttons",
+            "sites": ["https://575lex.com/", "https://1001connecticut.com/"]
+        },
+        {
+            "note": "older banner without #subContentBtn; the site reloads after saving the preferences",
+            "sites": ["https://www.nudgesecurity.com/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "site-provided actions block (Einstellungen / Alle akzeptieren) next to the standard banner; the banner is only shown in the EU",
+            "sites": ["https://www.goflink.com/de-DE"],
+            "options": { "onlyRegions": ["DE"] }
+        }
+    ]
+}

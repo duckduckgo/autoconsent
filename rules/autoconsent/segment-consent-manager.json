@@ -1,0 +1,61 @@
+{
+    "name": "segment-consent-manager",
+    "vendorUrl": "https://github.com/segmentio/consent-manager",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "div:has(> div > p + p > button[type=\"button\"]):has(> button[title=\"Close\"][aria-label=\"Close\"]), div:has(> div > p > #subContentBtn)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div:has(> div > p + p > button[type=\"button\"]):has(> button[title=\"Close\"][aria-label=\"Close\"]), div:has(> div > p > #subContentBtn)",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div:has(> button[title=\"Close\"][aria-label=\"Close\"]) > div > p + p > button[type=\"button\"], #subContentBtn"
+        },
+        {
+            "waitForVisible": "[data-consent-manager-dialog] form"
+        },
+        {
+            "click": "[data-consent-manager-dialog] form input[type=\"radio\"][value=\"true\"]",
+            "all": true
+        },
+        {
+            "click": "[data-consent-manager-dialog] form input[type=\"radio\"][value=\"true\"]:not(:checked)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "[data-consent-manager-dialog] form button[type=\"submit\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div:has(> button[title=\"Close\"][aria-label=\"Close\"]) > div > p + p > button[type=\"button\"], #subContentBtn"
+        },
+        {
+            "waitForVisible": "[data-consent-manager-dialog] form"
+        },
+        {
+            "click": "[data-consent-manager-dialog] form input[type=\"radio\"][value=\"false\"]",
+            "all": true
+        },
+        {
+            "click": "[data-consent-manager-dialog] form input[type=\"radio\"][value=\"false\"]:not(:checked)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "[data-consent-manager-dialog] form button[type=\"submit\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "tracking-preferences="
+        }
+    ]
+}
