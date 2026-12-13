@@ -26,7 +26,8 @@
         {
             "waitForVisible": "xpath///section[@role='dialog'][.//a[@href='/policy/privacy-policy']]//button[normalize-space(.)='Only essentials']",
             "check": "none",
-            "timeout": 3000
+            "timeout": 5000,
+            "optional": true
         }
     ],
     "test": [
