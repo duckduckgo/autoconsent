@@ -1,0 +1,37 @@
+{
+    "name": "udcookie",
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": [".udc-bar-holder", ".udc-ovr"],
+    "detectCmp": [{ "exists": ".udc-bar-holder .udc-manage" }],
+    "detectPopup": [{ "visible": ".udc-bar-holder.show" }],
+    "optIn": [{ "waitForThenClick": ".udc-bar-holder .udc-accept" }],
+    "optOut": [
+        {
+            "if": { "exists": ".udc-bar-holder .udc-decline" },
+            "then": [{ "waitForThenClick": ".udc-bar-holder .udc-decline" }],
+            "else": [
+                {
+                    "if": { "exists": ".udc-holder .udc-content" },
+                    "then": [
+                        { "click": ".udc-bar-holder .udc-manage" },
+                        { "waitForVisible": ".udc-holder .udc-content" },
+                        {
+                            "if": { "exists": ".udc-holder .rc" },
+                            "then": [{ "click": ".udc-holder .rc" }],
+                            "else": [
+                                { "click": ".udc-holder .olist .toggle a[data-state=\"1\"]", "all": true, "optional": true },
+                                { "click": ".udc-holder .udc-close a" }
+                            ]
+                        }
+                    ],
+                    "else": [
+                        { "eval": "EVAL_UDCOOKIE_DECLINE" },
+                        { "removeClass": "show", "selector": ".udc-bar-holder" },
+                        { "removeClass": "show", "selector": ".udc-ovr", "optional": true }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "eval": "EVAL_UDCOOKIE_TEST" }]
+}

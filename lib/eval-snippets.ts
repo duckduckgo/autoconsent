@@ -358,6 +358,17 @@ export const snippets = {
         window.tC.privacy.clickBanner('optout');
         return true;
     },
+    EVAL_UDCOOKIE_DECLINE: () => {
+        // same as the bar's decline button, which only some sites enable; "Manage" may navigate away
+        if (typeof window.udc?.disableAll !== 'function') return false;
+        udc.barhidden = 1;
+        udc.disableAll();
+        udc.setStorage();
+        return true;
+    },
+    EVAL_UDCOOKIE_TEST: () =>
+        localStorage.getItem('udcbar') === '1' &&
+        window.udc.udcdata.items.every((i) => Number(i.live) !== 1 || Number(i.essential) === 1 || Number(i.pref) === 0),
     EVAL_USERCENTRICS_API_0: () => typeof UC_UI === 'object',
     EVAL_USERCENTRICS_API_1: () => !!UC_UI.closeCMP(),
     EVAL_USERCENTRICS_API_2: () => !!UC_UI.denyAllConsents(),

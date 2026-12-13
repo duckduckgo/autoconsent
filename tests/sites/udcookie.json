@@ -1,0 +1,21 @@
+{
+    "cmp": "udcookie",
+    "tests": [
+        {
+            "note": "cookie preferences live on a separate page and the bar has no decline button, so the rule declines via the udc API",
+            "sites": ["https://www.edinburghzoo.org.uk/", "https://www.highlandwildlifepark.org.uk/"]
+        },
+        {
+            "note": "decline button in the bar",
+            "sites": ["https://www.forestry.gov.scot/", "https://www.business-stream.co.uk/"]
+        },
+        {
+            "note": "settings panel with a decline button",
+            "sites": ["https://www.software.ac.uk/", "https://www.homeenergyscotland.org/"]
+        },
+        {
+            "note": "older version: settings panel with toggles only",
+            "sites": ["https://www.borderscollege.ac.uk/", "https://www.lenlothian.com/"]
+        }
+    ]
+}
