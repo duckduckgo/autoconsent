@@ -1,0 +1,10 @@
+{
+    "name": "ezoic-ccpa",
+    "vendorUrl": "https://www.ezoic.com/",
+    "prehideSelectors": ["[data-ezoic-role='privacy-policy']"],
+    "detectCmp": [{ "exists": "[data-ezoic-role='privacy-policy'] #ez-ccpa-reject-all" }],
+    "detectPopup": [{ "visible": "[data-ezoic-role='privacy-policy'] #ez-ccpa-reject-all" }],
+    "optIn": [{ "waitForThenClick": "[data-ezoic-role='privacy-policy'] #ez-ccpa-accept-all" }],
+    "optOut": [{ "waitForThenClick": "[data-ezoic-role='privacy-policy'] #ez-ccpa-reject-all" }],
+    "test": [{ "waitForVisible": "[data-ezoic-role='privacy-policy']", "check": "none", "timeout": 2000 }]
+}

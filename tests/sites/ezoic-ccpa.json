@@ -1,0 +1,10 @@
+{
+    "cmp": "ezoic-ccpa",
+    "note": "Ezoic (Gatekeeper) GPP notice with \"Do Not Sell My Information\", appended to the end of <body> for US visitors on every page load, even after a choice was made",
+    "tests": [
+        {
+            "sites": ["https://boreen.ie/contact", "https://www.metric-conversions.org/", "https://pytutorial.com/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}
