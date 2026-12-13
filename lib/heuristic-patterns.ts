@@ -107,6 +107,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
     // the consent choice itself: "Choose what this site may store and measure"
     { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
+    // "Essential cookies keep the site working. With your OK, we also count …"; cookie policies say this too, so popup text only
+    { pattern: /\b(?:essential|necessary) cookies keep (?:the|this|our) (?:web)?site working\b/gi, input: 'popup' },
 
     // it might be tempting to add the patterns below, but they cause too many false positives. Don't do it :)
     // /cookies? settings/i,

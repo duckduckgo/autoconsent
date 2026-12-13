@@ -563,6 +563,14 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "essential cookies keep the site working" in popups only', () => {
+        const text =
+            'Cookies on UK Traffic Updates\nEssential cookies keep the site working. With your OK, we also count which adverts on our pages are seen.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Essential cookies are small text files.', 'Keep the site working with essential maintenance']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
