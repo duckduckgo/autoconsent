@@ -97,6 +97,14 @@ export const snippets = {
         Object.values(JSON.parse(localStorage.getItem('__acceptrics_settings')).purposes).every((purpose) => purpose === 'rejected'),
     EVAL_ADOPT_TEST: () => !!localStorage.getItem('adoptConsentMode'),
     EVAL_ADULTFRIENDFINDER_TEST: () => !!localStorage.getItem('cookieConsent'),
+    // the necessary-only link also navigates to the privacy policy; cancel that so the user stays on the page
+    EVAL_APORNVIDEO_NECESSARY_ONLY: () => {
+        const link = document.querySelector('[aria-label="Cookie notice"] a[href$="#cookies"]');
+        link.addEventListener('click', (e) => e.preventDefault(), { once: true });
+        link.click();
+        return true;
+    },
+    EVAL_APORNVIDEO_TEST: () => localStorage.getItem('site:cookie-consent') === '"necessary"',
     EVAL_AYLO_COOKIE_MANAGER_READY: () => !!(window.wl_cookie_consent_manager || window._Cookie_Consent_Manager_brand),
     // the close handler listens for mouseup, which element.click() does not dispatch
     EVAL_BING_NOTICE_CLOSE: () => {

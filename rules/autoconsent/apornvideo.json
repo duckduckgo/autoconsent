@@ -1,0 +1,43 @@
+{
+    "name": "apornvideo",
+    "vendorUrl": "https://www.apornvideo.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?apornvideo\\.com/"
+    },
+    "prehideSelectors": ["[role=\"region\"][aria-label=\"Cookie notice\"]"],
+    "detectCmp": [
+        {
+            "exists": "[role=\"region\"][aria-label=\"Cookie notice\"] a[href$=\"#cookies\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[role=\"region\"][aria-label=\"Cookie notice\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[role=\"region\"][aria-label=\"Cookie notice\"] button"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForVisible": "[role=\"region\"][aria-label=\"Cookie notice\"] a[href$=\"#cookies\"]"
+        },
+        {
+            "eval": "EVAL_APORNVIDEO_NECESSARY_ONLY",
+            "comment": "the Settings link stores the necessary-only choice"
+        },
+        {
+            "waitForVisible": "[role=\"region\"][aria-label=\"Cookie notice\"]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_APORNVIDEO_TEST"
+        }
+    ]
+}
