@@ -1,0 +1,11 @@
+{
+    "cmp": "eventbrite",
+    "note": "Eventbrite A/B tests the hosted Transcend banner against its own dialog and bottom banner, so each run may get either variant; the rule handles both.",
+    "tests": [
+        {
+            "note": "no consent banner is shown under CPRA; no optIn steps, as consent set from a synthetic click is rejected",
+            "sites": ["https://www.eventbrite.co.uk/", "https://www.eventbrite.nl/"],
+            "options": { "skipRegions": ["US"], "testOptIn": false }
+        }
+    ]
+}

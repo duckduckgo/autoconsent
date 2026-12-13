@@ -1,0 +1,58 @@
+{
+    "name": "eventbrite",
+    "vendorUrl": "https://www.eventbrite.com/",
+    "comment": "A/B test between the hosted Transcend banner and Eventbrite's own dialog or bottom banner. Transcend rejects consent set from a synthetic click, so Reject all only closes the UI; Eventbrite reopens it once Transcend loads, hence the hide.",
+    "cosmetic": true,
+    "minimumRuleStepVersion": 2,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?eventbrite\\.[a-z.]+/"
+    },
+    "prehideSelectors": ["#transcend-consent-manager", ".consent-scrim", ".consent-banner"],
+    "detectCmp": [
+        {
+            "exists": "#transcend-consent-manager, .consent-dialog__footer, .consent-banner__actions"
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [
+                {
+                    "visible": ".consent-dialog__footer, .consent-banner__actions"
+                },
+                {
+                    "eval": "EVAL_TRANSCEND_POPUP_SHOWN"
+                }
+            ]
+        }
+    ],
+    "optIn": [],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".consent-dialog__footer, .consent-banner__actions"
+            },
+            "then": [
+                {
+                    "click": ".consent-dialog__footer > .consent-dialog__action--all:nth-child(2) > button, .consent-banner__actions > .consent-banner__action--all:nth-child(2) > button",
+                    "optional": true
+                },
+                {
+                    "hide": ".consent-scrim, .consent-banner"
+                }
+            ],
+            "else": [
+                {
+                    "any": [
+                        {
+                            "eval": "EVAL_TRANSCEND_HIDE"
+                        },
+                        {
+                            "setStyle": "display: none !important; z-index: -1 !important; pointer-events: none !important;",
+                            "selector": "#transcend-consent-manager"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

@@ -327,6 +327,11 @@ export const snippets = {
         if (typeof window.transcend?.getViewState !== 'function') return true;
         return !['Hidden', 'Closed', 'Collapsed'].includes(window.transcend.getViewState());
     },
+    // the pre-load stub's getViewState() does not return a string, so this stays false until Transcend shows its own UI
+    EVAL_TRANSCEND_POPUP_SHOWN: () => {
+        const viewState = window.transcend?.getViewState?.();
+        return typeof viewState === 'string' && !['Hidden', 'Closed', 'Collapsed'].includes(viewState);
+    },
     // hide through the Transcend API, so the site can still reopen its consent settings
     EVAL_TRANSCEND_HIDE: () => {
         if (typeof window.transcend?.hideConsentManager !== 'function') return false;
