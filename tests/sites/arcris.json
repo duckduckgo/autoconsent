@@ -2,7 +2,12 @@
     "cmp": "acris",
     "tests": [
         {
-            "sites": ["https://www.acris.at/", "https://www.arctic.de/en/"]
+            "note": "Popup with an 'only functional' button (#ccAcceptOnlyFunctional)",
+            "sites": ["https://www.acris.at/", "https://www.arctic.de/en/", "https://www.berrybase.de/"]
+        },
+        {
+            "note": "Popup without an 'only functional' button: non-functional groups are unchecked and the selection is saved (#ccAcceptButton)",
+            "sites": ["https://befestigungsfuchs.de/", "https://ichliebedesign.de/", "https://www.bresser.de/"]
         }
     ]
 }

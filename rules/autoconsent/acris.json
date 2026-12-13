@@ -25,14 +25,38 @@
     ],
     "optOut": [
         {
-            "waitForVisible": "#ccAcceptOnlyFunctional",
-            "check": "any"
-        },
-        {
-            "wait": 500
-        },
-        {
-            "waitForThenClick": "#ccAcceptOnlyFunctional"
+            "if": {
+                "exists": "#ccAcceptOnlyFunctional"
+            },
+            "then": [
+                {
+                    "waitForVisible": "#ccAcceptOnlyFunctional",
+                    "check": "any"
+                },
+                {
+                    "wait": 500
+                },
+                {
+                    "waitForThenClick": "#ccAcceptOnlyFunctional"
+                }
+            ],
+            "else": [
+                {
+                    "waitForVisible": "#ccAcceptButton",
+                    "check": "any"
+                },
+                {
+                    "wait": 500
+                },
+                {
+                    "click": ".acris-cookie-consent .is--not-functional input[data-groupid]:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "#ccAcceptButton"
+                }
+            ]
         }
     ]
 }
