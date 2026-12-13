@@ -1,0 +1,31 @@
+{
+    "name": "american-greetings",
+    "prehideSelectors": ["#__tealiumGDPRecModal #privacy_manager"],
+    "detectCmp": [{ "exists": "#__tealiumGDPRecModal #privacy_manager.privacy_prompt" }],
+    "detectPopup": [
+        {
+            "visible": "#__tealiumGDPRecModal #privacy_manager #decline_cookies,#__tealiumGDPRecModal #privacy_manager #notice_ok,#__tealiumGDPRecModal #privacy_manager #gpc_button",
+            "check": "any"
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "#privacy_manager #accept_cookies,#privacy_manager #notice_ok,#privacy_manager #gpc_button" }],
+    "optOut": [
+        {
+            "if": { "exists": "#privacy_manager #decline_cookies" },
+            "then": [{ "waitForThenClick": "#privacy_manager #decline_cookies" }],
+            "else": [
+                {
+                    "comment": "notice-only and GPC variants offer a single acknowledge button",
+                    "waitForThenClick": "#privacy_manager #notice_ok,#privacy_manager #gpc_button"
+                },
+                {
+                    "comment": "the notice-only variant grants consent on acknowledge, so withdraw it through the Tealium API",
+                    "eval": "EVAL_TEALIUM_1",
+                    "optional": true
+                },
+                { "eval": "EVAL_TEALIUM_DONOTSELL", "optional": true }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "PMClkOK=1" }]
+}

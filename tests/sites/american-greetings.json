@@ -1,0 +1,9 @@
+{
+    "cmp": "american-greetings",
+    "note": "custom Tealium consent prompt shared by American Greetings sites; non-US visitors get Accept/Reject, US visitors a notice with a single Ok (or Accept/Reject in opt-in states), GPC visitors a single Ok",
+    "tests": [
+        {
+            "sites": ["https://www.americangreetings.com/", "https://www.bluemountain.com/", "https://www.jacquielawson.com/"]
+        }
+    ]
+}
