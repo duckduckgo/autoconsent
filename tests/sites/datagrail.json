@@ -23,6 +23,13 @@
         {
             "note": "same preference layer without a reject button",
             "sites": ["https://www.aura.com/"]
+        },
+        {
+            "note": "dg-left; depending on the US state and GPC, either a reject_all banner or a \"Privacy Notice\" with only a close button (no open_layer); the notice has no Accept button, so no optIn test",
+            "sites": ["https://www.greatwolf.com/"],
+            "options": {
+                "testOptIn": false
+            }
         }
     ]
 }
