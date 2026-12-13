@@ -16,6 +16,11 @@
         {
             "sites": ["https://tandyleather.com/", "https://stetson.com/"],
             "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "note": "Banner without a reject button; opt-out unchecks the categories under Preferences. EU visitors get no banner.",
+            "sites": ["https://untuckit.com/"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }

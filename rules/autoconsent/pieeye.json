@@ -11,9 +11,15 @@
             "then": [{ "waitForThenClick": [".pieeye-consent-container iframe", ".necessary-only-button"] }],
             "else": [
                 { "waitForThenClick": [".pieeye-consent-container iframe", ".preferences-button"] },
-                { "waitFor": [".pieeye-consent-container iframe", "[class*='CookieDetails_BannerCheck'] input"], "timeout": 2000 },
                 {
-                    "click": [".pieeye-consent-container iframe", "[class*='CookieDetails_BannerCheck'] input:checked:not([disabled])"],
+                    "waitFor": [".pieeye-consent-container iframe", "[class*='BannerExpandSection'] input[type='checkbox']"],
+                    "timeout": 2000
+                },
+                {
+                    "click": [
+                        ".pieeye-consent-container iframe",
+                        "[class*='BannerExpandSection'] input[type='checkbox']:checked:not([disabled])"
+                    ],
                     "all": true,
                     "optional": true
                 },
