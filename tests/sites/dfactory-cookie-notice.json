@@ -5,6 +5,10 @@
             "sites": ["https://speedtest.dk/", "https://io-tech.fi/", "https://ubuntuhandbook.org/", "https://www.business2community.com/"]
         },
         {
+            "note": "the plugin shows the banner on window load, several seconds after DOMContentLoaded on these ad-heavy pages",
+            "sites": ["https://www.nakedwanderings.com/", "http://itatwagp.com/"]
+        },
+        {
             "note": "the plugin's redirection option reloads the page after the click, so the self-test cannot run. No banner is shown in NL.",
             "sites": ["https://stedelijkmuseumschiedam.nl/"],
             "options": { "testSelfTest": false, "onlyRegions": ["DE"] }
