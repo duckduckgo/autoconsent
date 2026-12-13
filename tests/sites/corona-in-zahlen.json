@@ -2,8 +2,12 @@
     "cmp": "corona-in-zahlen.de",
     "tests": [
         {
-            "sites": ["http://corona-in-zahlen.de"],
-            "options": { "skipRegions": ["US", "FR", "GB"] }
+            "note": "Banner with a .rejectcookies button (bootstrap cookie alert with a reject option)",
+            "sites": ["https://www.zadania.pl/", "https://webstersdictionary1828.com/", "https://theopc.co.uk/"]
+        },
+        {
+            "note": "Banner with cookies-enabler .ce-reject-all button inside .cookiealert",
+            "sites": ["https://it.bestshopping.com/"]
         }
     ]
 }

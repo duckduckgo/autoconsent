@@ -1,8 +1,8 @@
 {
     "name": "corona-in-zahlen.de",
     "prehideSelectors": [".cookiealert"],
-    "detectCmp": [{ "exists": ".cookiealert" }],
+    "detectCmp": [{ "exists": ".cookiealert :is(.rejectcookies, .ce-reject-all)" }],
     "detectPopup": [{ "visible": ".cookiealert" }],
-    "optOut": [{ "click": ".configurecookies" }, { "click": ".confirmcookies" }],
-    "optIn": [{ "click": ".acceptcookies" }]
+    "optOut": [{ "waitForThenClick": ".cookiealert :is(.rejectcookies, .ce-reject-all)" }],
+    "optIn": [{ "click": ".cookiealert :is(.acceptcookies, .ce-accept-all)" }]
 }
