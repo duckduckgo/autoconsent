@@ -1,0 +1,13 @@
+{
+    "cmp": "usercentrics-v1",
+    "tests": [
+        {
+            "note": "Centered modal with a Deny button",
+            "sites": ["https://docs.typo3.org/", "https://www.gvl.de/", "https://www.intelliad.de/", "https://www.siteco.com/"]
+        },
+        {
+            "note": "Bottom banner without a Deny button, opted out through the usercentrics v1 JS API",
+            "sites": ["https://www.udg.de/", "https://www.maxda.de/", "https://www.orafol.com/"]
+        }
+    ]
+}

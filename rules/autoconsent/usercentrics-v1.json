@@ -1,0 +1,15 @@
+{
+    "name": "usercentrics-v1",
+    "prehideSelectors": ["#usercentrics-button #uc-banner-modal", "#usercentrics-button #uc-central-banner-modal"],
+    "detectCmp": [{ "exists": "#usercentrics-button" }],
+    "detectPopup": [{ "visible": "#usercentrics-button #uc-btn-accept-banner" }],
+    "optIn": [{ "waitForThenClick": "#usercentrics-button #uc-btn-accept-banner" }],
+    "optOut": [
+        {
+            "if": { "exists": "#usercentrics-button #uc-btn-deny-banner" },
+            "then": [{ "waitForThenClick": "#usercentrics-button #uc-btn-deny-banner" }],
+            "else": [{ "eval": "EVAL_USERCENTRICS_V1_OPTOUT" }]
+        }
+    ],
+    "test": [{ "eval": "EVAL_USERCENTRICS_V1_TEST" }]
+}
