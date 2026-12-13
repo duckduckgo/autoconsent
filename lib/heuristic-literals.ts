@@ -146,6 +146,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["stimmen sie","gestatten sie","willigen sie","erklären sie sich"],
     ["benötigen wir "],
     ["einwilligung","zustimmung","einwilligung","zustimmung"],
+    ["statistiken erheben"],
     ["welche cookies sie "],
     ["cookie"],
     ["in form von cookies","blockierung bestimmter arten von cookies"],

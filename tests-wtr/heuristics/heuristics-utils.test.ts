@@ -99,6 +99,15 @@ describe('checkHeuristicPatterns', () => {
         expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
     });
+
+    it('detects German analytics consent questions without the word "cookies"', () => {
+        const text =
+            'Darf diese Seite anonyme Nutzungsstatistiken erheben? Das hilft mir zu sehen, welche Seiten gebraucht werden. Ohne Zustimmung wird nichts gespeichert. Datenschutz\nNein, danke\nStatistik erlauben';
+
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Das Statistische Bundesamt veröffentlicht neue Statistiken.', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {

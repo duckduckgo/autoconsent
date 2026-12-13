@@ -204,6 +204,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
             /\b(?:einwilligung|zustimmung)\b.{0,60}\b(?:jederzeit|widerrufen)\b|\bmit (?:ihrer|deiner) (?:einwilligung|zustimmung)\b/gi,
         input: 'popup',
     },
+    // cookieless analytics consent: "Darf diese Seite anonyme Nutzungsstatistiken erheben?"
+    { pattern: /\b(?:darf|dürfen) (?:diese (?:seite|website|webseite)|wir)\b.{0,40}statistiken erheben\b/gi, input: 'popup' },
     /\bwelche cookies sie (?:zulassen|akzeptieren)\b/gi,
     /\bcookies?\b.{0,60}\bauf (?:ihrem|deinem) (?:gerät|endgerät)\b/gi,
     /\bin form von cookies\b|\bblockierung bestimmter arten von cookies\b/gi,
