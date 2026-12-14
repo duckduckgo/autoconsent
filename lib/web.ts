@@ -409,10 +409,12 @@ export default class AutoConsent {
             if (hidden) {
                 continue;
             }
+            // Await the check so its work stays in this slice. A check that waits on a timer or an eval would hold up
+            // every later rule, so race it against nextTask: once the task ends, the check carries on in the background
+            // and the next rules run in a new slice. Its slice ended when it started waiting, not when nextTask ran.
             const started = performance.now();
             const settledInTask = await Promise.race([check.then(() => true), nextTask.then(() => false)]);
             if (!settledInTask) {
-                // the check waits on a timer or a message, so the task has ended
                 startSlice(started);
             }
         }
