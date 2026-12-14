@@ -28,6 +28,40 @@ export function filterCMPs(rules: AutoCMP[], config: Config) {
     });
 }
 
+const ASYNC_STEP_KEYS = ['eval', 'wait', 'waitFor', 'waitForVisible', 'waitForThenClick'];
+function hasAsyncSteps(steps: any[] | undefined): boolean {
+    if (!steps) return false;
+    for (const st of steps) {
+        if (!st || typeof st !== 'object') continue;
+        if (ASYNC_STEP_KEYS.some((k) => k in st)) return true;
+        if ('click' in st && st.all) return true;
+        for (const k of ['then', 'else', 'any']) if (Array.isArray(st[k]) && hasAsyncSteps(st[k])) return true;
+        if (st.if && typeof st.if === 'object' && hasAsyncSteps([st.if])) return true;
+    }
+    return false;
+}
+
+const ASYNC_CODE_CMPS = ['Cybotcookiebot', 'consentmanager.net'];
+function postProbe(stage: string, attempt: number, start: number) {
+    const c = new MessageChannel();
+    c.port1.onmessage = () => {
+        const g = globalThis as any;
+        (g.__acProbes = g.__acProbes || []).push({ stage, attempt, d: performance.now() - start });
+        c.port1.close();
+    };
+    c.port2.postMessage(0);
+}
+function mcYield() {
+    return new Promise<void>((resolve) => {
+        const c = new MessageChannel();
+        c.port1.onmessage = () => {
+            c.port1.close();
+            resolve();
+        };
+        c.port2.postMessage(0);
+    });
+}
+
 export default class AutoConsent {
     id = getRandomID();
     rules: AutoCMP[] = [];
@@ -311,7 +345,24 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            await Promise.all(ruleGroup.map(runDetectCmp));
+            if (stageName === 'heuristic' || !(this.config as any).sliceMode || (this.config as any).sliceMode === 'off') {
+                const syncStart = performance.now();
+                if (this.config.performanceLoggingEnabled && stageName !== 'heuristic')
+                    postProbe(stageName, this.state.findCmpAttempts, syncStart);
+                const all = Promise.all(ruleGroup.map(runDetectCmp));
+                if (this.config.performanceLoggingEnabled && stageName !== 'heuristic') {
+                    (globalThis as any).__acSlices = (globalThis as any).__acSlices || [];
+                    (globalThis as any).__acSlices.push({
+                        stage: stageName,
+                        slices: 1,
+                        maxSlice: performance.now() - syncStart,
+                        rules: ruleGroup.length,
+                    });
+                }
+                await all;
+            } else {
+                await this.runSliced(stageName, ruleGroup, runDetectCmp);
+            }
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
@@ -345,6 +396,77 @@ export default class AutoConsent {
         }
 
         return foundCMPs;
+    }
+
+    // PROTOTYPE: time/count sliced stage runner
+    async runSliced(stageName: string, ruleGroup: AutoCMP[], run: (cmp: AutoCMP) => Promise<void>) {
+        const cfg = this.config as any;
+        const mode: string = cfg.sliceMode; // 'time' | 'count'
+        const budget: number = cfg.sliceBudgetMs;
+        const minRules: number = cfg.sliceMinRules;
+        const yieldMode: string = cfg.sliceYield; // 'scheduler' | 'timeout'
+        const perf = this.config.performanceLoggingEnabled;
+        const tasks: Promise<void>[] = [];
+        let sliceStart = performance.now();
+        const attempt = this.state.findCmpAttempts;
+        if (perf) postProbe(stageName, attempt, sliceStart);
+        let firstCheck: any = null;
+        let maxCheck: any = { name: null, ms: 0 };
+        let inSlice = 0;
+        let slices = 0;
+        let maxSlice = 0;
+        for (const cmp of ruleGroup) {
+            const due = mode === 'count' ? inSlice >= minRules : inSlice >= minRules && performance.now() - sliceStart >= budget;
+            if (due && document.visibilityState !== 'hidden') {
+                maxSlice = Math.max(maxSlice, performance.now() - sliceStart);
+                slices++;
+                if ((yieldMode === 'scheduler' || yieldMode === 'scheduler-mc') && globalThis.scheduler?.yield) {
+                    await globalThis.scheduler.yield();
+                } else if (yieldMode === 'posttask' && (globalThis as any).scheduler?.postTask) {
+                    await (globalThis as any).scheduler.postTask(() => {}, { priority: 'user-visible' });
+                } else if (yieldMode === 'scheduler-mc' || yieldMode === 'mc') {
+                    await mcYield();
+                } else {
+                    await new Promise((resolve) => setTimeout(resolve, 0));
+                }
+                sliceStart = performance.now();
+                if (perf) postProbe(stageName, attempt, sliceStart);
+                inSlice = 0;
+            }
+            const isSync =
+                cmp instanceof AutoConsentCMP
+                    ? !hasAsyncSteps((cmp as any).rule.detectCmp)
+                    : cfg.sliceAwaitCode && !ASYNC_CODE_CMPS.includes(cmp.name);
+            if (mode === 'time-await' && isSync) {
+                const c0 = performance.now();
+                const t = run(cmp);
+                tasks.push(t);
+                await t; // sync-only rule: resolves via microtasks, so its whole check stays in this slice
+                if (perf) {
+                    const ms = performance.now() - c0;
+                    if (!firstCheck) firstCheck = { name: cmp.name, ms };
+                    if (ms > maxCheck.ms) maxCheck = { name: cmp.name, ms };
+                }
+            } else {
+                tasks.push(run(cmp));
+            }
+            inSlice++;
+        }
+        maxSlice = Math.max(maxSlice, performance.now() - sliceStart);
+        slices++;
+        if (perf) {
+            (globalThis as any).__acSlices = (globalThis as any).__acSlices || [];
+            (globalThis as any).__acSlices.push({
+                stage: stageName,
+                slices,
+                maxSlice,
+                rules: ruleGroup.length,
+                attempt,
+                firstCheck,
+                maxCheck,
+            });
+        }
+        await Promise.all(tasks);
     }
 
     detectHeuristics() {
