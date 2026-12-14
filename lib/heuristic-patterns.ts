@@ -271,6 +271,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bestrictamente necesarias\b/gi,
     /\balmacenar o acceder a (?:la )?información\b/gi,
     /\btecnolog[ií]as de seguimiento\b/gi,
+    // "Las cookies pueden ser aceptadas, rechazadas, bloqueadas y borradas, según desee"
+    /\bcookies pueden ser aceptadas\b/gi,
 
     // Polish (PL)
     // examples:

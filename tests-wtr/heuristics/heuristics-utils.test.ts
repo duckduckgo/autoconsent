@@ -186,6 +186,24 @@ describe('checkHeuristicPatterns with Italian popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Spanish popups', () => {
+    it('detects Spanish cookie notices', () => {
+        const texts = [
+            'Las cookies pueden ser aceptadas, rechazadas, bloqueadas y borradas, según desee.',
+            'Utilizamos cookies propias y de terceros para mejorar nuestros servicios',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Spanish text', () => {
+        expect(
+            checkHeuristicPatterns('Las solicitudes pueden ser aceptadas o rechazadas en un plazo de diez días.').patterns,
+        ).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with French popups', () => {
     it('detects French cookie notices', () => {
         const texts = [
