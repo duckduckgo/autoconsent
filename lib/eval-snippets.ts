@@ -248,6 +248,10 @@ export const snippets = {
             ),
         ).status === 'deny',
     EVAL_PORSCHE_USERCENTRICS_TEST: () => JSON.parse(localStorage.getItem('uc_settings')).services.some((s) => !s.status),
+    EVAL_PRIVACYWIRE_TEST: () =>
+        Object.entries(JSON.parse(localStorage.getItem('privacywire')).cookieGroups).every(
+            ([group, allowed]) => group === 'necessary' || !allowed,
+        ),
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>
         document.cookie.includes('euconsent-v2') &&

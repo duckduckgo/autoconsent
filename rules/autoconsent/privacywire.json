@@ -1,0 +1,20 @@
+{
+    "name": "privacywire",
+    "prehideSelectors": ["#privacywire-wrapper"],
+    "detectCmp": [{ "exists": "#privacywire-wrapper" }],
+    "detectPopup": [{ "exists": "#privacywire-wrapper.show-banner" }],
+    "optIn": [{ "waitForThenClick": "#privacywire-wrapper .privacywire-banner button.allow-all" }],
+    "optOut": [
+        {
+            "if": { "visible": "#privacywire-wrapper .privacywire-banner button.allow-necessary" },
+            "then": [{ "click": "#privacywire-wrapper .privacywire-banner button.allow-necessary" }],
+            "else": [
+                { "click": "#privacywire-wrapper .privacywire-banner button.choose" },
+                { "waitFor": "#privacywire-wrapper.show-options" },
+                { "click": "#privacywire-wrapper .privacywire-options input.optional:checked", "all": true, "optional": true },
+                { "click": "#privacywire-wrapper .privacywire-options button.save" }
+            ]
+        }
+    ],
+    "test": [{ "eval": "EVAL_PRIVACYWIRE_TEST" }]
+}

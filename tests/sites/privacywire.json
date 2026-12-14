@@ -1,0 +1,13 @@
+{
+    "cmp": "privacywire",
+    "tests": [
+        {
+            "note": "Banner without a visible Decline button: opt-out goes through Manage Cookies and Save Preferences",
+            "sites": ["https://whitewatermountainresort.com/", "https://www.revelstokemountainresort.com/", "https://www.telluride.com/"]
+        },
+        {
+            "note": "Banner with a visible Decline button",
+            "sites": ["https://www.trinnov.com/", "https://www.tonhalle-orchester.ch/", "https://www.stadttheater-giessen.de/"]
+        }
+    ]
+}
