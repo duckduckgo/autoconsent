@@ -292,6 +292,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["cookies"],
     ["informasjonskapsler","cookies"],
     ["vi benytter"],
+    ["informasjonskapsler"],
     ["bruk av "],
     ["kullan","yararlan","faydalan"],
     ["kulland"],

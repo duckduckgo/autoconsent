@@ -3,12 +3,12 @@
     "prehideSelectors": ["#cookie-information-template-wrapper"],
     "detectCmp": [
         {
-            "exists": "#cookie-information-template-wrapper"
+            "exists": "#cookie-information-template-wrapper > [id]"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#cookie-information-template-wrapper :is(#coiOverlay, #ccb-coiOverlay, #coiConsentBanner, #CcpaWrapper)",
+            "visible": "#cookie-information-template-wrapper :is(#coiOverlay, #ccb-coiOverlay, #coiConsentBanner, #CcpaWrapper, #coi-tcf-modal-main, #CI-consent-popup, #coi-cookie)",
             "check": "any"
         }
     ],
@@ -19,18 +19,30 @@
     ],
     "optOut": [
         {
-            "eval": "EVAL_COOKIEINFORMATION_0"
-        },
-        {
-            "wait": 1000
-        },
-        {
             "if": {
-                "visible": "#CcpaWrapper"
+                "visible": "#coi-tcf-modal-main"
             },
             "then": [
                 {
-                    "hide": "#cookie-information-template-wrapper"
+                    "waitForThenClick": "#coi-tcf-modal-main [data-coi-action=\"reject_all\"]"
+                }
+            ],
+            "else": [
+                {
+                    "eval": "EVAL_COOKIEINFORMATION_0"
+                },
+                {
+                    "wait": 1000
+                },
+                {
+                    "if": {
+                        "visible": "#CcpaWrapper"
+                    },
+                    "then": [
+                        {
+                            "hide": "#cookie-information-template-wrapper"
+                        }
+                    ]
                 }
             ]
         }

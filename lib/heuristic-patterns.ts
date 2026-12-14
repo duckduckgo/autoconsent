@@ -402,6 +402,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
     /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
+    // e.g. "Ving bruker informasjonskapsler", "bruker teknologier, inkludert informasjonskapsler"
+    /\b(?:bruker|benytter) (?:\S+ ){0,3}?informasjonskapsler\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
 
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither

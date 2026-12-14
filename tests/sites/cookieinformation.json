@@ -2,6 +2,7 @@
     "cmp": "Cookie Information Banner",
     "tests": [
         {
+            "note": "Overlay and Banner templates",
             "sites": [
                 "https://www.georgjensen.com/",
                 "https://www.power.no/",
@@ -9,6 +10,14 @@
                 "https://www.tokmanni.fi/",
                 "https://www.puuilo.fi/"
             ]
+        },
+        {
+            "note": "IAB TCF v2.2 template (#coi-tcf-modal-main), rejected with its own \"reject all\" button",
+            "sites": ["https://samvirke.dk/", "https://www.computerworld.dk/"]
+        },
+        {
+            "note": "Sidebar v2 (#CI-consent-popup) and Simple (#coi-cookie) templates",
+            "sites": ["https://www.medietilsynet.no/", "https://www.homely.no/"]
         }
     ]
 }
