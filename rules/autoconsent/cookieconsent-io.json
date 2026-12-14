@@ -9,7 +9,8 @@
     ],
     "detectPopup": [
         {
-            "visible": "#cookie-consent-shadow-bg #cookie-consent-io-main"
+            "visible": "#cookie-consent-shadow-bg #cookie-consent-io-main",
+            "check": "any"
         }
     ],
     "optIn": [
