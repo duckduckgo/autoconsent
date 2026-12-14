@@ -31,6 +31,45 @@ describe('rule stage blocking measure', () => {
         expect(perf.findCmpBlockingGeneric[0]).to.be.at.least(0);
     });
 
+    it('records the blocking time with slicing disabled', async () => {
+        autoconsent.config.detectionTimeSlice = 0;
+        await autoconsent.findCmp(0);
+        await Promise.resolve(); // the unsliced measure is recorded once the synchronous checks settle
+        const perf = autoconsent.measurePerformance();
+        expect(perf.findCmpBlockingSiteSpecific).to.have.length(1);
+        expect(perf.findCmpBlockingGeneric).to.have.length(1);
+    });
+
+    it('yields between CMPs only when slicing is enabled', async function () {
+        this.timeout(5000); // each attempt waits for the code-based CMPs' eval timeout
+        for (let i = 0; i < 5; i++) {
+            autoconsent.addDeclarativeCMP({
+                name: `test-${i}`,
+                detectCmp: [{ exists: `#test-cmp-${i}` }],
+                detectPopup: [],
+                optIn: [],
+                optOut: [],
+            });
+        }
+        const scheduler = (globalThis as unknown as { scheduler: { postTask: (...args: unknown[]) => Promise<void> } }).scheduler;
+        const postTask = scheduler.postTask;
+        let yields = 0;
+        scheduler.postTask = (...args: unknown[]) => {
+            yields++;
+            return postTask.apply(scheduler, args);
+        };
+        try {
+            autoconsent.config.detectionTimeSlice = 0;
+            await autoconsent.findCmp(0);
+            expect(yields).to.equal(0);
+            autoconsent.config.detectionTimeSlice = Number.MIN_VALUE; // every slice is over budget
+            await autoconsent.findCmp(0);
+            expect(yields).to.be.greaterThan(0);
+        } finally {
+            scheduler.postTask = postTask;
+        }
+    });
+
     it('records nothing without performance logging', async () => {
         autoconsent.config.performanceLoggingEnabled = false;
         await autoconsent.findCmp(0);

@@ -61,9 +61,6 @@ export function hasSyncDetection(cmp: AutoCMP): boolean {
 }
 const syncDetectionCache = new WeakMap<AutoConsentCMP, boolean>();
 
-// a rule stage yields to the event loop between CMPs once a slice has run this long
-const RULE_STAGE_SLICE_MS = 10;
-
 /** Record how long a rule stage blocked the main thread in one go, for measurePerformance */
 function recordBlocking(stageName: string, start: number, duration: number) {
     performance.measure(`findCmpBlocking_${stageName}`, { start, duration });
@@ -397,16 +394,28 @@ export default class AutoConsent {
      * Run a rule stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
      * CMPs start in rule order. A declarative rule whose steps never wait finishes inside its slice before the next starts;
      * other CMPs are started and awaited with the rest at the end. Between CMPs, once a slice has run for
-     * RULE_STAGE_SLICE_MS, the stage yields to the event loop, except in a hidden document, where timers are throttled.
+     * config.detectionTimeSlice ms, the stage yields to the event loop, except in a hidden document, where timers are throttled.
+     * With detectionTimeSlice 0, every check starts at once, in one task.
      */
     async runRuleStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
+        const sliceBudget = this.config.detectionTimeSlice;
         const stageStart = performance.now();
+        if (!(sliceBudget > 0)) {
+            const allChecks = ruleGroup.map(runDetectCmp);
+            if (this.config.performanceLoggingEnabled) {
+                // the stage runs in one task, which ends once its synchronous checks have settled
+                const syncChecks = allChecks.filter((check, i) => hasSyncDetection(ruleGroup[i]));
+                Promise.all(syncChecks).then(() => recordBlocking(stageName, stageStart, performance.now() - stageStart));
+            }
+            await Promise.all(allChecks);
+            return;
+        }
         const checks: Promise<void>[] = [];
         let sliceStart = stageStart;
         let longestSlice = 0;
         for (const cmp of ruleGroup) {
             const sliceTime = performance.now() - sliceStart;
-            if (sliceTime >= RULE_STAGE_SLICE_MS && document.visibilityState !== 'hidden') {
+            if (sliceTime >= sliceBudget && document.visibilityState !== 'hidden') {
                 longestSlice = Math.max(longestSlice, sliceTime);
                 await yieldToMain();
                 sliceStart = performance.now();
