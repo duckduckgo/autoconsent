@@ -4,15 +4,35 @@
         "urlPattern": "^https://(\\w+\\.)?faphouse\\d*\\.com/"
     },
     "prehideSelectors": ["#cookie-wall-short"],
-    "detectCmp": [{ "exists": "#cw-controls #cwc-accept" }],
-    "detectPopup": [{ "visible": "#cw-controls #cwc-accept" }],
+    "detectCmp": [{ "exists": "#cw-controls #cwc-accept, .manage-cookie-sticky-banner" }],
+    "detectPopup": [{ "visible": "#cw-controls #cwc-accept, .manage-cookie-sticky-banner" }],
     "optIn": [{ "waitForThenClick": "#cw-controls #cwc-accept" }],
     "optOut": [
         {
             "if": { "exists": "#cw-controls #cwc-reject" },
             "then": [{ "waitForThenClick": "#cw-controls #cwc-reject" }],
-            "else": [{ "waitForThenClick": "#cookie-wall-short #cwc-accept" }]
+            "else": [
+                {
+                    "if": { "exists": "#cookie-wall-short #cwc-accept" },
+                    "then": [{ "waitForThenClick": "#cookie-wall-short #cwc-accept" }]
+                }
+            ]
+        },
+        {
+            "if": { "visible": ".manage-cookie-sticky-banner" },
+            "then": [
+                { "eval": "EVAL_FAPHOUSE_STICKY_CLOSE" },
+                { "waitForVisible": ".manage-cookie-sticky-banner", "check": "none", "timeout": 1000, "optional": true },
+                { "eval": "EVAL_FAPHOUSE_STICKY_CLOSE" },
+                { "waitForVisible": ".manage-cookie-sticky-banner", "check": "none", "timeout": 1000, "optional": true },
+                { "eval": "EVAL_FAPHOUSE_STICKY_CLOSE" },
+                { "waitForVisible": ".manage-cookie-sticky-banner", "check": "none", "timeout": 2000, "optional": true },
+                { "hide": ".manage-cookie-sticky-banner" }
+            ]
         }
     ],
-    "test": [{ "visible": "#cw-controls", "check": "none" }]
+    "test": [
+        { "visible": "#cw-controls", "check": "none" },
+        { "visible": ".manage-cookie-sticky-banner", "check": "none" }
+    ]
 }
