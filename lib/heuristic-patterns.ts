@@ -105,6 +105,13 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bcontinue without accepting\b/gi,
     // "choose between essential cookies that are required for the site to work or all cookies"
     /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
+    /\b(?:essential|necessary) cookies keep (?:the|this|our) (?:web)?site working\b/gi,
+    // short mobile notices: "Audience measurement only with your permission."
+    {
+        pattern:
+            /\baudience measurement (?:\S+ ){0,2}with your (?:permission|consent)\b|\bwith your (?:permission|consent), we measure (?:the|our) (?:\S+ )?audience\b/gi,
+        input: 'popup',
+    },
     // the consent choice itself: "Choose what this site may store and measure"
     { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
 
@@ -151,6 +158,14 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:en continuant.{0,100}cookie)|(?:cookie.{0,100}en continuant)/gi,
     /\ben (?:naviguant|poursuivant|continuant)\b.{0,100}confidentialité/gi,
     { pattern: /\bchoisissez ce que (?:ce|notre) site peut (?:enregistrer|stocker)\b/gi, input: 'popup' },
+    // as in English: "les cookies essentiels permettent au site de fonctionner"
+    /\bcookies (?:strictement )?(?:essentiels|nécessaires|indispensables) permettent (?:au|à (?:ce|notre)) site de fonctionner\b/gi,
+    // short mobile notices: "Mesure d'audience uniquement avec votre accord"
+    {
+        pattern:
+            /\bmesure d.audience (?:\S+ ){0,2}avec votre (?:accord|consentement)\b|\bavec votre (?:accord|consentement), nous mesurons l.audience\b/gi,
+        input: 'popup',
+    },
 
     // DE
     /wir.{0,100}verwenden.{0,100}cookies/gi,

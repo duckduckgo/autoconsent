@@ -563,6 +563,43 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects French "essential cookies let the site work" notices', () => {
+        expectDetected([
+            'Quelques cookies, avec votre accord\nLes cookies essentiels permettent au site de fonctionner.\nTout accepter\nTout refuser',
+            'Les cookies strictement nécessaires permettent à notre site de fonctionner.',
+        ]);
+        expectNotDetected(['Les cookies au chocolat permettent au site de fonctionner.', 'Ces scripts permettent au site de fonctionner.']);
+    });
+
+    it('detects French audience measurement with consent in popups only', () => {
+        const texts = [
+            'Quelques cookies, avec votre accord\nCookies essentiels actifs. Mesure d’audience uniquement avec votre accord. Votre choix reste modifiable.',
+            'Avec votre accord, nous mesurons l’audience du site avec Google Analytics.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expect(detectsPopup('Mesure d’audience : rapport mensuel des visites')).to.be.false;
+    });
+
+    it('detects English "essential cookies keep the site working" notices', () => {
+        expectDetected(['A few cookies, with your permission\nEssential cookies keep the site working.\nAccept all\nRefuse all']);
+        expectNotDetected(['Regular updates keep the site working.', 'Essential oils keep the skin working.']);
+    });
+
+    it('detects English audience measurement with consent in popups only', () => {
+        const texts = [
+            'A few cookies, with your permission\nEssential cookies are active. Audience measurement only with your permission. You can change your choice at any time.',
+            'With your permission, we measure the site’s audience with Google Analytics.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expect(detectsPopup('Audience measurement report for November')).to.be.false;
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
