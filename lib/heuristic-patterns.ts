@@ -48,6 +48,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // first-person notices on single-author sites: "I use cookies to keep the site free"
     /\bi use cookies to\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,
+    // popup only: "analytics cookies" and "advertising cookies" are also footer and policy headings
+    { pattern: /\b(?:analytics|advertising)(?: and (?:analytics|advertising))? cookies\b/gi, input: 'popup' },
     /\bcookies and similar tools\b/gi,
     /we are using cookies/gi,
     USE_OF_COOKIES,
@@ -136,6 +138,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\baccepter ou refuser (?:\S+ ){0,3}cookies\b/gi,
     /\bles cookies nous (?:sont|permettent|aident)\b/gi,
     /\btraceurs (?:optionnels|publicitaires|non essentiels)\b/gi,
+    /\bcookies (?:d.analyse|publicitaires)\b/gi,
     /seulement nécessaires/gi,
     /je désactive les finalités non essentielles/gi,
     /cookies essentiels uniquement/gi,
@@ -194,7 +197,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     DE_THIS_SITE_COOKIES,
     /(?:durch die weitere nutzung.{0,100}cookie)|(?:cookie.{0,100}durch die weitere nutzung)/gi,
     /\b(?:analyse|statistik)-?cookies\b/gi,
-    /\b(?:marketing|tracking)-?cookies\b/gi,
+    /\b(?:marketing|tracking|werbe)-?cookies\b/gi,
     /\bcookies oder (?:andere|ähnliche)/gi,
     // "Wenn Sie auf „Alle akzeptieren“ klicken, stimmen Sie …", "Durch Klicken auf „Alle akzeptieren“ gestatten Sie …"
     /\b(?:indem sie auf|wenn sie auf|durch (?:das )?klicken auf)\b.{0,80}?\b(?:stimmen sie|gestatten sie|willigen sie|erklären sie sich)\b/gi,
@@ -262,7 +265,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:tanto nosotros como|nosotros y) nuestros (?:\d+ )?socios\b/gi,
     /\bcontinuar sin aceptar\b|\bsolo las necesarias\b/gi,
     /\bacept\w* (?:\S+ ){0,3}uso de (?:las )?cookies\b/gi,
-    /\bcookies (?:técnicas|analíticas|propias|de terceros|opcionales|necesarias)\b/gi,
+    /\bcookies (?:técnicas|analíticas|propias|de terceros|opcionales|necesarias|de an[aá]lisis|de publicidad|publicitarias)\b/gi,
     /\blas cookies nos (?:ayudan|permiten)\b/gi,
     /\b(?:instalamos|empleamos)\b(?: \S+){0,4} cookies\b/gi,
     /\bacept(?:a|ar|as)? (?:el uso de |las )?(?:\S+ )?cookies\b|\bnecesitamos usar cookies\b/gi,
@@ -324,6 +327,9 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /^\s*empregamos cookies propias\b/gi,
     /este portal emprega cookies propias ou de terceiros con fins analíticos/gi,
 
+    // Portuguese (PT)
+    /\bcookies (?:de an[aá]lise|de publicidade|anal[ií]ticos|publicit[aá]rios)\b/gi,
+
     // Russian (RU)
     // e.g. "мы используем файлы cookie", "сайт использует куки", "используются технологии cookie"
     // note: \w does not match Cyrillic, so these use explicit character ranges
@@ -348,7 +354,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /noi e i nostri.{0,20}partner.{0,100}cookie/gi,
     /\b(?:utilizziamo|usiamo|impieghiamo|installiamo)\b(?: \S+){0,3} cookies?\b/gi,
     /\b(?:utilizza|utilizzano|usa|usano|impiega|installa|fa uso di)\b(?: \S+){0,3} cookies?\b/gi,
-    /\bcookies? (?:tecnici|di profilazione|di terze parti|analitici|statistici|di marketing)\b/gi,
+    /\bcookies? (?:tecnici|di profilazione|di terze parti|analitici|statistici|di marketing|di analisi|pubblicitari)\b/gi,
     /\b(?:acconsent|accett)\w*\b.{0,40}\b(?:uso|utilizzo|installazione)\b.{0,15}\bcookies?\b/gi,
     /\b(?:continuando|proseguendo)(?: la| nella)? navigazione\b.{0,80}\b(?:accett|acconsent)\w*/gi,
     /\b(?:continua|prosegui|chiudi) senza accettare\b/gi,

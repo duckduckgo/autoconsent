@@ -284,6 +284,38 @@ describe('checkHeuristicPatterns with Arabic popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with notices naming the cookie type', () => {
+    it('detects analytics and advertising cookie notices', () => {
+        // apren.ai, localized per country
+        const texts = [
+            'AprenAI is free. Analytics and advertising cookies (Google and Meta) show us what works and help us reach more students. Only if you accept them.',
+            'AprenAI ist kostenlos. Mit Analyse- und Werbe-Cookies (Google und Meta) sehen wir, was funktioniert, und erreichen mehr Schüler – nur wenn du zustimmst.',
+            "AprenAI est gratuit. Avec les cookies d'analyse et de publicité (Google et Meta), on sait ce qui marche et on touche plus d'élèves.",
+            'AprenAI es gratis. Con cookies de análisis y publicidad (Google y Meta) sabemos qué funciona y llegamos a más estudiantes. Solo si las aceptas.',
+            'AprenAI è gratis. Con i cookie di analisi e pubblicità (Google e Meta) capiamo cosa funziona e raggiungiamo più studenti. Solo se li accetti.',
+            'A AprenAI é grátis. Com cookies de análise e publicidade (Google e Meta) sabemos o que funciona e chegamos a mais estudantes. Só se os aceitares.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect English cookie-type headings in page text', () => {
+        expect(checkHeuristicPatterns('Advertising cookies', 'page').patterns).to.have.length(0);
+    });
+
+    it('does not detect unrelated analytics and advertising text', () => {
+        const texts = [
+            'Servicio de análisis y publicidad para tu negocio',
+            'Analytics and advertising tools for small businesses',
+            'Serviços de análise e publicidade digital',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
+        }
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
