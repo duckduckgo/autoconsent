@@ -198,6 +198,15 @@ describe('checkHeuristicPatterns with French popups', () => {
         }
     });
 
+    it('detects short analytics cookie popup notices', () => {
+        const text =
+            'Cookies de mesure d’audience Avec votre accord, le site utilise Google Analytics pour mesurer sa fréquentation. Tout refuser Tout accepter';
+        const { snippets } = checkHeuristicPatterns(text, 'popup');
+
+        expect(snippets).to.include('Cookies de mesure d’audience');
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated French text', () => {
         const texts = [
             'Rejeter les candidatures incomplètes',
