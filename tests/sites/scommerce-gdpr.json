@@ -1,0 +1,18 @@
+{
+    "cmp": "scommerce-gdpr",
+    "tests": [
+        {
+            "note": "Notice without a Decline button: opt-out goes through Cookie Settings and Save Choice.",
+            "sites": ["https://www.temptationgifts.com/"]
+        },
+        {
+            "note": "Notice with a Decline button.",
+            "sites": [
+                "https://fordhampress.com/",
+                "https://www.cookebrothers.co.uk/",
+                "https://www.spckpublishing.co.uk/",
+                "https://www.ivpbooks.com/"
+            ]
+        }
+    ]
+}
