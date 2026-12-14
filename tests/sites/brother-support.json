@@ -1,0 +1,12 @@
+{
+    "cmp": "brother-support",
+    "tests": [
+        {
+            "note": "the bar is part of the EU/UK country pages and shows regardless of visitor region; the bare domain redirects by IP to a country page without it (e.g. US)",
+            "sites": [
+                "https://support.brother.com/g/b/countrytop.aspx?c=it&lang=it",
+                "https://support.brother.com/g/b/countrytop.aspx?c=gb&lang=en"
+            ]
+        }
+    ]
+}

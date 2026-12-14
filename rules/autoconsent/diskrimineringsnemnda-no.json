@@ -1,0 +1,56 @@
+{
+    "name": "diskrimineringsnemnda.no",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?diskrimineringsnemnda\\.no/"
+    },
+    "prehideSelectors": ["app-cookie-consent .cookie-container"],
+    "detectCmp": [
+        {
+            "exists": "app-cookie-consent .cookie-container"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "app-cookie-consent .cookie-container:not([style*='hidden'])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "app-cookie-consent button[tooltip='Tillat alle informasjonskapsler']"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "the form is only ready once the consent list is rendered",
+            "waitFor": "app-cookie-consent .cookie-container .content",
+            "timeout": 2000,
+            "optional": true
+        },
+        {
+            "if": {
+                "exists": "app-cookie-consent .cookie-container .content"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "app-cookie-consent button[tooltip='Lagre mitt valg for informasjonskapsler']"
+                },
+                {
+                    "waitForVisible": "app-cookie-consent .cookie-container:not([style*='hidden'])",
+                    "check": "none",
+                    "timeout": 2000
+                }
+            ],
+            "else": [
+                {
+                    "comment": "the banner cannot save consent when its API calls fail (e.g. without www), so hide it",
+                    "hide": "app-cookie-consent .cookie-container"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "consent={\"isRead\":true"
+        }
+    ]
+}

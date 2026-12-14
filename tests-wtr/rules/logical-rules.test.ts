@@ -287,4 +287,14 @@ describe('AutoConsentCMP', () => {
             expect(domActionsMock.cookieContains.called).to.be.false;
         });
     });
+
+    describe('empty step arrays', () => {
+        it('optOut() returns false', async () => {
+            expect(await cmp.optOut()).to.equal(false);
+        });
+
+        it('optIn() returns false', async () => {
+            expect(await cmp.optIn()).to.equal(false);
+        });
+    });
 });

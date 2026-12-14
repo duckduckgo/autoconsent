@@ -1,0 +1,16 @@
+{
+    "cmp": "uw-cookies-overlay",
+    "note": "University of Warsaw WordPress theme banner: only Accept and a \"No\" button that runs history.back(), so opt-out hides it",
+    "tests": [
+        {
+            "note": "button variant",
+            "sites": ["https://psych.uw.edu.pl/", "https://www.biol.uw.edu.pl/", "https://socialpolarisation.eu/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "link variant (a.btn-inverse instead of button)",
+            "sites": ["https://rekrutacja.uw.edu.pl/", "https://xxwiek.ilp.uw.edu.pl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

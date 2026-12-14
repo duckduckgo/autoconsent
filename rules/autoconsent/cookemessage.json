@@ -1,0 +1,11 @@
+{
+    "name": "cookemessage",
+    "vendorUrl": "https://www.streszczenia.pl/",
+    "cosmetic": false,
+    "prehideSelectors": ["#cookemessagehandler"],
+    "detectCmp": [{ "exists": "#cookemessagehandler .cookemessagecloseico" }],
+    "detectPopup": [{ "visible": "#cookemessagehandler" }],
+    "optIn": [{ "waitForThenClick": "#cookemessagehandler .cookemessagecloseico" }],
+    "optOut": [{ "waitForThenClick": "#cookemessagehandler .cookemessagecloseico" }],
+    "test": [{ "cookieContains": "CakeCookie[cookiemessage]=disable" }]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "home-appliances.philips",
+    "runContext": { "urlPattern": "^https?://(www\\.)?home-appliances\\.philips/" },
+    "prehideSelectors": ["vers-anonymous-consent-management-banner"],
+    "detectCmp": [{ "exists": "vers-anonymous-consent-management-banner .anonymous-consent-banner" }],
+    "detectPopup": [{ "visible": "vers-anonymous-consent-management-banner .anonymous-consent-banner" }],
+    "optIn": [{ "waitForThenClick": "vers-anonymous-consent-management-banner [data-cy=\"accept-all-cookies-btn\"]" }],
+    "optOut": [
+        {
+            "waitForThenClick": "vers-anonymous-consent-management-banner [data-cy=\"accept-functional-cookies-btn\"]",
+            "retry": 10,
+            "retryInterval": 500
+        },
+        { "waitForVisible": "vers-anonymous-consent-management-banner .anonymous-consent-banner", "check": "none" }
+    ],
+    "test": [{ "visible": "vers-anonymous-consent-management-banner .anonymous-consent-banner", "check": "none" }]
+}

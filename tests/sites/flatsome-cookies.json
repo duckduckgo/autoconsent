@@ -1,0 +1,14 @@
+{
+    "cmp": "flatsome-cookies",
+    "tests": [
+        {
+            "note": "the bar is activated 2.5s after the page is ready",
+            "sites": ["https://www.sindicat.net/", "https://zeroboy.eu/", "https://colorbylens.nl/"]
+        },
+        {
+            "note": "scripts are delayed until the first user interaction, so the bar is only activated after it and the optIn click cannot work without it; the site is unavailable in the US",
+            "sites": ["https://www.ebutikker.no/"],
+            "options": { "testOptIn": false, "skipRegions": ["US"] }
+        }
+    ]
+}

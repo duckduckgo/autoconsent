@@ -1,0 +1,12 @@
+{
+    "name": "y8",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?y8\\.com/"
+    },
+    "prehideSelectors": ["#policy-validation"],
+    "detectCmp": [{ "visible": "#policy-validation .validate-policy" }],
+    "detectPopup": [{ "visible": "#policy-validation" }],
+    "optIn": [{ "waitForThenClick": "#policy-validation .validate-policy" }],
+    "optOut": [{ "waitForThenClick": "#policy-validation .validate-policy" }],
+    "test": [{ "cookieContains": "privacy_policy_validated=true" }]
+}

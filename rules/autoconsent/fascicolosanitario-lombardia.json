@@ -1,0 +1,14 @@
+{
+    "name": "fascicolosanitario-lombardia",
+    "vendorUrl": "https://www.fascicolosanitario.regione.lombardia.it/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?fascicolosanitario\\.regione\\.lombardia\\.it/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": [".cookie-banner[role=\"dialog\"]"],
+    "detectCmp": [{ "exists": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "detectPopup": [{ "visible": ".cookie-banner[role=\"dialog\"]" }],
+    "optIn": [{ "waitForThenClick": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "optOut": [{ "waitForThenClick": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "test": [{ "waitForVisible": ".cookie-banner[role=\"dialog\"]", "check": "none", "timeout": 2000 }]
+}

@@ -1,0 +1,24 @@
+{
+    "cmp": "consent-studio",
+    "tests": [
+        {
+            "sites": [
+                "https://www.eur.nl/",
+                "https://www.christenunie.nl/",
+                "https://www.dentonet.pl/",
+                "https://www.budgetcam.nl/",
+                "https://www.jeanscentre.nl/",
+                "https://www.eddierockets.ie/",
+                "https://www.msmode.nl/",
+                "https://www.nji.nl/",
+                "https://www.mondiaen.nl/",
+                "https://www.fietsonderdelenoutlet.nl/"
+            ],
+            "note": "original banner, inside a .consent-studio container"
+        },
+        {
+            "sites": ["https://www.moooi.com/", "https://www.crunch.co.uk/"],
+            "note": "newer banner in #cs-banner-host: moooi.com has a reject button, crunch.co.uk only a close button that rejects all"
+        }
+    ]
+}

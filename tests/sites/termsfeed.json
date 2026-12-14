@@ -1,0 +1,40 @@
+{
+    "cmp": "termsfeed",
+    "tests": [
+        {
+            "sites": ["https://portforward.com/", "https://inspirationaladventures.com/", "http://www.campingplatz-suche.com/"]
+        },
+        {
+            "note": "freeprivacypolicy.com variant",
+            "sites": ["https://grovemade.com/", "https://loot.farm/", "https://tcdecks.net/"]
+        },
+        {
+            "note": "privacypolicies.com variant",
+            "sites": [
+                "https://www.instantprint.co.uk/",
+                "https://www.route1print.co.uk/",
+                "https://www.spreadthesign.com/",
+                "https://worldarchitecture.org/"
+            ]
+        },
+        {
+            "note": "iwt.com.tr variant",
+            "sites": ["https://dirmakmakina.com/"]
+        },
+        {
+            "note": "mobildev.com variant (ccp---nb prefix), with a reject button",
+            "sites": ["https://www.prontotour.com/", "https://www.kahvedunyasi.com/", "https://www.hummel.com.tr/"]
+        },
+        {
+            "note": "mobildev.com variant without a reject button, opted out through the preferences panel",
+            "sites": ["https://www.okulistik.com/"]
+        },
+        {
+            "note": "mobildev.com variant without a reject button; the banner only shows on the Turkish locale, which these regions get",
+            "sites": ["https://www.modaselvim.com/"],
+            "options": {
+                "onlyRegions": ["NO", "AU", "CA", "JP"]
+            }
+        }
+    ]
+}

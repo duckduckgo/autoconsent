@@ -1,0 +1,10 @@
+{
+    "name": "unimicro-web",
+    "vendorUrl": "https://www.unimicro.no/",
+    "prehideSelectors": ["cookie-consent-dialog"],
+    "detectCmp": [{ "exists": ["cookie-consent-dialog", "dialog#cookie-consent-dialog #cookie-consent-dialog-accept-selected"] }],
+    "detectPopup": [{ "visible": ["cookie-consent-dialog", "dialog#cookie-consent-dialog[open]"] }],
+    "optIn": [{ "waitForThenClick": ["cookie-consent-dialog", "#cookie-consent-dialog-accept-all"] }],
+    "optOut": [{ "waitForThenClick": ["cookie-consent-dialog", "#cookie-consent-dialog-accept-selected"] }],
+    "test": [{ "cookieContains": "cookie-consent-statistical=0" }, { "cookieContains": "cookie-consent-marketing=0" }]
+}

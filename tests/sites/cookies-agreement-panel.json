@@ -1,0 +1,16 @@
+{
+    "cmp": "cookies-agreement-panel",
+    "tests": [
+        {
+            "note": "The site reloads the page after saving the consent choice, so the self-test cannot run on the same page.",
+            "sites": [
+                "https://www.verksamhetslokaler.se/",
+                "https://www.lokaleportalen.dk/",
+                "https://www.bostadsdeal.se/",
+                "https://www.boligdeal.dk/",
+                "https://www.companyspace.com/"
+            ],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "core-consentbasis",
+    "prehideSelectors": ["#core-consent"],
+    "detectCmp": [{ "exists": "#core-consent form[action*=\"/consentbasis/\"]" }],
+    "detectPopup": [{ "visible": "#core-consent [data-area=placer]" }],
+    "optIn": [{ "waitForThenClick": "#core-consent button[data-action=save]" }],
+    "optOut": [
+        { "waitForThenClick": "#core-consent button[data-action=manage]" },
+        { "waitForVisible": "#core-consent button[data-action=savepartial]" },
+        {
+            "if": { "exists": "#core-consent input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": "#core-consent input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        { "click": "#core-consent button[data-action=savepartial]" }
+    ],
+    "test": [{ "cookieContains": "CMS%2EConsent=c=&" }]
+}

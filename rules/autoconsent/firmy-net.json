@@ -1,0 +1,10 @@
+{
+    "name": "firmy.net",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?firmy\\.net/" },
+    "prehideSelectors": ["#cookie-info"],
+    "detectCmp": [{ "exists": "#cookie-info .close-cookie" }],
+    "detectPopup": [{ "visible": "#cookie-info .close-cookie" }],
+    "optIn": [{ "waitForThenClick": "#cookie-info .close-cookie" }],
+    "optOut": [{ "waitForThenClick": "#cookie-info .close-cookie" }],
+    "test": [{ "waitForVisible": "#cookie-info", "check": "none", "timeout": 2000 }]
+}

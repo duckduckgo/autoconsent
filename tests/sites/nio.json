@@ -1,0 +1,13 @@
+{
+    "cmp": "nio",
+    "tests": [
+        {
+            "note": "global site: shows the \"I agree\" / \"No, thanks\" banner outside the EEA, and redirects EEA visitors to a locale page with the GDPRPopup banner",
+            "sites": ["https://www.nio.com/"]
+        },
+        {
+            "note": "EEA locale pages: GDPRPopup banner with accept, reject and settings buttons",
+            "sites": ["https://www.nio.com/de_DE", "https://www.nio.com/no_NO"]
+        }
+    ]
+}

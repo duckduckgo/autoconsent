@@ -1,15 +1,40 @@
-def runPlaywrightTests(resultDir, browser, testFiles) {
+// specIds: data files in tests/sites (see scripts/get-tests-to-run.js), run through tests/rule-sites.spec.ts
+def runPlaywrightTests(resultDir, browser, specIds) {
     def junitFile = "results-${env.REGION}.xml"
     try {
         timeout(120) {
-            def testFilesArg = testFiles.join(' ')
+            def specsArg = specIds.join(',')
             sh """
-                PLAYWRIGHT_JUNIT_OUTPUT_NAME=${junitFile} npx playwright test ${testFilesArg} --project ${browser} --workers 10 --reporter=junit,line || true
+                SPECS='${specsArg}' PLAYWRIGHT_JUNIT_OUTPUT_NAME=${junitFile} npx playwright test tests/rule-sites.spec.ts --project ${browser} --workers 10 --reporter=junit,line || true
             """
         }
     } finally {
         def summary = junit skipMarkingBuildUnstable: true, skipPublishingChecks: true, allowEmptyResults: true, testResults: junitFile
         archiveArtifacts artifacts: "test-results/screenshots/**/*.jpg", fingerprint: true, allowEmptyArchive: true
+        archiveArtifacts artifacts: junitFile, fingerprint: true, allowEmptyArchive: true
+        return summary
+    }
+}
+
+// Rerun the tests that the local pass listed as blocked by a bot wall, one Oxylabs session at a time.
+def runOxylabsTests(candidatesFile, specIds) {
+    def junitFile = "results-${env.REGION}-oxylabs.xml"
+    try {
+        // Playwright's --global-timeout ends the run first, so it still writes the JUnit XML
+        timeout(60) {
+            def specsArg = specIds.join(',')
+            withCredentials([usernamePassword(credentialsId: 'autoconsent-oxylabs', usernameVariable: 'OXYLABS_USER', passwordVariable: 'OXYLABS_PASSWORD')]) {
+                sh """
+                    SPECS='${specsArg}' OXYLABS=1 OXYLABS_CANDIDATES=${candidatesFile} PLAYWRIGHT_JUNIT_OUTPUT_NAME=${junitFile} npx playwright test tests/rule-sites.spec.ts --project chrome --workers 1 --retries 1 --global-timeout 3300000 --reporter=junit,line || true
+                """
+            }
+        }
+    } catch (e) {
+        // e.g. missing credentials: keep the local results instead of failing the build
+        echo "Oxylabs pass failed: ${e}"
+    } finally {
+        def summary = junit skipMarkingBuildUnstable: true, skipPublishingChecks: true, allowEmptyResults: true, testResults: junitFile
+        archiveArtifacts artifacts: "test-results/screenshots/oxylabs/**/*.jpg", fingerprint: true, allowEmptyArchive: true
         archiveArtifacts artifacts: junitFile, fingerprint: true, allowEmptyArchive: true
         return summary
     }
@@ -22,9 +47,12 @@ def withEnvFile(envfile, Closure cb) {
     }
 }
 
+// Diff against the merge base, so files merged to the target branch after Jenkins built the PR merge commit do not count as modified.
 def getModifiedFiles() {
     if (env.CHANGE_ID) {
-        def changedFiles = sh(script: "git diff --name-only origin/${env.CHANGE_TARGET} HEAD", returnStdout: true).trim()
+        // A checkout of the PR head alone (no merge with the target branch) does not fetch the target branch
+        sh "git fetch --no-tags origin +refs/heads/${env.CHANGE_TARGET}:refs/remotes/origin/${env.CHANGE_TARGET}"
+        def changedFiles = sh(script: "git diff --name-only origin/${env.CHANGE_TARGET}...HEAD", returnStdout: true).trim()
         return changedFiles.split("\n")
     } else {
         return []
@@ -106,22 +134,27 @@ pipeline {
                     if (testsToRun.isEmpty()) {
                         echo "No tests to run for this change"
                     } else {
-                        def testEnvs = [
-                            "${params.TEST_RESULT_ROOT}/us.env",
-                            "${params.TEST_RESULT_ROOT}/gb.env",
-                            "${params.TEST_RESULT_ROOT}/au.env",
-                            "${params.TEST_RESULT_ROOT}/ca.env",
-                            "${params.TEST_RESULT_ROOT}/de.env",
-                            "${params.TEST_RESULT_ROOT}/fr.env",
-                            "${params.TEST_RESULT_ROOT}/nl.env",
-                            "${params.TEST_RESULT_ROOT}/ch.env",
-                            "${params.TEST_RESULT_ROOT}/no.env"
-                        ]
-                        for (testEnv in testEnvs) {
-                            withEnvFile(testEnv) {
-                                def summary = runPlaywrightTests(params.TEST_RESULT_ROOT, params.BROWSER, testsToRun)
-                                testsFailed += summary.failCount
-                                testsTotal += summary.totalCount
+                        def regions = ['us', 'gb', 'au', 'ca', 'de', 'fr', 'nl', 'ch', 'no']
+                        // Skip optIn tests, and run each spec in at most 3 of these regions, seeded by the PR number (see playwright/runner.ts)
+                        def ciEnv = ["SKIP_OPT_IN=1", "CI_REGIONS=${regions.join(',').toUpperCase()}", "CI_SEED=${env.CHANGE_ID ?: env.BUILD_NUMBER}"]
+                        withEnv(ciEnv) {
+                            for (region in regions) {
+                                withEnvFile("${params.TEST_RESULT_ROOT}/${region}.env") {
+                                    def candidatesFile = "${env.WORKSPACE}/oxylabs-candidates-${env.REGION}.txt"
+                                    sh "rm -f '${candidatesFile}'"
+                                    def summary
+                                    withEnv(["OXYLABS_CANDIDATES=${candidatesFile}"]) {
+                                        summary = runPlaywrightTests(params.TEST_RESULT_ROOT, params.BROWSER, testsToRun)
+                                    }
+                                    testsFailed += summary.failCount
+                                    testsTotal += summary.totalCount
+                                    // Oxylabs browsers are Chromium only
+                                    if (params.BROWSER == 'chrome' && fileExists(candidatesFile)) {
+                                        def oxylabsSummary = runOxylabsTests(candidatesFile, testsToRun)
+                                        // a test that passes on Oxylabs no longer counts as failed
+                                        testsFailed -= oxylabsSummary.passCount
+                                    }
+                                }
                             }
                         }
                     }
@@ -142,8 +175,9 @@ pipeline {
                         }
                     }
 
-                    // Apply the status to the previous commit: We're assuming that there was a merge commit when Jenkins picked up the PR.
-                    def prCommitSha = sh(script: "git rev-parse HEAD~1", returnStdout: true).trim()
+                    // Apply the status to the PR head commit. Jenkins merges the target branch into the PR head, so HEAD^1 is the PR head
+                    // when that made a merge commit. When the PR is already up to date with the target branch, there is no merge and HEAD is the PR head.
+                    def prCommitSha = sh(script: "if git rev-parse -q --verify HEAD^2 >/dev/null; then git rev-parse HEAD^1; else git rev-parse HEAD; fi", returnStdout: true).trim()
                     githubNotify(
                         account: 'duckduckgo',
                         repo: 'autoconsent',

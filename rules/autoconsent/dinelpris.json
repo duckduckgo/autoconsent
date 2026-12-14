@@ -1,0 +1,39 @@
+{
+    "name": "dinelpris",
+    "vendorUrl": "https://dinelpris.dk/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?dinelpris\\.dk/"
+    },
+    "prehideSelectors": ["[role=\"dialog\"]:has(#consent-tab-samtykke)"],
+    "detectCmp": [
+        {
+            "exists": "#consent-tab-samtykke"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#consent-tab-samtykke"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@role=\"dialog\"]//button[normalize-space()=\"Tillad alle\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#consent-tab-detaljer"
+        },
+        {
+            "waitForThenClick": "xpath///div[@role=\"dialog\"][.//*[@id=\"consent-panel-detaljer\"]]//button[normalize-space()=\"Afvis\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#consent-tab-samtykke",
+            "check": "none",
+            "timeout": 1000
+        }
+    ]
+}

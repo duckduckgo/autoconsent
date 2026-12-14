@@ -1,10 +1,13 @@
 import { PlaywrightTestConfig, devices } from '@playwright/test';
 
-const proxy = process.env.PROXY_SERVER ? { server: process.env.PROXY_SERVER } : undefined;
+// Oxylabs sessions bring their own regional proxy and reject contexts that set another one.
+const proxy = process.env.PROXY_SERVER && process.env.OXYLABS !== '1' ? { server: process.env.PROXY_SERVER } : undefined;
 
 const config: PlaywrightTestConfig = {
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,
+    // Remote Oxylabs sessions load pages more slowly and may wait up to 60s for the captcha solver.
+    timeout: process.env.OXYLABS === '1' ? 240000 : undefined,
     testDir: 'tests',
     use: {
         trace: 'off',
@@ -40,6 +43,8 @@ const config: PlaywrightTestConfig = {
             use: {
                 ...devices['Desktop Chrome'],
                 proxy,
+                // Some CMPs (e.g. CookieConsent v3) hide their banner when navigator.webdriver is true.
+                launchOptions: { args: ['--disable-blink-features=AutomationControlled'] },
             },
         },
     ],

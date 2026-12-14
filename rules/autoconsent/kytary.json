@@ -1,0 +1,13 @@
+{
+    "name": "kytary",
+    "vendorUrl": "https://www.kytary.cz/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?kytary\\.[a-z]+/"
+    },
+    "prehideSelectors": ["#cpModal"],
+    "detectCmp": [{ "exists": "#cpModal .btns > a.btn-success" }],
+    "detectPopup": [{ "visible": "#cpModal .btns" }],
+    "optIn": [{ "waitForThenClick": "#cpModal .btns > a.btn-success" }],
+    "optOut": [{ "waitForThenClick": "#cpModal .btns > a:nth-child(2)" }],
+    "test": [{ "cookieContains": "CookieConsent=0" }]
+}

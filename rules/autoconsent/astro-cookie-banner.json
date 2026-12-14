@@ -1,0 +1,15 @@
+{
+    "name": "astro-cookie-banner",
+    "vendorUrl": "https://fysioklinikenorebro.se/",
+    "prehideSelectors": ["astro-island[component-url*='/CookieBanner.'] > [data-no-smartlink]"],
+    "detectCmp": [{ "exists": "astro-island[component-url*='/CookieBanner.'] > [data-no-smartlink] button" }],
+    "detectPopup": [{ "visible": "astro-island[component-url*='/CookieBanner.'] > [data-no-smartlink]" }],
+    "optIn": [{ "waitForThenClick": "astro-island[component-url*='/CookieBanner.'] > [data-no-smartlink] button:last-child" }],
+    "optOut": [
+        {
+            "waitForThenClick": "astro-island[component-url*='/CookieBanner.'] > [data-no-smartlink] button:first-child",
+            "retry": 3,
+            "retryInterval": 1000
+        }
+    ]
+}
