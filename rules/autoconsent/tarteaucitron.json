@@ -32,7 +32,8 @@
     "optOut": [
         {
             "if": {
-                "visible": "#tarteaucitronAllDenied2"
+                "visible": "#tarteaucitronAllDenied2",
+                "check": "any"
             },
             "then": [
                 {
@@ -59,13 +60,30 @@
                     ],
                     "else": [
                         {
-                            "click": "#tarteaucitronPersonalize"
+                            "wait": 500
+                        },
+                        {
+                            "if": {
+                                "visible": "#tarteaucitronCloseAlert",
+                                "check": "any"
+                            },
+                            "then": [
+                                {
+                                    "click": "#tarteaucitronCloseAlert"
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "click": "#tarteaucitronPersonalize"
+                                }
+                            ]
                         },
                         {
                             "waitForThenClick": "#tarteaucitronAllDenied"
                         },
                         {
-                            "click": "#tarteaucitronClosePanel"
+                            "click": "#tarteaucitronClosePanel",
+                            "optional": true
                         }
                     ]
                 }

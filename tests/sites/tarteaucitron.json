@@ -2,11 +2,32 @@
     "cmp": "tarteaucitron.js",
     "tests": [
         {
-            "sites": ["https://www.meingehalt.net/"]
+            "note": "the page reloads after the opt-out, so the self-test does not run",
+            "sites": ["https://www.meingehalt.net/"],
+            "options": { "testSelfTest": false }
         },
         {
             "note": "banners with a deny-all button (formerly the tarteaucitron deny rule)",
             "sites": ["https://www.powellflutes.com/en/", "https://www.planetside2.com/home", "https://lingvanex.com/"]
+        },
+        {
+            "note": "banners without a deny-all button: opt-out opens the panel with #tarteaucitronCloseAlert",
+            "sites": ["https://www.gateway.one/de-CH/"]
+        },
+        {
+            "note": "banners without a deny-all button; these sites rename the consent cookie, so the self-test cannot read it",
+            "sites": ["https://www.kokusen.go.jp/", "https://www.les3vallees.com/fr", "https://chaletsauquebec.com/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "duplicate #tarteaucitronAllDenied2 (double init, or a hidden copy next to a visible link); custom consent cookie names",
+            "sites": ["https://www.chatelet.com/", "https://www.human-immobilier.fr/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "old build where #tarteaucitronPersonalize is accept-all; the page reloads after the deny click",
+            "sites": ["https://www.chu-toulouse.fr/"],
+            "options": { "testSelfTest": false }
         }
     ]
 }
