@@ -370,7 +370,9 @@ export default class AutoConsent {
         if (!(sliceBudget > 0)) {
             const allChecks = ruleGroup.map(runDetectCmp);
             if (this.config.performanceLoggingEnabled) {
-                // the stage runs in one task, which ends after the last check that settles before the next task
+                // The stage runs in one task. Checks that never wait settle inside it, so the last of them marks roughly when
+                // it ends. Checks that wait on a timer or an eval settle in later tasks and must not count, so a task scheduled
+                // now closes the window. A wait short enough to resume before that task (a near-zero timer) still counts.
                 let taskEnd = performance.now();
                 let taskOver = false;
                 allChecks.forEach((check) =>
