@@ -26,7 +26,7 @@ export function hideElements(styleEl: HTMLStyleElement, selector: string, method
     const rule = `${selector} { ${getHidingStyle(method)} } `;
 
     if (styleEl instanceof HTMLStyleElement) {
-        styleEl.innerText += rule;
+        styleEl.textContent += rule;
         return selector.length > 0;
     }
     return false;
@@ -38,13 +38,13 @@ export function appendStylesheetRule(styleEl: HTMLStyleElement, cssRule: string,
         return false;
     }
     const markerComment = marker ? `/* autoconsent:${marker} */` : '';
-    if (markerComment && styleEl.innerText.includes(markerComment)) {
+    if (markerComment && styleEl.textContent?.includes(markerComment)) {
         return true;
     }
-    if (!markerComment && styleEl.innerText.includes(cssRule.trim())) {
+    if (!markerComment && styleEl.textContent?.includes(cssRule.trim())) {
         return true;
     }
-    styleEl.innerText += `${markerComment}${markerComment ? ' ' : ''}${cssRule} `;
+    styleEl.textContent += `${markerComment}${markerComment ? ' ' : ''}${cssRule} `;
     return true;
 }
 
