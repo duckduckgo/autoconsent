@@ -1,0 +1,28 @@
+{
+    "name": "cookiesconsentjs",
+    "prehideSelectors": ["#cc-window"],
+    "detectCmp": [{ "exists": "#cc-window #cc-btn-accept" }, { "exists": "#cc-window #cc-btn-reject, #cc-window #cc-btn-settings" }],
+    "detectPopup": [{ "visible": "#cc-window" }],
+    "optIn": [{ "waitForThenClick": "#cc-window #cc-btn-accept" }],
+    "optOut": [
+        {
+            "if": { "exists": "#cc-window #cc-btn-reject" },
+            "then": [{ "waitForThenClick": "#cc-window #cc-btn-reject" }],
+            "else": [
+                { "waitForThenClick": "#cc-window #cc-btn-settings" },
+                { "waitForVisible": "#cc-window-settings" },
+                {
+                    "click": "#cc-window-settings .cc-cookie-checkbox:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                { "waitForThenClick": "#cc-window-settings #cc-btn-settings-accept" }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "any": [{ "cookieContains": "consentcookies_status=cmVqZWN0" }, { "cookieContains": "consentcookies_status=c2VsZWN0aW9u" }]
+        }
+    ]
+}
