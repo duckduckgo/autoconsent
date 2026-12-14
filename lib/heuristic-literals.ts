@@ -91,6 +91,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["optionnels","publicitaires","non essentiels"],
     ["seulement nécessaires"],
     ["je désactive les finalités non essentielles"],
+    [" google analytics"],
     ["cookies essentiels uniquement"],
     ["nécessaires uniquement"],
     ["stocker","stockons"],

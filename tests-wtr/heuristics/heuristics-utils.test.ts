@@ -563,6 +563,14 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects French "utiliser Google Analytics" consent notices in popups only', () => {
+        const text =
+            'On aimerait utiliser Google Analytics pour savoir quelles pages vous sont utiles. Aucun ciblage publicitaire, aucun partage à des annonceurs. En savoir plus\nRefuser\nAccepter';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expect(detectsPopup('Comment utiliser les rapports de Google Analytics')).to.be.false;
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';

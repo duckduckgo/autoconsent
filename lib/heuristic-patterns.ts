@@ -138,6 +138,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\btraceurs (?:optionnels|publicitaires|non essentiels)\b/gi,
     /seulement nécessaires/gi,
     /je désactive les finalités non essentielles/gi,
+    // analytics consent without the cookie noun: "on aimerait utiliser Google Analytics pour…"
+    { pattern: /\butilis(?:er|ons) google analytics\b/gi, input: 'popup' },
     /cookies essentiels uniquement/gi,
     /nécessaires uniquement/gi,
     /\b(?:stocker|stockons) et\/ou (?:accéder|accédons)\b/gi,
