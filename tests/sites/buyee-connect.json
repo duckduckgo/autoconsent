@@ -1,0 +1,29 @@
+{
+    "cmp": "buyee-connect",
+    "tests": [
+        {
+            "note": "Buyee Connect cookie banner in a connect.buyee.jp frame; shown to visitors from GDPR countries only, the US and Japan get no banner",
+            "sites": ["https://cake.jp/", "https://www.getchu.com/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "FR", "NL", "PL"]
+            }
+        },
+        {
+            "note": "This shop loads the Buyee widget for a subset of countries only (not NL, PL, ES, IT); it loads slowly, hence the longer timeout",
+            "sites": ["https://www.24028-net.jp/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "FR", "CH"],
+                "timeout": 60000
+            }
+        },
+        {
+            "note": "Mobile layout of the same banner",
+            "sites": ["https://www.24028-net.jp/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "CH"],
+                "mobile": true,
+                "timeout": 60000
+            }
+        }
+    ]
+}
