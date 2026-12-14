@@ -3,7 +3,7 @@ import Autoconsent from '../../lib/web';
 import type { IndexedCMPRuleset } from '../../lib/encoding';
 import compactRules from '../../rules/compact-rules.json';
 
-// Long tasks the rule stages may still cause, per page size. A long task is any task over 50 ms, so 50 means none.
+// Long tasks the generic stage may still cause, per page size. A long task is any task over 50 ms, so 50 means none.
 // Set from CI runs with headroom; today's unsliced stages block for 70-250 ms on these pages on a laptop.
 const MAX_RULE_STAGE_TASK_MS = { 17000: 50, 47000: 100 };
 
@@ -43,14 +43,12 @@ async function ruleStageLongTasks() {
     await autoconsent.findCmp(0); // one attempt
     await new Promise((resolve) => setTimeout(resolve, 100)); // let the long task entries arrive
     observer.disconnect();
-    const stages = performance
-        .getEntriesByType('measure')
-        .filter((m) => m.name === 'findCmp_site-specific' || m.name === 'findCmp_generic');
-    expect(stages).to.have.length(2);
+    const stages = performance.getEntriesByType('measure').filter((m) => m.name === 'findCmp_generic');
+    expect(stages).to.have.length(1);
     return longTasks.filter((t) => stages.some((s) => t.startTime < s.startTime + s.duration && s.startTime < t.startTime + t.duration));
 }
 
-describe('rule stages on a large page', function () {
+describe('the generic stage on a large page', function () {
     this.timeout(20000);
 
     for (const [elements, maxMs] of Object.entries(MAX_RULE_STAGE_TASK_MS)) {
@@ -60,7 +58,7 @@ describe('rule stages on a large page', function () {
             await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
             const longTasks = await ruleStageLongTasks();
             const longest = Math.max(0, ...longTasks.map((t) => t.duration));
-            expect(longest, `rule-stage long tasks: ${longTasks.map((t) => Math.round(t.duration)).join(', ')} ms`).to.be.at.most(maxMs);
+            expect(longest, `generic-stage long tasks: ${longTasks.map((t) => Math.round(t.duration)).join(', ')} ms`).to.be.at.most(maxMs);
         });
     }
 });

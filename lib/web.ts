@@ -61,7 +61,7 @@ export function hasSyncDetection(cmp: AutoCMP): boolean {
 }
 const syncDetectionCache = new WeakMap<AutoConsentCMP, boolean>();
 
-/** Record how long a rule stage blocked the main thread in one go, for measurePerformance */
+/** Record how long the generic stage blocked the main thread in one go, for measurePerformance */
 function recordBlocking(stageName: string, start: number, duration: number) {
     performance.measure(`findCmpBlocking_${stageName}`, { start, duration });
 }
@@ -349,11 +349,11 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            if (stageName === 'heuristic') {
-                // the heuristic CMP keeps its own time budget
-                await Promise.all(ruleGroup.map(runDetectCmp));
+            if (stageName === 'generic') {
+                await this.runGenericStage(stageName, ruleGroup, runDetectCmp);
             } else {
-                await this.runRuleStage(stageName, ruleGroup, runDetectCmp);
+                // site-specific rules are few, and the heuristic CMP keeps its own time budget
+                await Promise.all(ruleGroup.map(runDetectCmp));
             }
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
@@ -391,13 +391,13 @@ export default class AutoConsent {
     }
 
     /**
-     * Run a rule stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
+     * Run the generic stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
      * CMPs start in rule order. A declarative rule whose steps never wait finishes inside its slice before the next starts;
      * other CMPs are started and awaited with the rest at the end. Between CMPs, once a slice has run for
      * config.detectionTimeSlice ms, the stage yields to the event loop, except in a hidden document, where timers are throttled.
      * With detectionTimeSlice 0, every check starts at once, in one task.
      */
-    async runRuleStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
+    async runGenericStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
         const sliceBudget = this.config.detectionTimeSlice;
         const stageStart = performance.now();
         if (!(sliceBudget > 0)) {
@@ -736,7 +736,6 @@ export default class AutoConsent {
             findCmpSiteSpecific: getRoundedPerformanceEntries('findCmp_site-specific'),
             findCmpGeneric: getRoundedPerformanceEntries('findCmp_generic'),
             findCmpHeuristic: getRoundedPerformanceEntries('findCmp_heuristic'),
-            findCmpBlockingSiteSpecific: getRoundedPerformanceEntries('findCmpBlocking_site-specific'),
             findCmpBlockingGeneric: getRoundedPerformanceEntries('findCmpBlocking_generic'),
             parseDeclarativeRules: getRoundedPerformanceEntries('parseDeclarativeRules'),
         };

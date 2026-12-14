@@ -3,7 +3,7 @@ import Autoconsent, { hasSyncDetection } from '../../lib/web';
 import { AutoConsentCMP } from '../../lib/cmps/base';
 import { AutoConsentRuleStep } from '../../lib/rules';
 
-describe('rule stage blocking measure', () => {
+describe('generic stage blocking measure', () => {
     let autoconsent: Autoconsent;
 
     beforeEach(() => {
@@ -23,10 +23,10 @@ describe('rule stage blocking measure', () => {
         });
     });
 
-    it('records the longest blocking time of each rule stage that ran', async () => {
+    it('records the longest blocking time of the generic stage', async () => {
         await autoconsent.findCmp(0);
         const perf = autoconsent.measurePerformance();
-        expect(perf.findCmpBlockingSiteSpecific).to.have.length(1);
+        expect(perf).not.to.have.property('findCmpBlockingSiteSpecific');
         expect(perf.findCmpBlockingGeneric).to.have.length(1);
         expect(perf.findCmpBlockingGeneric[0]).to.be.at.least(0);
     });
@@ -36,7 +36,6 @@ describe('rule stage blocking measure', () => {
         await autoconsent.findCmp(0);
         await Promise.resolve(); // the unsliced measure is recorded once the synchronous checks settle
         const perf = autoconsent.measurePerformance();
-        expect(perf.findCmpBlockingSiteSpecific).to.have.length(1);
         expect(perf.findCmpBlockingGeneric).to.have.length(1);
     });
 
