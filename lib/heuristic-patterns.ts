@@ -421,6 +421,11 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /απ[οό]ρριψη\s+[οό]λων/gi,
     // Arabic "we use cookies" / "this site uses cookies"
     /(?:نستخدم|يستخدم (?:هذا الموقع|موقعنا)) (?:\S+ ){0,2}(?:ملفات تعريف الارتباط|الكوكيز)/g,
+    // Romanian (RO); ș/ț come in comma and cedilla forms
+    // e.g. "acest site folosește module cookie", "folosim cookie-uri", "utilizăm fișiere cookie"
+    /(?:folose[șşs]te|folosim|utilizeaz[ăa]|utiliz[ăa]m)\s(?:\S+\s){0,3}?cookie/gi,
+    // e.g. "sunteți de acord cu utilizarea cookie-urilor", "utilizarea modulelor cookie"
+    /\butilizarea (?:\S+ ){0,2}?cookie/gi,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -728,6 +733,14 @@ const REJECT_PATTERNS_ARABIC = [
     /^((قبول|السماح ب) ?)?(ملفات تعريف الارتباط )?(الضرورية|الضروري) فقط$/,
 ];
 
+const REJECT_PATTERNS_ROMANIAN = [
+    // e.g. "respinge", "respinge tot", "refuză toate cookie-urile"
+    /^(respinge|resping|refuz[ăa]?)( (tot|toate|toate cookie-urile|cookie-urile|cookie-urile op[țţt]ionale))?$/,
+    // e.g. "doar cookie-urile esențiale", "acceptă doar cookie-urile strict necesare", "numai necesare"
+    /^(accept[ăa]? |permite )?(doar|numai) (cookie-urile |cookie-uri |modulele cookie )?(strict )?(esen[țţ]iale|necesare)$/,
+    'nu accept',
+];
+
 /**
  * @type {Array<string|RegExp>}
  */
@@ -755,6 +768,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_JAPANESE,
     ...REJECT_PATTERNS_CHINESE,
     ...REJECT_PATTERNS_ARABIC,
+    ...REJECT_PATTERNS_ROMANIAN,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [

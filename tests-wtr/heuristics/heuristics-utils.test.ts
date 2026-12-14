@@ -284,6 +284,25 @@ describe('checkHeuristicPatterns with Arabic popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Romanian popups', () => {
+    it('detects Romanian cookie notices', () => {
+        const texts = [
+            'Acest site folosește module cookie. Puteți accepta sau personaliza preferințele.',
+            'Folosim cookie-uri pentru a îmbunătăți experiența ta.',
+            'Acest site web utilizează fişiere cookie pentru analiză.',
+            'Continuând navigarea, sunteți de acord cu utilizarea cookie-urilor.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Romanian text', () => {
+        expect(checkHeuristicPatterns('Acest site folosește tehnologii moderne pentru plăți online.').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Politica de confidențialitate').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -1052,6 +1071,15 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('قبول الضرورية فقط')).to.equal('reject');
         expect(classifyButtonTextRegex('قبول الكل')).not.to.equal('reject');
         expect(classifyButtonTextRegex('تخصيص')).not.to.equal('reject');
+    });
+
+    it('matches Romanian reject buttons', () => {
+        expect(classifyButtonTextRegex('Doar cookie-urile esențiale')).to.equal('reject');
+        expect(classifyButtonTextRegex('Acceptă doar cookie-urile strict necesare')).to.equal('reject');
+        expect(classifyButtonTextRegex('Respinge tot')).to.equal('reject');
+        expect(classifyButtonTextRegex('Refuză toate cookie-urile')).to.equal('reject');
+        expect(classifyButtonTextRegex('Acceptă tot')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Personalizează')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {

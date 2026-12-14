@@ -302,4 +302,6 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["αποδοχ"],
     ["ρριψη"],
     ["ملفات تعريف الارتباط","الكوكيز"],
+    ["cookie"],
+    ["utilizarea "],
 ];
