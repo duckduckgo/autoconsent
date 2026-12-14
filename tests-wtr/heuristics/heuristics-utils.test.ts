@@ -503,6 +503,23 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Spanish consent questions', () => {
+    it('detects Spanish cookie notices asked as a question', () => {
+        const texts = [
+            '¿Nos permite medir las visitas con Google Analytics (cookies de Google)? Más información',
+            '¿Podemos usar cookies analíticas para mejorar el sitio?',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Spanish questions', () => {
+        expect(checkHeuristicPatterns('¿Nos permite medir la habitación antes de la mudanza?').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('¿Podemos usar mantequilla para las galletas?').patterns).to.have.length(0);
+    });
+});
+
 const detectsPopup = (text: string) => checkHeuristicPatterns(text, 'popup').patterns.length > 0;
 const detectsPage = (text: string) => checkHeuristicPatterns(text, 'page').patterns.length > 0;
 

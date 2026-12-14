@@ -271,6 +271,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bestrictamente necesarias\b/gi,
     /\balmacenar o acceder a (?:la )?información\b/gi,
     /\btecnolog[ií]as de seguimiento\b/gi,
+    // consent asked as a question: "¿Nos permite medir las visitas con Google Analytics (cookies de Google)?"
+    /¿(?:nos permites?|podemos) (?:usar|utilizar|instalar|medir)\b.{0,100}\bcookies?\b/gi,
 
     // Polish (PL)
     // examples:
