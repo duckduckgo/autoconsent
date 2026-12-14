@@ -1,0 +1,15 @@
+{
+    "name": "elqueque",
+    "vendorUrl": "https://www.elqueque.com/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "dialog#a1-pop-consent .btn-deny" }],
+    "detectPopup": [{ "visible": "dialog#a1-pop-consent[open] .btn-deny" }],
+    "optIn": [{ "waitForThenClick": "#a1-pop-consent .btn-all" }],
+    "optOut": [{ "waitForThenClick": "#a1-pop-consent .btn-deny" }],
+    "test": [{ "eval": "EVAL_ELQUEQUE_TEST" }]
+}
