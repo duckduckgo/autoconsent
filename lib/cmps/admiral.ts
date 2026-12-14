@@ -17,13 +17,7 @@ export default class Admiral extends AutoConsentCMPBase {
             const text = element.innerText || '';
             const rect = element.getBoundingClientRect();
 
-            return (
-                rect.width > 0 &&
-                rect.height > 0 &&
-                text.includes('Your Privacy') &&
-                text.includes('VRM') &&
-                text.includes('Admiral')
-            );
+            return rect.width > 0 && rect.height > 0 && text.includes('Your Privacy') && text.includes('VRM') && text.includes('Admiral');
         });
     }
 
