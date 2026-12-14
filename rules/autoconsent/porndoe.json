@@ -1,0 +1,46 @@
+{
+    "name": "porndoe",
+    "vendorUrl": "https://porndoe.com/",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?porndoe\\.com/" },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".age-popup .age-footer button.age-button-aside[aria-label=\"Manage Cookies\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".age-popup .age-footer button.age-button-aside[aria-label=\"Manage Cookies\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".age-popup .age-footer-center .age-button-agree:first-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".age-popup .age-footer button.age-button-aside[aria-label=\"Manage Cookies\"]"
+        },
+        {
+            "waitForVisible": ".age-popup .age-customize"
+        },
+        {
+            "click": ".age-popup .age-customize .mca-switch input:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".age-popup .age-footer-center .age-button-agree:last-child"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".age-popup",
+            "check": "none"
+        },
+        {
+            "cookieContains": "_aCan_analytical=1"
+        }
+    ]
+}
