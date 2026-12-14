@@ -103,6 +103,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     [],
     ["confidentialité"],
     ["choisissez ce que "],
+    ["mesurer l"],
     ["verwenden"],
     ["partner"],
     ["zugriff auf informationen auf"],

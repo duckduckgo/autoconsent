@@ -198,6 +198,14 @@ describe('checkHeuristicPatterns with French popups', () => {
         }
     });
 
+    it('detects French audience measurement popup notices', () => {
+        const text =
+            "Ce site utilise PostHog pour mesurer l'audience (analytics). Les données sont stockées en Europe. En acceptant, vous nous aidez à améliorer le site. Accepter Refuser";
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Un public large et une audience fidèle', 'popup').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated French text', () => {
         const texts = [
             'Rejeter les candidatures incomplètes',
