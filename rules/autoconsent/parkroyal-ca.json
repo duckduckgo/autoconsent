@@ -1,0 +1,12 @@
+{
+    "name": "parkroyal-ca",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?parkroyal\\.ca/"
+    },
+    "prehideSelectors": [".cookies-message"],
+    "detectCmp": [{ "exists": ".cookies-message .cookies-message__close" }],
+    "detectPopup": [{ "visible": ".cookies-message:not(.cookies-message--hidden) .cookies-message__close" }],
+    "optIn": [{ "waitForThenClick": ".cookies-message a.btn" }],
+    "optOut": [{ "waitForThenClick": ".cookies-message .cookies-message__close" }],
+    "test": [{ "waitFor": ".cookies-message.cookies-message--hidden" }]
+}
