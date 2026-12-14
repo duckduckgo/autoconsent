@@ -1,0 +1,44 @@
+{
+    "name": "banalytics",
+    "_metadata": {
+        "vendorUrl": "https://www.providers.nl/"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookie-banner.cb-backdrop", "#cb-detail.cb-backdrop"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner.cb-backdrop #cb-info"
+        },
+        {
+            "exists": "#cb-detail #cb-detail-reject"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner.cb-backdrop #cb-info"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner #cb-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-banner #cb-info"
+        },
+        {
+            "waitForThenClick": "#cb-detail #cb-detail-reject"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookie-banner, #cb-detail",
+            "check": "none"
+        }
+    ]
+}
