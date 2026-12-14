@@ -139,6 +139,9 @@ export const snippets = {
         return true;
     },
     EVAL_COOKIE_LAW_INFO_DETECT: () => !!window.CLI,
+    // plugin 1.5.x has no window.CLI; the script check covers pages where it failed to load
+    EVAL_COOKIE_LAW_INFO_LEGACY_DETECT: () =>
+        !window.CLI && (typeof window.cli_show_cookiebar === 'function' || !!document.querySelector('script[src*="cookielawinfo"]')),
     EVAL_COOKIEFIRST_0: () =>
         ((o) => o.performance === false && o.functional === false && o.advertising === false)(
             JSON.parse(
