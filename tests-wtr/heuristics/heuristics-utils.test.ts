@@ -552,6 +552,28 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "we use Google Analytics" in other languages in popups only', () => {
+        const texts = [
+            'Mit deinem OK nutzen wir Google Analytics, um zu sehen, welche Fragen gut ankommen.',
+            'Avec ton accord, on utilise Google Analytics pour voir quelles questions plaisent.',
+            'Con tu permiso usamos Google Analytics para ver qué preguntas gustan.',
+            'Met jouw toestemming gebruiken we Google Analytics om te zien welke vragen mensen leuk vinden.',
+            'Jeśli się zgodzisz, użyjemy Google Analytics, żeby sprawdzać, jakie pytania się podobają.',
+            'Med ditt OK använder vi Google Analytics för att se vilka frågor folk gillar.',
+            'Med ditt samtykke bruker vi Google Analytics for å se hvilke spørsmål folk liker.',
+            'Com o seu OK, usamos o Google Analytics para ver de quais perguntas as pessoas gostam.',
+            'Uz tvoj pristanak koristimo Google Analytics da vidimo koja pitanja ljudi vole.',
+            'İznin olursa hangi soruları sevdiğini görmek için Google Analytics kullanırız.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        for (const text of ['Google Analytics ist ein Webanalysedienst.', 'Wir nutzen Google Ads für Kampagnen.']) {
+            expect(detectsPopup(text), text).to.be.false;
+        }
+    });
+
     it('detects "choose what this site may store" in popups only', () => {
         const texts = [
             'Cookie settings\nChoose what this site may store and measure. You can change this any time from "Cookie settings" at the bottom of the page.',
@@ -1255,10 +1277,15 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Du kan sige nej tak til statistik',
             'Avslå',
             'Avvis alle cookies',
+            'No, grazie',
+            'Nej tack',
+            'Não, obrigado',
+            'Ne, hvala',
+            'Hayır, teşekkürler',
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('reject');
         }
-        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak']) {
+        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak', 'Tack', 'Hvala', 'Grazie']) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('reject');
         }
     });

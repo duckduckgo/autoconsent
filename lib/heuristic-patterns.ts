@@ -97,6 +97,12 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe have cookies\b/gi,
     /\b(?:revoke|withdraw) your consent at any time\b|\beinwilligung jederzeit widerrufen\b/gi,
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
+    // "we use Google Analytics" in other languages; privacy policies say it too, so popup text only
+    {
+        pattern:
+            /\b(?:(?:nutzen|verwenden) wir|wir (?:nutzen|verwenden)|on utilise|nous utilisons|usamos|utilizamos|usiamo|utilizziamo|gebruiken (?:we|wij)|(?:we|wij) gebruiken|używamy|użyjemy|använder vi|vi använder|bru[kg]er vi|vi bru[kg]er|koristimo) (?:o )?google analytics\b|\bgoogle analytics(?:'[iı])? kullan[ıi](?:r[ıi]z|yoruz)\b/gi,
+        input: 'popup',
+    },
     // short mobile notices: "Cookies for visit statistics."
     { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
@@ -549,6 +555,7 @@ const REJECT_PATTERNS_ITALIAN = [
     /continua(re)? senza accettare/is,
 
     'non accetto',
+    /^no,?\s+grazie$/is,
 ];
 
 const REJECT_PATTERNS_BRAZILIAN_PORTUGUESE = [
@@ -569,6 +576,9 @@ const REJECT_PATTERNS_BRAZILIAN_PORTUGUESE = [
 
     // (accept) (only) (the) (essential) (cookies)
     /^\s*(aceitar|utilizar)?\s*(apenas|somente|só)?\s*(os)?\s*(cookies)?\s*(essenciais|funcionais|obrigatórios|necessários)\s*$/is,
+
+    // "não, obrigado" (no thanks)
+    /^não,?\s+obrigad[oa]$/is,
 ];
 
 const REJECT_PATTERNS_SPANISH = [
@@ -607,6 +617,8 @@ const REJECT_PATTERNS_SWEDISH = [
 
     'tillåt inte cookies',
     'jag accepterar endast grundläggande kakor',
+    // "nej tack" (no thanks)
+    /^nej,?\s+tack$/is,
 ];
 
 const REJECT_PATTERNS_DANISH = [
@@ -705,6 +717,13 @@ const REJECT_PATTERNS_TURKISH = [
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
     'reddediyorum',
     'kabul etmiyorum',
+    // "hayır, teşekkürler" (no thanks)
+    /^hay[ıi]r,?\s+teşekkürler$/is,
+];
+
+const REJECT_PATTERNS_CROATIAN = [
+    // "ne, hvala" (no thanks)
+    /^ne,?\s+hvala$/is,
 ];
 
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
@@ -751,6 +770,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_POLISH,
     ...REJECT_PATTERNS_RUSSIAN,
     ...REJECT_PATTERNS_TURKISH,
+    ...REJECT_PATTERNS_CROATIAN,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
     ...REJECT_PATTERNS_CHINESE,
