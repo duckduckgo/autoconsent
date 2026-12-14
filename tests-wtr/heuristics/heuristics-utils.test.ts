@@ -563,6 +563,15 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects the FR "autorisez-vous ... cookies" question in popups only', () => {
+        // syndicats.com
+        const text =
+            'Mesure d’audience\nAutorisez-vous Syndicats.com à utiliser les cookies de Google Analytics pour mesurer la fréquentation des pages ? Vous pouvez modifier votre choix en bas de page. Confidentialité\nRefuser Accepter';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expect(detectsPopup('Autorisez-vous les notifications ? Recevez nos recettes de cookies chaque semaine.')).to.be.false;
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
