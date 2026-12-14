@@ -10,7 +10,7 @@
     ],
     "detectPopup": [
         {
-            "visible": "#cookie-banner-message a[href*='tagAnalyticsCNIL'], #analyticswarning .open-analyticsknowmore, button[onclick*='tagAnalyticsCNIL.CookieConsent.gaOptout']",
+            "visible": "#cookie-banner-message a[href*='tagAnalyticsCNIL'], #cookie-banner-message [onclick*='tagAnalyticsCNIL.CookieConsent.showInform'], #analyticswarning .open-analyticsknowmore, button[onclick*='tagAnalyticsCNIL.CookieConsent.gaOptout']",
             "check": "any"
         }
     ],

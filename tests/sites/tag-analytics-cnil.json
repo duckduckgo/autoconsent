@@ -16,6 +16,11 @@
             "note": "Banner whose 'know more' button builds the opt-out modal on click.",
             "sites": ["https://fr.bdsmsutra.com/"],
             "options": { "testOptIn": false }
+        },
+        {
+            "note": "Banner whose 'En savoir plus' button calls showInform to reveal a hidden opt-out box; an age gate sits in front of it.",
+            "sites": ["https://www.lepetitvapoteur.com/"],
+            "options": { "testOptIn": false }
         }
     ]
 }
