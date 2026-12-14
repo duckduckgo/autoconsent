@@ -1,0 +1,10 @@
+{
+    "name": "knuz.nl",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?knuz\\.nl/" },
+    "prehideSelectors": ["#cookie-opt-in-footer"],
+    "detectCmp": [{ "exists": "#cookie-opt-in-footer" }],
+    "detectPopup": [{ "visible": "#cookie-opt-in-footer" }],
+    "optIn": [{ "waitForThenClick": "#cookie-opt-in-footer a.cl" }],
+    "optOut": [{ "waitForThenClick": "#cookie-opt-in-footer a.cl" }, { "waitForVisible": "#cookie-opt-in-footer", "check": "none" }],
+    "test": [{ "cookieContains": "cross=yes" }]
+}
