@@ -1,0 +1,36 @@
+{
+    "name": "olfastory",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?olfastory\\.com/"
+    },
+    "prehideSelectors": ["[data-olfa-cmp]"],
+    "detectCmp": [
+        {
+            "exists": "[data-olfa-cmp] button[class*='__decline']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-olfa-cmp]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-olfa-cmp] button[class*='__accept']",
+            "retry": 10,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-olfa-cmp] button[class*='__decline']",
+            "retry": 10,
+            "retryInterval": 500
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "olfa_consent=denied"
+        }
+    ]
+}
