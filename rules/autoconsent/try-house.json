@@ -1,0 +1,19 @@
+{
+    "name": "try.house",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?try\\.house/" },
+    "prehideSelectors": ["section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal)"],
+    "detectCmp": [{ "exists": "section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal) button:has(> svg.lucide-x)" }],
+    "detectPopup": [{ "visible": "section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal) button:has(> svg.lucide-x)" }],
+    "optIn": [
+        { "waitForThenClick": "section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal) button:has(> svg.lucide-check)" }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal) button:has(> svg.lucide-x)",
+            "retry": 10,
+            "retryInterval": 500
+        },
+        { "waitForVisible": "section[aria-live='polite']:has(button > svg.lucide-sliders-horizontal)", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "try-consent=" }, { "cookieContains": "ImEiOjAsIm0iOjAs" }]
+}

@@ -1,0 +1,9 @@
+{
+    "cmp": "try.house",
+    "tests": [
+        {
+            "sites": ["https://try.house/", "https://try.house/no"],
+            "note": "/no has Norwegian aria-labels, so the rule matches icon classes rather than labels"
+        }
+    ]
+}
