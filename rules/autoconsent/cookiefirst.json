@@ -1,10 +1,10 @@
 {
     "name": "cookiefirst.com",
-    "prehideSelectors": ["#cookiefirst-root,.cookiefirst-root,[aria-labelledby=cookie-preference-panel-title]"],
+    "prehideSelectors": ["#cookiefirst-root,.cookiefirst-root,[aria-labelledby=cookie-preference-panel-title],#cookiefirst-custom-banner"],
     "detectCmp": [{ "exists": "#cookiefirst-root,.cookiefirst-root" }],
     "detectPopup": [
         {
-            "visible": "#cookiefirst-root button[data-cookiefirst-action],.cookiefirst-root button[data-cookiefirst-action],#btnAcceptAllCookies,#btnRejectAllCookies,#btnAdjustSettings,[aria-labelledby=cookie-preference-panel-title] button",
+            "visible": "#cookiefirst-root button[data-cookiefirst-action],.cookiefirst-root button[data-cookiefirst-action],#btnAcceptAllCookies,#btnRejectAllCookies,#btnAdjustSettings,[aria-labelledby=cookie-preference-panel-title] button,#cookiefirst-custom-banner button[name=denyAll]",
             "check": "any"
         }
     ],
@@ -15,44 +15,53 @@
     ],
     "optOut": [
         {
-            "if": {
-                "exists": "button[data-cookiefirst-action=reject]"
-            },
-            "then": [{ "click": "button[data-cookiefirst-action=reject]" }],
+            "if": { "visible": "#cookiefirst-custom-banner button[name=denyAll]" },
+            "then": [
+                { "click": "#cookiefirst-custom-banner button[name=denyAll]" },
+                { "waitForVisible": "#cookiefirst-custom-banner", "check": "none", "timeout": 5000 }
+            ],
             "else": [
                 {
                     "if": {
-                        "exists": "#btnRejectAllCookies"
+                        "exists": "button[data-cookiefirst-action=reject]"
                     },
-                    "then": [
-                        { "waitForVisible": "#btnRejectAllCookies", "timeout": 5000 },
-                        { "click": "#btnRejectAllCookies" },
-                        { "wait": 1500 }
-                    ],
+                    "then": [{ "click": "button[data-cookiefirst-action=reject]" }],
                     "else": [
                         {
                             "if": {
-                                "exists": "button[data-cookiefirst-action=adjust]"
+                                "exists": "#btnRejectAllCookies"
                             },
                             "then": [
-                                {
-                                    "click": "button[data-cookiefirst-action=adjust]"
-                                },
-                                {
-                                    "waitForVisible": "[data-cookiefirst-widget=modal]",
-                                    "timeout": 1000
-                                },
-                                {
-                                    "eval": "EVAL_COOKIEFIRST_1"
-                                },
-                                {
-                                    "wait": 1000
-                                },
-                                {
-                                    "click": "button[data-cookiefirst-action=save]"
-                                }
+                                { "waitForVisible": "#btnRejectAllCookies", "timeout": 5000 },
+                                { "click": "#btnRejectAllCookies" },
+                                { "wait": 1500 }
                             ],
-                            "else": [{ "click": "button[data-cookiefirst-action=reject]" }]
+                            "else": [
+                                {
+                                    "if": {
+                                        "exists": "button[data-cookiefirst-action=adjust]"
+                                    },
+                                    "then": [
+                                        {
+                                            "click": "button[data-cookiefirst-action=adjust]"
+                                        },
+                                        {
+                                            "waitForVisible": "[data-cookiefirst-widget=modal]",
+                                            "timeout": 1000
+                                        },
+                                        {
+                                            "eval": "EVAL_COOKIEFIRST_1"
+                                        },
+                                        {
+                                            "wait": 1000
+                                        },
+                                        {
+                                            "click": "button[data-cookiefirst-action=save]"
+                                        }
+                                    ],
+                                    "else": [{ "click": "button[data-cookiefirst-action=reject]" }]
+                                }
+                            ]
                         }
                     ]
                 }

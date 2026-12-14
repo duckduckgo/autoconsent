@@ -3,6 +3,10 @@
     "tests": [
         {
             "sites": ["https://targetjobs.co.uk/", "https://www.vidaativa.pt/", "https://www.urjc.es/", "https://sqe.sra.org.uk/"]
+        },
+        {
+            "note": "Custom banner template (#cookiefirst-custom-banner) with a denyAll button instead of the standard CookieFirst UI. eurofred.com opens it from a cf_init listener that can miss the event on fast connections, so it occasionally shows no banner",
+            "sites": ["https://www.eurofred.com/", "http://traumtalente.de/"]
         }
     ]
 }
