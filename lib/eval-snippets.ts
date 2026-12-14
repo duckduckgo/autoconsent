@@ -185,6 +185,13 @@ export const snippets = {
             toggle.checked = false;
         }) || true,
     EVAL_ETSY_1: () => document.querySelector('.gdpr-overlay-view button[data-wt-overlay-close]').click() || true,
+    EVAL_ENFOLD_0: () => {
+        // skip the confirm() dialog Enfold shows before refusing
+        if (window.AviaPrivacyCookieAdditionalData) {
+            window.AviaPrivacyCookieAdditionalData.cookie_refuse_button_alert = '';
+        }
+        return true;
+    },
     EVAL_EZOIC_0: () => ezCMP.handleAcceptAllClick(),
     EVAL_FIDES_DETECT_POPUP: () => window.Fides?.initialized,
     // Zero while the embedding page still keeps the consent iframe collapsed.

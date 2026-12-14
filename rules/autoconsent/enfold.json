@@ -1,0 +1,30 @@
+{
+    "name": "enfold",
+    "_metadata": {
+        "vendorUrl": "https://kriesi.at/themes/enfold/"
+    },
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [".avia-cookie-consent:not(.cookiebar-hidden)"],
+    "detectCmp": [{ "exists": ".avia-cookie-consent" }, { "exists": ".avia-cookie-consent-button.avia-cookie-hide-notification" }],
+    "detectPopup": [{ "visible": ".avia-cookie-consent:not(.cookiebar-hidden)" }],
+    "optIn": [
+        {
+            "if": { "exists": ".avia-cookie-consent .avia-cookie-close-bar.avia-cookie-select-all" },
+            "then": [{ "click": ".avia-cookie-consent .avia-cookie-close-bar.avia-cookie-select-all" }],
+            "else": [{ "click": ".avia-cookie-consent .avia-cookie-close-bar" }]
+        }
+    ],
+    "optOut": [
+        { "eval": "EVAL_ENFOLD_0" },
+        {
+            "comment": "the refuse button may only exist in the settings modal; its click handler works without opening the modal",
+            "if": { "exists": ".avia-cookie-consent .avia-cookie-hide-notification" },
+            "then": [{ "click": ".avia-cookie-consent .avia-cookie-hide-notification" }],
+            "else": [{ "click": "#av-consent-extra-info .avia-cookie-hide-notification" }]
+        }
+    ],
+    "test": [{ "exists": "html.av-cookies-session-refused" }]
+}

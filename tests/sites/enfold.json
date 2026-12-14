@@ -1,0 +1,22 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "note": "refuse button in the message bar",
+            "sites": ["https://www.comoxvalleyschools.ca/", "https://www.dgh.de/", "https://www.danysoft.com/"]
+        },
+        {
+            "note": "refuse button only in the settings modal, behind a settings button",
+            "sites": ["https://ecma-international.org/", "https://www.elesta.de/"]
+        },
+        {
+            "note": "message bar without a settings button; the refuse button exists only in the hidden modal markup",
+            "sites": ["https://sparkchart.com/", "https://www.ptl.org/"]
+        },
+        {
+            "note": "the page reloads after refusing",
+            "sites": ["https://www.justaway.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
