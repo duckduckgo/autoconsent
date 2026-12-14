@@ -62,6 +62,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     [" your consent at any time","einwilligung jederzeit widerrufen"],
     ["analytics ","we use google analytics"],
     ["statistics","statistical","analytics"],
+    [" we collect "],
     [" consenso"],
     ["accept or "],
     ["continue without accepting"],

@@ -99,6 +99,15 @@ describe('checkHeuristicPatterns', () => {
         expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
     });
+
+    it('detects "may we collect statistics?" popup notices', () => {
+        const text = 'May we collect detailed visit statistics to improve the site? Learn more Decline Accept';
+        const { snippets } = checkHeuristicPatterns(text, 'popup');
+
+        expect(snippets).to.include('May we collect detailed visit statistics');
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('How can we collect your feedback? Send', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
