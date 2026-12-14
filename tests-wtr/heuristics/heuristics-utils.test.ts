@@ -563,6 +563,14 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "avec votre accord, nous utilisons" in popups only', () => {
+        const text =
+            'Mesure d’audience\nAvec votre accord, nous utilisons Matomo pour compter les visites. Rien n’est mesuré si vous refusez.\nRefuser\nAccepter';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Avec votre accord, nous vous rappellerons demain.', 'Nous utilisons votre accord de principe comme base.']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
