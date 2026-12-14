@@ -123,6 +123,20 @@ export function normalizeConfig(providedConfig: any): Config {
     return updatedConfig;
 }
 
+/**
+ * Yield to the event loop, so the page can handle input and render, and continue in a new task.
+ * Uses a user-visible scheduler task where available: detection starts in an idle callback (scheduleWhenIdle), and
+ * scheduler.yield() would inherit its background priority, leaving detection behind every other task on a busy page.
+ */
+export function yieldToMain(): Promise<void> {
+    const scheduler = (globalThis as { scheduler?: { postTask?: (cb: () => void, options: { priority: string }) => Promise<void> } })
+        .scheduler;
+    if (scheduler?.postTask) {
+        return scheduler.postTask(() => {}, { priority: 'user-visible' });
+    }
+    return new Promise((resolve) => setTimeout(resolve, 0));
+}
+
 export function scheduleWhenIdle(callback: () => void, timeout = 500) {
     // @ts-expect-error - globalThis.requestIdleCallback may be undefined
     if (globalThis.requestIdleCallback) {

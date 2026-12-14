@@ -6,7 +6,7 @@ import { getRandomID } from './random';
 import { dynamicCMPs } from './cmps/all';
 import { AutoConsentCMP, AutoConsentHeuristicCMP } from './cmps/base';
 import { DomActions } from './dom-actions';
-import { isTopFrame, normalizeConfig, scheduleWhenIdle } from './utils';
+import { isTopFrame, normalizeConfig, scheduleWhenIdle, yieldToMain } from './utils';
 import { checkHeuristicPatterns } from './heuristic-classify';
 import { decodeRules } from './encoding';
 
@@ -49,8 +49,20 @@ export function stepsWait(steps: AutoConsentRuleStep[] | undefined): boolean {
  * Code-based CMPs count as waiting, since their code may await anything.
  */
 export function hasSyncDetection(cmp: AutoCMP): boolean {
-    return cmp instanceof AutoConsentCMP && !stepsWait(cmp.rule.detectCmp);
+    if (!(cmp instanceof AutoConsentCMP)) {
+        return false;
+    }
+    let sync = syncDetectionCache.get(cmp);
+    if (sync === undefined) {
+        sync = !stepsWait(cmp.rule.detectCmp);
+        syncDetectionCache.set(cmp, sync);
+    }
+    return sync;
 }
+const syncDetectionCache = new WeakMap<AutoConsentCMP, boolean>();
+
+// a rule stage yields to the event loop between CMPs once a slice has run this long
+const RULE_STAGE_SLICE_MS = 10;
 
 /** Record how long a rule stage blocked the main thread in one go, for measurePerformance */
 function recordBlocking(stageName: string, start: number, duration: number) {
@@ -340,14 +352,12 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            const stageStart = performance.now();
-            const checks = ruleGroup.map(runDetectCmp);
-            if (this.config.performanceLoggingEnabled && stageName !== 'heuristic') {
-                // the stage runs in one task, which ends once its synchronous checks have settled
-                const syncChecks = checks.filter((check, i) => hasSyncDetection(ruleGroup[i]));
-                Promise.all(syncChecks).then(() => recordBlocking(stageName, stageStart, performance.now() - stageStart));
+            if (stageName === 'heuristic') {
+                // the heuristic CMP keeps its own time budget
+                await Promise.all(ruleGroup.map(runDetectCmp));
+            } else {
+                await this.runRuleStage(stageName, ruleGroup, runDetectCmp);
             }
-            await Promise.all(checks);
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
@@ -381,6 +391,35 @@ export default class AutoConsent {
         }
 
         return foundCMPs;
+    }
+
+    /**
+     * Run a rule stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
+     * CMPs start in rule order. A declarative rule whose steps never wait finishes inside its slice before the next starts;
+     * other CMPs are started and awaited with the rest at the end. Between CMPs, once a slice has run for
+     * RULE_STAGE_SLICE_MS, the stage yields to the event loop, except in a hidden document, where timers are throttled.
+     */
+    async runRuleStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
+        const stageStart = performance.now();
+        const checks: Promise<void>[] = [];
+        let sliceStart = stageStart;
+        let longestSlice = 0;
+        for (const cmp of ruleGroup) {
+            const sliceTime = performance.now() - sliceStart;
+            if (sliceTime >= RULE_STAGE_SLICE_MS && document.visibilityState !== 'hidden') {
+                longestSlice = Math.max(longestSlice, sliceTime);
+                await yieldToMain();
+                sliceStart = performance.now();
+            }
+            const check = runDetectCmp(cmp);
+            checks.push(check);
+            if (hasSyncDetection(cmp)) {
+                await check;
+            }
+        }
+        longestSlice = Math.max(longestSlice, performance.now() - sliceStart);
+        this.config.performanceLoggingEnabled && recordBlocking(stageName, stageStart, longestSlice);
+        await Promise.all(checks);
     }
 
     detectHeuristics() {
