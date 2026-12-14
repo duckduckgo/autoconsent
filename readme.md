@@ -108,7 +108,7 @@ For other agents or plain shell use, `export` the same variables in your shell p
 ## License
 
 MPLv2.
-
+Test PR MrBibo
 ## Manual Testing
 
 To test the extension / addon with Firefox, open the `about:debugging`, navigate to "This Firefox" on the menu and under "Temporary Extensions" click on "Load Temporary Addon". Select the `manifest.json` file from the `dist/firefox` directory. You will need to build the extension before as described above. The extension should then be active and you can test it manually by simply visiting websites.
