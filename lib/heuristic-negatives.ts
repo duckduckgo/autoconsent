@@ -98,6 +98,8 @@ const NOTICE_CONTROL = new RegExp(`${CONSENT_CHOICE.source}|${DISMISS_LINE.sourc
 // an age gate's leave button on its own line, or "I am under 18" in the core languages
 const LEAVE_LINE =
     /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10})\s*[!.]?\s*$/im;
+// an age gate's leave link at the end of its terms line, as innerText keeps an inline link
+const LEAVE_END = /[.!?]\s+(?:exit|leave)\s*$/im;
 // a notice's own control: manage or configure cookies, a bare settings button line, or "close this popup"
 const NOTICE_OWN_CONTROL = new RegExp(
     [
@@ -116,7 +118,7 @@ const NOTICE_OWN_CONTROL = new RegExp(
 const ageGateUnless =
     (control: RegExp) =>
     (text: string): boolean =>
-        !LEAVE_LINE.test(text) && (control.test(text) || NOTICE_OWN_CONTROL.test(text));
+        !LEAVE_LINE.test(text) && !LEAVE_END.test(text) && (control.test(text) || NOTICE_OWN_CONTROL.test(text));
 // consent vocabulary beyond "privacy", for patterns that also match terms of use and login text
 const CONSENT_WORDS =
     /cookie|consent|track|partner|personali[sz]|advertis|analytic|privacy (?:options|choices|settings|rights)|do not sell|opt[- ]out/i;

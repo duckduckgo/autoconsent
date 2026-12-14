@@ -1,0 +1,10 @@
+{
+    "cmp": "streamate",
+    "tests": [
+        {
+            "note": "the consent prompt is only shown in the EU, after the visitor passes the age gate; the rule waits for the visitor and never clicks the gate, so an unattended run detects the gate and then times out waiting for it",
+            "sites": ["https://streamate.com/"],
+            "options": { "onlyRegions": ["DE", "FR"], "testOptIn": false, "timeout": 180000 }
+        }
+    ]
+}

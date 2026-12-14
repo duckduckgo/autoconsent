@@ -1,0 +1,33 @@
+{
+    "name": "streamate",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?streamate\\.com/"
+    },
+    "prehideSelectors": ["[data-consentpopup]"],
+    "detectCmp": [
+        {
+            "exists": "[data-ta-locator=\"PayPalAgeGate\"], [data-ta-locator=\"CombinedConsentPromptPopup-FlatButton-Decline\"]"
+        },
+        { "eval": "EVAL_STREAMATE_0" }
+    ],
+    "detectPopup": [
+        {
+            "comment": "the consent prompt only appears after the visitor passes the age gate",
+            "any": [{ "visible": "[data-ta-locator=\"PayPalAgeGate\"]" }, { "visible": "[data-consentpopup=\"active\"]" }]
+        }
+    ],
+    "optIn": [
+        { "waitForVisible": "[data-ta-locator=\"PayPalAgeGate\"]", "check": "none", "timeout": 120000 },
+        { "waitForThenClick": "[data-ta-locator=\"CombinedConsentPromptPopup-RaisedButton-Accept\"]", "timeout": 10000 }
+    ],
+    "optOut": [
+        {
+            "comment": "never click the age gate: wait for the visitor to pass it",
+            "waitForVisible": "[data-ta-locator=\"PayPalAgeGate\"]",
+            "check": "none",
+            "timeout": 120000
+        },
+        { "waitForThenClick": "[data-ta-locator=\"CombinedConsentPromptPopup-FlatButton-Decline\"]", "timeout": 10000 }
+    ],
+    "test": [{ "waitForVisible": "[data-consentpopup]", "check": "none", "timeout": 5000 }]
+}

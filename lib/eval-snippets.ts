@@ -308,6 +308,10 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).preference_state === 2,
+    // the prompt is only shown to EU visitors who have not chosen yet
+    EVAL_STREAMATE_0: () =>
+        window.__initialState__?.user?.isEUCountry === true &&
+        Object.values(window.__initialState__.user.consent || {}).some((c) => c?.userConsent === 'pending'),
     EVAL_TARTEAUCITRON_0: () => tarteaucitron.userInterface.respondAll(false) || true,
     EVAL_TARTEAUCITRON_1: () => tarteaucitron.userInterface.respondAll(true) || true,
     EVAL_TARTEAUCITRON_2: () => document.cookie.match(/tarteaucitron=[^;]*/)?.[0].includes('false'),

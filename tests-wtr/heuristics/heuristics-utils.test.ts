@@ -877,6 +877,14 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup('Content for 18+ years old visitors. This site uses cookies.\nEnter')).to.be.true;
     });
 
+    it('flags an age gate whose terms line ends with an inline leave link', () => {
+        const gate =
+            'Adult Content\n\nSexually Explicit Material - You Must Be 18+\n\nI Agree\nBy using this site I accept the Cookie Policy, Privacy Policy, and Terms and Conditions. Exit';
+        expect(isExcludedPopup(gate)).to.be.true;
+        expect(checkHeuristicPatterns(gate, 'popup').patterns).to.have.length(0);
+        expect(isExcludedPopup('We use cookies to improve your experience. Accept cookies or leave.\nAccept')).to.be.false;
+    });
+
     it('flags French and Italian age gates worded with accented letters', () => {
         expect(isExcludedPopup("Vous devez avoir l'âge légal pour entrer. Ce site utilise des cookies.\nOui\nNon")).to.be.true;
         expect(isExcludedPopup("Prima di entrare: verifica dell'età. Questo sito usa cookie.\nSì\nNo")).to.be.true;
