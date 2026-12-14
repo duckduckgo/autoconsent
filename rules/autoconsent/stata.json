@@ -1,0 +1,17 @@
+{
+    "name": "stata",
+    "vendorUrl": "https://www.stata.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?stata\\.com/"
+    },
+    "prehideSelectors": ["#cookie_popup"],
+    "detectCmp": [{ "exists": "#cookie_popup #required_cookies" }],
+    "detectPopup": [{ "visible": "#cookie_popup" }],
+    "optIn": [{ "waitForThenClick": "#cookie_popup #accept_btn" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie_popup #cookie_settings" },
+        { "click": "#cookie_popup #required_cookies:checked", "optional": true },
+        { "waitForThenClick": "#cookie_popup #accept_btn" }
+    ],
+    "test": [{ "cookieContains": "cookie_settings=required" }]
+}

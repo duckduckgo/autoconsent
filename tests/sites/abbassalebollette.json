@@ -1,0 +1,10 @@
+{
+    "cmp": "abbassalebollette",
+    "tests": [
+        {
+            "sites": ["https://www.abbassalebollette.it/", "https://community.abbassalebollette.it/"],
+            "note": "the site reloads the page after saving preferences, so the self-test cannot run",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

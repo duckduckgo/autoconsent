@@ -2,7 +2,12 @@
     "cmp": "venngage.com",
     "tests": [
         {
-            "sites": ["https://venngage.com/tools/accessible-color-palette-generator", "https://infograph.venngage.com/"]
+            "note": "Banner with the CSS-module GDPR_main__ classes; reject is in the Cookie Settings dialog",
+            "sites": ["https://venngage.com/tools/accessible-color-palette-generator"]
+        },
+        {
+            "note": "Older .gdpr banner",
+            "sites": ["https://infograph.venngage.com/"]
         }
     ]
 }

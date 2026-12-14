@@ -1,0 +1,18 @@
+{
+    "name": "interrail-se",
+    "vendorUrl": "https://interrail.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?interrail\\.se/"
+    },
+    "prehideSelectors": [".cookie-modal", ".dialog-modal"],
+    "detectCmp": [{ "exists": ".cookie-modal .cookie-modal-content button.primary" }],
+    "detectPopup": [{ "visible": ".cookie-modal .cookie-modal-content" }],
+    "optIn": [{ "waitForThenClick": ".cookie-modal .cookie-modal-content button.secondary" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-modal .cookie-modal-content button.primary" },
+        { "waitForVisible": ".dialog-modal .cookie-switch" },
+        { "click": ".dialog-modal .cookie-switch input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": ".dialog-modal .dialog-content button.primary" }
+    ],
+    "test": [{ "cookieContains": "cookieStatus={%22analytics%22:false%2C%22userData%22:false%2C%22personalization%22:false}" }]
+}

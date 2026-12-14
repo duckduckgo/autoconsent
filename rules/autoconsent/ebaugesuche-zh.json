@@ -1,0 +1,13 @@
+{
+    "name": "ebaugesuche-zh",
+    "vendorUrl": "https://portal.ebaugesuche.zh.ch/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ebaugesuche\\.zh\\.ch/"
+    },
+    "prehideSelectors": ["ebz-cookie-warning .cookie-warning"],
+    "detectCmp": [{ "exists": "ebz-cookie-warning .cookie-warning" }],
+    "detectPopup": [{ "visible": "ebz-cookie-warning .cookie-warning" }],
+    "optIn": [{ "waitForThenClick": "#cookieWarningCloseButton" }],
+    "optOut": [{ "waitForThenClick": "#cookieWarningCloseButton" }],
+    "test": [{ "cookieContains": "isCookiesAllowed=true" }]
+}

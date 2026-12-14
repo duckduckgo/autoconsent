@@ -1,0 +1,10 @@
+{
+    "cmp": "paf",
+    "tests": [
+        {
+            "note": "Paf's sites block UK visitors with a location restriction page",
+            "sites": ["https://www.paf.se/", "https://www.paf.fi/", "https://www.paf.es/", "https://www.paf.ee/", "https://www.pafbet.lv/"],
+            "options": { "skipRegions": ["GB"] }
+        }
+    ]
+}

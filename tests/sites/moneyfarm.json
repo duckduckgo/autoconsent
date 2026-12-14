@@ -1,0 +1,9 @@
+{
+    "cmp": "moneyfarm",
+    "tests": [
+        {
+            "note": "The root redirects to the UK site in every region; the Italian and German sites show the same banner in their own language",
+            "sites": ["https://www.moneyfarm.com/uk/", "https://www.moneyfarm.com/it/", "https://www.moneyfarm.com/de/"]
+        }
+    ]
+}

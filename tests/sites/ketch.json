@@ -34,6 +34,15 @@
             "note": "3-button banner where the direct reject (aria-label=\"Reject Optional Cookies\") is #ketch-banner-button-secondary while #ketch-banner-button-tertiary is \"Cookie Settings\" — verifies we prefer the aria-label-based direct reject over id-position guesses.",
             "sites": ["https://www.pbs.org/newshour/economy/tomatoes-become-latest-symbol-of-americas-affordability-squeeze"],
             "options": { "onlyRegions": ["US", "DE"] }
+        },
+        {
+            "note": "Banner with a \"GPC signal detected and applied\" notice, a close button and a single \"Customize\" button, shown to browsers that send the GPC signal.",
+            "sites": [
+                "https://www.masco.com/",
+                "https://www.newportbrass.com/products/kitchen/pull-down-faucets/",
+                "https://www.hotspring.com/"
+            ],
+            "options": { "gpc": true, "onlyRegions": ["US", "GB", "DE"] }
         }
     ]
 }

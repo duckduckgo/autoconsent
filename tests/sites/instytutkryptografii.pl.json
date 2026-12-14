@@ -1,0 +1,10 @@
+{
+    "cmp": "instytutkryptografii.pl",
+    "tests": [
+        {
+            "sites": ["https://instytutkryptografii.pl/"],
+            "options": { "timeout": 60000 },
+            "note": "the page is heavy and the Cookiebot dialog loads late via GTM"
+        }
+    ]
+}

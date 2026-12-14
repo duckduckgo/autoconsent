@@ -1,0 +1,24 @@
+{
+    "name": "cookie-box-notice-accept",
+    "cosmetic": true,
+    "detectCmp": [
+        {
+            "exists": "xpath///div[contains(@class,'cookie-box__in')]//*[contains(concat(' ',normalize-space(@class),' '),' cookie-box__btn ')][normalize-space()='同意' or normalize-space()='同意する']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[contains(@class,'cookie-box__in')]//*[contains(concat(' ',normalize-space(@class),' '),' cookie-box__btn ')][normalize-space()='同意' or normalize-space()='同意する']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class,'cookie-box__in')]//*[contains(concat(' ',normalize-space(@class),' '),' cookie-box__btn ')][normalize-space()='同意' or normalize-space()='同意する']"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-box__in"
+        }
+    ]
+}

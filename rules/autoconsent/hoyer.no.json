@@ -1,0 +1,23 @@
+{
+    "name": "hoyer.no",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?hoyer\\.no/"
+    },
+    "prehideSelectors": [".cookie-popup[x-data='consentsPopup']"],
+    "detectCmp": [{ "exists": ".cookie-popup[x-data='consentsPopup'] .accept-button" }],
+    "detectPopup": [{ "visible": ".cookie-popup.show[x-data='consentsPopup']" }],
+    "optIn": [{ "waitForThenClick": ".cookie-popup[x-data='consentsPopup'] .accept-button" }],
+    "optOut": [
+        {
+            "if": { "visible": "#cookiePrefs.show", "check": "none" },
+            "then": [{ "waitForThenClick": ".cookie-popup[x-data='consentsPopup'] .edit-button" }]
+        },
+        { "waitForVisible": "#cookiePrefs.show .cookie-setting input:not([disabled]) + label" },
+        {
+            "click": "#cookiePrefs.show .cookie-setting input:checked:not([disabled]):not(#selectall) + label",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".cookie-popup[x-data='consentsPopup'] .accept-button" }
+    ]
+}

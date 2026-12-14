@@ -1,0 +1,44 @@
+{
+    "name": "bpm-shop",
+    "vendorUrl": "https://www.bpm.ch/",
+    "cosmetic": false,
+    "prehideSelectors": [".cookieWarning:has(.dialogCookieWarning .manageCookies)", ".dialogCookieWarning:has(.manageCookies)"],
+    "detectCmp": [
+        {
+            "exists": ".dialogCookieWarning .manageCookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".dialogCookieWarning .manageCookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".dialogCookieWarning .acceptCookies a"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".dialogCookieWarning .manageCookies a"
+        },
+        {
+            "waitForVisible": ".dialogCookieSettings .actions .button:not(.acceptCookies) a"
+        },
+        {
+            "click": ".dialogCookieSettings input[type=checkbox]:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".dialogCookieSettings .actions .button:not(.acceptCookies) a"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".dialogCookieWarning .manageCookies",
+            "check": "none",
+            "timeout": 3000
+        }
+    ]
+}

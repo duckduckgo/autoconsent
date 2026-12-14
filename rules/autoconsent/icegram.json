@@ -1,0 +1,44 @@
+{
+    "name": "icegram",
+    "vendorUrl": "https://www.icegram.com/",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]//div[contains(@class, 'ig_button')]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]//div[contains(@class, 'ig_button')]"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]//div[contains(@class, 'ig_close')]"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]//div[contains(@class, 'ig_close')]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]][contains(concat(' ', normalize-space(@class), ' '), ' ig_show ')]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

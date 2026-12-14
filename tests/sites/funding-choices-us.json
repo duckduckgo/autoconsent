@@ -1,0 +1,9 @@
+{
+    "cmp": "funding-choices-us",
+    "tests": [
+        {
+            "sites": ["https://www.ynet.co.il/", "https://www.theday.com/"],
+            "options": { "onlyRegions": ["US"], "testSelfTest": false }
+        }
+    ]
+}

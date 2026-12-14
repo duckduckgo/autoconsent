@@ -1,0 +1,13 @@
+{
+    "name": "sanasearch.ch",
+    "vendorUrl": "https://www.sanasearch.ch/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?sanasearch\\.ch/"
+    },
+    "prehideSelectors": [".hb-bar-content"],
+    "detectCmp": [{ "exists": "xpath///div[contains(@class, 'hb-bar-content')][contains(., 'Cookies')]" }],
+    "detectPopup": [{ "visible": "xpath///div[contains(@class, 'hb-bar-content')][contains(., 'Cookies')]" }],
+    "optIn": [{ "waitForThenClick": ".hb-bar-content button[aria-label='close']" }],
+    "optOut": [{ "waitForThenClick": ".hb-bar-content button[aria-label='close']" }],
+    "test": [{ "waitForVisible": ".hb-bar-content", "timeout": 2000, "check": "none" }]
+}

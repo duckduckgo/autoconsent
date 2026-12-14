@@ -97,11 +97,6 @@ export default class TrustArcTop extends AutoConsentCMPBase {
         return await this.click(shortcutOptIn);
     }
 
-    async openCmp() {
-        // await tab.eval("truste.eu.clickListener()");
-        return true;
-    }
-
     async test() {
         // Test JS variable to check the user's preference
         // PrefCookie = undefined means no consent is set, PrefCookie = '0' means consent is set to required only

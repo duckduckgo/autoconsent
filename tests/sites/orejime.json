@@ -14,7 +14,8 @@
                 "https://www.ifrap.org/",
                 "https://www.cre.fr/",
                 "https://www.euroairport.com/",
-                "https://www.leforem.be/"
+                "https://www.leforem.be/",
+                "https://www.cite-sciences.fr/fr/accueil"
             ]
         },
         {
@@ -24,7 +25,15 @@
         {
             "note": "page reloads after the choice is saved, so the self-test cannot run",
             "sites": ["https://www.naval-group.com/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "sites": ["https://www.lesprosdelapetiteenfance.fr/"],
+            "options": {
+                "onlyRegions": ["FR"]
+            }
         }
     ]
 }

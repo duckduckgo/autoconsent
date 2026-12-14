@@ -1,0 +1,14 @@
+{
+    "name": "prawmi",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?prawmi\\.pl/" },
+    "prehideSelectors": ["[data-testid=\"cookie-consent-banner\"]"],
+    "detectCmp": [{ "exists": "[data-testid=\"cookie-consent-banner\"]" }],
+    "detectPopup": [{ "visible": "[data-testid=\"cookie-consent-banner\"]" }],
+    "optIn": [{ "waitForThenClick": "[data-testid=\"cookie-consent-banner\"] > div > button:first-child" }],
+    "optOut": [
+        { "waitForThenClick": "[data-testid=\"cookie-consent-banner\"] > div > button:nth-child(2)" },
+        { "waitForThenClick": "input[type=\"radio\"][name=\"analytics\"][value=\"reject\"]" },
+        { "waitForThenClick": "div:has(> div > label > input[name=\"analytics\"][value=\"reject\"]) + div > button:last-child" }
+    ],
+    "test": [{ "cookieContains": "prawmi-cookie-consent=refused" }]
+}
