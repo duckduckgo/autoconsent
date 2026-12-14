@@ -1,5 +1,5 @@
 import { MessageSender, AutoCMP, RuleBundle, Config, ConsentState } from './types';
-import { AutoConsentCMPRule, AutoConsentRuleStep, SUPPORTED_RULE_STEP_VERSION } from './rules';
+import { AutoConsentCMPRule, SUPPORTED_RULE_STEP_VERSION } from './rules';
 import { BackgroundMessage, InitMessage } from './messages';
 import { evalState, resolveEval } from './eval-handler';
 import { getRandomID } from './random';
@@ -27,39 +27,6 @@ export function filterCMPs(rules: AutoCMP[], config: Config) {
         );
     });
 }
-
-// rule steps that wait on a timer, an eval round trip or another task before they settle
-const WAITING_STEPS: (keyof AutoConsentRuleStep)[] = ['eval', 'wait', 'waitFor', 'waitForVisible', 'waitForThenClick'];
-
-/** Whether any of these rule steps, including nested ones, waits before it settles */
-export function stepsWait(steps: AutoConsentRuleStep[] | undefined): boolean {
-    return (steps || []).some(
-        (step) =>
-            WAITING_STEPS.some((key) => step[key] !== undefined) ||
-            (step.click !== undefined && !!step.all) || // clicking all matches waits a task between clicks
-            (step.if !== undefined && stepsWait([step.if])) ||
-            stepsWait(step.then) ||
-            stepsWait(step.else) ||
-            stepsWait(step.any),
-    );
-}
-
-/**
- * Whether a CMP's detectCmp settles within the task it starts in: declarative rules whose steps never wait.
- * Code-based CMPs count as waiting, since their code may await anything.
- */
-export function hasSyncDetection(cmp: AutoCMP): boolean {
-    if (!(cmp instanceof AutoConsentCMP)) {
-        return false;
-    }
-    let sync = syncDetectionCache.get(cmp);
-    if (sync === undefined) {
-        sync = !stepsWait(cmp.rule.detectCmp);
-        syncDetectionCache.set(cmp, sync);
-    }
-    return sync;
-}
-const syncDetectionCache = new WeakMap<AutoConsentCMP, boolean>();
 
 /** Record how long the generic stage blocked the main thread in one go, for measurePerformance */
 function recordBlocking(stageName: string, start: number, duration: number) {
@@ -392,10 +359,10 @@ export default class AutoConsent {
 
     /**
      * Run the generic stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
-     * CMPs start in rule order. A declarative rule whose steps never wait finishes inside its slice before the next starts;
-     * other CMPs are started and awaited with the rest at the end. Between CMPs, once a slice has run for
-     * config.detectionTimeSlice ms, the stage yields to the event loop, except in a hidden document, where timers are throttled.
-     * With detectionTimeSlice 0, every check starts at once, in one task.
+     * CMPs start in rule order. Each check is awaited until it settles or the current task ends, whichever comes first,
+     * so a check that waits on a timer or a message ends the slice and carries on in the background. Once a slice has run
+     * for config.detectionTimeSlice ms, the stage yields to the event loop. In a hidden document, where timers are
+     * throttled, checks start without waiting. With detectionTimeSlice 0, every check starts at once, in one task.
      */
     async runGenericStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
         const sliceBudget = this.config.detectionTimeSlice;
@@ -403,27 +370,48 @@ export default class AutoConsent {
         if (!(sliceBudget > 0)) {
             const allChecks = ruleGroup.map(runDetectCmp);
             if (this.config.performanceLoggingEnabled) {
-                // the stage runs in one task, which ends once its synchronous checks have settled
-                const syncChecks = allChecks.filter((check, i) => hasSyncDetection(ruleGroup[i]));
-                Promise.all(syncChecks).then(() => recordBlocking(stageName, stageStart, performance.now() - stageStart));
+                // the stage runs in one task, which ends after the last check that settles before the next task
+                let taskEnd = performance.now();
+                let taskOver = false;
+                allChecks.forEach((check) =>
+                    check.then(() => {
+                        if (!taskOver) taskEnd = performance.now();
+                    }),
+                );
+                yieldToMain().then(() => {
+                    taskOver = true;
+                    recordBlocking(stageName, stageStart, taskEnd - stageStart);
+                });
             }
             await Promise.all(allChecks);
             return;
         }
         const checks: Promise<void>[] = [];
+        let nextTask = yieldToMain(); // settles once the task running this slice has ended
         let sliceStart = stageStart;
         let longestSlice = 0;
+        const startSlice = (lastSliceEnd: number) => {
+            longestSlice = Math.max(longestSlice, lastSliceEnd - sliceStart);
+            nextTask = yieldToMain();
+            sliceStart = performance.now();
+        };
         for (const cmp of ruleGroup) {
-            const sliceTime = performance.now() - sliceStart;
-            if (sliceTime >= sliceBudget && document.visibilityState !== 'hidden') {
-                longestSlice = Math.max(longestSlice, sliceTime);
-                await yieldToMain();
-                sliceStart = performance.now();
+            const hidden = document.visibilityState === 'hidden';
+            if (!hidden && performance.now() - sliceStart >= sliceBudget) {
+                const sliceEnd = performance.now();
+                await nextTask;
+                startSlice(sliceEnd);
             }
             const check = runDetectCmp(cmp);
             checks.push(check);
-            if (hasSyncDetection(cmp)) {
-                await check;
+            if (hidden) {
+                continue;
+            }
+            const started = performance.now();
+            const settledInTask = await Promise.race([check.then(() => true), nextTask.then(() => false)]);
+            if (!settledInTask) {
+                // the check waits on a timer or a message, so the task has ended
+                startSlice(started);
             }
         }
         longestSlice = Math.max(longestSlice, performance.now() - sliceStart);

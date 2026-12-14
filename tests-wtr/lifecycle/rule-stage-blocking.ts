@@ -1,7 +1,5 @@
 import { expect } from '@esm-bundle/chai';
-import Autoconsent, { hasSyncDetection } from '../../lib/web';
-import { AutoConsentCMP } from '../../lib/cmps/base';
-import { AutoConsentRuleStep } from '../../lib/rules';
+import Autoconsent from '../../lib/web';
 
 describe('generic stage blocking measure', () => {
     let autoconsent: Autoconsent;
@@ -58,6 +56,7 @@ describe('generic stage blocking measure', () => {
             return postTask.apply(scheduler, args);
         };
         try {
+            autoconsent.config.performanceLoggingEnabled = false; // the unsliced measure schedules one task of its own
             autoconsent.config.detectionTimeSlice = 0;
             await autoconsent.findCmp(0);
             expect(yields).to.equal(0);
@@ -69,42 +68,34 @@ describe('generic stage blocking measure', () => {
         }
     });
 
+    it('checks other CMPs while one waits', async function () {
+        this.timeout(5000);
+        const detected: Record<string, number> = {};
+        const start = performance.now();
+        autoconsent = new Autoconsent(
+            (msg) => {
+                if (msg.type === 'cmpDetected') detected[msg.cmp] = performance.now() - start;
+                return Promise.resolve();
+            },
+            { enabled: false, autoAction: null, heuristicMode: 'off' },
+        );
+        autoconsent.rules = [];
+        autoconsent.addDeclarativeCMP({
+            name: 'slow',
+            detectCmp: [{ wait: 500 }, { exists: '#test-cmp' }],
+            detectPopup: [],
+            optIn: [],
+            optOut: [],
+        });
+        autoconsent.addDeclarativeCMP({ name: 'fast', detectCmp: [{ exists: '#test-cmp' }], detectPopup: [], optIn: [], optOut: [] });
+        await autoconsent.findCmp(0);
+        expect(detected.fast).to.be.below(200);
+        expect(detected.slow).to.be.at.least(500);
+    });
+
     it('records nothing without performance logging', async () => {
         autoconsent.config.performanceLoggingEnabled = false;
         await autoconsent.findCmp(0);
         expect(performance.getEntriesByName('findCmpBlocking_generic')).to.have.length(0);
-    });
-});
-
-describe('hasSyncDetection', () => {
-    const autoconsent = new Autoconsent((msg) => Promise.resolve(), { enabled: false, autoAction: null });
-    const rule = (detectCmp: AutoConsentRuleStep[]) =>
-        new AutoConsentCMP({ name: 'test', detectCmp, detectPopup: [], optIn: [], optOut: [] }, autoconsent);
-
-    it('is true for declarative rules whose steps never wait', () => {
-        expect(hasSyncDetection(rule([{ exists: '#a' }, { visible: '#b' }]))).to.be.true;
-        expect(hasSyncDetection(rule([{ if: { exists: '#a' }, then: [{ exists: '#b' }], else: [{ click: '#c' }] }]))).to.be.true;
-    });
-
-    it('is false when any step, including a nested one, waits', () => {
-        for (const step of [
-            { eval: 'EVAL_0' },
-            { wait: 100 },
-            { waitFor: '#a' },
-            { waitForVisible: '#a' },
-            { waitForThenClick: '#a' },
-            { click: '#a', all: true },
-        ] as AutoConsentRuleStep[]) {
-            expect(hasSyncDetection(rule([{ exists: '#a' }, step])), JSON.stringify(step)).to.be.false;
-            expect(hasSyncDetection(rule([{ any: [{ exists: '#a' }, step] }])), `any ${JSON.stringify(step)}`).to.be.false;
-            expect(hasSyncDetection(rule([{ if: { exists: '#a' }, then: [step] }])), `then ${JSON.stringify(step)}`).to.be.false;
-        }
-    });
-
-    it('is false for code-based CMPs', () => {
-        expect(autoconsent.rules.length).to.be.greaterThan(0);
-        for (const cmp of autoconsent.rules) {
-            expect(hasSyncDetection(cmp), cmp.name).to.be.false;
-        }
     });
 });
