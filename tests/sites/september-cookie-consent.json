@@ -1,0 +1,13 @@
+{
+    "cmp": "september-cookie-consent",
+    "tests": [
+        {
+            "note": "single layer with category checkboxes, \"accept all\" and \"accept selection\" buttons",
+            "sites": ["https://www.zn.nl/", "https://dehelling.nl/", "https://www.today.nl/", "https://flussbad.com/"]
+        },
+        {
+            "note": "first layer with a \"Preferences\" button; mason-fifth.com pre-checks analytics and marketing",
+            "sites": ["https://mason-fifth.com/", "https://fojournal.org/"]
+        }
+    ]
+}
