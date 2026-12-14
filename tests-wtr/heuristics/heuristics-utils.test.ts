@@ -563,6 +563,19 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "cookies help us <purpose>" and "essential cookies are always on" in popups only', () => {
+        const texts = [
+            'Help us improve Mixcloud\nCookies help us grow our community of listeners and creators, and some let our ad partners measure how ads perform. Essential cookies are always on. Privacy policy\nReject all\nAccept all',
+            'Cookies help us deliver our services.',
+            'Essential cookies are always active.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['Fresh cookies help us raise money for the school trip']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
