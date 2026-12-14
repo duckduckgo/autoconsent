@@ -115,6 +115,11 @@ export const snippets = {
                     .split('=', 2)[1],
             ),
         ).consents.statistics,
+    EVAL_CAMPTOCAMP_DETECT: () => !JSON.parse(localStorage.getItem('Gdpr.preferences') || '{}').choice,
+    EVAL_CAMPTOCAMP_TEST: () => {
+        const choice = JSON.parse(localStorage.getItem('Gdpr.preferences') || '{}').choice;
+        return !!choice && !choice.statistics && !choice.ad;
+    },
     EVAL_CC_BANNER2_0: () => !!document.cookie.match(/sncc=[^;]+D%3Dtrue/),
     // saves the CMP's own "always active" (necessary only) value, as its dismiss/deny/GPC handlers do
     EVAL_CLARIP_OPT_OUT: () => {

@@ -1,0 +1,9 @@
+{
+    "cmp": "camptocamp",
+    "tests": [
+        {
+            "note": "the banner slides in only after the first scroll, click, key press or resize; the rule rejects before that",
+            "sites": ["https://www.camptocamp.org/"]
+        }
+    ]
+}

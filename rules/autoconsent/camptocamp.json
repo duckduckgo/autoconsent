@@ -1,0 +1,19 @@
+{
+    "name": "camptocamp",
+    "vendorUrl": "https://www.camptocamp.org/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?camptocamp\\.org/"
+    },
+    "prehideSelectors": [".gdpr-content"],
+    "detectCmp": [{ "exists": ".gdpr-content button[data-msgid='Deny all']" }],
+    "detectPopup": [
+        { "visible": ".gdpr-content button[data-msgid='Deny all']" },
+        {
+            "eval": "EVAL_CAMPTOCAMP_DETECT",
+            "comment": "the banner stays off-screen until the first user interaction, so check the stored choice instead"
+        }
+    ],
+    "optIn": [{ "waitForThenClick": ".gdpr-content button[data-msgid='Allow all']" }],
+    "optOut": [{ "waitForThenClick": ".gdpr-content button[data-msgid='Deny all']" }],
+    "test": [{ "eval": "EVAL_CAMPTOCAMP_TEST" }]
+}
