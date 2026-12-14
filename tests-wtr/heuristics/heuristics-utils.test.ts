@@ -1274,6 +1274,10 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Ausblenden',
             'Ok. Ausblenden.',
             'Hinweis ausblenden',
+            'Melding verbergen',
+            'Dit bericht verbergen',
+            'Verberg deze melding',
+            'X cookiesbanner verbergen',
             'Ок',
             'Окей',
             '閉じる',
@@ -1288,7 +1292,15 @@ describe('classifyButtonTextRegex with more button labels', () => {
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('acknowledge');
         }
-        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する', '了解更多']) {
+        for (const text of [
+            'Details ausblenden',
+            'Verbergen',
+            'Details verbergen',
+            '同意して閉じる',
+            '確認して同意する',
+            '確認する',
+            '了解更多',
+        ]) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('acknowledge');
         }
     });

@@ -1157,6 +1157,9 @@ export const ACKNOWLEDGE_PATTERNS = [
     /^continue (to )?brows(e|ing)( (the|our) (site|website))?$/is,
     // German "hide", e.g. "ausblenden", "hinweis ausblenden", "ok. ausblenden."
     /^(ok[ .!,]*)?(hinweis )?ausblenden[ .!]*$/is,
+    // Dutch "hide", e.g. "melding verbergen", "dit bericht verbergen", "verberg deze melding"; not bare "verbergen"
+    /^(x )?((dit|deze) )?(cookie(s)? ?)?(melding|bericht|banner) verbergen[ .!]*$/is,
+    /^verberg (dit|deze) (cookie(s)? ?)?(melding|bericht|banner)( x)?[ .!]*$/is,
 
     'continue',
     'x',
