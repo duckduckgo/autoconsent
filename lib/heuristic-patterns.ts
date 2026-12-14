@@ -240,6 +240,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bdoor op\b.{0,60}?\bte klikken\b.{0,40}?\bga(?:at)? (?:u|je) akkoord\b/gi,
     /\balle cookies accepteren\b/gi,
     /\btoestemming voor (?:\S+ ){0,3}cookies\b/gi,
+    // "We gebruiken Google Analytics om …"; privacy statements say this too, so popup text only
+    { pattern: /\b(?:we|wij) gebruiken (?:[\w-]+ )?analytics (?:om|voor)\b/gi, input: 'popup' },
 
     // Spanish (ES)
     /(si|al) contin[úu]a[sr]?( navegando)?.{0,100} cookie/gi,

@@ -623,6 +623,14 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
         ]);
     });
 
+    it('detects "we gebruiken Google Analytics om" in popups only', () => {
+        const text =
+            "Mogen we meekijken?\nWe gebruiken Google Analytics om te zien welke pagina's goed gelezen worden. Dat doen we alleen als jij dat goed vindt.";
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['We gebruiken analytische software in ons adviesbureau', 'Hoe gebruiken we Google Analytics 4 in WordPress?']);
+    });
+
     it('does not detect unrelated text', () => {
         expectNotDetected([
             'On utilise du beurre dans nos cookies',
