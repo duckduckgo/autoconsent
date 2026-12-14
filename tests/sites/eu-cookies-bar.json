@@ -1,0 +1,13 @@
+{
+    "cmp": "eu-cookies-bar",
+    "tests": [
+        {
+            "note": "Bar with a decline button",
+            "sites": ["https://www.igualdad.gob.es/", "https://groundswellinternational.org/", "https://www.mensa.cz/"]
+        },
+        {
+            "note": "Bar without a decline button: opt-out saves the settings dialog",
+            "sites": ["https://wasp-sweden.org/", "https://www.gamesfanatic.pl/", "https://ovilex.com/"]
+        }
+    ]
+}

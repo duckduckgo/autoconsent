@@ -1,0 +1,25 @@
+{
+    "name": "eu-cookies-bar",
+    "vendorUrl": "https://wordpress.org/plugins/eu-cookies-bar/",
+    "prehideSelectors": [".eu-cookies-bar-cookies-bar-wrap"],
+    "detectCmp": [
+        {
+            "exists": ".eu-cookies-bar-cookies-bar-wrap :is(.eu-cookies-bar-cookies-bar-button-decline, .eu-cookies-bar-cookies-bar-button-settings)"
+        }
+    ],
+    "detectPopup": [{ "visible": ".eu-cookies-bar-cookies-bar-wrap" }],
+    "optIn": [{ "waitForThenClick": ".eu-cookies-bar-cookies-bar-wrap .eu-cookies-bar-cookies-bar-button-accept" }],
+    "optOut": [
+        {
+            "if": { "exists": ".eu-cookies-bar-cookies-bar-wrap .eu-cookies-bar-cookies-bar-button-decline" },
+            "then": [{ "waitForThenClick": ".eu-cookies-bar-cookies-bar-wrap .eu-cookies-bar-cookies-bar-button-decline" }],
+            "else": [
+                { "waitForThenClick": ".eu-cookies-bar-cookies-bar-wrap .eu-cookies-bar-cookies-bar-button-settings" },
+                { "waitForVisible": ".eu-cookies-bar-cookies-bar-settings-save-button" },
+                { "click": ".eu-cookies-bar-cookie-checkbox:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": ".eu-cookies-bar-cookies-bar-settings-save-button" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "eu_cookies_bar=" }]
+}
