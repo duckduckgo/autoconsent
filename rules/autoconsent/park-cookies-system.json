@@ -1,0 +1,9 @@
+{
+    "name": "park-cookies-system",
+    "cosmetic": true,
+    "prehideSelectors": ["#park-cookiebar-el"],
+    "detectCmp": [{ "exists": "#park-cookiebar-el #park-cookiebar-bt-continue" }],
+    "detectPopup": [{ "visible": "#park-cookiebar-el" }],
+    "optIn": [{ "waitForThenClick": "#park-cookiebar-el #park-cookiebar-bt-continue" }],
+    "optOut": [{ "hide": "#park-cookiebar-el" }]
+}

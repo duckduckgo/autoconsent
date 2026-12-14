@@ -1,0 +1,9 @@
+{
+    "cmp": "park-cookies-system",
+    "tests": [
+        {
+            "note": "Cosmetic: the plugin's only dismiss button stores full consent, even after unchecking the optional categories in the settings panel.",
+            "sites": ["https://stadsherstel.nl/", "https://www.nidi.nl/", "https://www.kl.nl/", "https://flevocampus.nl/"]
+        }
+    ]
+}
