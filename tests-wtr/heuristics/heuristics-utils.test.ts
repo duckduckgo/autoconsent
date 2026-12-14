@@ -198,6 +198,19 @@ describe('checkHeuristicPatterns with French popups', () => {
         }
     });
 
+    it('detects short "Cookies : consultez notre politique" popup notices', () => {
+        const text = 'Cookies : consultez notre politique de confidentialite.\nEn savoir plus\nPas maintenant\nOK';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(
+            checkHeuristicPatterns('Cookies\u00a0: consultez notre politique de confidentialité.', 'popup').patterns.length,
+        ).to.be.greaterThan(0);
+        // page text and unrelated notices
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(
+            checkHeuristicPatterns('Pour toute question, consultez notre politique de confidentialité.', 'popup').patterns,
+        ).to.have.length(0);
+    });
+
     it('does not detect unrelated French text', () => {
         const texts = [
             'Rejeter les candidatures incomplètes',
