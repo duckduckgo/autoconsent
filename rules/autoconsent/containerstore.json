@@ -1,0 +1,10 @@
+{
+    "name": "containerstore.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?containerstore\\.com/" },
+    "prehideSelectors": ["#cookie-consent-banner"],
+    "detectCmp": [{ "exists": "#cookie-consent-banner" }],
+    "detectPopup": [{ "visible": "#cookie-consent-banner" }],
+    "optIn": [{ "waitForThenClick": "#cookie-consent-banner .cookie-consent-button" }],
+    "optOut": [{ "eval": "EVAL_CONTAINERSTORE_OPT_OUT" }, { "waitForVisible": "#cookie-consent-banner", "check": "none", "timeout": 2000 }],
+    "test": [{ "cookieContains": "__cpp_privacy_opt_out__=true" }]
+}

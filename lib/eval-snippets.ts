@@ -129,6 +129,12 @@ export const snippets = {
         const m = window.claripCookieManager;
         return !!m && !!m.$cookieAlwaysActiveValue && m.getCookie(m.$claripCookieName) === m.$cookieAlwaysActiveValue;
     },
+    // the preferences modal is in a closed shadow root, so save the opt-out through the page API like its Save button does
+    EVAL_CONTAINERSTORE_OPT_OUT: () => {
+        if (!window.CookiePrivacyWidget || !window.CookieConsentBanner) return false;
+        window.CookiePrivacyWidget.setPrivacyOptOut(true);
+        return window.CookieConsentBanner.hideBanner();
+    },
     // the close icon is an SVG, which has no click() method
     EVAL_COOKIE_POPUP_CLOSE: () =>
         document.querySelector('#cookie-popup #close-cookies').dispatchEvent(new MouseEvent('click', { bubbles: true })) || true,

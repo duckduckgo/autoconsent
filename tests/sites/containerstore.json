@@ -1,0 +1,10 @@
+{
+    "cmp": "containerstore.com",
+    "tests": [
+        {
+            "note": "the banner is only served to some locations (reliably Canada and California); not shown in GB/DE and only intermittently elsewhere in the US",
+            "sites": ["https://www.containerstore.com/"],
+            "options": { "onlyRegions": ["CA"] }
+        }
+    ]
+}
