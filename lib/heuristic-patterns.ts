@@ -319,6 +319,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /norberaren eta hirugarrenen cookie-?ak baino ez ditu erabiltzen/gi,
     /web orri honek cookieak erabiltzen ditu/gi,
     /webgune honek cookie propioak eta hirugarrenen cookie-fitxategiak erabiltzen ditu/gi,
+    // e.g. "cookie teknikoak soilik erabiltzen ditu" (only uses technical cookies)
+    /\bcookie (?:\S+ ){1,2}erabiltzen ditu(?:gu)?\b/gi,
 
     // Galician (GL)
     /^\s*empregamos cookies propias\b/gi,
@@ -1193,6 +1195,9 @@ export const ACKNOWLEDGE_PATTERNS = [
     // e.g. "ciente" / "estou ciente" (I'm aware), "entendi" (got it)
     /^(estou )?ciente[ !.]*$/s,
     /^entendi[ !.]*$/s,
+
+    // Basque (EU), e.g. "ulertuta" / "ulertu dut" (understood)
+    /^(ulertuta|ulertu dut)[ !.]*$/s,
 
     // Polish (PL)
     'kontynuuj',

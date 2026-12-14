@@ -284,6 +284,22 @@ describe('checkHeuristicPatterns with Arabic popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Basque popups', () => {
+    it('detects Basque cookie notices', () => {
+        const texts = [
+            'Webgune honek funtzionatzeko ezinbestekoak diren cookie teknikoak soilik erabiltzen ditu (adibidez, saioa mantentzeko).',
+            'Gure webguneak cookie analitikoak erabiltzen ditu.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Basque text', () => {
+        expect(checkHeuristicPatterns('Euskarazko adimen artifizial irekia erabiltzen dugu').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -1177,6 +1193,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ho entenc')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Entès!')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Entesos')).to.equal('acknowledge');
+    });
+
+    it('matches Basque acknowledge buttons', () => {
+        expect(classifyButtonTextRegex('Ulertuta')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Ulertu dut!')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Ulertuta eta onartuta')).to.equal('other');
     });
 
     it('matches Portuguese acknowledge buttons', () => {

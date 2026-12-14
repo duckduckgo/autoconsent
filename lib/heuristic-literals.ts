@@ -244,6 +244,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["norberaren eta hirugarrenen cookie"],
     ["web orri honek cookieak erabiltzen ditu"],
     ["webgune honek cookie propioak eta hirugarrenen cookie-fitxategiak erabiltzen ditu"],
+    ["erabiltzen ditu"],
     ["empregamos cookies propias"],
     ["este portal emprega cookies propias ou de terceiros con fins analíticos"],
     ["использу"],
