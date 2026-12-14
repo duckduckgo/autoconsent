@@ -240,6 +240,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bdoor op\b.{0,60}?\bte klikken\b.{0,40}?\bga(?:at)? (?:u|je) akkoord\b/gi,
     /\balle cookies accepteren\b/gi,
     /\btoestemming voor (?:\S+ ){0,3}cookies\b/gi,
+    // analytics notices without the cookie noun: "We tellen met Google Analytics hoeveel mensen …"; policy pages say it too
+    { pattern: /\b(?:we|wij) (?:gebruiken|tellen met|meten met) google analytics\b/gi, input: 'popup' },
 
     // Spanish (ES)
     /(si|al) contin[úu]a[sr]?( navegando)?.{0,100} cookie/gi,

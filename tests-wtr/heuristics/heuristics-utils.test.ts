@@ -571,6 +571,18 @@ describe('checkHeuristicPatterns with more English wording', () => {
         expect(detectsPage(`${text}\nAlle akzeptieren\nAblehnen`)).to.be.true;
     });
 
+    it('detects Dutch Google Analytics notices in popups only', () => {
+        const texts = [
+            'Help ons tellen\nWe tellen met Google Analytics hoeveel mensen ons lezen. Meer in onze cookieverklaring.\nAkkoord, tel mee\nLiever niet',
+            'Wij gebruiken Google Analytics om het bezoek te meten.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['Hoe gebruiken we Google Analytics 4 in een webshop?', 'We tellen met de hand hoeveel mensen er komen.']);
+    });
+
     it('detects "use cookies to <purpose>" with any subject in popups only', () => {
         const text = "Linkme and the page you're visiting use cookies to keep things working, measure visits and show relevant ads.";
         expect(detectsPopup(text)).to.be.true;
