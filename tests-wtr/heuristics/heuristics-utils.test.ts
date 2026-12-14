@@ -486,6 +486,26 @@ describe('checkHeuristicPatterns with Polish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Spanish and Catalan analytics cookie popups', () => {
+    it('detects Spanish and Catalan analytics cookie notices', () => {
+        const texts = [
+            'Cookies de analítica\nUsamos Google Analytics para saber qué recursos se utilizan y mejorarlos, solo si lo aceptas.',
+            "Cookies d'analítica\nFem servir Google Analytics per saber quins recursos es fan servir i millorar-los, només si ho acceptes.",
+            'Aquest lloc web només fa servir galetes analítiques amb el teu consentiment.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Spanish and Catalan text', () => {
+        expect(checkHeuristicPatterns('Curso de analítica web con Google Analytics para principiantes', 'popup').patterns).to.have.length(
+            0,
+        );
+        expect(checkHeuristicPatterns("Galetes d'avena i xocolata, receptes analitzades", 'popup').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Norwegian popups', () => {
     it('detects Norwegian cookie notices', () => {
         const texts = [

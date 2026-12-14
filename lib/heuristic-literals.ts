@@ -235,6 +235,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["de personalització i anàlisi"],
     ["utilitzem cookies i altres tecnologies"],
     ["cookies","galetes"],
+    ["cookies","galetes"],
     ["cookie propio eta hirugarrenenak helburu teknikoarekin erabiltzen ditu"],
     ["cookie propioak eta hirugarrenen cookieak erabiltzen ditugu"],
     ["cookie propioak eta hirugarrenenak helburu teknikoarekin erabiltzen ditu"],

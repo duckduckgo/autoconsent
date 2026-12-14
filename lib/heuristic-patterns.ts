@@ -262,7 +262,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:tanto nosotros como|nosotros y) nuestros (?:\d+ )?socios\b/gi,
     /\bcontinuar sin aceptar\b|\bsolo las necesarias\b/gi,
     /\bacept\w* (?:\S+ ){0,3}uso de (?:las )?cookies\b/gi,
-    /\bcookies (?:técnicas|analíticas|propias|de terceros|opcionales|necesarias)\b/gi,
+    /\bcookies (?:técnicas|analíticas|de analítica|propias|de terceros|opcionales|necesarias)\b/gi,
     /\blas cookies nos (?:ayudan|permiten)\b/gi,
     /\b(?:instalamos|empleamos)\b(?: \S+){0,4} cookies\b/gi,
     /\bacept(?:a|ar|as)? (?:el uso de |las )?(?:\S+ )?cookies\b|\bnecesitamos usar cookies\b/gi,
@@ -308,6 +308,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /utilitza cookies tècniques,\s*de personalització i anàlisi/gi,
     /utilitzem cookies i altres tecnologies/gi,
     /\b(?:utilitz\w*|fa servir|fem servir|usem)\b(?: \S+){0,3} (?:cookies|galetes)\b/gi,
+    /\b(?:cookies|galetes) (?:d['’]analítica|analítiques)\b/gi,
 
     // Basque (EU)
     /cookie propio eta hirugarrenenak helburu teknikoarekin erabiltzen ditu/gi,
