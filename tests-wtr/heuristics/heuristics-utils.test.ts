@@ -198,6 +198,19 @@ describe('checkHeuristicPatterns with French popups', () => {
         }
     });
 
+    it('detects French notices for exempt cookies in popups only', () => {
+        const texts = [
+            "L'utilisation de ce site internet ne requiert que l'utilisation de cookies fonctionnels ou statistiques, qui ne collectent pas de données personnelles. Vous pouvez vous opposer à l'utilisation de ces cookies. ✖ Fermer",
+            "Ce site nécessite l'utilisation de cookies pour fonctionner. Fermer",
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+            expect(checkHeuristicPatterns(text, 'page').patterns, text).to.have.length(0);
+        }
+        // "l'utilisation de cookies" without the site requiring it or an objection
+        expect(checkHeuristicPatterns("Un article sur l'utilisation de cookies au chocolat.", 'popup').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated French text', () => {
         const texts = [
             'Rejeter les candidatures incomplètes',
