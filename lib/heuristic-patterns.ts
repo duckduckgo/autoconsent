@@ -464,6 +464,8 @@ const REJECT_PATTERNS_ENGLISH = [
     /^opt[ -]out$/is,
     'dont enable',
     'i do not agree',
+    // anonymous analytics only, e.g. "continue with anonymized audience analytics."
+    /^continue with anonymi[sz]ed (audience )?(analytics|analysis|measurement)\.?$/is,
 ];
 
 const REJECT_PATTERNS_DUTCH = [
@@ -510,6 +512,9 @@ const REJECT_PATTERNS_FRENCH = [
 
     // "non" / "non, merci"
     /^non(,?\s+merci\.?)?$/is,
+
+    // CNIL-exempt minimum: "continuer avec l'analyse d'audience anonymisée"
+    /^continuer avec (lanalyse|la mesure) daudience anonymisée\.?$/is,
 ];
 
 const REJECT_PATTERNS_GERMAN = [
