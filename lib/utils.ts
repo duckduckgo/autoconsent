@@ -85,7 +85,7 @@ export function copyObject(data: any) {
 }
 
 export function normalizeConfig(providedConfig: any): Config {
-    const defaultConfig: any = {
+    const defaultConfig: Config = {
         enabled: true,
         autoAction: 'optOut', // if falsy, the extension will wait for an explicit user signal before opting in/out
         disabledCmps: [],
@@ -111,12 +111,6 @@ export function normalizeConfig(providedConfig: any): Config {
         heuristicPopupSearchTimeout: 100,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
-        // PROTOTYPE
-        sliceMode: 'off',
-        sliceBudgetMs: 10,
-        sliceMinRules: 1,
-        sliceYield: 'scheduler',
-        sliceAwaitCode: false,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
     // filter out any unknown entries
