@@ -1,0 +1,22 @@
+{
+    "name": "labelvier-cookie-engine",
+    "vendorUrl": "https://labelvier.nl/",
+    "prehideSelectors": ["#cookie-notice:has(button[onclick*='cookieEngine.showCookiePreferences'])"],
+    "detectCmp": [{ "exists": "#cookie-notice button[onclick*='cookieEngine.showCookiePreferences']" }],
+    "detectPopup": [{ "visible": "#cookie-notice button[onclick*='cookieEngine.showCookiePreferences']" }],
+    "optIn": [{ "waitForThenClick": "#cookie-notice button[onclick*='cookieEngine.setAcceptCookie']" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie-notice button[onclick*='cookieEngine.showCookiePreferences']" },
+        { "waitForVisible": "#cookie-settings button[onclick*='cookieEngine.saveCookiePreferences']" },
+        {
+            "if": { "exists": "#cookie-settings input[type=checkbox]:not(:disabled):checked" },
+            "then": [{ "click": "#cookie-settings input[type=checkbox]:not(:disabled):checked", "all": true }]
+        },
+        { "click": "#cookie-settings button[onclick*='cookieEngine.saveCookiePreferences']" }
+    ],
+    "test": [
+        { "cookieContains": "cookieAccepted=true" },
+        { "cookieContains": "level1Accepted=", "negated": true },
+        { "cookieContains": "level2Accepted=", "negated": true }
+    ]
+}
