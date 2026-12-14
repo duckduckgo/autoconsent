@@ -1,0 +1,23 @@
+{
+    "name": "websudoku-onetrust-frame",
+    "runContext": {
+        "main": false,
+        "frame": true,
+        "urlPattern": "^https?://(\\w+\\.)?websudoku\\.com/"
+    },
+    "prehideSelectors": ["#onetrust-banner-sdk"],
+    "detectCmp": [{ "exists": "#onetrust-banner-sdk" }],
+    "detectPopup": [{ "visible": "#onetrust-banner-sdk,#onetrust-pc-sdk", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "#onetrust-accept-btn-handler" }],
+    "optOut": [
+        {
+            "if": { "visible": "#onetrust-reject-all-handler" },
+            "then": [{ "click": "#onetrust-reject-all-handler" }],
+            "else": [
+                { "waitForThenClick": "#onetrust-pc-btn-handler" },
+                { "waitForThenClick": "#onetrust-pc-sdk .ot-pc-refuse-all-handler" }
+            ]
+        }
+    ],
+    "test": [{ "eval": "EVAL_ONETRUST_1" }]
+}
