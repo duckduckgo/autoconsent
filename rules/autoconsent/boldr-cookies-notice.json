@@ -1,0 +1,23 @@
+{
+    "name": "boldr-cookies-notice",
+    "vendorUrl": "https://boldragency.nl/",
+    "prehideSelectors": ["#cookies-notice:has(#cookies-notice-details-show)"],
+    "detectCmp": [
+        { "exists": "#cookies-notice #cookies-notice-details-show" },
+        { "exists": "#cookies-notice #cookies-notice-button-accept" }
+    ],
+    "detectPopup": [{ "visible": "#cookies-notice" }],
+    "optIn": [{ "waitForThenClick": "#cookies-notice-button-accept" }],
+    "optOut": [
+        { "waitForThenClick": "#cookies-notice-button-details" },
+        { "waitFor": "#cookies-notice-details-show:checked", "timeout": 2000 },
+        {
+            "click": "#cookies-notice-details-statistics-checkbox:checked,#cookies-notice-details-marketing-checkbox:checked",
+            "all": true,
+            "optional": true
+        },
+        { "click": "#cookies-notice-button-accept" },
+        { "waitForVisible": "#cookies-notice", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "cookieStatisticsAccepted=false" }, { "cookieContains": "cookieMarketingAccepted=false" }]
+}
