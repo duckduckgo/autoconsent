@@ -1,0 +1,26 @@
+{
+    "name": "chamilo",
+    "vendorUrl": "https://chamilo.org/",
+    "cosmetic": true,
+    "prehideSelectors": [".toolbar-cookie:has(input[name=\"acceptCookies\"])"],
+    "detectCmp": [
+        {
+            "exists": ".toolbar-cookie input[name=\"acceptCookies\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".toolbar-cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".toolbar-cookie .cookieUsageValidation > span[onclick*=\"submit\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".toolbar-cookie"
+        }
+    ]
+}
