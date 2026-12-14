@@ -1,0 +1,17 @@
+{
+    "cmp": "jquery-gdpr-cookie",
+    "tests": [
+        {
+            "note": "original plugin layout: Accept and Customize buttons only",
+            "sites": ["https://www.instantiations.com/"]
+        },
+        {
+            "note": "customized layout where the Customize control is a div instead of a button",
+            "sites": ["https://www.gsecret.gr/"]
+        },
+        {
+            "note": "forked plugin with a dismiss control and a Reject button",
+            "sites": ["https://www.giant-bicycles.com/de", "https://www.liv-cycling.com/de"]
+        }
+    ]
+}

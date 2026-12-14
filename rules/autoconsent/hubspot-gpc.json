@@ -1,0 +1,16 @@
+{
+    "name": "hubspot-gpc",
+    "vendorUrl": "https://www.hubspot.com/",
+    "prehideSelectors": ["#hs-banner-gpc"],
+    "detectCmp": [{ "exists": "#hs-banner-gpc #hs-banner-gpc-close-button" }],
+    "detectPopup": [{ "visible": "#hs-banner-gpc" }],
+    "optIn": [],
+    "optOut": [
+        {
+            "waitForThenClick": "#hs-banner-gpc-close-button",
+            "comment": "notice only: optional cookies are already declined because of the GPC signal"
+        },
+        { "waitForVisible": "#hs-banner-gpc", "check": "none" }
+    ],
+    "test": [{ "waitForVisible": "#hs-banner-gpc", "check": "none", "timeout": 2000 }]
+}

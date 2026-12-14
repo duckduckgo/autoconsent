@@ -71,7 +71,7 @@
                         {
                             "comment": "Open settings from banner, or dismiss disclosure-only banner.",
                             "if": {
-                                "exists": "#lanyard_root [aria-describedby=banner-description]"
+                                "exists": "#lanyard_root [aria-describedby~=banner-description]"
                             },
                             "then": [
                                 {
@@ -132,7 +132,9 @@
                     ]
                 },
                 {
-                    "click": "#lanyard_root button[class*=confirmButton], #lanyard_root div[class*=actions_] > button:nth-child(1), #lanyard_root button[class*=actionButton], #ketch-modal button[aria-label='Confirm'], #ketch-purposes-modal button[aria-label='Confirm'], #ketch-modal button[aria-label='Save Settings'], #ketch-purposes-modal button[aria-label='Save Settings']"
+                    "comment": "Some modals save and close on Reject All, leaving nothing to confirm.",
+                    "click": "#lanyard_root button[class*=confirmButton], #lanyard_root div[class*=actions_] > button:nth-child(1), #lanyard_root button[class*=actionButton], #ketch-modal button[aria-label='Confirm'], #ketch-purposes-modal button[aria-label='Confirm'], #ketch-modal button[aria-label='Save Settings'], #ketch-purposes-modal button[aria-label='Save Settings']",
+                    "optional": true
                 }
             ]
         }

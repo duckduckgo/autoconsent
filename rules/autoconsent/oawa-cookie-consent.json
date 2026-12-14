@@ -1,0 +1,20 @@
+{
+    "name": "oawa-cookie-consent",
+    "vendorUrl": "https://oawa.se/",
+    "prehideSelectors": ["#cookie-consent.cookie-consent-box"],
+    "detectCmp": [{ "exists": "#cookie-consent.cookie-consent-box .cookie-consent-dismiss" }],
+    "detectPopup": [{ "visible": "#cookie-consent.cookie-consent-box" }],
+    "optIn": [{ "waitForThenClick": "#cookie-consent .cookie-consent-accept-all" }],
+    "optOut": [
+        {
+            "if": { "visible": "#cookie-consent .cookie-consent-dismiss" },
+            "then": [{ "click": "#cookie-consent .cookie-consent-dismiss" }],
+            "else": [
+                { "click": "#cookie-consent .cookie-consent-settings" },
+                { "waitForVisible": "#cookie-consent .cookie-consent-dismiss", "timeout": 2000 },
+                { "click": "#cookie-consent .cookie-consent-dismiss" }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": "#cookie-consent", "check": "none", "timeout": 2000 }, { "cookieContains": "cookie-consent-dismiss=true" }]
+}

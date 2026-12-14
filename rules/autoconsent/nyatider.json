@@ -1,0 +1,16 @@
+{
+    "name": "nyatider.nu",
+    "runContext": { "urlPattern": "^https?://(www\\.)?nyatider\\.nu/" },
+    "prehideSelectors": ["#elementor-popup-modal-75850"],
+    "detectCmp": [{ "exists": "#elementor-popup-modal-75850 .dialog-close-button" }],
+    "detectPopup": [{ "visible": "#elementor-popup-modal-75850 .dialog-message" }],
+    "optIn": [{ "waitForThenClick": "#elementor-popup-modal-75850 .dialog-close-button" }],
+    "optOut": [
+        {
+            "waitForThenClick": "#elementor-popup-modal-75850 .dialog-close-button",
+            "comment": "notice-only popup, close is the only control"
+        },
+        { "waitForVisible": "#elementor-popup-modal-75850 .dialog-message", "check": "none" }
+    ],
+    "test": [{ "visible": "#elementor-popup-modal-75850 .dialog-message", "check": "none" }]
+}

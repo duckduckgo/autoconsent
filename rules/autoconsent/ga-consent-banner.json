@@ -1,0 +1,9 @@
+{
+    "name": "ga-consent-banner",
+    "prehideSelectors": ["#ga-consent-banner", "#ga-consent-overlay"],
+    "detectCmp": [{ "exists": "#ga-consent-banner #ga-decline" }],
+    "detectPopup": [{ "visible": "#ga-consent-banner #ga-decline" }],
+    "optIn": [{ "waitForThenClick": "#ga-consent-banner #ga-accept" }],
+    "optOut": [{ "waitForThenClick": "#ga-consent-banner #ga-decline" }],
+    "test": [{ "waitForVisible": "#ga-consent-banner", "check": "none", "timeout": 1000 }]
+}

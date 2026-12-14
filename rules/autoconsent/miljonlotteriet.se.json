@@ -1,0 +1,19 @@
+{
+    "name": "miljonlotteriet.se",
+    "vendorUrl": "https://www.miljonlotteriet.se/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?miljonlotteriet\\.se/" },
+    "prehideSelectors": ["#cookie-consent.bg_cookie"],
+    "detectCmp": [{ "exists": "#cookie-consent.bg_cookie .modal-cookie-consent .border_bt" }],
+    "detectPopup": [{ "visible": "#cookie-consent.bg_cookie .modal-cookie-consent" }],
+    "optIn": [{ "waitForThenClick": "#cookie-consent .modal-cookie-consent .green_bt" }],
+    "optOut": [
+        {
+            "click": "#cookie-consent .modal-cookie-consent input[type=checkbox]:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#cookie-consent .modal-cookie-consent .border_bt" },
+        { "waitForVisible": "#cookie-consent .modal-cookie-consent", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "CookieConsent=" }, { "cookieContains": "%22statistics%22%3A0%2C%22marketing%22%3A0" }]
+}

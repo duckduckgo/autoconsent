@@ -1,0 +1,10 @@
+{
+    "name": "ocean-cookie-notice",
+    "vendorUrl": "https://oceanwp.org/extension/ocean-cookie-notice/",
+    "prehideSelectors": ["#ocn-cookie-wrap:has(.ocn-icon.ocn-close)"],
+    "detectCmp": [{ "exists": "#ocn-cookie-wrap .ocn-icon.ocn-close" }],
+    "detectPopup": [{ "visible": "#ocn-cookie-wrap" }],
+    "optIn": [{ "waitForThenClick": "#ocn-cookie-wrap .ocn-close" }],
+    "optOut": [{ "waitForThenClick": "#ocn-cookie-wrap .ocn-icon.ocn-close" }],
+    "test": [{ "waitForVisible": "#ocn-cookie-wrap", "check": "none", "timeout": 2000 }]
+}

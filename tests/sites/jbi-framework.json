@@ -1,0 +1,18 @@
+{
+    "cmp": "jbi-framework",
+    "note": "notice-only banner of the jbi-framework WordPress plugin with a single \"Jeg godtar\" / \"I agree\" button, so opt-out hides it",
+    "tests": [
+        {
+            "note": "Norwegian banner, .gdpr-content layout",
+            "sites": ["https://jesting.no/", "https://www.nff.no/", "https://n4f.no/", "https://aas-nordal.no/"]
+        },
+        {
+            "note": "Norwegian banner, .banner-gdpr layout",
+            "sites": ["https://konsis.no/"]
+        },
+        {
+            "note": "English banner",
+            "sites": ["https://tunnel.no/"]
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "name": "archwwa.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?archwwa\\.pl/" },
+    "prehideSelectors": [".cookie_modal.avia-popup"],
+    "detectCmp": [{ "exists": ".cookie_modal.avia-popup" }],
+    "detectPopup": [{ "visible": ".cookie_modal.avia-popup" }],
+    "optIn": [{ "waitForThenClick": ".cookie_modal.avia-popup .mfp-close" }],
+    "optOut": [{ "waitForThenClick": ".cookie_modal.avia-popup .mfp-close" }],
+    "test": [{ "cookieContains": "cookie_policy=1" }]
+}

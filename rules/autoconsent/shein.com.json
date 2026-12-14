@@ -2,7 +2,7 @@
     "name": "shein.com",
     "vendorUrl": "https://shein.com/",
     "runContext": {
-        "urlPattern": "^https?://([a-z]+\\.)?shein\\.com/"
+        "urlPattern": "^https?://([a-z]+\\.)?shein\\.[a-z.]+/"
     },
     "prehideSelectors": ["body > div[class*=_shein_privacy]"],
     "detectCmp": [

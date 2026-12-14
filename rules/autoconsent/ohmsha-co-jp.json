@@ -1,0 +1,29 @@
+{
+    "name": "ohmsha-co-jp",
+    "vendorUrl": "https://www.ohmsha.co.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ohmsha\\.co\\.jp/"
+    },
+    "prehideSelectors": ["dialog.l-cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": "dialog.l-cookie-consent .l-cookie-consent__agree"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "dialog.l-cookie-consent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "dialog.l-cookie-consent .l-cookie-consent__agree"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "dialog.l-cookie-consent"
+        }
+    ]
+}

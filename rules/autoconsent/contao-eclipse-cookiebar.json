@@ -1,0 +1,32 @@
+{
+    "name": "contao-eclipse-cookiebar",
+    "comment": "Cookie notice of the Eclipse theme for Contao. Its only button closes it and consents, and it is labelled Accept on many sites, so the notice is hidden instead.",
+    "cosmetic": true,
+    "minimumRuleStepVersion": 3,
+    "prehideSelectors": ["div.cookiebar.open"],
+    "detectCmp": [
+        {
+            "exists": "div.cookiebar > div.cookiebar-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.cookiebar.open > div.cookiebar-close"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.cookiebar.open > div.cookiebar-close"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.cookiebar.open"
+        },
+        {
+            "stylesheet": "body { padding-bottom: 0 !important; }",
+            "stylesheetId": "contao-eclipse-cookiebar-padding",
+            "optional": true
+        }
+    ]
+}

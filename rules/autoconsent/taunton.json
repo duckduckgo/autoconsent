@@ -9,12 +9,14 @@
     ],
     "detectPopup": [
         {
-            "exists": "#taunton-user-consent__overlay:not([aria-hidden=true])"
+            "visible": "#taunton-user-consent__overlay.taunton-user-consent-visible #taunton-user-consent__toolbar"
         }
     ],
     "optIn": [
         {
-            "click": "#taunton-user-consent__toolbar input[type=checkbox]:not(:checked)"
+            "click": "#taunton-user-consent__toolbar input[type=checkbox]:not(:checked)",
+            "optional": true,
+            "all": true
         },
         {
             "click": "#taunton-user-consent__toolbar button[type=submit]"
@@ -31,6 +33,12 @@
         }
     ],
     "test": [
+        {
+            "waitForVisible": "#taunton-user-consent__overlay.taunton-user-consent-visible",
+            "check": "none",
+            "timeout": 3000,
+            "comment": "the overlay hides once the consent cookies are written"
+        },
         {
             "cookieContains": "taunton_user_consent_submitted=true"
         }

@@ -1,10 +1,12 @@
 {
     "name": "cookie-popup-cookieok",
     "cosmetic": true,
-    "prehideSelectors": ["#cookie-popup:has([onclick*=\"cookieOk()\"]):not(:has([onclick*=\"cookieNo()\"]))"],
+    "prehideSelectors": [
+        "#cookie-popup:has([onclick*=\"cookieOk()\"]):not(:has([onclick*=\"cookieNo()\"], [onclick*=\"cookieCancel()\"], [onclick*=\"acceptNecessaryCookies()\"]))"
+    ],
     "detectCmp": [
         {
-            "exists": "#cookie-popup:not(:has([onclick*=\"cookieNo()\"])) [onclick*=\"cookieOk()\"]"
+            "exists": "#cookie-popup:not(:has([onclick*=\"cookieNo()\"], [onclick*=\"cookieCancel()\"], [onclick*=\"acceptNecessaryCookies()\"])) [onclick*=\"cookieOk()\"]"
         }
     ],
     "detectPopup": [
@@ -20,6 +22,10 @@
     "optOut": [
         {
             "hide": "#cookie-popup"
+        },
+        {
+            "hide": "#cookie-page",
+            "optional": true
         }
     ]
 }

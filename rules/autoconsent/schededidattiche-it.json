@@ -1,0 +1,13 @@
+{
+    "name": "schededidattiche-it",
+    "vendorUrl": "https://schededidattiche.it/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?schededidattiche\\.it/"
+    },
+    "prehideSelectors": ["section[data-role=\"cookie-consent\"]"],
+    "detectCmp": [{ "exists": "section[data-role=\"cookie-consent\"] [data-role=\"cookie-consent-allow\"]" }],
+    "detectPopup": [{ "visible": "section[data-role=\"cookie-consent\"]" }],
+    "optIn": [{ "waitForThenClick": "section[data-role=\"cookie-consent\"] [data-role=\"cookie-consent-allow\"]" }],
+    "optOut": [{ "hide": "section[data-role=\"cookie-consent\"]" }]
+}

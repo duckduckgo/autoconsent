@@ -1,0 +1,52 @@
+{
+    "name": "avtalat",
+    "vendorUrl": "https://www.avtalat.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?avtalat\\.se/"
+    },
+    "prehideSelectors": ["[role=\"dialog\"]:has(.cookie-modal__body)"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-modal__body, .cookie-modal-settings__body"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[role=\"dialog\"] .cookie-modal__body, [role=\"dialog\"] .cookie-modal-settings__body"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-modal__button-wrapper button:first-of-type"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".cookie-modal__button-wrapper"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".cookie-modal__button-wrapper button:last-of-type",
+                    "comment": "no reject button, open the settings view"
+                }
+            ]
+        },
+        {
+            "waitForVisible": ".cookie-modal-settings__button-wrapper button"
+        },
+        {
+            "click": ".cookie-modal-settings__body input[type=\"checkbox\"]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": ".cookie-modal-settings__button-wrapper button"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "sv-cookie-consent=."
+        }
+    ]
+}
