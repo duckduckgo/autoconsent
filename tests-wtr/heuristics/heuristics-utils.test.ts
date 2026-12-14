@@ -186,6 +186,20 @@ describe('checkHeuristicPatterns with Italian popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Spanish popups', () => {
+    it('detects Spanish Google Analytics notices that only name cookies in the link', () => {
+        const text =
+            '¿Nos dejas contar cuántas personas juegan? Usamos Google Analytics solo para saber qué juegos gustan más. Nada de anuncios. Más sobre las cookies';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+    });
+
+    it('does not detect Google Analytics mentions without cookies', () => {
+        expect(
+            checkHeuristicPatterns('Usamos Google Analytics para medir las visitas de nuestra tienda.', 'popup').patterns,
+        ).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with French popups', () => {
     it('detects French cookie notices', () => {
         const texts = [

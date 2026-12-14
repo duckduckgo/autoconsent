@@ -198,6 +198,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["continuar sin aceptar","solo las necesarias"],
     ["uso de "],
     ["cookies "],
+    [" google analytics"],
     ["las cookies nos "],
     ["instalamos","empleamos"],
     ["cookies","necesitamos usar cookies"],
