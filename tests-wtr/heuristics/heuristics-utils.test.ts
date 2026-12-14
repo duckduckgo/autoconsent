@@ -211,6 +211,14 @@ describe('checkHeuristicPatterns with French popups', () => {
             expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
         }
     });
+
+    it('detects the "Vos cookies, votre choix" notice title in popups only', () => {
+        const text =
+            "Vos cookies, votre choix Avec votre accord, nous mesurons l'audience du site et adaptons nos publicités. Tout refuser Tout accepter";
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vos cookies préférés, votre choix de recettes', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Swedish popups', () => {

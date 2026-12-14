@@ -151,6 +151,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:en continuant.{0,100}cookie)|(?:cookie.{0,100}en continuant)/gi,
     /\ben (?:naviguant|poursuivant|continuant)\b.{0,100}confidentialité/gi,
     { pattern: /\bchoisissez ce que (?:ce|notre) site peut (?:enregistrer|stocker)\b/gi, input: 'popup' },
+    // notice title: "Vos cookies, votre choix"; popup text only, as footers link to it too
+    { pattern: /\bvos cookies, votre choix\b/gi, input: 'popup' },
 
     // DE
     /wir.{0,100}verwenden.{0,100}cookies/gi,
