@@ -1,0 +1,18 @@
+{
+    "name": "mett",
+    "vendorUrl": "https://mett.nl/",
+    "prehideSelectors": [".q-dialog:has(.mett-dialog a[href*='/legal/cookie-statement'])"],
+    "detectCmp": [{ "exists": ".mett-dialog:has(a[href*='/legal/cookie-statement'])" }],
+    "detectPopup": [{ "visible": ".mett-dialog:has(a[href*='/legal/cookie-statement'])" }],
+    "optIn": [{ "waitForThenClick": ".mett-dialog:has(a[href*='/legal/cookie-statement']) .mett-dialog-footer button.primary" }],
+    "optOut": [
+        { "waitForThenClick": ".mett-dialog:has(a[href*='/legal/cookie-statement']) .mett-dialog-footer button.secondary" },
+        { "waitForVisible": ".mett-dialog:has(a[href*='/legal/cookie-statement']) [role='checkbox']" },
+        {
+            "if": { "exists": ".mett-dialog [role='checkbox'][aria-checked='true']:not([aria-disabled='true'])" },
+            "then": [{ "click": ".mett-dialog [role='checkbox'][aria-checked='true']:not([aria-disabled='true'])", "all": true }]
+        },
+        { "waitForThenClick": ".mett-dialog:has(a[href*='/legal/cookie-statement']) .mett-dialog-footer button.primary" }
+    ],
+    "test": [{ "cookieContains": "mett-cookie-consent=eyJhY2NlcHRlZCI6WyJyZXF1aXJlZCJdLCJk" }]
+}
