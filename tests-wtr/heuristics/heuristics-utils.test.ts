@@ -707,6 +707,9 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
             'Vi benytter informasjonskapsler for å forbedre nettsiden.',
             'Vi anvender cookies for at forbedre din oplevelse.',
             'Strona wykorzystuje pliki „cookies” w celach statystycznych.',
+            '¿Podemos usar cookies para analítica y anuncios?',
+            'Dürfen wir Cookies für Analyse und Werbung verwenden?',
+            'Possiamo usare i cookie per analisi e pubblicità?',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
@@ -719,6 +722,9 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
             'We use data analytics tools in our consulting work',
             'Bake cookies and similar treats with these kitchen tools',
             'Le ultime notizie su fisco, tasse e dichiarazione dei redditi',
+            '¿Podemos usar tu dirección de correo para enviarte novedades?',
+            'Dürfen wir Ihnen unsere neuen Kekse vorstellen?',
+            'Possiamo usare il tuo indirizzo email per la newsletter?',
         ]) {
             expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
         }

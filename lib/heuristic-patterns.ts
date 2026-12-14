@@ -183,6 +183,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:einwilligung|zustimmung) (?:zu|zur|in die) (?:\S+ )?cookies\b|\bcookie-(?:zustimmung|einwilligung)\b/gi,
     /\btracking-technologien\b/gi,
     DE_SITE_USES_COOKIES,
+    // consent asked as a question: "Dürfen wir Cookies für Analyse verwenden?"
+    /\bdürfen wir (?:\S+ ){0,3}cookies\b/gi,
     // verb before the subject: "Für die Analyse nutzen wir Cookies"
     /\b(?:verwenden|nutzen|benutzen|setzen) wir\b.{0,100}cookies/gi,
     /\bwir\b.{0,100}\bsetzen\b.{0,100}cookies/gi,
@@ -271,6 +273,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bestrictamente necesarias\b/gi,
     /\balmacenar o acceder a (?:la )?información\b/gi,
     /\btecnolog[ií]as de seguimiento\b/gi,
+    // consent asked as a question: "¿Podemos usar cookies para analítica?"
+    /\b(?:podemos|puedo) usar (?:\S+ ){0,2}cookies\b/gi,
 
     // Polish (PL)
     // examples:
@@ -366,6 +370,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // TCF: "noi e i nostri partner archiviamo …", "… potremmo utilizzare dati di localizzazione", not "partner commerciali"
     /\bnoi e i nostri (?:\d+ )?partner (?:archivia\w*|memorizz\w*|potremmo|trattiamo)\b/gi,
     /\bcookies? (?:essenziali|necessari)\b/gi,
+    // consent asked as a question: "Possiamo usare i cookie per analisi?"
+    /\b(?:possiamo|posso) usare (?:\S+ ){0,2}cookies?\b/gi,
 
     // Swedish (SV)
     // e.g. "vi använder cookies", "vi använder spårningstekniker såsom cookies", "webbplatsen använder kakor"
