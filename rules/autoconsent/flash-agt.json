@@ -1,0 +1,10 @@
+{
+    "name": "flash-agt.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?flash-agt\\.com/" },
+    "prehideSelectors": [".b__pp"],
+    "detectCmp": [{ "exists": ".b__pp" }],
+    "detectPopup": [{ "visible": ".b__pp" }],
+    "optIn": [{ "waitForThenClick": ".b__pp > div > span" }],
+    "optOut": [{ "waitForThenClick": ".b__pp > div > span" }],
+    "test": [{ "visible": ".b__pp", "check": "none" }]
+}
