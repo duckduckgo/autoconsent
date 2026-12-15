@@ -107,6 +107,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
     // the consent choice itself: "Choose what this site may store and measure"
     { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
+    // a consent choice that names the tracking tools: "These tools set cookies"; how-to articles say this too, so popup text only
+    { pattern: /\b(?:these|such|which|the) tools (?:also )?(?:set|place|store) cookies\b/gi, input: 'popup' },
 
     // it might be tempting to add the patterns below, but they cause too many false positives. Don't do it :)
     // /cookies? settings/i,
@@ -366,6 +368,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // TCF: "noi e i nostri partner archiviamo …", "… potremmo utilizzare dati di localizzazione", not "partner commerciali"
     /\bnoi e i nostri (?:\d+ )?partner (?:archivia\w*|memorizz\w*|potremmo|trattiamo)\b/gi,
     /\bcookies? (?:essenziali|necessari)\b/gi,
+    // "Questi strumenti impostano cookie", as in English, popup text only
+    { pattern: /\b(?:questi|tali) strumenti (?:impostano|installano|salvano) (?:i )?cookies?\b/gi, input: 'popup' },
 
     // Swedish (SV)
     // e.g. "vi använder cookies", "vi använder spårningstekniker såsom cookies", "webbplatsen använder kakor"

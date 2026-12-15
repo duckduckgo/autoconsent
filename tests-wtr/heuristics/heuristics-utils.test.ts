@@ -563,6 +563,17 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "these tools set cookies" in popups only', () => {
+        const text =
+            'Accept: we also load Google Analytics and Microsoft Clarity. These tools set cookies, and Clarity records how pages are used.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        const itText = 'Carichiamo anche Google Analytics e Microsoft Clarity. Questi strumenti impostano cookie.';
+        expect(detectsPopup(itText)).to.be.true;
+        expect(detectsPage(itText)).to.be.false;
+        expectNotDetected(['Our power tools set the standard for quality', 'These tools set up your kitchen for baking cookies']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
