@@ -34,6 +34,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwhich (?:types? of )?cookies (?:that )?you (?:accept|allow|want)\b/gi,
     /\b(?:stores?|places?) cookies on your (?:device|computer|browser)\b/gi,
     /\byour consent to (?:collect|use|store|process|set)\b/gi,
+    /\bwith your consent\b.{0,100}\bcookies?\b/gi,
     /\byou agree to (?:our |the )?cookie use\b/gi,
     /\bblocking some types of cookies\b/gi,
     // consent management platform footers
@@ -298,6 +299,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(użyci[ea]|używani[ea]|wykorzystywani[ea]|stosowani[ea]) (ciasteczek|plików cookie)/gi,
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
+    /za twoją zgodą.{0,100}(cookie|ciasteczk)/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
 
     // Catalan (CA)

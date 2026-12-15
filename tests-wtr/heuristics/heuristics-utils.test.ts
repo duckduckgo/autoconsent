@@ -91,6 +91,12 @@ describe('checkHeuristicPatterns', () => {
         expect(patterns.length).to.be.greaterThan(0);
     });
 
+    it('detects "with your consent … cookies" notices', () => {
+        const text = 'With your consent the site will use Google Analytics (Google cookies) to count visits.';
+        expect(checkHeuristicPatterns(text).patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('With your consent we will send you updates about new votes.').patterns).to.have.length(0);
+    });
+
     it('detects short "cookies for statistics" popup notices', () => {
         const text = 'Cookies for visit statistics. Privacy notice Decline Accept';
         const { snippets } = checkHeuristicPatterns(text, 'popup');
@@ -475,6 +481,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
         const texts = [
             'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
             'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+            'Za Twoją zgodą strona użyje Google Analytics (pliki cookie Google), by liczyć odwiedziny.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -483,6 +490,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
 
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Za Twoją zgodą wyślemy Ci powiadomienia o nowych głosowaniach.').patterns).to.have.length(0);
     });
 });
 
