@@ -10,6 +10,7 @@ const popupContent = '#truste-consent-content';
 const bannerOverlay = '#trustarc-banner-overlay';
 const bannerContainer = '#truste-consent-track';
 const prefCenterDeclineAll = ['.truste_popframe.trustarc_newcm_container', '[data-button-key="decline_all"], .trustarc-declineall-btn'];
+const prefCenterClose = ['.truste_popframe.trustarc_newcm_container', '[data-button-key="close"]'];
 
 export default class TrustArcTop extends AutoConsentCMPBase {
     name = 'TrustArc-top';
@@ -76,9 +77,11 @@ export default class TrustArcTop extends AutoConsentCMPBase {
         await this.click(cookieSettingsButton);
 
         // newer versions render the preference center in a shadow root on the main page instead of an iframe
-        if (await this.waitForElement(prefCenterDeclineAll, 3000)) {
+        if (await this.waitForElement(prefCenterDeclineAll, 5000)) {
             this._optOutDone = true;
             await this.click(prefCenterDeclineAll);
+            // close the "settings submitted" confirmation some setups show; not awaited, as others reload on decline
+            this.waitForElement(prefCenterClose, 3000).then((found) => found && this.click(prefCenterClose));
         }
 
         // schedule cleanup
