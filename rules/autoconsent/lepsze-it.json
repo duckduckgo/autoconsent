@@ -1,0 +1,9 @@
+{
+    "name": "lepsze-it",
+    "prehideSelectors": ["#cookieConsentModal"],
+    "detectCmp": [{ "exists": "#cookieConsentModal #odrzucOpcjonalne" }],
+    "detectPopup": [{ "visible": "#cookieConsentModal #odrzucOpcjonalne" }],
+    "optIn": [{ "waitForThenClick": "#cookieConsentModal .btnZgodaNaWszystko" }],
+    "optOut": [{ "waitForThenClick": "#cookieConsentModal #odrzucOpcjonalne" }],
+    "test": [{ "waitForVisible": "#cookieConsentModal", "check": "none", "timeout": 1000 }]
+}

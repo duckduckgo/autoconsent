@@ -1,0 +1,34 @@
+{
+    "name": "listarobinson.es",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?listarobinson\\.es/"
+    },
+    "prehideSelectors": ["#cookieConsent"],
+    "detectCmp": [
+        {
+            "exists": "#cookieConsent #closeCookieConsent"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieConsent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieConsent #closeCookieConsent"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookieConsent #closeCookieConsent"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookieConsent",
+            "check": "none",
+            "timeout": 3000
+        }
+    ]
+}

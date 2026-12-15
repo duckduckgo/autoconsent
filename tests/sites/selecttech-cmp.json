@@ -1,0 +1,10 @@
+{
+    "cmp": "selecttech-cmp",
+    "tests": [
+        {
+            "note": "the page reloads after the consent choice, so the self-test can miss the result",
+            "sites": ["https://gebrauchtwagen.mercedes-benz.de/", "https://www.gasser.iveco-preowned.it/", "https://www.autodo.de/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

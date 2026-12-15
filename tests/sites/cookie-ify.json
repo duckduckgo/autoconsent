@@ -1,0 +1,21 @@
+{
+    "cmp": "cookie-ify",
+    "note": "cookie-ify notice widget of Blogger templates; the container id has an optional theme prefix (e.g. gnews-pro-cookie-ify). The only button is a site-configured accept/OK, so the rule hides the notice",
+    "tests": [
+        {
+            "note": "unprefixed #cookie-ify with an OK button",
+            "sites": ["http://mac365.dk/"]
+        },
+        {
+            "note": "theme-prefixed containers (next-pro, gnews-pro, paperify-pro, litespot-pro, vtrick-pro, supermag) with an accept button",
+            "sites": [
+                "http://www.muungwana.co.tz/",
+                "https://www.cybernog.com/",
+                "https://www.chojna24.pl/",
+                "https://www.srdlawnotes.com/",
+                "https://www.jakhira.com/",
+                "https://www.mashable.com.ng/"
+            ]
+        }
+    ]
+}

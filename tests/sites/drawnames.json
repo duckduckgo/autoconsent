@@ -1,0 +1,22 @@
+{
+    "cmp": "drawnames",
+    "tests": [
+        {
+            "note": "each country domain redirects visitors from other countries to their local domain behind a location prompt, so every domain runs only in its own country (and NO, which has no local domain)",
+            "sites": ["https://www.drawnames.com/"],
+            "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "sites": ["https://www.drawnames.co.uk/"],
+            "options": { "onlyRegions": ["GB"] }
+        },
+        {
+            "sites": ["https://www.drawnames.de/"],
+            "options": { "onlyRegions": ["DE"] }
+        },
+        {
+            "sites": ["https://www.drawnames.fr/"],
+            "options": { "onlyRegions": ["FR", "NO"] }
+        }
+    ]
+}

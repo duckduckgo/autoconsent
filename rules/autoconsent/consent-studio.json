@@ -36,8 +36,48 @@
                     "then": [{ "click": "#cs-banner-host .cs-banner [cs-consent=reject]" }],
                     "else": [
                         {
-                            "waitForThenClick": "#cs-banner-host .cs-banner [cs-action=close]",
-                            "comment": "labelled Close overview - Reject all"
+                            "if": { "exists": "#cs-banner-host .cs-banner [cs-action=close]" },
+                            "then": [
+                                {
+                                    "click": "#cs-banner-host .cs-banner [cs-action=close]",
+                                    "comment": "labelled Close overview - Reject all"
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "if": { "visible": "#cs-banner-host .cs-banner [cs-consent=selection]" },
+                                    "then": [
+                                        {
+                                            "if": { "exists": "#cs-banner-host .cs-banner .cs-switch__input:checked:not([disabled])" },
+                                            "then": [
+                                                {
+                                                    "click": "#cs-banner-host .cs-banner .cs-switch__input:checked:not([disabled])",
+                                                    "all": true
+                                                }
+                                            ]
+                                        },
+                                        { "waitForThenClick": "#cs-banner-host .cs-banner [cs-consent=selection]", "retry": 2 }
+                                    ],
+                                    "else": [
+                                        {
+                                            "click": "#cs-banner-host .cs-banner [cs-action=show_list]",
+                                            "comment": "no reject or selection in the banner: save the selection from the overview"
+                                        },
+                                        { "waitForVisible": "#cs-banner-host .cs-list [cs-consent=selection]" },
+                                        {
+                                            "if": { "exists": "#cs-banner-host .cs-list .cs-switch__input:checked:not([disabled])" },
+                                            "then": [
+                                                {
+                                                    "click": "#cs-banner-host .cs-list .cs-switch__input:checked:not([disabled])",
+                                                    "all": true
+                                                }
+                                            ]
+                                        },
+                                        { "waitForThenClick": "#cs-banner-host .cs-list [cs-consent=selection]", "retry": 2 },
+                                        { "waitForVisible": "#cs-banner-host .cs-list", "check": "none" }
+                                    ]
+                                }
+                            ]
                         }
                     ]
                 },
@@ -72,5 +112,13 @@
             ]
         }
     ],
-    "test": [{ "wait": 500 }, { "cookieContains": "consent-studio__storage=[%22functional%22]" }]
+    "test": [
+        { "wait": 500 },
+        {
+            "any": [
+                { "cookieContains": "consent-studio__storage=[%22functional%22]" },
+                { "cookieContains": "consent-studio__storage=%5B%22functional%22%5D" }
+            ]
+        }
+    ]
 }

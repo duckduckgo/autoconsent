@@ -1,0 +1,10 @@
+{
+    "cmp": "no-dial.com",
+    "tests": [
+        {
+            "sites": ["https://no-dial.com/en", "https://no-dial.com/ja"],
+            "note": "outside European time zones the site reloads the page after Reject, so the self-test message never arrives",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

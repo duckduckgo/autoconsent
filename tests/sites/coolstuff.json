@@ -1,0 +1,13 @@
+{
+    "cmp": "coolstuff",
+    "tests": [
+        {
+            "note": "Settings flyout variant: reject all is only in the cookie settings view",
+            "sites": ["https://www.coolstuff.no/", "https://www.coolstuff.se/", "https://www.coolstuff.fi/", "https://www.coolstuff.de/"]
+        },
+        {
+            "note": "Variant with a reject all button in the first view",
+            "sites": ["https://www.coolstuff.dk/"]
+        }
+    ]
+}
