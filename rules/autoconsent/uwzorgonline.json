@@ -1,0 +1,18 @@
+{
+    "name": "uwzorgonline.nl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?uwzorgonline\\.nl/" },
+    "prehideSelectors": ["#cmplz-cookiebanner-container"],
+    "detectCmp": [{ "exists": "#cmplz-cookiebanner-container .cmplz-cookiebanner .cmplz-save-preferences" }],
+    "detectPopup": [{ "visible": "#cmplz-cookiebanner-container .cmplz-cookiebanner", "check": "any" }],
+    "optIn": [{ "waitForThenClick": ".cmplz-cookiebanner .cmplz-accept" }],
+    "optOut": [
+        {
+            "comment": "the site's Complianz template has no deny button; saving with optional categories unchecked rejects them",
+            "click": ".cmplz-cookiebanner .cmplz-category:not(.cmplz-functional) input[type=checkbox]:checked",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".cmplz-cookiebanner .cmplz-save-preferences" }
+    ],
+    "test": [{ "cookieContains": "cmplz_banner-status=dismissed" }]
+}

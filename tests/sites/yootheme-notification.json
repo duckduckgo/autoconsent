@@ -1,0 +1,14 @@
+{
+    "cmp": "yootheme-notification",
+    "note": "notice-only corner notification whose only control is a close icon; YOOtheme's notification mode loads scripts regardless, so the icon only dismisses the notice",
+    "tests": [
+        {
+            "note": "YOOtheme Pro template (.tm-cookie-banner)",
+            "sites": ["https://adventures.org/", "https://vanlandschoot.be/", "https://synergistics.ch/"]
+        },
+        {
+            "note": "copies of the same markup in other themes, without .tm-cookie-banner",
+            "sites": ["http://jean23reims.org/", "https://mathnet.am/", "https://efgmoessingen.de/"]
+        }
+    ]
+}

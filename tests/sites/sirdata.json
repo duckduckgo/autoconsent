@@ -7,6 +7,11 @@
             "options": { "skipRegions": ["US"] }
         },
         {
+            "note": "Only \"Accept all\" plus a \"set detailed preferences\" text link; reject in the purposes view. No popup in the US",
+            "sites": ["https://lecrabeinfo.net/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
             "note": "US flavor: reject via \"Set your choices\"",
             "sites": ["https://www.medicaldaily.com/", "https://www.ibtimes.co.uk/"],
             "options": { "onlyRegions": ["US"] }
