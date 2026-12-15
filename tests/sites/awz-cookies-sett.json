@@ -1,0 +1,13 @@
+{
+    "cmp": "awz-cookies-sett",
+    "tests": [
+        {
+            "note": "banner with Accept, Settings and Decline buttons",
+            "sites": ["https://aodbiblioteka.ru/", "https://gsmu.by/", "https://3davto.ru/"]
+        },
+        {
+            "note": "banner with Accept and Decline buttons only",
+            "sites": ["https://ecolmebel.ru/", "https://kdvor.ru/"]
+        }
+    ]
+}

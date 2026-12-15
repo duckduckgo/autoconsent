@@ -1,0 +1,33 @@
+{
+    "name": "dictaly.com",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?dictaly\\.com/"
+    },
+    "prehideSelectors": [".js-cookie-bar"],
+    "detectCmp": [
+        {
+            "exists": ".js-cookie-bar .js-cookie-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-cookie-bar .js-cookie-close"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".js-cookie-bar .js-cookie-close"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".js-cookie-bar .js-cookie-close"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".js-cookie-bar",
+            "check": "none"
+        }
+    ]
+}

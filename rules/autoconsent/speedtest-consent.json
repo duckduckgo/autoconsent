@@ -1,0 +1,10 @@
+{
+    "name": "speedtest-consent",
+    "vendorUrl": "https://broadbandswitch.uk/",
+    "prehideSelectors": [".stc-banner"],
+    "detectCmp": [{ "exists": ".stc-banner .stc-actions .stc-btn-quiet" }],
+    "detectPopup": [{ "visible": ".stc-banner" }],
+    "optIn": [{ "waitForThenClick": ".stc-banner .stc-btn-primary" }],
+    "optOut": [{ "waitForThenClick": ".stc-banner .stc-btn-quiet" }],
+    "test": [{ "waitForVisible": ".stc-banner", "check": "none", "timeout": 1000 }]
+}

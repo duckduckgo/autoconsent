@@ -1,0 +1,16 @@
+{
+    "name": "convenioslaborales",
+    "vendorUrl": "https://convenioslaborales.com/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?convenioslaborales\\.com/"
+    },
+    "prehideSelectors": [".aviso-cookies"],
+    "detectCmp": [{ "exists": ".aviso-cookies .aviso-botones button[data-accion=\"rechazar\"]" }],
+    "detectPopup": [{ "visible": ".aviso-cookies" }],
+    "optIn": [{ "waitForThenClick": ".aviso-cookies button[data-accion=\"aceptar\"]" }],
+    "optOut": [{ "waitForThenClick": ".aviso-cookies button[data-accion=\"rechazar\"]" }],
+    "test": [{ "cookieContains": "ts-consent=000." }]
+}

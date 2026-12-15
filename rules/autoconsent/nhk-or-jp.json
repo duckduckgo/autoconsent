@@ -1,0 +1,12 @@
+{
+    "name": "nhk.or.jp",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?nhk\\.or\\.jp/"
+    },
+    "prehideSelectors": ["#nw_gdpr_view_id"],
+    "detectCmp": [{ "exists": "#nw_gdpr_view_id .nw_gdpr_confirm_button" }],
+    "detectPopup": [{ "visible": "#nw_gdpr_view_id" }],
+    "optIn": [{ "waitForThenClick": "#nw_gdpr_view_id .nw_gdpr_confirm_button" }],
+    "optOut": [{ "waitForThenClick": "#nw_gdpr_view_id .nw_gdpr_confirm_button" }],
+    "test": [{ "cookieContains": "nw_gdpr_accept=" }]
+}

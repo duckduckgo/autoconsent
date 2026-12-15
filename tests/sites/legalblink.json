@@ -1,0 +1,21 @@
+{
+    "cmp": "legalblink",
+    "tests": [
+        {
+            "note": "banners with a Reject all button",
+            "sites": ["https://agora-web.it/", "https://www.coseinutili.it/", "https://www.youmoto.it/"]
+        },
+        {
+            "note": "banners without a reject button, where the close icon denies consent",
+            "sites": ["https://www.titanosport.com/", "https://www.otticait.com/"]
+        },
+        {
+            "note": "banner with neither a reject button nor a close icon, so consent is denied in the settings dialog; shows our proxies a bot check",
+            "sites": ["https://www.take2me.it/"]
+        },
+        {
+            "note": "m33cloud news sites that also ship a hidden cookiecuttr banner, which must not be detected; they block our proxies",
+            "sites": ["https://www.mondosanita.it/", "https://www.polesine24.it/"]
+        }
+    ]
+}

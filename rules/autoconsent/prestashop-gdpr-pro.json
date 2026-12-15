@@ -41,8 +41,15 @@
             ]
         },
         {
-            "waitForVisible": ".gdprModal .gdpr-consent-tabs",
-            "check": "none"
+            "any": [
+                {
+                    "exists": ".gdprModal__placeholder.gdpr-animation-up"
+                },
+                {
+                    "waitForVisible": ".gdprModal .gdpr-consent-tabs",
+                    "check": "none"
+                }
+            ]
         }
     ]
 }

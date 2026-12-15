@@ -1,0 +1,17 @@
+{
+    "name": "rbcs-cookie-consent",
+    "prehideSelectors": ["#cookieConsentModal.cookie-consent-overlay"],
+    "detectCmp": [{ "exists": "#cookieConsentModal.cookie-consent-overlay [data-cookie-save]" }],
+    "detectPopup": [{ "visible": "#cookieConsentModal.cookie-consent-overlay [data-cookie-save]" }],
+    "optIn": [{ "waitForThenClick": "#cookieConsentModal.cookie-consent-overlay [data-cookie-accept-all]" }],
+    "optOut": [
+        {
+            "click": "#cookieConsentModal.cookie-consent-overlay input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#cookieConsentModal.cookie-consent-overlay [data-cookie-save]" },
+        { "waitForVisible": "#cookieConsentModal.cookie-consent-overlay", "check": "none" }
+    ],
+    "test": [{ "waitForVisible": "#cookieConsentModal.cookie-consent-overlay", "check": "none" }]
+}
