@@ -1,0 +1,36 @@
+{
+    "name": "streaming-sites-privacy-popup",
+    "comment": "Privacy popup shared by a network of localized streaming sites; buttons only work once the Astro island hydrates (drops its ssr attribute). Reject comes first, accept last.",
+    "prehideSelectors": ["[data-cookie-banner=\"true\"][data-no-smartlink=\"true\"]"],
+    "detectCmp": [
+        {
+            "exists": "[data-cookie-banner=\"true\"][data-no-smartlink=\"true\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-cookie-banner=\"true\"][data-no-smartlink=\"true\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "astro-island:not([ssr]) > [data-cookie-banner=\"true\"][data-no-smartlink=\"true\"] button:last-of-type",
+            "timeout": 10000,
+            "retry": 3
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "astro-island:not([ssr]) > [data-cookie-banner=\"true\"][data-no-smartlink=\"true\"] button:first-of-type",
+            "timeout": 10000,
+            "retry": 3
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[data-cookie-banner=\"true\"][data-no-smartlink=\"true\"]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

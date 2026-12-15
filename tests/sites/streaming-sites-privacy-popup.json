@@ -1,0 +1,17 @@
+{
+    "cmp": "streaming-sites-privacy-popup",
+    "note": "the sites share one popup template in several styles and languages (IT, FR, DE, SE, PL); it shows in every region",
+    "tests": [
+        {
+            "sites": [
+                "http://streaming-community.gay/",
+                "https://juststream.cv/",
+                "https://filmstreaming1.org/",
+                "https://kinoger-to.com/",
+                "https://dreamfilmsw.se/",
+                "https://serialefilmy.pl/",
+                "https://tvshows.pl/"
+            ]
+        }
+    ]
+}
