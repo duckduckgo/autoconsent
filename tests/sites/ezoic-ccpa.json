@@ -1,0 +1,10 @@
+{
+    "cmp": "ezoic-ccpa",
+    "tests": [
+        {
+            "note": "Ezoic (Gatekeeper Consent) US \"Privacy Preferences\" block appended to the end of the page, with \"Do Not Sell My Information\"",
+            "sites": ["https://www.healthdoc.ca/", "https://pytutorial.com/", "https://www.metric-conversions.org/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

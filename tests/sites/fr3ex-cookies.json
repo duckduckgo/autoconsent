@@ -1,0 +1,9 @@
+{
+    "cmp": "fr3ex-cookies",
+    "note": "notice-only jQuery fr3exCookies banner used on Polish sites; it has no reject control, so the rule clicks its close (x) icon",
+    "tests": [
+        {
+            "sites": ["https://e-teatr.pl/", "https://suncar.com.pl/", "https://diet4u.pl/", "https://emantia.pl/"]
+        }
+    ]
+}

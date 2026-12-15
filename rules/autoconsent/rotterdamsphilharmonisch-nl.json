@@ -1,0 +1,19 @@
+{
+    "name": "rotterdamsphilharmonisch.nl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?rotterdamsphilharmonisch\\.nl/" },
+    "prehideSelectors": ["[class*=\"CookieBannerstyles__StyledCookieBanner\"]"],
+    "detectCmp": [{ "exists": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] button.settings-btn" }],
+    "detectPopup": [{ "visible": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] button.settings-btn" }],
+    "optIn": [{ "waitForThenClick": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] .text button:not(.settings-btn)" }],
+    "optOut": [
+        { "waitForThenClick": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] button.settings-btn" },
+        { "waitForVisible": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] .settings label[for=\"marketing\"]", "timeout": 2000 },
+        {
+            "click": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] .settings input[type=\"checkbox\"]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "[class*=\"CookieBannerstyles__StyledCookieBanner\"] .text button:not(.settings-btn)" }
+    ],
+    "test": [{ "cookieContains": "marketing_cookies=0" }]
+}

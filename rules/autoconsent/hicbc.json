@@ -1,0 +1,31 @@
+{
+    "name": "hicbc",
+    "vendorUrl": "https://hicbc.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?hicbc\\.com/"
+    },
+    "prehideSelectors": ["#optInfo"],
+    "detectCmp": [{ "exists": "#optInfo #btnOptInfo" }],
+    "detectPopup": [{ "visible": "#optInfo" }],
+    "optIn": [{ "waitForThenClick": "#btnOptInfo" }],
+    "optOut": [
+        { "hide": "#optInfo" },
+        { "waitFor": ".fc-cta-do-not-consent,.fc-cta-manage-options,.fc-li-only-placeholder", "timeout": 5000, "optional": true },
+        {
+            "if": { "exists": ".fc-dialog-container" },
+            "then": [
+                {
+                    "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                    "then": [
+                        { "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                        { "waitFor": ".fc-confirm-choices", "timeout": 2000, "optional": true }
+                    ],
+                    "else": [{ "exists": ".fc-li-only-placeholder" }]
+                },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
+    ]
+}

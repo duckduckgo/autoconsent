@@ -1,0 +1,42 @@
+{
+    "name": "kanga",
+    "_metadata": {
+        "vendorUrl": "https://kanga.global/"
+    },
+    "comment": "In-app banner with hashed class names; selectors anchor on the privacy policy links, which are the same in every language.",
+    "runContext": {
+        "urlPattern": "^https?://trade\\.kanga\\.global/"
+    },
+    "detectCmp": [
+        {
+            "exists": "div:has(> div > p > a[href$=\"/info/privacy-policy/\"]) > div > button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div:has(> div > p > a[href$=\"/info/privacy-policy/\"]) > div > button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div:has(> div > p > a[href$=\"/info/privacy-policy/\"]) > div > button:last-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div:has(> div > p > a[href$=\"/info/privacy-policy/\"]) > div > button:first-child"
+        },
+        {
+            "waitForThenClick": "div:has(> div > div > div > div > a[href$=\"/info/privacy-policy/#necessary\"]) > div > button:first-child"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "|NECESSARY"
+        },
+        {
+            "cookieContains": "NECESSARY,",
+            "negated": true
+        }
+    ]
+}

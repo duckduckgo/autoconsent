@@ -1,0 +1,19 @@
+{
+    "name": "tello",
+    "vendorUrl": "https://tello.com/",
+    "runContext": { "main": true, "frame": false, "urlPattern": "^https?://(www\\.)?tello\\.com/" },
+    "prehideSelectors": ["#footer_overlay"],
+    "detectCmp": [{ "exists": "#footer_overlay #form_consent" }],
+    "detectPopup": [{ "visible": "#footer_overlay #form_consent" }],
+    "optIn": [{ "waitForThenClick": "#form_consent button[value='accept_all']" }],
+    "optOut": [
+        { "waitForThenClick": "#form_consent button.consent-options-toggle" },
+        {
+            "waitForThenClick": "#consent-options .on_off_settings_holder:not(.disabled) label[data-on_off='off']",
+            "all": true
+        },
+        { "waitForThenClick": "#form_consent button[value='accept_selected']" },
+        { "waitForVisible": "#footer_overlay", "check": "none" }
+    ],
+    "test": [{ "visible": "#footer_overlay #form_consent", "check": "none" }]
+}

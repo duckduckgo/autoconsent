@@ -1,0 +1,67 @@
+{
+    "name": "cookieblock",
+    "prehideSelectors": ["#cookie-compliant"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-compliant #introcookies #config-cookies"
+        },
+        {
+            "exists": "#cookie-compliant #formCookies #grabarAceptar"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-compliant #introcookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-compliant #cookie-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-compliant #config-cookies"
+        },
+        {
+            "waitForVisible": "#cookie-compliant #grabarAceptar"
+        },
+        {
+            "if": {
+                "exists": "#cookie-compliant #cookie_b:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookie-compliant #cookie_b"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#cookie-compliant #cookie_c:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookie-compliant #cookie_c"
+                }
+            ]
+        },
+        {
+            "click": "#cookie-compliant #grabarAceptar"
+        },
+        {
+            "waitForVisible": "#cookie-compliant",
+            "check": "none",
+            "timeout": 2000
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "ALLOW_COOKIES=a"
+        },
+        {
+            "cookieContains": "ALLOW_COOKIES=a-",
+            "negated": true
+        }
+    ]
+}
