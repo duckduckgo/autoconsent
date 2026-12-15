@@ -23,6 +23,11 @@
             "note": "banner with a hidden, unwired \"Reject All\" shortcut (implied-consent regions)",
             "sites": ["https://us.store.bambulab.com/"],
             "options": { "testOptOut": true, "testSelfTest": false, "onlyRegions": ["US"] }
+        },
+        {
+            "note": "in-page preference center whose \"Decline All\" control is a link, not a button (implied-consent regions)",
+            "sites": ["https://www.ihg.com/"],
+            "options": { "testOptOut": true, "testOptIn": false, "onlyRegions": ["US"] }
         }
     ]
 }

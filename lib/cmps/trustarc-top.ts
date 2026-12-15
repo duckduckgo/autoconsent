@@ -9,10 +9,7 @@ const shortcutOptIn = '#truste-consent-button';
 const popupContent = '#truste-consent-content';
 const bannerOverlay = '#trustarc-banner-overlay';
 const bannerContainer = '#truste-consent-track';
-const prefCenterDeclineAll = [
-    '.truste_popframe.trustarc_newcm_container',
-    'button[data-button-key="decline_all"], .trustarc-declineall-btn',
-];
+const prefCenterDeclineAll = ['.truste_popframe.trustarc_newcm_container', '[data-button-key="decline_all"], .trustarc-declineall-btn'];
 
 export default class TrustArcTop extends AutoConsentCMPBase {
     name = 'TrustArc-top';
