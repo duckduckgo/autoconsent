@@ -1,0 +1,21 @@
+{
+    "name": "soft2bet",
+    "prehideSelectors": ["stb-cookies .cookie", "stb-cookie-banner .cookies"],
+    "detectCmp": [{ "exists": "stb-cookies .cookie, stb-cookie-banner .cookies" }],
+    "detectPopup": [{ "visible": "stb-cookies .cookie, stb-cookie-banner .cookies" }],
+    "optIn": [
+        {
+            "if": { "exists": "stb-cookies" },
+            "then": [{ "waitForThenClick": "stb-cookies [data-testid=btnAcceptCookies]" }],
+            "else": [{ "waitForThenClick": "stb-cookie-banner .cookies__actions stb-button:last-child button" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "stb-cookies" },
+            "then": [{ "waitForThenClick": "stb-cookies [data-testid=btnAcceptNecessaryCookies]" }],
+            "else": [{ "waitForThenClick": "stb-cookie-banner .cookies__actions stb-button:first-child button" }]
+        }
+    ],
+    "test": [{ "cookieContains": "\"action\":\"reject\"" }]
+}

@@ -1,0 +1,20 @@
+{
+    "cmp": "soft2bet",
+    "tests": [
+        {
+            "note": "stb-cookies banner with data-testid buttons; the US gets the NJ site with the same banner; the site blocks GB, FR and NL for legal reasons; the banner only renders after the slow page load",
+            "sites": ["https://betinia.se/"],
+            "options": { "skipRegions": ["GB", "FR", "NL"], "timeout": 60000 }
+        },
+        {
+            "note": "stb-cookies banner with data-testid buttons; the sites block US, GB, FR and NL for legal reasons; the banner only renders after the slow page load",
+            "sites": ["https://campobet.se/", "https://swiper.se/"],
+            "options": { "skipRegions": ["US", "GB", "FR", "NL"], "timeout": 60000 }
+        },
+        {
+            "note": "older stb-cookie-banner layout without data-testid, the first button is \"only necessary\"; the site blocks US, GB, FR and NL for legal reasons",
+            "sites": ["https://yoyocasino.se/"],
+            "options": { "skipRegions": ["US", "GB", "FR", "NL"], "timeout": 60000 }
+        }
+    ]
+}
