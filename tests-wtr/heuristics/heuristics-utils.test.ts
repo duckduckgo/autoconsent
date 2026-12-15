@@ -673,6 +673,8 @@ describe('checkHeuristicPatterns with more Danish, Norwegian, Italian and Japane
             'Vi anvender cookies for at forbedre din oplevelse',
             'Denne hjemmeside benytter cookies',
             'Her kan du administrere dine samtykker for bruk av cookies/ informasjonskapsler på nettstedet',
+            // viftpeople.com
+            'Nødvendige cookies (fx dit login) er altid til — de kræver ikke samtykke. Derudover spørger vi om lov til at måle.',
             "Informativa sull'utilizzo dei cookie",
             '広告を配信すること等を目的に、Cookie等の「インフォマティブデータ」を利用しています。',
         ]);
@@ -681,6 +683,7 @@ describe('checkHeuristicPatterns with more Danish, Norwegian, Italian and Japane
     it('does not detect unrelated text', () => {
         expectNotDetected([
             'Du vil ansøge om at besøge, bo eller arbejde i Danmark',
+            'Forældrenes samtykke er påkrævet for at deltage i lejrskolen',
             'Il sito utilizza materiali riciclati per la costruzione',
         ]);
     });
