@@ -396,7 +396,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
 
     // Danish (DA)
     // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies", "vi bruger vores egne og tredjepartscookies"
-    /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
+    // infinitive too: "må vi bruge cookies?", "vi vil gerne anvende cookies"
+    /\b(?:bruge|anvende|benytte)r? (?:\S+ ){0,3}?\S*cookies\b/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
