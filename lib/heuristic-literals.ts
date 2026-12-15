@@ -223,6 +223,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["ta strona korzysta z ciasteczek"],
     ["uzyskujemy dostęp i przechowujemy informacje na urządzeniu"],
     [" cookie"],
+    [" plików cookie"],
     ["używamy plików"],
     ["ciasteczek","plików cookie"],
     ["wykorzystują "],

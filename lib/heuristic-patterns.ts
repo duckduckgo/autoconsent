@@ -294,6 +294,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /ta strona korzysta z ciasteczek/gi,
     /uzyskujemy dostęp i przechowujemy informacje na urządzeniu/gi,
     /używa(?:ją)? plik[ió]w? cookie/gi,
+    // future tense: "Google i Meta użyją plików cookie" (Google and Meta will use cookies)
+    /użyj[eą] plików cookie/gi,
     /używamy plików.{0,20}cookie/gi,
     /(użyci[ea]|używani[ea]|wykorzystywani[ea]|stosowani[ea]) (ciasteczek|plików cookie)/gi,
     /wykorzystują .{0,100}cookie/gi,
