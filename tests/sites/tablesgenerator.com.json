@@ -1,0 +1,10 @@
+{
+    "cmp": "tablesgenerator.com",
+    "tests": [
+        {
+            "sites": ["https://tablesgenerator.com/", "https://tablesgenerator.com/html_tables"],
+            "options": { "onlyRegions": ["GB", "FR", "NL", "NO"] },
+            "note": "The site shows the dialog only to visitors from the EEA, UK and California, by its own IP geolocation (our DE proxy geolocates to the US); elsewhere it sets the consent cookie without asking."
+        }
+    ]
+}
