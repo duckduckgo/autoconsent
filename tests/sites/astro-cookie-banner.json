@@ -7,8 +7,14 @@
             "options": { "testSelfTest": false }
         },
         {
-            "note": "PrivacyPopup component: 'modern' (cb01one.cards, lemalinois.fr), 'papa' (stbb01.fr) and 'vider' (serialefilmy.pl) variants",
-            "sites": ["https://cb01one.cards/", "https://lemalinois.fr/", "https://stbb01.fr/", "https://serialefilmy.pl/"],
+            "note": "PrivacyPopup component: 'modern' (cb01one.cards, lemalinois.fr, eurostream.forum), 'papa' (stbb01.fr) and 'vider' (serialefilmy.pl) variants",
+            "sites": [
+                "https://cb01one.cards/",
+                "https://lemalinois.fr/",
+                "https://stbb01.fr/",
+                "https://serialefilmy.pl/",
+                "http://eurostream.forum/"
+            ],
             "options": { "testSelfTest": false }
         }
     ]
