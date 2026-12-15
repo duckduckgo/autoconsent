@@ -299,6 +299,9 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // cookie categories: "cookies statystyczne i reklamowe" (statistics and advertising cookies)
+    /\b(?:cookies?|ciasteczka) (?:statystyczne|analityczne|reklamowe|marketingowe)\b/gi,
+    /\bcookies?\b.{0,150} za (?:twoją|pana|pani|państwa) zgodą/gi,
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,
