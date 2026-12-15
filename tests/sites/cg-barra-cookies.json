@@ -3,13 +3,17 @@
     "tests": [
         {
             "sites": ["https://www.williamhill.it/"],
-            "options": { "onlyRegions": ["IT"] },
+            "options": {
+                "onlyRegions": ["IT"]
+            },
             "note": "geo-blocked outside Italy; GB redirects to williamhill.com"
         },
         {
+            "note": "geo-blocked in the US; no popup from the CA proxy",
             "sites": ["https://www.casinodisanremo.it/"],
-            "options": { "skipRegions": ["US"] },
-            "note": "geo-blocked in the US"
+            "options": {
+                "skipRegions": ["CA", "US"]
+            }
         }
     ]
 }
