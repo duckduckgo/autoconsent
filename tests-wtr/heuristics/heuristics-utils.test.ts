@@ -117,6 +117,17 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
         }
     });
 
+    it('detects "we may use <qualifier> cookies" notices', () => {
+        const texts = [
+            'In addition to essential cookies, we may use functional cookies (including third-party cookies) to enhance your service experience.',
+            'Except for necessary cookies, we may also use functional cookies (including third party cookies) to deliver experience for you.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('We may use the best chocolate in our cookies', 'popup').patterns).to.have.length(0);
+    });
+
     it('detects "we only use <qualifier> cookies" notices', () => {
         const texts = ['We only use (freshly baked) cookies to improve your user experience.', 'We only use essential cookies'];
         for (const text of texts) {
