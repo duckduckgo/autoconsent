@@ -534,6 +534,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
             'Continue without accepting\nProtecting your privacy is our priority',
             'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
+            'A few cookies are needed for the site to work. We also measure traffic with PostHog, so we can see which pages actually help students.',
         ]);
     });
 
@@ -596,6 +597,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Continue without signing in',
             'Choose between chocolate or oatmeal cookies for the party.',
             'JavaScript is required for the site to work.',
+            'Cookies are needed for the site to remember your cart.',
             'Choose what this site should show first on the home page.',
         ]);
     });

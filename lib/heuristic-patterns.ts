@@ -103,8 +103,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
     /\bcontinue without accepting\b/gi,
-    // "choose between essential cookies that are required for the site to work or all cookies"
-    /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
+    // "choose between essential cookies that are required for the site to work or all cookies", "a few cookies are needed for the site to work"
+    /\bcookies (?:(?:that )?are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
     // the consent choice itself: "Choose what this site may store and measure"
     { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
 
