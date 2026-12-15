@@ -1,0 +1,39 @@
+{
+    "name": "svr.nl",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(svr\\.nl|svrcamping\\.de)/"
+    },
+    "prehideSelectors": [".fixed-bottom:has(> .row a.btn-svr-blue[href='/cookies'])"],
+    "detectCmp": [
+        {
+            "exists": ".fixed-bottom a.btn-svr-blue[href='/cookies']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".fixed-bottom a.btn-svr-blue[href='/cookies']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".fixed-bottom a.btn-svr-blue:not([href='/cookies'])"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "button[onclick*='/ajax/cookies.php?ref=']"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "button[onclick*='/ajax/cookies.php?ref=']"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".fixed-bottom a.btn-svr-blue[href='/cookies']"
+                }
+            ]
+        }
+    ]
+}

@@ -28,7 +28,6 @@ describe('AutoConsentCMP', () => {
                 detectPopup: [],
                 optOut: [],
                 optIn: [],
-                openCmp: [],
                 test: [],
             },
             autoconsentMock,
@@ -296,10 +295,6 @@ describe('AutoConsentCMP', () => {
 
         it('optIn() returns false', async () => {
             expect(await cmp.optIn()).to.equal(false);
-        });
-
-        it('openCmp() returns false', async () => {
-            expect(await cmp.openCmp()).to.equal(false);
         });
     });
 });

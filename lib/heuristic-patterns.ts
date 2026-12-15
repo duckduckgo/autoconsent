@@ -48,6 +48,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // first-person notices on single-author sites: "I use cookies to keep the site free"
     /\bi use cookies to\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,
+    /\bcookies and similar tools\b/gi,
     /we are using cookies/gi,
     USE_OF_COOKIES,
     /website uses cookies to enhance your browsing experience/gi,
@@ -79,6 +80,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bstoring of cookies\b|\bplaced cookies\b/gi,
     /\b(?:store|stores) and access (?:data|information) on your device\b|\baccess and store (?:data|information) on your device\b/gi,
     /\bwe use (?:\S+ ){1,4}cookies\b/gi,
+    /\bwe only use (?:\S+ ){0,3}cookies\b/gi,
     // US privacy notices: opt-out sentences, not the footer link labels
     /\byou (?:can|may) opt[- ]out of (?:the |this )?(?:sale|sharing|use|selling)\b/gi,
     /\b(?:if you wish to|to) opt[- ]out of the sale\b/gi,
@@ -103,6 +105,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bcontinue without accepting\b/gi,
     // "choose between essential cookies that are required for the site to work or all cookies"
     /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
+    // the consent choice itself: "Choose what this site may store and measure"
+    { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
 
     // it might be tempting to add the patterns below, but they cause too many false positives. Don't do it :)
     // /cookies? settings/i,
@@ -146,6 +150,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\ben (?:naviguant|poursuivant)\b.{0,100}cookies/gi,
     /(?:en continuant.{0,100}cookie)|(?:cookie.{0,100}en continuant)/gi,
     /\ben (?:naviguant|poursuivant|continuant)\b.{0,100}confidentialité/gi,
+    { pattern: /\bchoisissez ce que (?:ce|notre) site peut (?:enregistrer|stocker)\b/gi, input: 'popup' },
 
     // DE
     /wir.{0,100}verwenden.{0,100}cookies/gi,
@@ -390,8 +395,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:我們|我们|網站|网站|本站)(?:會|会)?(?:使用|利用)\s?cookies?/gi,
 
     // Danish (DA)
-    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies"
-    /\b(?:bruger|anvender|benytter) (?:\S+ ){0,2}?\S*cookies\b/gi,
+    // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies", "vi bruger vores egne og tredjepartscookies"
+    /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
@@ -414,6 +419,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /συγκατ[αά]θεσ[ηή].{0,60}(?:cookies?|μπισκ[οό]τ)/gi,
     /αποδοχ[ηή]\s+[οό]λων/gi,
     /απ[οό]ρριψη\s+[οό]λων/gi,
+    // Arabic "we use cookies" / "this site uses cookies"
+    /(?:نستخدم|يستخدم (?:هذا الموقع|موقعنا)) (?:\S+ ){0,2}(?:ملفات تعريف الارتباط|الكوكيز)/g,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -714,6 +721,13 @@ const REJECT_PATTERNS_CHINESE = [
     /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
 ];
 
+const REJECT_PATTERNS_ARABIC = [
+    // "رفض" / "رفض الكل" / "رفض جميع ملفات تعريف الارتباط" (reject (all) (cookies)); \u0651 is an optional shadda
+    /^(رفض|ارفض)( (الكل\u0651?|الجميع|جميع ملفات تعريف الارتباط|ملفات تعريف الارتباط))?$/,
+    // "الضرورية فقط" / "قبول الضرورية فقط" / "ملفات تعريف الارتباط الضرورية فقط" (necessary only)
+    /^((قبول|السماح ب) ?)?(ملفات تعريف الارتباط )?(الضرورية|الضروري) فقط$/,
+];
+
 /**
  * @type {Array<string|RegExp>}
  */
@@ -740,6 +754,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
     ...REJECT_PATTERNS_CHINESE,
+    ...REJECT_PATTERNS_ARABIC,
 ];
 
 export const BUTTON_NEVER_MATCH_PATTERNS = [

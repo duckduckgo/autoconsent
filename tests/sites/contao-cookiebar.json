@@ -1,0 +1,13 @@
+{
+    "cmp": "contao-cookiebar",
+    "tests": [
+        {
+            "note": "Banner with a deny-all button",
+            "sites": ["https://www.krebsgesellschaft.de/", "https://www.lbv.de/", "https://www.medicalschool-berlin.de/"]
+        },
+        {
+            "note": "Banner without a deny-all button: optional cookies are unchecked before saving the selection; dwa.de pre-checks a group",
+            "sites": ["https://www.artundform.de/", "https://www.berliner-tafel.de/", "https://www.dwa.de/"]
+        }
+    ]
+}

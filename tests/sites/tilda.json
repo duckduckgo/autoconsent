@@ -1,0 +1,18 @@
+{
+    "cmp": "tilda",
+    "note": "Tilda website builder cookie block (T972)",
+    "tests": [
+        {
+            "note": "no reject button on the first layer: opt-out goes through the settings panel",
+            "sites": ["https://delumineuzenachten.nl/", "https://intergaz.lv/", "https://scanndi.com/"]
+        },
+        {
+            "note": "settings panel variant with a floating cookie widget button",
+            "sites": ["https://parplanosana.lv/", "https://ceda.pc.it/"]
+        },
+        {
+            "note": "reject button on the first layer, with and without the floating widget",
+            "sites": ["https://baziway.com/", "https://www.beintrendy.com/", "https://ermika.com/"]
+        }
+    ]
+}

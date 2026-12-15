@@ -1,0 +1,22 @@
+{
+    "name": "winterwelvaart",
+    "vendorUrl": "https://winterwelvaart.nl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?winterwelvaart\\.nl/"
+    },
+    "prehideSelectors": [".m-cookiebar"],
+    "detectCmp": [{ "exists": ".m-cookiebar .m-cookiebar__actions" }],
+    "detectPopup": [{ "visible": ".m-cookiebar__panel" }],
+    "optIn": [{ "waitForThenClick": ".m-cookiebar__actions button.a-btn--purple" }],
+    "optOut": [
+        {
+            "if": { "exists": ".m-cookiebar__option input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": ".m-cookiebar__option input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        {
+            "waitForThenClick": ".m-cookiebar__actions button.a-btn--white",
+            "comment": "Save settings with only functional cookies selected"
+        }
+    ],
+    "test": [{ "cookieContains": "cookiebar=functional" }]
+}

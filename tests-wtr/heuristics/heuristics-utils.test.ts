@@ -117,6 +117,14 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
         }
     });
 
+    it('detects "we only use <qualifier> cookies" notices', () => {
+        const texts = ['We only use (freshly baked) cookies to improve your user experience.', 'We only use essential cookies'];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('We only use butter and flour in our homemade cookies').patterns).to.have.length(0);
+    });
+
     it('does not match when "cookies" is further away', () => {
         expect(
             checkHeuristicPatterns('We use the best chocolate in our cookies', undefined, {
@@ -258,6 +266,24 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Arabic popups', () => {
+    it('detects Arabic cookie notices', () => {
+        const texts = [
+            'نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة الزيارات؛ يمكنك اختيار ما تسمح به.',
+            'يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربتك',
+            'نحن نستخدم الكوكيز لتحسين تجربة التصفح',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Arabic text', () => {
+        expect(checkHeuristicPatterns('نستخدم أحدث التقنيات في التعليم').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('سياسة ملفات تعريف الارتباط').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -387,6 +413,9 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         const texts = [
             'Sundhed.dk og tredjepartstjenester bruger cookies til at forbedre brugeroplevelsen.',
             'Vi bruger cookies for at give dig den bedste oplevelse.',
+            // reolink.com
+            'Vi bruger vores egne og tredjepartscookies til at levere personligt tilpasset indhold og analysere vores trafik.',
+            'Vi anvender nødvendige cookies og statistikcookies',
             // debtor.dk
             'Vi bruger nødvendige sessionscookies. Google reCAPTCHA til spamkontrol af kontaktformularen aktiveres kun med dit samtykke.',
             'Vi anvender kun nødvendige cookies på denne side.',
@@ -398,6 +427,7 @@ describe('checkHeuristicPatterns with Danish popups', () => {
 
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
     });
 });
@@ -522,6 +552,17 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "choose what this site may store" in popups only', () => {
+        const texts = [
+            'Cookie settings\nChoose what this site may store and measure. You can change this any time from "Cookie settings" at the bottom of the page.',
+            'Paramètres des cookies\nChoisissez ce que ce site peut enregistrer et mesurer.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
@@ -555,6 +596,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Continue without signing in',
             'Choose between chocolate or oatmeal cookies for the party.',
             'JavaScript is required for the site to work.',
+            'Choose what this site should show first on the home page.',
         ]);
     });
 });
@@ -648,6 +690,8 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
     it('detects cookie notices in each language', () => {
         const texts = [
             'May we use cookies to see how the site is used?',
+            'May Farflung use cookies and similar tools for two things? You can change either answer in Menu.',
+            'May Farflung use cookies and similar tools to count visits and measure how well the game runs?',
             'Allow analytics cookies? They help us improve the site.',
             'We use privacy-friendly analytics to see which pages are most useful.',
             'You can revoke your consent at any time.',
@@ -673,6 +717,7 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
         for (const text of [
             'Vi använder förnybar energi och endast nödvändiga resurser',
             'We use data analytics tools in our consulting work',
+            'Bake cookies and similar treats with these kitchen tools',
             'Le ultime notizie su fisco, tasse e dichiarazione dei redditi',
         ]) {
             expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
@@ -996,6 +1041,17 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
         expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
+    });
+
+    it('matches Arabic reject buttons', () => {
+        expect(classifyButtonTextRegex('رفض')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكلّ')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكل')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض جميع ملفات تعريف الارتباط')).to.equal('reject');
+        expect(classifyButtonTextRegex('الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الكل')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('تخصيص')).not.to.equal('reject');
     });
 
     it('matches Danish reject buttons', () => {

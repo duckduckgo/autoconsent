@@ -1,0 +1,9 @@
+{
+    "cmp": "ukrinform",
+    "tests": [
+        {
+            "note": "the same banner is served on the Ukrainian and international editions",
+            "sites": ["https://www.ukrinform.ua/", "https://www.ukrinform.net/", "https://www.ukrinform.de/"]
+        }
+    ]
+}

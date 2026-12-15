@@ -1,0 +1,25 @@
+{
+    "cmp": "nuxt-cookie-control",
+    "tests": [
+        {
+            "note": "@dargmuesli/nuxt-cookie-control (Nuxt 3): accept, accept-necessary and manage buttons in the bar",
+            "sites": ["https://fictionzone.net/", "https://www.hot.at/", "https://www.infinitecampus.com/"]
+        },
+        {
+            "note": "@dargmuesli/nuxt-cookie-control (Nuxt 3) with the bar buttons wrapped in list items",
+            "sites": ["https://www.lemans.fr/", "https://livestorm.co/"]
+        },
+        {
+            "note": "@dargmuesli/nuxt-cookie-control (Nuxt 3) without the accept-necessary button: opt-out saves from the modal with optional cookies unchecked",
+            "sites": ["https://www.lima-airport.com/"]
+        },
+        {
+            "note": "@dargmuesli/nuxt-cookie-control (Nuxt 3) with the modal forced open instead of the bar",
+            "sites": ["https://hkw.de/"]
+        },
+        {
+            "note": "nuxt-cookie-control 1.x (Nuxt 2, detected by #__layout): accept-necessary, manage and accept all buttons in the bar",
+            "sites": ["https://www.leanpay.si/"]
+        }
+    ]
+}
