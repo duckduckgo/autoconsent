@@ -1,0 +1,26 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "note": "message bar with a \"hide notification\" (refuse) button",
+            "sites": ["https://www.mercedesbenzclub.it/", "https://vigience.com/", "https://dgh.de/"]
+        },
+        {
+            "note": "message bar with only accept and settings buttons; the refuse button is in the hidden settings modal",
+            "sites": ["https://ecma-international.org/", "https://maikpfingsten.de/"]
+        },
+        {
+            "note": "message bar with only an accept button; the refuse button is in the hidden settings modal",
+            "sites": ["https://sparkchart.com/"]
+        },
+        {
+            "note": "settings modal opened on page load",
+            "sites": ["https://digital-cinema-mastering.com/"]
+        },
+        {
+            "note": "the page reloads after the choice is made (netgow.com also opens the settings modal on load)",
+            "sites": ["https://justaway.com/", "https://netgow.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
