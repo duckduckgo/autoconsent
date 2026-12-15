@@ -283,17 +283,20 @@ export default class AutoConsent {
             ['generic', genericRules],
             ['heuristic', heuristicRules],
         ];
-        const runDetectCmp = async (cmp: AutoCMP) => {
+        const notifyCmpDetected = (cmp: AutoCMP) => {
+            logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
+            this.sendContentMessage({
+                type: 'cmpDetected',
+                url: location.href,
+                cmp: cmp.name,
+            }); // notify the browser
+        };
+        const runDetectCmp = async (cmp: AutoCMP, found: AutoCMP[], notify = true) => {
             try {
                 const result = await cmp.detectCmp();
                 if (result) {
-                    logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
-                    this.sendContentMessage({
-                        type: 'cmpDetected',
-                        url: location.href,
-                        cmp: cmp.name,
-                    }); // notify the browser
-                    foundCMPs.push(cmp);
+                    notify && notifyCmpDetected(cmp);
+                    found.push(cmp);
                 }
             } catch (e) {
                 logsConfig.errors && console.warn(`error detecting ${cmp.name}`, e);
@@ -311,7 +314,8 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            await Promise.all(ruleGroup.map(runDetectCmp));
+            // heuristic detections are reported after the rule recheck below
+            await Promise.all(ruleGroup.map((cmp) => runDetectCmp(cmp, foundCMPs, ruleGroup !== heuristicRules)));
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
@@ -319,6 +323,22 @@ export default class AutoConsent {
             // exit early if we already found a CMP
             if (foundCMPs.length > 0) {
                 break;
+            }
+        }
+
+        // a CMP can render while the rule stages await (e.g. eval checks), so recheck the rules before acting on the heuristic
+        if (foundCMPs.length > 0 && foundCMPs.every((cmp) => heuristicRules.includes(cmp))) {
+            const ruleCMPs: AutoCMP[] = [];
+            for (const ruleGroup of [siteSpecificRules, genericRules]) {
+                await Promise.all(ruleGroup.map((cmp) => runDetectCmp(cmp, ruleCMPs)));
+                if (ruleCMPs.length > 0) {
+                    break;
+                }
+            }
+            if (ruleCMPs.length > 0) {
+                foundCMPs.splice(0, foundCMPs.length, ...ruleCMPs);
+            } else {
+                foundCMPs.forEach(notifyCmpDetected);
             }
         }
 

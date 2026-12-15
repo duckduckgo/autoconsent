@@ -135,7 +135,10 @@ describe('Autoconsent.findCmp', () => {
         });
     });
 
-    describe('heuristicMode = reject', () => {
+    describe('heuristicMode = reject', function () {
+        // unanswered eval checks of the built-in rules time out after 1s, and a heuristic match rechecks the rules once
+        this.timeout(5000);
+
         beforeEach(() => {
             autoconsent = new Autoconsent((msg) => Promise.resolve(), {
                 enabled: false,
@@ -182,6 +185,41 @@ describe('Autoconsent.findCmp', () => {
 
             expect(found).to.have.length(1);
             expect(found[0].name).to.equal('test');
+        });
+
+        it('prefers a declarative rule that starts matching while the rule stages run', async () => {
+            const lateCmp = document.createElement('div');
+            lateCmp.id = 'late-cmp-root';
+            autoconsent.addDeclarativeCMP({
+                name: 'slow',
+                detectCmp: [{ wait: 100 }, { exists: '#privacy-test-page-cmp-test-not-existing' }],
+                detectPopup: [],
+                optIn: [],
+                optOut: [],
+            });
+            autoconsent.addDeclarativeCMP({
+                name: 'late',
+                detectCmp: [{ exists: '#late-cmp-root' }],
+                detectPopup: [],
+                optIn: [],
+                optOut: [],
+            });
+            const messages: string[] = [];
+            autoconsent.sendContentMessage = async (msg) => {
+                if (msg.type === 'cmpDetected') {
+                    messages.push(msg.cmp);
+                }
+            };
+            autoconsent.state.findCmpAttempts = 1;
+            setTimeout(() => document.body.appendChild(lateCmp), 20);
+            try {
+                const found = await autoconsent.findCmp(0);
+                expect(found).to.have.length(1);
+                expect(found[0].name).to.equal('late');
+                expect(messages).to.deep.equal(['late']);
+            } finally {
+                lateCmp.remove();
+            }
         });
 
         it('returns HEURISTIC-TIER1 for acknowledge-only popup when mode is Tier1', async () => {
