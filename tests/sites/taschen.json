@@ -1,0 +1,10 @@
+{
+    "cmp": "taschen",
+    "tests": [
+        {
+            "note": "the site reloads the page after the consent choice is saved",
+            "sites": ["https://www.taschen.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

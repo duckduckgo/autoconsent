@@ -1,0 +1,15 @@
+{
+    "name": "drawnames",
+    "vendorUrl": "https://www.drawnames.com/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?drawnames\\.[a-z.]+/"
+    },
+    "prehideSelectors": ["#cookie-backdrop.cookiemodal"],
+    "detectCmp": [{ "exists": "#cookie-backdrop.cookiemodal #cookie-container" }],
+    "detectPopup": [{ "visible": "#cookie-backdrop.cookiemodal #cookie-container" }],
+    "optIn": [{ "waitForThenClick": "#cookie-container .cookie-button [onclick='setCookie(true)']" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie-container .cookie-button [onclick='setCookie(false)']" },
+        { "waitForVisible": "#cookie-backdrop.cookiemodal", "check": "none" }
+    ]
+}

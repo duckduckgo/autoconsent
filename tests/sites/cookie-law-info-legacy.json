@@ -1,0 +1,24 @@
+{
+    "cmp": "cookie-law-info-legacy",
+    "note": "Cookie Law Info 1.5.x (cookielawinfo.js, no window.CLI): notice bar with only an accept button, so opt-out hides it",
+    "tests": [
+        {
+            "sites": ["https://sun-gazing.com/", "https://zenga-mambu.com/", "https://www.freehosting.host/", "https://musicspoke.com/"],
+            "note": "plugin script loaded from the plugin folder, renamed (cookielawinfo357c.js on freehosting.host) or inlined (musicspoke.com)"
+        },
+        {
+            "note": "the plugin script fails to load, so the bar stays visible without any plugin JS and the accept link does nothing",
+            "sites": ["https://ejerciciodeingles.com/"],
+            "options": {
+                "testOptIn": false
+            }
+        },
+        {
+            "note": "government appointment site that only answers Spanish IPs",
+            "sites": ["https://icp.administracionelectronica.gob.es/icpplus/index.html"],
+            "options": {
+                "onlyRegions": ["ES"]
+            }
+        }
+    ]
+}

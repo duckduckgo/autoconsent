@@ -1,0 +1,42 @@
+{
+    "name": "webstollen-eu-cookie",
+    "vendorUrl": "https://www.webstollen.de/",
+    "prehideSelectors": ["#ws_eu-cookie-container"],
+    "detectCmp": [
+        {
+            "exists": "#ws_eu-cookie-container"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#ws_eu-cookie-container aside"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#ws_eu-cookie-container a[aria-label^='Cookie ']:not([aria-label^='Cookie Category']), #ws_eu-cookie-container button[aria-label^='Cookie ']:not([aria-label^='Cookie Category']), #eu-cookie-details-anzeigen-b, #ws_eu-cookie-container [class*='modern2_emptyButton'], #ws_eu-cookie-container [class*='simple_buttons'] > div > button:first-child, #ws_eu-cookie-container [class*='centerCat_buttons'] > :first-child",
+            "retry": 3,
+            "retryInterval": 500
+        },
+        {
+            "waitForThenClick": "#ws_eu-cookie-container button[class*='consentManagerButton']:first-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#ws_eu-cookie-container a[aria-label^='Cookie ']:not([aria-label^='Cookie Category']), #ws_eu-cookie-container button[aria-label^='Cookie ']:not([aria-label^='Cookie Category']), #eu-cookie-details-anzeigen-b, #ws_eu-cookie-container [class*='modern2_emptyButton'], #ws_eu-cookie-container [class*='simple_buttons'] > div > button:first-child, #ws_eu-cookie-container [class*='centerCat_buttons'] > :first-child",
+            "retry": 3,
+            "retryInterval": 500
+        },
+        {
+            "waitForThenClick": "#ws_eu-cookie-container button[class*='consentManagerButton']:nth-child(2)"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#ws_eu-cookie-container aside",
+            "timeout": 2000,
+            "check": "none"
+        }
+    ]
+}

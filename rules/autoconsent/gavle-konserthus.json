@@ -1,0 +1,28 @@
+{
+    "name": "gavle-konserthus",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(gavlekonserthus|gavlesymfoniorkester|gasklockorna)\\.se/"
+    },
+    "prehideSelectors": [".cookie-wrap"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-wrap #acceptCookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-wrap"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-wrap #acceptCookies"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-wrap"
+        }
+    ]
+}

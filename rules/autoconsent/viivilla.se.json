@@ -1,0 +1,38 @@
+{
+    "name": "viivilla.se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?viivilla\\.se/"
+    },
+    "prehideSelectors": ["#cm-consent"],
+    "detectCmp": [
+        {
+            "exists": "#cm-consent [data-cm-layer=\"collapsed\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cm-consent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cm-consent [data-cm-action=\"accept\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cm-consent [data-cm-layer=\"collapsed\"] [data-cm-action=\"expand\"]"
+        },
+        {
+            "waitForVisible": "#cm-consent [data-cm-layer=\"expanded\"] [data-cm-action=\"reject\"]"
+        },
+        {
+            "click": "#cm-consent [data-cm-layer=\"expanded\"] [data-cm-action=\"reject\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22analytics%22%3Afalse%2C%22ads%22%3Afalse"
+        }
+    ]
+}

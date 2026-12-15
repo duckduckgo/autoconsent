@@ -1,0 +1,13 @@
+{
+    "name": "promokodi.net",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?promokodi\\.net/" },
+    "prehideSelectors": [".system-bottom-fixed-popup-cookie-policy-container"],
+    "detectCmp": [{ "exists": ".system-bottom-fixed-popup-cookie-policy-container" }],
+    "detectPopup": [{ "visible": ".system-bottom-fixed-popup-cookie-policy-container" }],
+    "optIn": [{ "waitForThenClick": ".system-bottom-fixed-popup-cookie-policy-container button.close" }],
+    "optOut": [
+        { "waitForThenClick": ".system-bottom-fixed-popup-cookie-policy-container button.close", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".system-bottom-fixed-popup-cookie-policy-container", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "_SYSTEM_HIDE_COOKIE_POLICY_MSG=1" }]
+}
