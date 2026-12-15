@@ -1,0 +1,28 @@
+{
+    "name": "libcat-libking",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?lib(cat|king)\\.ru/"
+    },
+    "prehideSelectors": [".cookies:has(> .text .cookie_more)"],
+    "detectCmp": [
+        {
+            "exists": ".cookies > .text .cookie_more"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookies > .accept"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookies > .accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookies"
+        }
+    ]
+}

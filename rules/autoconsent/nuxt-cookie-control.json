@@ -1,0 +1,75 @@
+{
+    "name": "nuxt-cookie-control",
+    "vendorUrl": "https://github.com/dargmuesli/nuxt-cookie-control",
+    "prehideSelectors": [".cookieControl__Bar"],
+    "detectCmp": [{ "visible": ".cookieControl__Bar, .cookieControl__Modal", "check": "any" }],
+    "detectPopup": [{ "visible": ".cookieControl__Bar, .cookieControl__Modal", "check": "any" }],
+    "optIn": [
+        {
+            "if": { "exists": "#__layout .cookieControl__Bar" },
+            "then": [{ "waitForThenClick": ".cookieControl__BarButtons > button:last-child", "retry": 10 }],
+            "else": [
+                {
+                    "waitForThenClick": ".cookieControl__BarButtons > button:first-child, .cookieControl__BarButtons > li:first-child button, .cookieControl__ModalButtons > button:nth-child(2), .cookieControl__ModalButtons > li:nth-child(2) button",
+                    "retry": 10
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".cookieControl__Bar" },
+            "then": [
+                {
+                    "if": { "exists": "#__layout .cookieControl__Bar" },
+                    "then": [
+                        {
+                            "if": { "exists": ".cookieControl__BarButtons > button:nth-child(3)" },
+                            "then": [{ "waitForThenClick": ".cookieControl__BarButtons > button:first-child", "retry": 10 }],
+                            "else": [
+                                {
+                                    "waitForThenClick": ".cookieControl:not(:has(.cookieControl__Modal)) .cookieControl__BarButtons > button:first-child",
+                                    "retry": 10
+                                },
+                                { "waitForVisible": ".cookieControl__Modal" }
+                            ]
+                        }
+                    ],
+                    "else": [
+                        {
+                            "if": { "exists": ".cookieControl__BarButtons > :nth-child(3)" },
+                            "then": [
+                                {
+                                    "waitForThenClick": ".cookieControl__BarButtons > button:nth-child(2), .cookieControl__BarButtons > li:nth-child(2) button",
+                                    "retry": 10
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "waitForThenClick": ".cookieControl:not(:has(.cookieControl__Modal)) .cookieControl__BarButtons > button:last-child, .cookieControl:not(:has(.cookieControl__Modal)) .cookieControl__BarButtons > li:last-child button",
+                                    "retry": 10
+                                },
+                                { "waitForVisible": ".cookieControl__Modal" }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "if": { "exists": ".cookieControl__Modal" },
+            "then": [
+                {
+                    "click": ".cookieControl__ModalContent input[type=checkbox]:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": ".cookieControl__ModalButtons > button:first-child, .cookieControl__ModalButtons > li:first-child button",
+                    "retry": 10
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": ".cookieControl__Bar, .cookieControl__Modal", "check": "none" }]
+}

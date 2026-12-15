@@ -1,0 +1,10 @@
+{
+    "cmp": "tecnomedia",
+    "tests": [
+        {
+            "sites": ["https://www.tecnorete.it/", "https://www.tecnocasa.it/", "https://www.tecnocasa.es/", "https://www.tecnocasa.fr/"],
+            "options": { "testSelfTest": false },
+            "note": "The X close button rejects non-technical cookies and reloads the page, which can interrupt the self test."
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "cmp": "qwencloud",
+    "tests": [
+        {
+            "note": "www renders the banner in the page, docs inside the footer-default shadow root",
+            "sites": ["https://www.qwencloud.com/", "https://docs.qwencloud.com/"]
+        }
+    ]
+}

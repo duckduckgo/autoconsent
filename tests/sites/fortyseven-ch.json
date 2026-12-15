@@ -1,0 +1,9 @@
+{
+    "cmp": "fortyseven-ch",
+    "tests": [
+        {
+            "note": "depending on the visitor's location the site shows either its own notice bar on top of Usercentrics in implicit mode (opt-out goes through the Usercentrics settings layer) or the regular Usercentrics banner",
+            "sites": ["https://www.fortyseven.ch/"]
+        }
+    ]
+}
