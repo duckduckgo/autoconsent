@@ -1,0 +1,26 @@
+{
+    "name": "kuhteilen",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?kuhteilen\\.ch/"
+    },
+    "prehideSelectors": [".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie)"],
+    "detectCmp": [{ "exists": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie)" }],
+    "detectPopup": [{ "visible": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie)" }],
+    "optIn": [{ "waitForThenClick": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie) button.bg-brand-500" }],
+    "optOut": [
+        {
+            "if": { "exists": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie) button.underline" },
+            "then": [{ "click": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie) button.underline" }]
+        },
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'shadow-elevated')]//button[normalize-space(.)='Nur notwendige']"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".print-hidden > div.fixed.shadow-elevated:has(svg.lucide-cookie)",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

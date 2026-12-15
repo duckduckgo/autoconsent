@@ -1,0 +1,13 @@
+{
+    "name": "schnuller.de",
+    "vendorUrl": "https://schnuller.de/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?schnuller\\.de/"
+    },
+    "prehideSelectors": ["sch-consent-banner [data-testid=consent-banner]"],
+    "detectCmp": [{ "exists": "sch-consent-banner [data-testid=consent-banner]" }],
+    "detectPopup": [{ "visible": "sch-consent-banner [data-testid=consent-banner]" }],
+    "optIn": [{ "waitForThenClick": "sch-consent-banner [data-testid=consent-banner] button[schbutton]:last-child" }],
+    "optOut": [{ "waitForThenClick": "sch-consent-banner [data-testid=consent-banner] button[schbutton]:first-child" }],
+    "test": [{ "cookieContains": "sch_consent=1.0." }]
+}

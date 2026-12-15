@@ -1,0 +1,20 @@
+{
+    "name": "enklerevalg",
+    "vendorUrl": "https://enklerevalg.no/",
+    "prehideSelectors": ["#mev-consent-banner"],
+    "detectCmp": [{ "exists": "#mev-consent-banner" }],
+    "detectPopup": [{ "visible": "#mev-consent-banner .cookie" }],
+    "optIn": [{ "waitForThenClick": "#mev-consent-banner .cookie button:first-child" }],
+    "optOut": [
+        { "waitForThenClick": "#mev-consent-banner .cookie button:nth-child(2)" },
+        {
+            "if": { "exists": "#mev-consent-banner #cookie-scripts" },
+            "then": [{ "waitForThenClick": "#mev-consent-banner #cookie-scripts > button:last-child" }]
+        }
+    ],
+    "test": [
+        { "wait": 500, "comment": "the consent cookie is written in a render effect after the click" },
+        { "cookieContains": "_consent_" },
+        { "cookieContains": "\":1", "negated": true, "comment": "no consent category is granted" }
+    ]
+}

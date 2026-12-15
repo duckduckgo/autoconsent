@@ -1,0 +1,47 @@
+{
+    "cmp": "webstollen-eu-cookie",
+    "tests": [
+        {
+            "note": "centered layout with a first-layer reject button",
+            "sites": ["https://www.projekt-akustik.de/", "https://www.kolbe.de/"]
+        },
+        {
+            "note": "centered layout without a first-layer reject button",
+            "sites": ["https://www.wlan-shop24.de/"]
+        },
+        {
+            "note": "modern1 layout with a first-layer reject button",
+            "sites": ["https://www.waschhelden.de/"]
+        },
+        {
+            "note": "modern1 layout without a first-layer reject button; the site reloads after consent",
+            "sites": ["https://www.mcm-systeme.de/"],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "modern2 layout with only a settings button and Accept all",
+            "sites": ["https://kultmopeds.de/"]
+        },
+        {
+            "note": "bottom layout",
+            "sites": ["https://www.fliesenschiene24.de/"]
+        },
+        {
+            "note": "simple layout",
+            "sites": ["https://www.aufkleberdealer.de/"]
+        },
+        {
+            "note": "thin layout; the site reloads after consent",
+            "sites": ["https://www.druckerpatronenexpress.de/"],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "older plugin version with unhashed class names and no aria-labels",
+            "sites": ["https://www.aromapflege.com/"]
+        }
+    ]
+}

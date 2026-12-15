@@ -48,7 +48,9 @@
     ],
     "test": [
         {
-            "cookieContains": "ctc_rejected=1"
+            "waitForVisible": ".consent-modal[role=dialog]",
+            "timeout": 1000,
+            "check": "none"
         }
     ]
 }

@@ -1,0 +1,59 @@
+{
+    "name": "tilda",
+    "prehideSelectors": [".t972__banner", ".t972__settings"],
+    "detectCmp": [
+        {
+            "exists": ".t972__banner .t972__reject-btn, .t972__banner .t972__settings-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".t972__banner.t972__banner_show, .t972__settings.t972__settings_show"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".t972__banner_show .t972__accept-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "visible": ".t972__banner_show .t972__reject-btn"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".t972__banner_show .t972__reject-btn"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "visible": ".t972__banner_show"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": ".t972__banner_show .t972__settings-btn"
+                        },
+                        {
+                            "waitForVisible": ".t972__settings_show .t972__confirm-btn"
+                        }
+                    ]
+                },
+                {
+                    "click": ".t972__settings_show .t972__toggle-input:checked",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": ".t972__settings_show .t972__confirm-btn"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "t_cookiesCategories=[]"
+        }
+    ]
+}
