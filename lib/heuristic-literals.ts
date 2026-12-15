@@ -18,6 +18,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     [" cookie"],
     ["cookie files"],
     ["cookies"],
+    ["use "],
     ["i use cookies to"],
     ["cookies?"],
     ["cookies and similar tools"],

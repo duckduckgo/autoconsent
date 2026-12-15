@@ -45,6 +45,11 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe use (?:\S+ )?cookie files\b/gi,
     // consent asked as a question: "can I use cookies to …?", "allow analytics cookies?"
     /\b(?:can|may) (?:i|we) use (?:\S+ ){0,2}cookies\b/gi,
+    // the same question naming the trackers, at a sentence start: not "how can we use Google Analytics …"
+    {
+        pattern: /(?:^|[.!?]\s+|\n)(?:can|may) (?:i|we) (?:also )?use (?:google analytics|(?:the )?(?:meta|facebook) pixel)\b/gi,
+        input: 'popup',
+    },
     // first-person notices on single-author sites: "I use cookies to keep the site free"
     /\bi use cookies to\b/gi,
     /\ballow (?:\S+ )?cookies\?/gi,

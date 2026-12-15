@@ -563,6 +563,21 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "can we use <tracker>" questions in popups only', () => {
+        const texts = [
+            'Can we use Google Analytics and the Meta Pixel to see which pages bring people to us? Both stay off unless you allow them.',
+            'Hi there! May we use the Facebook Pixel to measure our ads?',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected([
+            'How can we use Google Analytics data in Looker Studio?',
+            'In this guide: where can we use the Meta Pixel events API?',
+        ]);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
