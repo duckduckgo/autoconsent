@@ -1,0 +1,21 @@
+{
+    "cmp": "astro-privacy-popup",
+    "note": "streaming-site template whose PrivacyPopup Astro island renders one of several styled variants, all with the reject button first",
+    "tests": [
+        {
+            "note": "variants without a role attribute (Italian, French)",
+            "sites": ["https://alta-definizione.best/", "https://stbb01.fr/"]
+        },
+        {
+            "note": "role=\"region\" variant (Polish)",
+            "sites": ["https://serialefilmy.pl/", "https://tvshows.pl/"]
+        },
+        {
+            "note": "mobile, where the click can land before the banner hydrates",
+            "sites": ["https://alta-definizione.best/", "https://serialefilmy.pl/"],
+            "options": {
+                "mobile": true
+            }
+        }
+    ]
+}

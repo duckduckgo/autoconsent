@@ -983,6 +983,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Italian "I don\'t agree" refusals', () => {
+        expect(classifyButtonTextRegex("Non sono d'accordo")).to.equal('reject');
+        expect(classifyButtonTextRegex('Non sono d’accordo')).to.equal('reject');
+        expect(classifyButtonTextRegex("Sono d'accordo")).to.equal('other');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');

@@ -97,6 +97,7 @@ export const snippets = {
         Object.values(JSON.parse(localStorage.getItem('__acceptrics_settings')).purposes).every((purpose) => purpose === 'rejected'),
     EVAL_ADOPT_TEST: () => !!localStorage.getItem('adoptConsentMode'),
     EVAL_ADULTFRIENDFINDER_TEST: () => !!localStorage.getItem('cookieConsent'),
+    EVAL_ASTRO_PRIVACY_POPUP_TEST: () => localStorage.getItem('cookie_consent') === 'false',
     EVAL_AYLO_COOKIE_MANAGER_READY: () => !!(window.wl_cookie_consent_manager || window._Cookie_Consent_Manager_brand),
     // the close handler listens for mouseup, which element.click() does not dispatch
     EVAL_BING_NOTICE_CLOSE: () => {

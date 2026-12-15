@@ -1,0 +1,39 @@
+{
+    "name": "astro-privacy-popup",
+    "vendorUrl": "https://serialefilmy.pl/",
+    "prehideSelectors": ["astro-island[component-url*='/PrivacyPopup.'] > [data-no-smartlink][data-cookie-banner]"],
+    "detectCmp": [
+        {
+            "exists": "astro-island[component-url*='/PrivacyPopup.'] > [data-no-smartlink][data-cookie-banner] button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "astro-island[component-url*='/PrivacyPopup.'] > [data-no-smartlink][data-cookie-banner]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "astro-island[component-url*='/PrivacyPopup.'] > [data-no-smartlink][data-cookie-banner] button + button",
+            "retry": 5,
+            "retryInterval": 1000
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "astro-island[component-url*='/PrivacyPopup.'] > [data-no-smartlink][data-cookie-banner] button:first-of-type",
+            "retry": 5,
+            "retryInterval": 1000,
+            "comment": "the banner is server-rendered and ignores clicks until hydration; reject is always the first button"
+        }
+    ],
+    "test": [
+        {
+            "wait": 1000,
+            "comment": "the choice is saved to localStorage after a 400ms close animation"
+        },
+        {
+            "eval": "EVAL_ASTRO_PRIVACY_POPUP_TEST"
+        }
+    ]
+}
