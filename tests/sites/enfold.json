@@ -1,0 +1,24 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "note": "Reject (hide notification) button only inside the settings modal, opened from the banner.",
+            "sites": ["https://brig-glis.ch/", "https://www.ecma-international.org/", "https://www.maikpfingsten.de/"]
+        },
+        {
+            "note": "Reject (hide notification) button directly in the banner.",
+            "sites": ["https://www.dgh.de/", "https://www.vigience.com/", "https://www.linksystems-uk.com/"]
+        },
+        {
+            "note": "Banner without a settings button; the reject button only exists in the never-opened settings modal and is clicked there.",
+            "sites": ["https://digital-system.it/", "https://sparkchart.com/"]
+        },
+        {
+            "note": "Reject button in the banner; the site reloads the page after refusal, so the self-test result is never sent.",
+            "sites": ["https://www.eurotours.at/"],
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

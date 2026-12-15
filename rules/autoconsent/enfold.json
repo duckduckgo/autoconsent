@@ -1,0 +1,87 @@
+{
+    "name": "enfold",
+    "vendorUrl": "https://kriesi.at/themes/enfold/",
+    "prehideSelectors": [".avia-cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": ".avia-cookie-consent"
+        },
+        {
+            "exists": ".avia-cookie-hide-notification"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".avia-cookie-consent:not(.cookiebar-hidden)"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": ".avia-cookie-consent .avia-cookie-select-all"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".avia-cookie-consent .avia-cookie-select-all"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".avia-cookie-consent .avia-cookie-close-bar"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "eval": "EVAL_ENFOLD_0"
+        },
+        {
+            "if": {
+                "visible": "#av-consent-extra-info .avia-cookie-hide-notification"
+            },
+            "then": [
+                {
+                    "click": "#av-consent-extra-info .avia-cookie-hide-notification"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "exists": ".avia-cookie-consent .avia-cookie-hide-notification"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": ".avia-cookie-consent .avia-cookie-hide-notification"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "if": {
+                                "exists": ".avia-cookie-consent .avia-cookie-info-btn"
+                            },
+                            "then": [
+                                {
+                                    "waitForThenClick": ".avia-cookie-consent .avia-cookie-info-btn"
+                                },
+                                {
+                                    "waitForThenClick": "#av-consent-extra-info .avia-cookie-hide-notification"
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "click": "#av-consent-extra-info .avia-cookie-hide-notification"
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "exists": "html.av-cookies-session-refused"
+        }
+    ]
+}
