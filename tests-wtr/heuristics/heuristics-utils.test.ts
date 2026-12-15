@@ -246,6 +246,14 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
     });
+
+    it('detects a Japanese cookie notice heading in popups only', () => {
+        const text =
+            'Cookieの利用について\n当サイトでは、サイトの基本機能に必要なCookieのほか、アクセス解析などのデータを利用します。\n同意しない\n同意する';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('会社概要\nCookieの利用について\nお問い合わせ', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Cookieの設定を変更できます', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Chinese popups', () => {

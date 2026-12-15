@@ -389,6 +389,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
+    // a popup heading, e.g. "Cookieの利用について"; popup only, as footers link to such pages
+    { pattern: /(?:cookie|クッキー)の(?:使用|利用)(?:について|に関して|に関する)/gi, input: 'popup' },
 
     // Chinese (ZH), traditional and simplified
     // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie", "我们利用cookies和类似的技术"
