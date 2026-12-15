@@ -18,6 +18,11 @@
             "note": "US \"Do Not Process My Personal Information\" (USP/MSPA) dialog; footyheadlines renders the opt-out list collapsed",
             "sites": ["https://www.motor16.com/", "https://www.quotev.com/", "https://www.footyheadlines.com/"],
             "options": { "testOptIn": false, "onlyRegions": ["US"] }
+        },
+        {
+            "note": "EvolutionADV ad script shows a follow-up 'Accept strictly necessary cookies' dialog right after the rejection; it is not shown under US privacy laws",
+            "sites": ["https://cyclingpro.net/spaziociclismo/", "https://www.orizzontescuola.it/", "https://www.calcionapoli24.it/"],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }

@@ -139,6 +139,19 @@
                             ]
                         }
                     ]
+                },
+                {
+                    "comment": "EvolutionADV ad scripts show a follow-up dialog right after a rejection; 'Accept strictly necessary cookies' closes it",
+                    "if": {
+                        "exists": "script[src*=\"evolutionadv.it/\"]"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": ".gdpr_container button[onclick*=\"removeCmpAlert\"]",
+                            "timeout": 3000,
+                            "optional": true
+                        }
+                    ]
                 }
             ]
         }
