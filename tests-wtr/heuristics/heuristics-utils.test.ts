@@ -563,6 +563,18 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "choose Accept to allow ... cookies" in popups only', () => {
+        const texts = [
+            'This free site is funded by ads. Choose "Accept" to allow anonymous traffic analytics cookies, or "Essential only" to keep analytics off.',
+            'Click Accept all to enable cookies for analytics.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['Choose "Accept" to allow the app to read your contacts.', 'Click OK to allow cookies in Chrome.']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
