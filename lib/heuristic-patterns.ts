@@ -619,6 +619,9 @@ const REJECT_PATTERNS_DANISH = [
     // "nej tak" (no thanks), e.g. "du kan sige nej tak til statistik"
     /^nej(,?\s+tak)?$/is,
     /^(du kan )?(sige )?nej,? tak til \S+$/is,
+
+    // continue without accepting
+    /fortsæt uden at (acceptere|acceptér|godkende|give samtykke)/is,
 ];
 
 const REJECT_PATTERNS_NORWEGIAN = [
