@@ -1,0 +1,10 @@
+{
+    "cmp": "cifas.org.uk",
+    "tests": [
+        {
+            "note": "saving reloads the page, and the consent cookie is HttpOnly, so the self-test cannot run",
+            "sites": ["https://www.cifas.org.uk/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

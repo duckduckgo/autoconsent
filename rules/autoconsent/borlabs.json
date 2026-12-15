@@ -63,7 +63,7 @@
                                             "optional": true
                                         },
                                         {
-                                            "click": "#CookiePrefSave"
+                                            "click": "#CookiePrefSave,.cookie-preference a[data-cookie-accept]"
                                         },
                                         {
                                             "wait": 500

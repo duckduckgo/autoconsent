@@ -1,0 +1,21 @@
+{
+    "name": "wielink-cookiebar",
+    "prehideSelectors": ["#eu-banner-outer"],
+    "detectCmp": [{ "exists": "#eu-banner-outer #eu-cookie-confirmation" }],
+    "detectPopup": [{ "visible": "#eu-cookie-confirmation" }],
+    "optIn": [{ "waitForThenClick": "#eu-confirmation-button" }],
+    "optOut": [
+        {
+            "if": { "exists": "#eu-reject-button, #eu-decline-button" },
+            "then": [{ "waitForThenClick": "#eu-reject-button, #eu-decline-button" }],
+            "else": [
+                { "waitForThenClick": "#eu-settings-button" },
+                { "waitForVisible": "#eu-cookiemodal-save-settings", "timeout": 2000 },
+                { "click": "#eu-cookiemodal input.eu-cookietoggle-switch-input:checked", "all": true, "optional": true },
+                { "click": "#eu-cookiemodal-save-settings" }
+            ]
+        },
+        { "waitForVisible": "#eu-cookie-confirmation", "timeout": 2000, "check": "none" }
+    ],
+    "test": [{ "cookieContains": "wweu_cookie_pref=1" }]
+}

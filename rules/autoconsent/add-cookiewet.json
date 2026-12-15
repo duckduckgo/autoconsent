@@ -1,0 +1,20 @@
+{
+    "name": "add-cookiewet",
+    "_metadata": {
+        "vendorUrl": "https://unknown"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookiepolicy:has(> .cookiebar_content #cookiepolicy-accept-cookies.cookiebar_hide)"],
+    "detectCmp": [{ "exists": "#cookiepolicy .cookiebar_content #cookiepolicy-accept-cookies.cookiebar_hide" }],
+    "detectPopup": [{ "visible": "#cookiepolicy .cookiebar_content #cookiepolicy-accept-cookies.cookiebar_hide" }],
+    "optIn": [{ "waitForThenClick": "#cookiepolicy .cookiebar_content #cookiepolicy-accept-cookies.cookiebar_hide" }],
+    "optOut": [
+        { "waitForThenClick": "#cookiepolicy .cookiebar_content #cookiepolicy-accept-cookies.cookiebar_hide" },
+        { "waitForVisible": "#cookiepolicy .cookiebar_content", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookiepolicy=1" }]
+}
