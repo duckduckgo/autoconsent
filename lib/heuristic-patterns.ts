@@ -42,6 +42,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // up to two qualifiers are common: "optional", "essential", "analytics", "google analytics", "third party", ...
     // singular too, but not "cookie-free"
     /we (?:also )?(?:use|serve)(?: \w+){0,2} cookies?\b(?!-)/gi,
+    // essential-only notices: "we use a single essential cookie to keep you logged in"
+    /\bwe (?:only )?use (?:(?:a|one|just|single|small) ){0,3}(?:essential|necessary|session|functional|login) cookie\b/gi,
     /\bwe use (?:\S+ )?cookie files\b/gi,
     // consent asked as a question: "can I use cookies to …?", "allow analytics cookies?"
     /\b(?:can|may) (?:i|we) use (?:\S+ ){0,2}cookies\b/gi,

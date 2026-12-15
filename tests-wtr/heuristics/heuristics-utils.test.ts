@@ -111,6 +111,8 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
             'We serve necessary cookies only',
             'We use Google Analytics cookies to understand which pages and tools are useful.',
             'We use third party cookies for advertising',
+            'We use a single essential cookie to keep you logged in - no tracking, no ads.',
+            'We only use one session cookie',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
