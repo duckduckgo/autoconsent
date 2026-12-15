@@ -1,0 +1,29 @@
+{
+    "name": "university-of-cambridge",
+    "vendorUrl": "https://web-showcase.developers.cam.ac.uk/",
+    "detectCmp": [
+        {
+            "exists": ["cookie-consent", "modal-dialog#cookie-consent-dialog"]
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ["cookie-consent", "modal-dialog#cookie-consent-dialog", ".modal-dialog-container"]
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ["cookie-consent", ".button-wrapper > button-secondary:last-child"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ["cookie-consent", ".reject-all-button"]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22analytics%22%3Afalse"
+        }
+    ]
+}

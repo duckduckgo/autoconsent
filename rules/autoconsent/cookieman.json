@@ -19,9 +19,16 @@
                     "else": [
                         {
                             "if": { "visible": "#cookieman-modal [data-cookieman-form]", "check": "none" },
-                            "then": [{ "waitForThenClick": "#cookieman-modal [aria-controls~=\"cookieman-settings\"]" }]
+                            "then": [
+                                {
+                                    "if": { "exists": "#cookieman-modal [aria-controls~=\"cookieman-settings\"]" },
+                                    "then": [
+                                        { "waitForThenClick": "#cookieman-modal [aria-controls~=\"cookieman-settings\"]" },
+                                        { "waitForVisible": "#cookieman-modal [data-cookieman-form]", "timeout": 2000, "optional": true }
+                                    ]
+                                }
+                            ]
                         },
-                        { "waitForVisible": "#cookieman-modal [data-cookieman-form]", "timeout": 2000, "optional": true },
                         {
                             "click": "#cookieman-modal [data-cookieman-form] input[type=\"checkbox\"]:checked:not(:disabled)",
                             "all": true,

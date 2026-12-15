@@ -4,6 +4,11 @@
         {
             "sites": ["https://www.royalroad.com/", "https://www.lolalytics.com/"],
             "options": { "onlyRegions": ["DE"] }
+        },
+        {
+            "sites": ["https://www.openfront.space/"],
+            "note": "popup is inside a cross-origin game iframe (frontwars.io); not shown in the US",
+            "options": { "onlyRegions": ["DE", "FR", "GB"] }
         }
     ]
 }

@@ -1,0 +1,28 @@
+{
+    "name": "overgear",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?overgear\\.com/" },
+    "prehideSelectors": ["[data-og-consent-banner]"],
+    "detectCmp": [{ "exists": "[data-og-consent-banner]" }],
+    "detectPopup": [{ "visible": "[data-og-consent-banner]" }],
+    "optIn": [
+        {
+            "if": { "exists": "[data-test-id=consent-banner-accept]" },
+            "then": [{ "waitForThenClick": "[data-test-id=consent-banner-accept]" }],
+            "else": [{ "waitForThenClick": "[data-test-id=consent-banner-ok]" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "[data-test-id=consent-banner-reject]" },
+            "then": [{ "waitForThenClick": "[data-test-id=consent-banner-reject]" }],
+            "else": [
+                { "waitForThenClick": "[data-test-id=consent-banner-do-not-sell]" },
+                { "waitForVisible": "[data-test-id=consent-opt-out-toggle]" },
+                { "click": "[data-test-id=consent-opt-out-toggle][aria-checked=false]", "optional": true },
+                { "waitForThenClick": "[data-test-id=consent-opt-out-save]" }
+            ]
+        },
+        { "waitForVisible": "[data-og-consent-banner]", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "action:yes" }, { "cookieContains": "advertisement:no" }]
+}

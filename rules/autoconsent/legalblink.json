@@ -1,0 +1,36 @@
+{
+    "name": "legalblink",
+    "vendorUrl": "https://www.legalblink.it/",
+    "comment": "shadow DOM banner of the LegalBlink CMP; its older cookieconsent fork is handled by cookieconsent2-legacy",
+    "prehideSelectors": ["lb-cookie-banner"],
+    "detectCmp": [{ "exists": ["lb-cookie-banner", "#lb-root [data-slot=card-footer]"] }],
+    "detectPopup": [{ "visible": ["lb-cookie-banner", "#lb-root [role=dialog] [data-slot=card-footer]"] }],
+    "optIn": [{ "waitForThenClick": ["lb-cookie-banner", "#lb-root [data-slot=card-footer] button.bg-primary"] }],
+    "optOut": [
+        {
+            "if": { "exists": ["lb-cookie-banner", "#lb-root [data-slot=card-footer] button.bg-reject-all"] },
+            "then": [{ "click": ["lb-cookie-banner", "#lb-root [data-slot=card-footer] button.bg-reject-all"] }],
+            "else": [
+                {
+                    "comment": "banners without a reject button deny consent with the close icon",
+                    "if": { "exists": ["lb-cookie-banner", "#lb-root [data-slot=card-action] button[data-slot=button]"] },
+                    "then": [{ "click": ["lb-cookie-banner", "#lb-root [data-slot=card-action] button[data-slot=button]"] }],
+                    "else": [
+                        { "click": ["lb-cookie-banner", "#lb-root [data-slot=card-footer] button.bg-secondary"] },
+                        { "waitFor": ["lb-cookie-banner", "#lb-root [data-slot=dialog-content] button.bg-secondary"] },
+                        {
+                            "click": [
+                                "lb-cookie-banner",
+                                "#lb-root [data-slot=dialog-content] [role=switch][aria-checked=true]:not([aria-disabled=true])"
+                            ],
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": ["lb-cookie-banner", "#lb-root [data-slot=dialog-content] button.bg-secondary"] }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "lb_csc={\"level\":[\"necessary_cookies\"]" }]
+}

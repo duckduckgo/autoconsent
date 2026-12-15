@@ -1,0 +1,10 @@
+{
+    "name": "no-dial.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?no-dial\\.com/" },
+    "prehideSelectors": ["#nd-consent"],
+    "detectCmp": [{ "exists": "#nd-consent .nd-c-btns" }],
+    "detectPopup": [{ "visible": "#nd-consent" }],
+    "optIn": [{ "waitForThenClick": "#nd-consent .nd-c-btns > button:last-child" }],
+    "optOut": [{ "waitForThenClick": "#nd-consent .nd-c-btns > button:first-child" }, { "waitForVisible": "#nd-consent", "check": "none" }],
+    "test": [{ "visible": "#nd-consent", "check": "none" }]
+}

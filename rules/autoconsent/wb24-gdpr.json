@@ -1,0 +1,20 @@
+{
+    "name": "wb24-gdpr",
+    "prehideSelectors": [".wb24-gdpr"],
+    "detectCmp": [{ "exists": ".wb24-gdpr [data-wb24-gdpr-modal]" }],
+    "detectPopup": [{ "visible": ".wb24-gdpr [data-wb24-gdpr-modal]" }],
+    "optIn": [{ "waitForThenClick": ".wb24-gdpr [data-wb24-gdpr-panel=main] [data-wb24-gdpr-accept]" }],
+    "optOut": [
+        {
+            "waitForThenClick": ".wb24-gdpr [data-wb24-gdpr-panel=main] [data-wb24-gdpr-decline]",
+            "retry": 5,
+            "retryInterval": 500
+        },
+        { "waitForVisible": ".wb24-gdpr [data-wb24-gdpr-modal]", "check": "none" }
+    ],
+    "test": [
+        { "cookieContains": "wb24_consent=" },
+        { "cookieContains": "%22statistics%22%3Afalse" },
+        { "cookieContains": "%22marketing%22%3Afalse" }
+    ]
+}

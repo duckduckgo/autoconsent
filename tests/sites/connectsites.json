@@ -1,0 +1,13 @@
+{
+    "cmp": "connectsites",
+    "tests": [
+        {
+            "note": "notice with a single \"Visit counting\" switch in the preferences panel",
+            "sites": ["https://espguitars.com/", "https://engl-usa.com/", "https://julialage.com/"]
+        },
+        {
+            "note": "preferences panel with an extra \"tools\" switch",
+            "sites": ["https://ghsstrings.com/"]
+        }
+    ]
+}
