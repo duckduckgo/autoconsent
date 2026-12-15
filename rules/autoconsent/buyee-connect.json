@@ -1,0 +1,15 @@
+{
+    "name": "buyee-connect",
+    "vendorUrl": "https://buyee.jp/",
+    "runContext": {
+        "main": false,
+        "frame": true,
+        "urlPattern": "^https://connect\\.buyee\\.jp/[^/]+/cookie_widget/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#cookieWrapper .bcCookiePopup__body" }],
+    "detectPopup": [{ "visible": "#cookieWrapper .bcCookiePopup__body" }],
+    "optIn": [{ "waitForThenClick": "#cookieWrapper .bcCookiePopup__bodyItem > button.bcCookieBtn--primary:nth-of-type(1)" }],
+    "optOut": [{ "waitForThenClick": "#cookieWrapper .bcCookiePopup__bodyItem > button.bcCookieBtn--primary:nth-of-type(2)" }],
+    "test": [{ "waitForVisible": "#cookieWrapper", "timeout": 2000, "check": "none" }]
+}

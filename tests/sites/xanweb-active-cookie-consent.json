@@ -1,0 +1,17 @@
+{
+    "cmp": "xanweb-active-cookie-consent",
+    "tests": [
+        {
+            "note": "modal with only Settings and Save/Accept; category switches are pre-checked, so opt-out unchecks them before saving",
+            "sites": ["https://aeis.ch/", "https://www.uwp.ch/", "https://www.berag.ch/"]
+        },
+        {
+            "note": "layouts with an \"accept essentials\" button",
+            "sites": ["https://www.treo.de/", "https://www.fretz.de/", "https://www.asb-berlin.de/"]
+        },
+        {
+            "note": "bottom bar with unchecked switches and a Save button",
+            "sites": ["https://www.vereon.ch/", "https://www.srk-basel.ch/"]
+        }
+    ]
+}

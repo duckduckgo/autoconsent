@@ -1,0 +1,35 @@
+{
+    "name": "artsobservasjoner",
+    "vendorUrl": "https://artsobservasjoner.no/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?artsobservasjoner\\.no/"
+    },
+    "prehideSelectors": ["#acceptCookiesContainer"],
+    "detectCmp": [
+        {
+            "exists": "#acceptCookiesContainer button[onclick*='acceptCookies']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#acceptCookiesContainer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#acceptCookiesContainer button[onclick*='acceptCookies']"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#acceptCookiesContainer"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#acceptCookiesContainer",
+            "check": "none"
+        }
+    ]
+}

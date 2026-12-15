@@ -1,0 +1,12 @@
+{
+    "name": "sheer-com",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?sheer\\.com/"
+    },
+    "prehideSelectors": [".alert--cookies"],
+    "detectCmp": [{ "exists": ".alert--cookies .js-cookie-notification-close" }],
+    "detectPopup": [{ "visible": ".alert--cookies" }],
+    "optIn": [{ "waitForThenClick": ".alert--cookies .js-cookie-notification-close" }],
+    "optOut": [{ "waitForThenClick": ".alert--cookies .js-cookie-notification-close" }],
+    "test": [{ "waitForVisible": ".alert--cookies", "check": "none", "timeout": 2000 }]
+}

@@ -1,0 +1,18 @@
+{
+    "cmp": "gdpr-tools",
+    "tests": [
+        {
+            "note": "notice-only bar with a single accept button",
+            "sites": ["https://www.garageknecht.ch/", "https://adra.ro/"]
+        },
+        {
+            "note": "notice-only bar; the site recreates the bar after its accept button is clicked, so opt-in cannot close it",
+            "sites": ["https://www.vonrotz.ch/"],
+            "options": { "testOptIn": false }
+        },
+        {
+            "note": "variant with an extra \"Privacy Settings\" button",
+            "sites": ["https://www.seguridadwireless.net/", "https://www.bianchitrasporti-it.com/"]
+        }
+    ]
+}

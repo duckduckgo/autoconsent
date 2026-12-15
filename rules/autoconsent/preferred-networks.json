@@ -1,0 +1,43 @@
+{
+    "name": "preferred-networks",
+    "_metadata": {
+        "vendorUrl": "https://www.preferred.jp/"
+    },
+    "prehideSelectors": [".cookie-consent-root.cookie-consent > .cookie-consent-popup"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-consent-root.cookie-consent .cookie-consent-actions .cookie-consent-settings-button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-consent-root.cookie-consent > .cookie-consent-popup"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-consent-root.cookie-consent .cookie-consent-accept-button"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-consent-root.cookie-consent .cookie-consent-settings-button"
+        },
+        {
+            "waitForVisible": ".cookie-consent-settings .cookie-consent-settings-choices-accept-some-button"
+        },
+        {
+            "click": ".cookie-consent-settings .cookie-consent-settings-choice input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": ".cookie-consent-settings .cookie-consent-settings-choices-accept-some-button"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22performance%22:false"
+        }
+    ]
+}

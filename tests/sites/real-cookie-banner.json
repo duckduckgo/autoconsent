@@ -1,0 +1,20 @@
+{
+    "cmp": "real-cookie-banner",
+    "tests": [
+        {
+            "sites": [
+                "https://www.schweiztipps.ch/",
+                "https://www.windowspower.de/",
+                "https://www.zealand.dk/",
+                "https://hejmdal.dk/",
+                "https://genussguide-hamburg.com/",
+                "https://hausarztpraxis-am-romanplatz.de/",
+                "https://auswandern-info.com/"
+            ]
+        },
+        {
+            "note": "Dutch banners: \"Doorgaan zonder toestemming\" and \"Enkel noodzakelijk cookies\" reject buttons",
+            "sites": ["https://intelligentie.info/", "https://topsportflevoland.nl/", "https://kasteelwijenburg.nl/"]
+        }
+    ]
+}

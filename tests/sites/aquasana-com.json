@@ -1,0 +1,13 @@
+{
+    "cmp": "aquasana.com",
+    "tests": [
+        {
+            "sites": ["https://www.martinguitar.com/"]
+        },
+        {
+            "note": "shows no banner to UK visitors",
+            "sites": ["https://www.quorumlightinglights.com/"],
+            "options": { "skipRegions": ["GB"] }
+        }
+    ]
+}

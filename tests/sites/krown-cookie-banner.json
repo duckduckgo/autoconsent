@@ -1,0 +1,12 @@
+{
+    "cmp": "krown-cookie-banner",
+    "tests": [
+        {
+            "sites": ["https://www.takahashikougei.com/", "https://luxolor.com/"]
+        },
+        {
+            "sites": ["https://startmovin.com/"],
+            "note": "in Europe the store also shows Shopify's own privacy banner next to the theme's cookie popup, which the rule declines as well"
+        }
+    ]
+}

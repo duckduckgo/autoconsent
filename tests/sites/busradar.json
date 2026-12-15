@@ -1,0 +1,9 @@
+{
+    "cmp": "busradar",
+    "note": "custom consent modal shared by the busradar.* and busliniensuche.de sibling sites",
+    "tests": [
+        {
+            "sites": ["https://www.busradar.pl/", "https://www.busradar.com/", "https://www.busliniensuche.de/"]
+        }
+    ]
+}

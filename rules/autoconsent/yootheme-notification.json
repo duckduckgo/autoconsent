@@ -1,0 +1,16 @@
+{
+    "name": "yootheme-notification",
+    "vendorUrl": "https://yootheme.com/",
+    "prehideSelectors": [".uk-notification:has(.uk-notification-message .js-accept.uk-notification-close):not(:has(.js-reject))"],
+    "detectCmp": [{ "exists": ".uk-notification:not(:has(.js-reject)) .uk-notification-message .js-accept.uk-notification-close" }],
+    "detectPopup": [{ "visible": ".uk-notification:not(:has(.js-reject)) .uk-notification-message:has(.js-accept.uk-notification-close)" }],
+    "optIn": [{ "waitForThenClick": ".uk-notification:not(:has(.js-reject)) .uk-notification-message .js-accept.uk-notification-close" }],
+    "optOut": [{ "waitForThenClick": ".uk-notification:not(:has(.js-reject)) .uk-notification-message .js-accept.uk-notification-close" }],
+    "test": [
+        {
+            "waitForVisible": ".uk-notification:not(:has(.js-reject)) .uk-notification-message:has(.js-accept.uk-notification-close)",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

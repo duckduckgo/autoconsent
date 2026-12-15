@@ -5,10 +5,10 @@
         "urlPattern": "^https?://(\\w+\\.)?fascicolosanitario\\.regione\\.lombardia\\.it/"
     },
     "cosmetic": false,
-    "prehideSelectors": ["#cookie-bar"],
-    "detectCmp": [{ "exists": "#cookie-bar #cookieBarClose" }],
-    "detectPopup": [{ "visible": "#cookie-bar[aria-hidden=\"false\"]" }],
-    "optIn": [{ "waitForThenClick": "#cookie-bar #cookieBarClose .cookie-bar-close" }],
-    "optOut": [{ "waitForThenClick": "#cookie-bar #cookieBarClose .cookie-bar-close" }],
-    "test": [{ "cookieContains": "FSE-COOKIEBAR=hide" }]
+    "prehideSelectors": [".cookie-banner[role=\"dialog\"]"],
+    "detectCmp": [{ "exists": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "detectPopup": [{ "visible": ".cookie-banner[role=\"dialog\"]" }],
+    "optIn": [{ "waitForThenClick": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "optOut": [{ "waitForThenClick": ".cookie-banner[role=\"dialog\"] button.cookie-banner__close" }],
+    "test": [{ "waitForVisible": ".cookie-banner[role=\"dialog\"]", "check": "none", "timeout": 2000 }]
 }

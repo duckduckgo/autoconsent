@@ -1,0 +1,32 @@
+{
+    "name": "gdpr-area-cookie-notice",
+    "cosmetic": true,
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": ["#gdpr-area.cookie-area"],
+    "detectCmp": [
+        {
+            "exists": "#gdpr-area.cookie-area:has(.btn-accept > a.gdpr-accept, .btn-accept > a#gdpr-accept)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#gdpr-area.cookie-area"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#gdpr-area .btn-accept > a.gdpr-accept, #gdpr-area .btn-accept > a#gdpr-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "notice only offers an accept button",
+            "hide": "#gdpr-area.cookie-area"
+        },
+        {
+            "removeClass": "gdpr",
+            "selector": "body",
+            "optional": true
+        }
+    ]
+}

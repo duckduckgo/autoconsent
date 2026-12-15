@@ -1,0 +1,11 @@
+{
+    "cmp": "core-consentbasis",
+    "note": "Consent module of the Core CMS (/core/consentbasis/), used by many Swedish sites",
+    "tests": [
+        {
+            "note": "the site reloads the page after saving the choice, so the self-test cannot run",
+            "sites": ["https://ltr.se/", "https://www.upplandsenergi.se/", "https://www.jamtfonster.se/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

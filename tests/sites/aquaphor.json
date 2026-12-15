@@ -1,0 +1,10 @@
+{
+    "cmp": "aquaphor",
+    "tests": [
+        {
+            "note": "the root pages show a country selector first, and the cookie widget only slides in after it closes; the rule acts on the widget while it is still off-screen",
+            "sites": ["https://aquaphor.com/", "https://aquaphor.com/pl-pl", "https://aquaphorpro.com/"],
+            "options": {}
+        }
+    ]
+}

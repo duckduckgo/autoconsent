@@ -1,0 +1,24 @@
+{
+    "name": "yumbles",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?yumbles\\.com/"
+    },
+    "prehideSelectors": [".yumOverlay.cookiesPopupShow"],
+    "detectCmp": [{ "exists": ".cookiesPopup #manage-cookies-preferences" }],
+    "detectPopup": [{ "visible": ".cookiesPopup.cookies-popup-show" }],
+    "optIn": [{ "waitForThenClick": "#accept-all-cookies" }],
+    "optOut": [
+        { "waitForThenClick": "#manage-cookies-preferences" },
+        { "waitForVisible": ".cookiesManagementPopup #cookies-management-done" },
+        {
+            "if": { "exists": "#performance-cookies:checked" },
+            "then": [{ "click": "#performance-cookies" }]
+        },
+        {
+            "if": { "exists": "#marketing-cookies:checked" },
+            "then": [{ "click": "#marketing-cookies" }]
+        },
+        { "click": "#cookies-management-done" }
+    ],
+    "test": [{ "cookieContains": "performance_cookies=false" }, { "cookieContains": "marketing_cookies=false" }]
+}

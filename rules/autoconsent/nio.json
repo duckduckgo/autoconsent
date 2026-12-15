@@ -1,0 +1,65 @@
+{
+    "name": "nio",
+    "vendorUrl": "https://www.nio.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?nio\\.com/"
+    },
+    "prehideSelectors": ["[class*=\"GDPRPopup_gtpr-consent__\"]", "[class*=\"GlobalSiteGAGTMGDPR_GDPRConsent__\"]"],
+    "detectCmp": [
+        {
+            "exists": "[class*=\"GDPRPopup_gtpr-consent__\"], [class*=\"GlobalSiteGAGTMGDPR_GDPRConsent__\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class*=\"GDPRPopup_gtpr-consent__\"], [class*=\"GlobalSiteGAGTMGDPR_GDPRConsent__\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "[class*=\"GDPRPopup_gtpr-consent__\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "[class*=\"GDPRPopup_consent-behavior__\"] > span[class*=\"btn-primary\"]"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "[class*=\"GlobalSiteGAGTMGDPR_GDPRConsentCTA__\"] > span:first-child"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "[class*=\"GDPRPopup_gtpr-consent__\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "[class*=\"GDPRPopup_consent-behavior__\"] > span:not([class*=\"btn-primary\"])"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "[class*=\"GlobalSiteGAGTMGDPR_GDPRConsentCTA__\"] > span:nth-child(2)"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "any": [
+                {
+                    "cookieContains": "ncs_analytical=0"
+                },
+                {
+                    "cookieContains": "npp_analytical=0"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "cmp": "sumoshop",
+    "tests": [
+        {
+            "sites": ["https://www.michaelsjagt.dk/", "https://www.sofielingeri.dk/", "https://www.kjf.dk/", "https://www.vanilia.dk/"],
+            "options": {
+                "testSelfTest": false
+            },
+            "note": "Submitting the consent form reloads the page, so the self-test runs before the server sets the dataprotection cookie."
+        }
+    ]
+}

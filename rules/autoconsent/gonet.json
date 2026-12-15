@@ -1,0 +1,31 @@
+{
+    "name": "gonet",
+    "vendorUrl": "https://www.gonet.tv/",
+    "prehideSelectors": [".consent_form_basic"],
+    "detectCmp": [
+        {
+            "exists": ".consent_form_basic button[name=\"accept_mandatory\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".consent_form_basic"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".consent_form_basic button[name=\"accept_all\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".consent_form_basic button[name=\"accept_mandatory\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".consent_form_basic",
+            "check": "none"
+        }
+    ]
+}

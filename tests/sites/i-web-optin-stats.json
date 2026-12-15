@@ -1,0 +1,38 @@
+{
+    "cmp": "i-web-optin-stats",
+    "note": "i-web CMS (mostly Swiss municipalities) web statistics opt-in banner; sites only show it when stats consent is enabled",
+    "tests": [
+        {
+            "note": "German variant (Ja / Nein)",
+            "sites": [
+                "https://www.oberwil.ch/",
+                "https://www.nw.ch/",
+                "https://www.ur.ch/",
+                "https://www.waedenswil.ch/",
+                "https://www.ow.ch/",
+                "https://www.oberriet.ch/",
+                "https://www.adliswil.ch/",
+                "https://www.muttenz.ch/",
+                "https://www.stadt-schaffhausen.ch/",
+                "https://stadtschule.chur.ch/",
+                "https://www.gemeindedavos.ch/",
+                "https://www.lenzburg.ch/",
+                "https://www.richterswil.ch/",
+                "https://www.cham.ch/",
+                "https://www.wohlen.ch/",
+                "https://www.meilen.ch/",
+                "https://www.maennedorf.ch/",
+                "https://www.widnau.ch/"
+            ]
+        },
+        {
+            "note": "French variant (Oui / Non)",
+            "sites": ["https://www.sion.ch/"]
+        },
+        {
+            "note": "only reachable from these regions",
+            "sites": ["https://www.bremgarten.ch/"],
+            "options": { "onlyRegions": ["CH", "DE", "GB", "US"] }
+        }
+    ]
+}

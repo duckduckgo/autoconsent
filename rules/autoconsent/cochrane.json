@@ -1,0 +1,18 @@
+{
+    "name": "cochrane",
+    "_metadata": { "vendorUrl": "https://www.cochrane.org/" },
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?cochrane\\.org/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": ["#cookienotice"],
+    "detectCmp": [{ "exists": "#cookienotice .accept_selected" }],
+    "detectPopup": [{ "visible": "#cookienotice.open" }],
+    "optIn": [{ "waitForThenClick": "#cookienotice .accept_all" }],
+    "optOut": [
+        { "waitForThenClick": "#cookienotice .configure" },
+        { "click": "#cookienotice .cookieslist input:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cookienotice .accept_selected" }
+    ],
+    "test": [{ "cookieContains": "_cookies=%5B%22n%22%5D" }]
+}

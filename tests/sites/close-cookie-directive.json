@@ -1,0 +1,14 @@
+{
+    "cmp": "close-cookie-directive",
+    "note": "notice-only banner with a single close icon (no reject); closing stores the cookiesDirective cookie",
+    "tests": [
+        {
+            "sites": ["https://filcams.cgil.it/"]
+        },
+        {
+            "note": "slow page load",
+            "sites": ["https://www.redattoresociale.it/"],
+            "options": { "timeout": 90000 }
+        }
+    ]
+}

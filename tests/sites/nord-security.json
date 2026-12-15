@@ -1,0 +1,12 @@
+{
+    "cmp": "nord-security",
+    "tests": [
+        {
+            "sites": ["https://nordvpn.com/", "https://nordlayer.com/", "https://coveron.com/"]
+        },
+        {
+            "sites": ["https://nordpass.com/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "latecadidattica-it",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?latecadidattica\\.it/"
+    },
+    "prehideSelectors": [".pagina > section.cookie"],
+    "detectCmp": [
+        {
+            "exists": ".pagina > section.cookie"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".pagina > section.cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "hide": ".pagina > section.cookie"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".pagina > section.cookie"
+        }
+    ]
+}

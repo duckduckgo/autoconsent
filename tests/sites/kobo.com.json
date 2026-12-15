@@ -1,0 +1,9 @@
+{
+    "cmp": "kobo.com",
+    "tests": [
+        {
+            "sites": ["https://www.kobo.com/"],
+            "options": { "skipRegions": ["US", "CA", "JP", "AU"] }
+        }
+    ]
+}

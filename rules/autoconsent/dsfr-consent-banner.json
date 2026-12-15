@@ -1,0 +1,39 @@
+{
+    "name": "dsfr-consent-banner",
+    "vendorUrl": "https://www.systeme-de-design.gouv.fr/",
+    "prehideSelectors": [".fr-consent-banner"],
+    "detectCmp": [
+        {
+            "exists": ".fr-consent-banner"
+        },
+        {
+            "exists": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' fr-consent-banner ')][not(ancestor::*[contains(@class, 'orejime')])]//button[contains(@title, 'Refuser') or contains(., 'Refuser') or contains(., 'refuser')]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' fr-consent-banner ')][not(ancestor::*[contains(@class, 'orejime')])]//button[contains(@title, 'Refuser') or contains(., 'Refuser') or contains(., 'refuser')]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' fr-consent-banner ')][not(ancestor::*[contains(@class, 'orejime')])]//button[contains(@title, 'Autoriser') or contains(@title, 'Accepter') or contains(., 'accepter') or contains(., 'Accepter')][not(contains(., 'sans'))]",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' fr-consent-banner ')][not(ancestor::*[contains(@class, 'orejime')])]//button[contains(@title, 'Refuser') or contains(., 'Refuser') or contains(., 'refuser')]",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "xpath///*[contains(concat(' ', normalize-space(@class), ' '), ' fr-consent-banner ')][not(ancestor::*[contains(@class, 'orejime')])]//button[contains(@title, 'Refuser') or contains(., 'Refuser') or contains(., 'refuser')]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

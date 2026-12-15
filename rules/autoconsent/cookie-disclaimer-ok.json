@@ -1,0 +1,12 @@
+{
+    "name": "cookie-disclaimer-ok",
+    "detectCmp": [
+        {
+            "exists": "xpath///div[@id='cookie_disclaimer']//*[@id='cookie_stop'][translate(normalize-space(.), 'ok!', 'OK') = 'OK']"
+        }
+    ],
+    "detectPopup": [{ "visible": "#cookie_disclaimer" }],
+    "optIn": [{ "waitForThenClick": "#cookie_disclaimer #cookie_stop" }],
+    "optOut": [{ "waitForThenClick": "#cookie_disclaimer #cookie_stop" }],
+    "test": [{ "waitForVisible": "#cookie_disclaimer", "check": "none", "timeout": 2000 }]
+}

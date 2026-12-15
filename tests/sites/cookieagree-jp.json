@@ -1,0 +1,14 @@
+{
+    "cmp": "cookieagree-jp",
+    "note": "Japanese tourism-site banner with a single 同意する (agree) button and no reject or close control, so the rule only hides it",
+    "tests": [
+        {
+            "note": "button directly inside #cookieAgree",
+            "sites": ["https://yamaguchi-tourism.jp/"]
+        },
+        {
+            "note": "button.cookie-agree inside a wrapper div",
+            "sites": ["https://www.ataminews.gr.jp/", "https://www.nikko-kankou.org/", "https://www.hida-kankou.jp/"]
+        }
+    ]
+}

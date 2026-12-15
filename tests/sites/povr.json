@@ -1,0 +1,10 @@
+{
+    "cmp": "povr",
+    "tests": [
+        {
+            "note": "No cookie banner is shown to visitors from GB.",
+            "sites": ["https://povr.com/"],
+            "options": { "skipRegions": ["GB"] }
+        }
+    ]
+}

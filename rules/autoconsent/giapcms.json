@@ -1,0 +1,53 @@
+{
+    "name": "giapcms",
+    "_metadata": {
+        "vendorUrl": "https://www.giapcms.it/"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [".cookie-msg-info-container[cksito]"],
+    "detectCmp": [{ "exists": ".cookie-msg-info-container[cksito]" }],
+    "detectPopup": [
+        { "visible": ".cookie-msg-info-container[cksito]" },
+        {
+            "comment": "the container is server-rendered visible and only hidden by a script after page load once consent is stored",
+            "cookieContains": "CkAcptGdpr=OK",
+            "negated": true
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "visible": ".cookie-msg-info-container[cksito] .cookie-intro a[id$='lnkCookieAllowAll']" },
+            "then": [{ "click": ".cookie-msg-info-container[cksito] .cookie-intro a[id$='lnkCookieAllowAll']" }],
+            "else": [
+                { "waitForThenClick": ".cookie-msg-info-container[cksito] .cookie-settings-footer a[id$='lnkCookieSettingsAllowAll']" }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": ".cookie-msg-info-container[cksito] .cookie-intro a[id$='lnkCookieDisableAll']" },
+            "then": [{ "click": ".cookie-msg-info-container[cksito] .cookie-intro a[id$='lnkCookieDisableAll']" }],
+            "else": [
+                {
+                    "comment": "some sites hide the reject buttons and open the settings panel directly",
+                    "if": { "visible": ".cookie-msg-info-container[cksito] .cookie-intro" },
+                    "then": [
+                        { "click": ".cookie-msg-info-container[cksito] a[id$='lnkCookieCustomize']" },
+                        { "waitForVisible": ".cookie-msg-info-container[cksito] .cookie-settings-container" }
+                    ]
+                },
+                {
+                    "comment": "click the toggle wrapper: clicks on the input are reverted by bootstrap-toggle",
+                    "if": { "exists": ".cookie-msg-info-container[cksito] .cookie-settings-content div.toggle:not(.off)" },
+                    "then": [{ "click": ".cookie-msg-info-container[cksito] .cookie-settings-content div.toggle:not(.off)", "all": true }]
+                },
+                { "waitForThenClick": ".cookie-msg-info-container[cksito] a[id$='lnkCookieSettingsAcceptMySelection']" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "CkAcptGdpr=OK:" }]
+}

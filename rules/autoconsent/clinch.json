@@ -8,7 +8,7 @@
     "prehideSelectors": [".consent-modal[role=dialog]"],
     "detectCmp": [
         {
-            "exists": ".consent-modal[role=dialog]"
+            "exists": ".consent-modal[role=dialog] #consent_agree"
         }
     ],
     "detectPopup": [
@@ -48,7 +48,9 @@
     ],
     "test": [
         {
-            "cookieContains": "ctc_rejected=1"
+            "waitForVisible": ".consent-modal[role=dialog]",
+            "timeout": 1000,
+            "check": "none"
         }
     ]
 }

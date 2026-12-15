@@ -1,0 +1,25 @@
+{
+    "name": "cifas.org.uk",
+    "vendorUrl": "https://www.cifas.org.uk/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?cifas\\.org\\.uk/"
+    },
+    "prehideSelectors": ["#cookie-wrapper"],
+    "detectCmp": [{ "exists": "#cookie-wrapper #cookie-panel #saveCookieSetting" }],
+    "detectPopup": [{ "visible": "#cookie-panel.open #saveCookieSetting" }],
+    "optIn": [
+        {
+            "if": { "exists": "#cookie-panel #cookieUX:not(:checked)" },
+            "then": [{ "click": "#cookie-panel #cookieUX" }]
+        },
+        { "waitForThenClick": "#cookie-panel.open #saveCookieSetting" }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cookie-panel #cookieUX:checked" },
+            "then": [{ "click": "#cookie-panel #cookieUX" }]
+        },
+        { "waitForThenClick": "#cookie-panel.open #saveCookieSetting" }
+    ],
+    "test": [{ "visible": "#cookie-panel.open", "check": "none" }]
+}

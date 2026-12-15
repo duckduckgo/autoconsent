@@ -1,0 +1,28 @@
+{
+    "name": "rk-cc",
+    "_metadata": {
+        "vendorUrl": "https://www.cuckooland.com/"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#rk-cc"],
+    "detectCmp": [{ "exists": "#rk-cc #rk-cc-manage" }],
+    "detectPopup": [{ "visible": "#rk-cc .rk-cc__in" }],
+    "optIn": [{ "waitForThenClick": "#rk-cc-accept" }],
+    "optOut": [
+        { "waitForThenClick": "#rk-cc-manage" },
+        { "waitForVisible": "#rk-cc-prefs" },
+        {
+            "if": { "exists": "#rk-cc-reject" },
+            "then": [{ "click": "#rk-cc-reject" }],
+            "else": [
+                { "click": "#rk-cc-prefs input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": "#rk-cc-save" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "_consent=1.a0.m0" }]
+}

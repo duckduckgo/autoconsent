@@ -1,0 +1,37 @@
+{
+    "cmp": "silktide",
+    "tests": [
+        {
+            "note": "Silktide Consent Manager v1 markup (#silktide-banner).",
+            "sites": [
+                "https://www.bukowskis.com/",
+                "https://www.vejdirektoratet.dk/",
+                "https://www.northumberland.gov.uk/",
+                "https://www.etsmtl.ca/"
+            ]
+        },
+        {
+            "note": "v1 without a reject button: the preferences modal only has toggles and a save button",
+            "sites": ["https://www.webwinkelkeur.nl/"]
+        },
+        {
+            "note": "v1 without a reject button and without a modal footer: toggles are stored on change and the modal is closed",
+            "sites": ["https://go-kids.nl/nederland"]
+        },
+        {
+            "note": "healthday.com reloads the page once after the choice is saved",
+            "sites": ["https://www.healthday.com/"],
+            "options": { "expectedRuns": 2 }
+        },
+        {
+            "note": "Silktide Consent Manager v2 markup (#stcm-banner, stcm- prefixed classes).",
+            "sites": [
+                "https://czat.ai/",
+                "https://awario.com/",
+                "https://www.ttu.edu/",
+                "https://www.spoofcard.com/",
+                "https://www.ciwem.org/"
+            ]
+        }
+    ]
+}

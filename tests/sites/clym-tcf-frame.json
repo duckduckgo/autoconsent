@@ -1,0 +1,20 @@
+{
+    "cmp": "clym-tcf-frame",
+    "tests": [
+        {
+            "note": "The TCF notice is only shown in the EEA; other regions get Clym's main-page notice or nothing",
+            "sites": ["https://www.peoplefinders.com/", "https://www.spydialer.com/"],
+            "options": { "onlyRegions": ["DE", "ES", "FR", "NL", "PL"] }
+        },
+        {
+            "note": "Non-TCF notice in a widget-next.clym-sdk.net frame, with a #handle-reject-all button; shown in the UK only, the EEA and the US get only the launcher",
+            "sites": ["https://sleepinformation.org/"],
+            "options": { "onlyRegions": ["GB"] }
+        },
+        {
+            "note": "Expanded privacy widget in a widget-next.clym-sdk.net frame, with a #handle-reject button in Romanian; the US gets only the launcher",
+            "sites": ["https://www.sanador.ro/"],
+            "options": { "onlyRegions": ["GB", "DE"] }
+        }
+    ]
+}

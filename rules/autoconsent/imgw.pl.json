@@ -1,0 +1,15 @@
+{
+    "name": "imgw.pl",
+    "vendorUrl": "https://imgw.pl/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)?imgw\\.pl/"
+    },
+    "minimumRuleStepVersion": 2,
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ["top-imgw", "imgw-cookie", ".imgw-pop-cookie"] }],
+    "detectPopup": [{ "visible": ["top-imgw", "imgw-cookie", ".imgw-pop-cookie"] }],
+    "optIn": [{ "waitForThenClick": ["top-imgw", "imgw-cookie", ".imgw-pop-cookie button.imgw-pop-btn"] }],
+    "optOut": [{ "addStyle": "display: none !important", "selector": ["top-imgw", "imgw-cookie", ".imgw-pop-cookie"] }],
+    "test": [{ "visible": ["top-imgw", "imgw-cookie", ".imgw-pop-cookie"], "check": "none" }]
+}
