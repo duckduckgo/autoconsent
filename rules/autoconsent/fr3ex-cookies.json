@@ -1,0 +1,9 @@
+{
+    "name": "fr3ex-cookies",
+    "prehideSelectors": ["#fr3ex-cookiewarning"],
+    "detectCmp": [{ "exists": "#fr3ex-cookiewarning #fr3ex-closecookie" }],
+    "detectPopup": [{ "visible": "#fr3ex-cookiewarning" }],
+    "optIn": [{ "waitForThenClick": "#fr3ex-cookiewarning #fr3ex-closecookie" }],
+    "optOut": [{ "waitForThenClick": "#fr3ex-cookiewarning #fr3ex-closecookie" }],
+    "test": [{ "cookieContains": "fr3ex-cookie=1" }]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "endource",
+    "vendorUrl": "https://www.endource.com/",
+    "cosmetic": false,
+    "prehideSelectors": ["#consent_modal"],
+    "detectCmp": [{ "exists": "#consent_modal #consent_full_input" }],
+    "detectPopup": [{ "visible": "#consent_modal .modal__content" }],
+    "optIn": [{ "waitForThenClick": "#consent_initial button[onclick*=\"addConsentCookie('full')\"]" }],
+    "optOut": [
+        { "waitForThenClick": "#consent_initial button[onclick*='showConsentPreferences']" },
+        { "waitForVisible": "#consent_full_input" },
+        { "if": { "exists": "#consent_full_input:checked" }, "then": [{ "click": "#consent_full_input" }] },
+        { "click": "#consent_full button[onclick*='addConsentCookie']" }
+    ],
+    "test": [{ "cookieContains": "consent=minimal" }]
+}

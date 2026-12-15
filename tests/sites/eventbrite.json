@@ -1,0 +1,16 @@
+{
+    "cmp": "eventbrite",
+    "note": "the site randomly shows the Transcend banner, its own dialog or its own banner; the rule hides all three",
+    "tests": [
+        {
+            "note": "no popup outside Europe (US, AU, CA, JP); optIn is not tested because airgap ignores untrusted clicks",
+            "sites": [
+                "https://www.eventbrite.com/",
+                "https://www.eventbrite.co.uk/",
+                "https://www.eventbrite.nl/",
+                "https://www.eventbrite.fr/"
+            ],
+            "options": { "onlyRegions": ["GB", "DE", "FR", "NL", "PL"], "testOptIn": false }
+        }
+    ]
+}

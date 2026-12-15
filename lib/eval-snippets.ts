@@ -139,6 +139,9 @@ export const snippets = {
         return true;
     },
     EVAL_COOKIE_LAW_INFO_DETECT: () => !!window.CLI,
+    // plugin 1.5.x has no window.CLI; the script check covers pages where it failed to load
+    EVAL_COOKIE_LAW_INFO_LEGACY_DETECT: () =>
+        !window.CLI && (typeof window.cli_show_cookiebar === 'function' || !!document.querySelector('script[src*="cookielawinfo"]')),
     EVAL_COOKIEFIRST_0: () =>
         ((o) => o.performance === false && o.functional === false && o.advertising === false)(
             JSON.parse(
@@ -198,6 +201,8 @@ export const snippets = {
         const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
         return consent.marketing === 'no' && consent.analytics === 'no';
     },
+    EVAL_KOODOMOBILE_TEST: () =>
+        decodeURIComponent(atob(document.cookie.match(/cookieAcknowledge2=([^;]+)/)[1])).includes('"analytics_storage":"denied"'),
     EVAL_KROWN_COOKIE_BANNER_TEST: () => localStorage.getItem('krown-cookie-banner') === 'true',
     // the decline handler listens for mouseup/touchend, which element.click() does not dispatch
     EVAL_LETHPOLYTECH_DECLINE: () =>

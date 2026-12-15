@@ -1,0 +1,9 @@
+{
+    "cmp": "schibsted-gdpr-banner",
+    "tests": [
+        {
+            "sites": ["https://schibsted.com/", "https://schibsted-vend.pl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

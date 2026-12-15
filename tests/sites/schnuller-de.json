@@ -1,0 +1,10 @@
+{
+    "cmp": "schnuller.de",
+    "tests": [
+        {
+            "sites": ["https://schnuller.de/"],
+            "options": { "onlyRegions": ["US"] },
+            "note": "The site banner only shows when the Google Funding Choices dialog does not. In GDPR regions Funding Choices usually shows first (handled by funding-choices, whose choice the site copies to its own cookie), so only the US reliably shows this banner."
+        }
+    ]
+}

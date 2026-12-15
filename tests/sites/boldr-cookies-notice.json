@@ -1,0 +1,17 @@
+{
+    "cmp": "boldr-cookies-notice",
+    "tests": [
+        {
+            "note": "Popup in a <form id=\"cookies-notice\">, removed from the DOM on save.",
+            "sites": ["https://wijzijndestad.com/", "https://boldragency.nl/", "https://circulairbouweninzeeland.nl/"]
+        },
+        {
+            "note": "Form variant that only removes the .show class on save.",
+            "sites": ["https://archipelscholen.nl/"]
+        },
+        {
+            "note": "Newer variant in a <div id=\"cookies-notice\" role=\"dialog\"> with a click handler on the save button.",
+            "sites": ["https://lightningplaces.com/"]
+        }
+    ]
+}

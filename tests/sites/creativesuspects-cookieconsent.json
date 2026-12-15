@@ -1,0 +1,13 @@
+{
+    "cmp": "creativesuspects-cookieconsent",
+    "tests": [
+        {
+            "note": "v2 markup (.cc-window with .cc-action-* links), settings collapsed behind 'Zelf instellen'",
+            "sites": ["https://www.ambiance-zonwering.nl/"]
+        },
+        {
+            "note": "v3 markup (#cc_window with data-cc-action attributes)",
+            "sites": ["https://www.scag.nl/", "https://www.sovot.nl/", "https://www.movetogetherfysiotherapie.nl/"]
+        }
+    ]
+}

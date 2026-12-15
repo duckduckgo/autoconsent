@@ -1,7 +1,7 @@
 {
     "name": "visualsoft",
     "prehideSelectors": ["#cookie_alert_container"],
-    "detectCmp": [{ "exists": "#cookie_alert #cookie_alert_accept" }],
+    "detectCmp": [{ "exists": "#cookie_alert_container #cookie_alert_accept" }],
     "detectPopup": [{ "visible": "#cookie_alert_container" }],
     "optIn": [{ "waitFor": "html:not(.no-js)", "timeout": 10000, "optional": true }, { "waitForThenClick": "#cookie_alert_accept" }],
     "optOut": [

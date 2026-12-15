@@ -1,0 +1,47 @@
+{
+    "name": "sap-spartacus",
+    "prehideSelectors": ["cx-anonymous-consent-management-banner .anonymous-consent-banner"],
+    "detectCmp": [{ "exists": "cx-anonymous-consent-management-banner .anonymous-consent-banner" }],
+    "detectPopup": [
+        {
+            "comment": "the banner is position: fixed, so also check the host, which stays display: none until the app hydrates",
+            "visible": "cx-anonymous-consent-management-banner"
+        },
+        { "visible": "cx-anonymous-consent-management-banner .anonymous-consent-banner" }
+    ],
+    "optIn": [
+        {
+            "comment": "retry: the button can render before its click handler is attached",
+            "waitForThenClick": "cx-anonymous-consent-management-banner .cx-banner-buttons .btn-primary:not(:has(~ .btn-primary))",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "retry: the button can render before its click handler is attached",
+            "waitForThenClick": "cx-anonymous-consent-management-banner .cx-banner-buttons :is(.btn-action, .btn-secondary)",
+            "retry": 5,
+            "retryInterval": 500
+        },
+        {
+            "comment": "a click on the server-rendered banner is lost when the app re-renders it, so click again if no dialog opens",
+            "any": [
+                { "waitForVisible": "cx-anonymous-consent-dialog button.close", "timeout": 3000 },
+                {
+                    "waitForThenClick": "cx-anonymous-consent-management-banner .cx-banner-buttons :is(.btn-action, .btn-secondary)",
+                    "retry": 5,
+                    "retryInterval": 500
+                }
+            ]
+        },
+        { "waitForVisible": "cx-anonymous-consent-dialog button.close" },
+        {
+            "comment": "the first action link is 'Clear all', which withdraws all non-required consents",
+            "click": "cx-anonymous-consent-dialog .cx-action-link",
+            "optional": true
+        },
+        { "click": "cx-anonymous-consent-dialog button.close", "optional": true }
+    ],
+    "test": [{ "visible": "cx-anonymous-consent-management-banner .anonymous-consent-banner", "check": "none" }]
+}
