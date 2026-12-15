@@ -1,0 +1,14 @@
+{
+    "cmp": "westander",
+    "tests": [
+        {
+            "sites": ["https://www.westander.se/"],
+            "note": "One-step variant with a necessary-only button (#Button--selected-cookies) in the first layer."
+        },
+        {
+            "sites": ["https://www.vi.se/", "https://www.berwaldhallen.se/", "https://www.berwaldhallen.se/en"],
+            "options": { "testSelfTest": false },
+            "note": "Two-step variant: the settings button opens the toggles and a necessary-only button. These sites reload the page after the choice is saved, so the self-test message is lost."
+        }
+    ]
+}

@@ -1,0 +1,59 @@
+{
+    "name": "westander",
+    "cosmetic": false,
+    "prehideSelectors": ["dialog.Cookie-consent[id$=\"-cookie-dialog\"]"],
+    "detectCmp": [
+        {
+            "exists": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__buttons"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "dialog.Cookie-consent[id$=\"-cookie-dialog\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] :is(.Cookie-consent__button--all, #Button--all-cookies)"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] #Button--selected-cookies"
+            },
+            "then": [
+                {
+                    "click": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__toggle-bar input:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] #Button--selected-cookies"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__buttons button:not(.Cookie-consent__button--all)"
+                },
+                {
+                    "waitFor": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__toggle-bar"
+                },
+                {
+                    "click": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__toggle-bar input:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "dialog.Cookie-consent[id$=\"-cookie-dialog\"] .Cookie-consent__toggle-bar ~ .Cookie-consent__buttons button:not(.Cookie-consent__button--all)"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "visible": "dialog.Cookie-consent[id$=\"-cookie-dialog\"]",
+            "check": "none"
+        }
+    ]
+}
