@@ -78,11 +78,13 @@ export default class Onetrust extends AutoConsentCMPBase {
             }
         }
 
+        let scrollYBeforeSettings: number | null = null;
         if (this.elementExists('#onetrust-pc-btn-handler')) {
             // "show purposes" button inside a popup
             await this.click('#onetrust-pc-btn-handler');
         } else {
             // otherwise look for a generic "show settings" button
+            scrollYBeforeSettings = window.scrollY;
             await this.click('.ot-sdk-show-settings,button.js-cookie-settings');
         }
 
@@ -96,7 +98,19 @@ export default class Onetrust extends AutoConsentCMPBase {
 
         // popup doesn't disappear immediately
         await this.waitForVisible('#onetrust-banner-sdk', 5000, 'none');
+        if (scrollYBeforeSettings !== null) {
+            this.undoSettingsButtonFocus(scrollYBeforeSettings);
+        }
         return true;
+    }
+
+    // The SDK returns focus to the settings button on close, which scrolls a footer button into view.
+    undoSettingsButtonFocus(scrollY: number) {
+        const focused = document.activeElement;
+        if (focused instanceof HTMLElement && focused.matches('.ot-sdk-show-settings,button.js-cookie-settings')) {
+            focused.blur();
+            window.scrollTo(window.scrollX, scrollY);
+        }
     }
 
     async optIn() {

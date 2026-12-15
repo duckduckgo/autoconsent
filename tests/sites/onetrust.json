@@ -46,6 +46,11 @@
                 "https://www.sorel.com/"
             ],
             "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false }
+        },
+        {
+            "note": "US notice with only an icon close button: opt-out goes through the footer \"Cookies Settings\" button, and the rule undoes the scroll to the footer caused by the SDK returning focus to it. The self-test reports failure here even though the categories are switched off. The page is heavy and the settings flow is slow, hence the longer timeout.",
+            "sites": ["https://www.ariat.com/"],
+            "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false, "timeout": 60000 }
         }
     ]
 }
