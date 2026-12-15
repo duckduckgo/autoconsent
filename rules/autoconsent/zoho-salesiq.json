@@ -1,0 +1,15 @@
+{
+    "name": "zoho-salesiq",
+    "vendorUrl": "https://www.zoho.com/salesiq/",
+    "cosmetic": false,
+    "prehideSelectors": [".gdbr-banner-cont #gdpr_banner"],
+    "detectCmp": [{ "exists": ".gdbr-banner-cont #gdpr_banner #preference" }],
+    "detectPopup": [{ "visible": ".gdbr-banner-cont #gdpr_banner" }],
+    "optIn": [{ "waitForThenClick": ".gdbr-banner-cont #gdpr_banner #accept_all" }],
+    "optOut": [
+        { "waitForThenClick": ".gdbr-banner-cont #gdpr_banner #preference" },
+        { "waitForThenClick": ".gdbr-banner-cont #preference_container #decline" },
+        { "waitForVisible": ".gdbr-banner-cont #gdpr_banner", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "eval": "EVAL_ZOHO_SALESIQ_TEST" }]
+}

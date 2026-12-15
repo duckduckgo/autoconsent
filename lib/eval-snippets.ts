@@ -368,6 +368,7 @@ export const snippets = {
     EVAL_WBD_LTP_CLOSE: () => document.querySelector('dialog#ltp-dialog').close() || true,
     EVAL_WBD_LTP_REMOVE_INERT: () => document.querySelectorAll('body > [inert]').forEach((e) => e.removeAttribute('inert')) || true,
     EVAL_ZOHO_TEST: () => localStorage.getItem('zglobal_Acookie_optOut') === '3',
+    EVAL_ZOHO_SALESIQ_TEST: () => JSON.parse(localStorage.getItem('zoho_cookie') || '{}').cookie_status === false,
 };
 
 export function getFunctionBody(snippetFunc: () => any) {
