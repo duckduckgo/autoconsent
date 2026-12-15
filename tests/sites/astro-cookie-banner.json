@@ -2,7 +2,13 @@
     "cmp": "astro-cookie-banner",
     "tests": [
         {
+            "note": "Older template: CookieBanner island",
             "sites": ["https://fysioklinikenorebro.se/", "https://bio-kult.pl/", "https://noclegiparzenica.pl/", "https://plexiplock.pl/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Newer template: PrivacyPopup island with data-cookie-banner ('modern', 'vider' and 'papa' variants)",
+            "sites": ["http://eurostream.forum/", "https://serialefilmy.pl/", "https://stbb01.fr/"],
             "options": { "testSelfTest": false }
         }
     ]
