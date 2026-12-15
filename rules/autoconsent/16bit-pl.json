@@ -1,0 +1,18 @@
+{
+    "name": "16bit-pl",
+    "vendorUrl": "https://16bit.pl/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?16bit\\.pl/" },
+    "prehideSelectors": ["#cookieConsentModal"],
+    "detectCmp": [{ "exists": "#cookieConsentModal #btn-cookie-customize" }],
+    "detectPopup": [{ "visible": "#cookieConsentModal" }],
+    "optIn": [{ "waitForThenClick": "#btn-cookie-accept-main" }],
+    "optOut": [
+        { "waitForThenClick": "#btn-cookie-customize" },
+        { "waitForVisible": "#cookieSettingsModal #btn-modal-save-custom" },
+        { "if": { "exists": "#consent-toggle-analytics:checked" }, "then": [{ "click": "#consent-toggle-analytics" }] },
+        { "if": { "exists": "#consent-toggle-prefs:checked" }, "then": [{ "click": "#consent-toggle-prefs" }] },
+        { "waitForThenClick": "#btn-modal-save-custom", "retry": 3, "retryInterval": 600 }
+    ],
+    "test": [{ "eval": "EVAL_16BIT_PL_TEST" }]
+}

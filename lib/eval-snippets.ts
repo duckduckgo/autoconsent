@@ -93,6 +93,10 @@ export const snippets = {
     EVAL_TRUSTARC_FRAME_GTM: () => window && window.QueryString && window.QueryString.gtm === '1',
 
     // declarative rules
+    EVAL_16BIT_PL_TEST: () => {
+        const consent = JSON.parse(localStorage.getItem('16bit_cookie_consent'));
+        return !consent.analytics && !consent.preferences;
+    },
     EVAL_ACCEPTRICS_TEST: () =>
         Object.values(JSON.parse(localStorage.getItem('__acceptrics_settings')).purposes).every((purpose) => purpose === 'rejected'),
     EVAL_ADOPT_TEST: () => !!localStorage.getItem('adoptConsentMode'),
