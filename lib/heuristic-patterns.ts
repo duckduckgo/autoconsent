@@ -300,6 +300,13 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
 
+    // Czech (CS); no \b next to accented letters, as without the u flag they are not word characters
+    // e.g. "stránky používají soubory cookies", "používáme cookies", "Soubory cookies využíváme", "Cookies také používáme"
+    /(?:použív|využív)(?:ají|áme|á) (?:\S+ ){0,3}?cookies?/gi,
+    /cookies? (?:\S+ ){0,2}?(?:použív|využív)(?:ají|áme|á)/gi,
+    /souhlas\S* s (?:používáním|použitím|ukládáním|využíváním|využitím) (?:souborů )?cookies?/gi,
+    /povolit (?:pouze|jen) nezbytné/gi,
+
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,
     /utilitzem galetes/gi,

@@ -486,6 +486,25 @@ describe('checkHeuristicPatterns with Polish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Czech popups', () => {
+    it('detects Czech cookie notices', () => {
+        const texts = [
+            'Naše internetové stránky používají soubory Cookies',
+            'Soubory cookies využíváme pro zajištění správného chodu stránek.',
+            'Na našem webu používáme cookies pro lepší funkčnost.',
+            'Kliknutím vyjadřujete souhlas s používáním souborů cookies.',
+            'Můžete povolit pouze nezbytné soubory cookie kliknutím zde.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Czech text', () => {
+        expect(checkHeuristicPatterns('Používáme pouze čerstvé suroviny a domácí recepty.').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with Norwegian popups', () => {
     it('detects Norwegian cookie notices', () => {
         const texts = [
