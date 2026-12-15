@@ -1,0 +1,23 @@
+{
+    "name": "kalkylverket-se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?kalkylverket\\.se/"
+    },
+    "prehideSelectors": ["div[role=\"dialog\"][aria-label=\"Cookie-inställningar\"]"],
+    "detectCmp": [{ "exists": "div[role=\"dialog\"][aria-label=\"Cookie-inställningar\"]" }],
+    "detectPopup": [{ "visible": "div[role=\"dialog\"][aria-label=\"Cookie-inställningar\"]" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@role=\"dialog\"][@aria-label=\"Cookie-inställningar\"]//button[normalize-space()=\"Godkänn alla cookies\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[@role=\"dialog\"][@aria-label=\"Cookie-inställningar\"]//button[normalize-space()=\"Hantera cookies\"]"
+        },
+        {
+            "waitForThenClick": "xpath///div[@role=\"dialog\"][@aria-label=\"Cookie-inställningar\"]//button[normalize-space()=\"Neka alla\"]"
+        }
+    ],
+    "test": [{ "cookieContains": "kv_consent=denied" }]
+}
