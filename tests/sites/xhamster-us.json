@@ -28,9 +28,17 @@
                 "https://xhplus.live/",
                 "https://xhclub.live/",
                 "https://xhamster.best/",
-                "https://xhbig.com/"
+                "https://xhbig.com/",
+                "https://xhtotal.com/"
             ],
             "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "sites": ["https://xhtotal.com/"],
+            "options": {
+                "onlyRegions": ["CA"]
+            },
+            "note": "Canada gets the same US-style cookie notice, shown behind an age gate"
         }
     ]
 }
