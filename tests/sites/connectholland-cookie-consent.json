@@ -1,0 +1,22 @@
+{
+    "cmp": "connectholland-cookie-consent",
+    "tests": [
+        {
+            "note": "Bundle's own 'use only functional cookies' button",
+            "sites": ["https://scientaomicron.com/en", "https://commune-cransmontana.ch/", "https://teigundzeug.de/"]
+        },
+        {
+            "note": "No functional-only button: the rule sets every category to 'no' and clicks Save",
+            "sites": ["https://www.expodom.hu/", "https://portes-les-valence.fr/"]
+        },
+        {
+            "note": "Both variants above; these sites reload the page after saving, which can cut the self-test short",
+            "sites": ["https://www.zoo-frankfurt.de/de", "https://nordische-filmtage.de/de"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Custom 'only necessary' button (data-cookies-btn-required) behind an adult-content gate; Cloudflare blocks our proxies",
+            "sites": ["https://mystars.pl/"]
+        }
+    ]
+}
