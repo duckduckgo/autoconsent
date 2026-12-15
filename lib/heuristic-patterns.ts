@@ -299,6 +299,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
+    // a "Pliki cookies" heading followed by a consent request: "Za Twoją zgodą włączymy czat na żywo i statystyki"
+    { pattern: /^pliki cookies?$[\s\S]{0,200}?\bza twoją zgodą/gim, input: 'popup' },
 
     // Catalan (CA)
     /cookies pròpies i de tercers/gi,

@@ -484,6 +484,15 @@ describe('checkHeuristicPatterns with Polish popups', () => {
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
     });
+
+    it('detects a "Pliki cookies" popup that asks for consent', () => {
+        const text =
+            'Pliki cookies\n\nNie wyświetlamy reklam. Za Twoją zgodą włączymy czat na żywo i statystyki, z których widzimy, co poprawić na stronie. Szczegóły\n\nDostosuj\nOdrzuć\nAkceptuj';
+        expect(checkHeuristicPatterns(text, 'popup').patterns).to.have.length(1);
+        // a footer link to the cookie policy is not a consent request
+        expect(checkHeuristicPatterns('Pliki cookies\nRegulamin\nZa Twoją zgodą wyślemy newsletter', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Polityka prywatności\nPliki cookies\nKontakt', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Norwegian popups', () => {
