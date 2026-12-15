@@ -8,12 +8,24 @@
     "optIn": [{ "waitForThenClick": ".flyout-wrapper [data-pw=cookies-accept]" }],
     "optOut": [
         {
-            "waitForThenClick": ".flyout-wrapper aside:has([data-pw=cookies-accept]) > button:not([data-pw])",
-            "retry": 10,
-            "retryInterval": 500
+            "if": { "exists": ".flyout-wrapper .action-buttons > button.default" },
+            "then": [
+                {
+                    "waitForThenClick": ".flyout-wrapper .action-buttons > button.default",
+                    "retry": 10,
+                    "retryInterval": 500
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".flyout-wrapper aside:has([data-pw=cookies-accept]) > button:not([data-pw])",
+                    "retry": 10,
+                    "retryInterval": 500
+                },
+                { "waitForThenClick": ".flyout-wrapper .save-buttons > button.default" }
+            ]
         },
-        { "waitForThenClick": ".flyout-wrapper .save-buttons > button.default" },
-        { "waitForVisible": ".flyout-wrapper .save-buttons", "check": "none" }
+        { "waitForVisible": ".flyout-wrapper [data-pw=cookies-accept], .flyout-wrapper .save-buttons", "check": "none" }
     ],
     "test": [{ "wait": 1000 }, { "cookieContains": "%22marketing%22%3Afalse" }]
 }
