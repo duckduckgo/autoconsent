@@ -1,0 +1,12 @@
+{
+    "name": "lightspeed-cookielaw-notice",
+    "vendorUrl": "https://www.lightspeedhq.com/ecommerce/",
+    "prehideSelectors": [".wsa-cookielaw"],
+    "detectCmp": [
+        { "exists": ".wsa-cookielaw a.wsa-cookielaw-button[href*='/cookielaw/optIn']" },
+        { "exists": ".wsa-cookielaw a[href*='/cookielaw/optOut']", "negated": true }
+    ],
+    "detectPopup": [{ "visible": ".wsa-cookielaw" }],
+    "optIn": [{ "waitForThenClick": ".wsa-cookielaw a.wsa-cookielaw-button[href*='/cookielaw/optIn']" }],
+    "optOut": [{ "waitForThenClick": ".wsa-cookielaw a.wsa-cookielaw-button[href*='/cookielaw/optIn']" }]
+}

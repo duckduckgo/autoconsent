@@ -1,0 +1,13 @@
+{
+    "cmp": "phenom-people",
+    "tests": [
+        {
+            "note": "Aurelia cookie widget (ph-cookie-popup-v2, default and view2 layouts) with the decline button enabled",
+            "sites": ["https://karriar.icagruppen.se/", "https://jobs.pwc.de/", "https://www.yelp.careers/", "https://careers.chop.edu/"]
+        },
+        {
+            "note": "newer canvas cookie widget (phw-cookie-popup) with a Deny button",
+            "sites": ["https://www.adcbcareers.com/", "https://www.swissre-alumni.com/"]
+        }
+    ]
+}
