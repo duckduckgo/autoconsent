@@ -1,0 +1,14 @@
+{
+    "cmp": "whcookies",
+    "note": "WHCookies notice-only banner: its only control is an acknowledge button, which sets the cookies_accepted cookie",
+    "tests": [
+        {
+            "note": "link button with the WHCloseCookiesWindow or LexCloseCookiesWindow handler",
+            "sites": ["https://poradapodatkowa.pl/", "https://holidon.pl/", "https://beststore.pl/", "https://proxii.pl/"]
+        },
+        {
+            "note": "<button> variant with an onclick handler",
+            "sites": ["https://www.stanmed24.pl/"]
+        }
+    ]
+}
