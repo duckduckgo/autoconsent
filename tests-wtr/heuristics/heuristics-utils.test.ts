@@ -563,6 +563,14 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "analytics only if you agree" in popups only', () => {
+        const text =
+            'Your choice\nThis site measures visits with Google Analytics only if you agree. Nothing is loaded without your consent. Privacy\nNo thanks\nAccept';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Our analytics only show aggregated data.', 'Enable analytics only if you need detailed reports.']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
