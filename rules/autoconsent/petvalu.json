@@ -1,0 +1,38 @@
+{
+    "name": "petvalu",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(bosleys\\.com|petvalu\\.ca)/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".max-container #h5-cookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".show > .max-container #h5-cookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".show > .max-container button.btn.primary"
+        }
+    ],
+    "optOut": [
+        {
+            "wait": 1000
+        },
+        {
+            "waitForThenClick": ".show > .max-container button.btn.underline"
+        },
+        {
+            "waitForThenClick": "button.confirm-btn"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"ad_storage\":false"
+        }
+    ]
+}
