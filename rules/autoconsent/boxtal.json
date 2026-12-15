@@ -1,0 +1,18 @@
+{
+    "name": "boxtal",
+    "vendorUrl": "https://www.boxtal.com/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(www\\.)?boxtal\\.com/" },
+    "prehideSelectors": ["#data-tracking-banner"],
+    "detectCmp": [{ "exists": "#data-tracking-banner #allowDataTracking" }],
+    "detectPopup": [{ "visible": "#data-tracking-banner" }],
+    "optIn": [{ "waitForThenClick": "#allowDataTracking" }],
+    "optOut": [
+        {
+            "if": { "visible": "#denyDataTracking" },
+            "then": [{ "click": "#denyDataTracking" }],
+            "else": [{ "waitForThenClick": "#denyDataTrackingMobile" }]
+        }
+    ],
+    "test": [{ "cookieContains": "eu-consent={%22advertising%22:false}" }]
+}

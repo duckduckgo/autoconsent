@@ -4,12 +4,12 @@
     "prehideSelectors": [".tx-om-cookie-consent", ".om-cookie-panel[data-omcookie-panel]"],
     "detectCmp": [
         {
-            "exists": ".active[data-omcookie-panel]"
+            "exists": ".active[data-omcookie-panel], .show[data-omcookie-panel]"
         }
     ],
     "detectPopup": [
         {
-            "exists": ".active[data-omcookie-panel]"
+            "exists": ".active[data-omcookie-panel], .show[data-omcookie-panel]"
         }
     ],
     "optIn": [

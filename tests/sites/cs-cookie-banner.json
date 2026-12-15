@@ -1,0 +1,15 @@
+{
+    "cmp": "cs-cookie-banner",
+    "note": "TYPO3 cookie banner with cs-cookie__ markup; stores the choice in the cs-cookie-banner cookie",
+    "tests": [
+        {
+            "note": "settings modal shown directly, with Accept all and Save settings",
+            "sites": ["https://www.malighting.com/"]
+        },
+        {
+            "note": "bottom layer with Accept all and a \"Nein, anpassen\" link that opens the settings modal; these sites can reload the page after the choice is saved",
+            "sites": ["https://www.z1-das-haus.de/", "https://www.zwenkauer-see.com/", "https://www.tourist-kontor.com/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

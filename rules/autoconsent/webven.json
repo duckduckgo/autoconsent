@@ -1,0 +1,32 @@
+{
+    "name": "webven",
+    "_metadata": {
+        "vendorUrl": "https://www.webven.dk/"
+    },
+    "prehideSelectors": ["#wvc"],
+    "detectCmp": [
+        {
+            "exists": "#wvc [data-wvc=\"nej\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#wvc"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#wvc [data-wvc=\"ja\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#wvc [data-wvc=\"nej\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "webven_samtykke=%7B%22statistik%22%3Afalse%2C%22marketing%22%3Afalse"
+        }
+    ]
+}
