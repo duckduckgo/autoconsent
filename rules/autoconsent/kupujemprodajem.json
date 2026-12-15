@@ -1,31 +1,36 @@
 {
     "name": "kupujemprodajem",
     "vendorUrl": "https://kupujemprodajem.com/",
-    "cosmetic": true,
     "runContext": {
         "urlPattern": "^https?://(www\\.)?kupujemprodajem\\.com/"
     },
-    "prehideSelectors": [
-        "#__next div:has(> div > div > div > p > a[href=\"/polisa-o-postovanju-privatnosti\"]):has(button[aria-label=\"Prihvatam\"]), #__next section[class*=\"_consentHolder\"]"
-    ],
+    "prehideSelectors": ["#__next [role=\"dialog\"][aria-label=\"Podešavanja kolačića\"]"],
     "detectCmp": [
         {
-            "exists": "#__next div:has(> div > div > div > p > a[href=\"/polisa-o-postovanju-privatnosti\"]):has(button[aria-label=\"Prihvatam\"]), #__next section[class*=\"_consentHolder\"]"
+            "exists": "#__next [role=\"dialog\"][aria-label=\"Podešavanja kolačića\"] button[aria-label=\"Samo neophodni\"]"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#__next div:has(> div > div > div > p > a[href=\"/polisa-o-postovanju-privatnosti\"]):has(button[aria-label=\"Prihvatam\"]), #__next section[class*=\"_consentHolder\"]"
+            "visible": "#__next [role=\"dialog\"][aria-label=\"Podešavanja kolačića\"]"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#__next button[aria-label=\"Prihvatam\"]"
+            "waitForThenClick": "#__next [role=\"dialog\"][aria-label=\"Podešavanja kolačića\"] button[aria-label=\"Prihvatam sve\"]"
         }
     ],
     "optOut": [
         {
-            "hide": "#__next div:has(> div > div > div > p > a[href=\"/polisa-o-postovanju-privatnosti\"]):has(button[aria-label=\"Prihvatam\"]), #__next section[class*=\"_consentHolder\"]"
+            "waitForThenClick": "#__next [role=\"dialog\"][aria-label=\"Podešavanja kolačića\"] button[aria-label=\"Samo neophodni\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "kp_cookie_consent="
+        },
+        {
+            "cookieContains": "%22marketing%22:false"
         }
     ]
 }

@@ -6,9 +6,9 @@
         "main": true,
         "frame": false
     },
-    "prehideSelectors": ["footer.pageFooter #cookieBanner.cookieBanner"],
-    "detectCmp": [{ "exists": "footer.pageFooter #cookieBanner.cookieBanner" }],
-    "detectPopup": [{ "visible": "footer.pageFooter #cookieBanner.cookieBanner.visible" }],
-    "optIn": [{ "hide": "footer.pageFooter #cookieBanner.cookieBanner" }],
-    "optOut": [{ "hide": "footer.pageFooter #cookieBanner.cookieBanner" }]
+    "prehideSelectors": ["footer.foot #cookieBanner.nCookieBar"],
+    "detectCmp": [{ "exists": "footer.foot #cookieBanner.nCookieBar" }],
+    "detectPopup": [{ "visible": "footer.foot #cookieBanner.nCookieBar.visible" }],
+    "optIn": [{ "hide": "footer.foot #cookieBanner.nCookieBar" }],
+    "optOut": [{ "hide": "footer.foot #cookieBanner.nCookieBar" }]
 }

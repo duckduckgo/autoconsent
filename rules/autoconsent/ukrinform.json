@@ -1,0 +1,37 @@
+{
+    "name": "ukrinform",
+    "vendorUrl": "https://www.ukrinform.ua/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?ukrinform\\.[a-z]+/"
+    },
+    "prehideSelectors": ["#cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner #accept-cookies + #close-cookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner #accept-cookies"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "both buttons grant consent, so the banner is hidden instead",
+            "hide": "#cookie-banner"
+        },
+        {
+            "comment": "the banner locks scrolling with an inline overflow style on html",
+            "addStyle": "overflow: auto !important",
+            "selector": "html",
+            "optional": true
+        }
+    ],
+    "minimumRuleStepVersion": 2
+}
