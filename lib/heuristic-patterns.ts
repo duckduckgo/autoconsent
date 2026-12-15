@@ -385,8 +385,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\btekniker (?:såsom|som) (?:cookies|kakor)\b/gi,
 
     // Japanese (JA)
-    // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"
-    /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
+    // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています", "Cookie を使います"
+    /(?:cookie|クッキー).{0,20}を(?:使用|利用|使[いうっ])/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
