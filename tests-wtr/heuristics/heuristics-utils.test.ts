@@ -552,6 +552,13 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "would like to use analytics to" in popups only', () => {
+        const text = 'OpenSanctions would like to use analytics to better understand how people use the service.';
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['Many teams would like to use analytics tools but lack the budget']);
+    });
+
     it('detects "choose what this site may store" in popups only', () => {
         const texts = [
             'Cookie settings\nChoose what this site may store and measure. You can change this any time from "Cookie settings" at the bottom of the page.',
