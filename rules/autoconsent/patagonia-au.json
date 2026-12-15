@@ -1,0 +1,10 @@
+{
+    "name": "patagonia-au",
+    "runContext": { "urlPattern": "^https?://(www\\.)?patagonia\\.com\\.au/" },
+    "prehideSelectors": ["[data-cookie-policy]"],
+    "detectCmp": [{ "exists": "[data-cookie-policy] [data-cookie-policy-close]" }],
+    "detectPopup": [{ "eval": "EVAL_PATAGONIA_AU_DETECT" }],
+    "optIn": [{ "waitForThenClick": "[data-cookie-policy].cookie-policy--show [data-cookie-policy-button]", "timeout": 20000 }],
+    "optOut": [{ "waitForThenClick": "[data-cookie-policy].cookie-policy--show [data-cookie-policy-close]", "timeout": 20000 }],
+    "test": [{ "eval": "EVAL_PATAGONIA_AU_TEST" }]
+}

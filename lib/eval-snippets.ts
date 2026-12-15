@@ -247,6 +247,8 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).status === 'deny',
+    EVAL_PATAGONIA_AU_DETECT: () => !localStorage.getItem('cookiePolicyAgree'),
+    EVAL_PATAGONIA_AU_TEST: () => localStorage.getItem('cookiePolicyAgree') === 'false',
     EVAL_PORSCHE_USERCENTRICS_TEST: () => JSON.parse(localStorage.getItem('uc_settings')).services.some((s) => !s.status),
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>

@@ -1,0 +1,10 @@
+{
+    "cmp": "patagonia-au",
+    "tests": [
+        {
+            "note": "notice with only \"I Agree\" and a close icon that stores a decline; it appears 10s after page load",
+            "sites": ["https://www.patagonia.com.au/"],
+            "options": { "onlyRegions": ["AU"], "timeout": 60000 }
+        }
+    ]
+}
