@@ -1,0 +1,15 @@
+{
+    "cmp": "kuhteilen",
+    "tests": [
+        {
+            "note": "Swiss visitors get a two-layer banner (Ok! / Einstellungen); the reject button is only in the settings layer.",
+            "sites": ["https://kuhteilen.ch/"],
+            "options": { "onlyRegions": ["CH"] }
+        },
+        {
+            "note": "Other regions get a single-layer banner with 'Nur notwendige' on the first layer.",
+            "sites": ["https://kuhteilen.ch/"],
+            "options": { "skipRegions": ["CH"] }
+        }
+    ]
+}

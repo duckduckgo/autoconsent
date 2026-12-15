@@ -1,0 +1,13 @@
+{
+    "name": "smcworld",
+    "vendorUrl": "https://www.smcworld.com/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?smcworld\\.com/"
+    },
+    "prehideSelectors": ["#s-modal"],
+    "detectCmp": [{ "exists": "#s-modal #s-modal_close" }],
+    "detectPopup": [{ "visible": "#s-modal" }],
+    "optIn": [{ "waitForThenClick": "#s-modal_close" }],
+    "optOut": [{ "waitForThenClick": "#s-modal_close" }],
+    "test": [{ "visible": "#s-modal", "check": "none" }]
+}

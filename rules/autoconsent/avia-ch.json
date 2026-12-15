@@ -1,0 +1,13 @@
+{
+    "name": "avia.ch",
+    "vendorUrl": "https://avia.ch/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?avia\\.ch/"
+    },
+    "prehideSelectors": ["#moove_gdpr_cookie_info_bar"],
+    "detectCmp": [{ "exists": "#moove_gdpr_cookie_info_bar" }],
+    "detectPopup": [{ "visible": "#moove_gdpr_cookie_info_bar:not(.moove-gdpr-info-bar-hidden)" }],
+    "optIn": [{ "waitForThenClick": "#moove_gdpr_cookie_info_bar .moove-gdpr-infobar-allow-all" }],
+    "optOut": [{ "hide": "#moove_gdpr_cookie_info_bar" }]
+}

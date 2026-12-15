@@ -1,0 +1,30 @@
+{
+    "name": "sumoshop",
+    "vendorUrl": "https://www.sumoshop.dk/",
+    "prehideSelectors": [".pop-overlay:has(iframe.pop-content[src*='/dataprotection'])"],
+    "detectCmp": [
+        {
+            "exists": "iframe.pop-content[src*='/dataprotection']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "iframe.pop-content[src*='/dataprotection']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ["iframe.pop-content[src*='/dataprotection']", "#dataprotection-form-acceptall"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ["iframe.pop-content[src*='/dataprotection']", "#dataprotection-form-submit"]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22marketing%22%3Afalse"
+        }
+    ]
+}

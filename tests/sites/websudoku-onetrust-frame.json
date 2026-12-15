@@ -1,0 +1,10 @@
+{
+    "cmp": "websudoku-onetrust-frame",
+    "tests": [
+        {
+            "note": "CookiePro banner lives in a cross-origin <frame> of the websudoku.com frameset; the localized subdomains use the same frameset; no banner is shown in the US, AU, CA or CH",
+            "sites": ["http://websudoku.com/", "http://de.websudoku.com/"],
+            "options": { "skipRegions": ["US", "AU", "CA", "CH"] }
+        }
+    ]
+}

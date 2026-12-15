@@ -1,0 +1,44 @@
+{
+    "name": "expressdigibooks",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?expressdigibooks\\.com/"
+    },
+    "prehideSelectors": ["#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"])"],
+    "detectCmp": [
+        {
+            "exists": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap button[class*=\"MuiButton-outlined\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap button[class*=\"MuiButton-contained\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap button[class*=\"MuiButton-contained\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap button[class*=\"MuiButton-outlined\"]"
+        },
+        {
+            "waitFor": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiFormGroup-root .MuiFormControlLabel-root:not(.Mui-disabled) input[type=\"checkbox\"]"
+        },
+        {
+            "click": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiFormGroup-root .MuiFormControlLabel-root:not(.Mui-disabled) input[type=\"checkbox\"]:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap button[class*=\"MuiButton-contained\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#root div.MuiPaper-root:has(> .MuiGrid-direction-xs-column a[href=\"/privacy\"]) .MuiGrid-wrap-xs-nowrap",
+            "check": "none"
+        }
+    ]
+}

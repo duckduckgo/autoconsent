@@ -1,0 +1,49 @@
+{
+    "name": "tonerweb.no",
+    "vendorUrl": "https://www.tonerweb.no/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?tonerweb\\.no/"
+    },
+    "prehideSelectors": ["dialog.twc"],
+    "detectCmp": [
+        {
+            "exists": "dialog.twc [data-accept]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "dialog.twc[open]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "dialog.twc button[data-accept=\"all\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "dialog.twc button.twc-customize"
+        },
+        {
+            "waitForVisible": "dialog.twc .twc-categories",
+            "timeout": 2000
+        },
+        {
+            "click": "dialog.twc .twc-categories input:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "dialog.twc button[data-accept=\"selection\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cc_cookie="
+        },
+        {
+            "cookieContains": "necessary%22%5D"
+        }
+    ]
+}
