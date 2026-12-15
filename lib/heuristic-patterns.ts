@@ -383,6 +383,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\blagra och\/eller (?:få åtkomst till|komma åt) information\b/gi,
     /\b(?:dess|våra) partners?\b.{0,100}\b(?:cookies|kakor)\b/gi,
     /\btekniker (?:såsom|som) (?:cookies|kakor)\b/gi,
+    // "samtycker du till lagring av cookies på din enhet"; bare "lagring av kakor" also fits baking text
+    /\bsamtycker (?:du |ni )?till (?:\S+ ){0,4}(?:cookies|kakor)\b|\blagring av cookies\b/gi,
 
     // Japanese (JA)
     // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"

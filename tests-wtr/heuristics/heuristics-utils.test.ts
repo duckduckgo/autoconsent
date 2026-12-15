@@ -653,6 +653,8 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Välj nedan vilka cookies du tillåter oss att använda. Acceptera alla Endast nödvändiga',
             'momondo och dess partners vill använda cookies eller liknande teknik för att lagra och/eller komma åt information på och om din enhet',
             'Lagra och/eller få åtkomst till information på en enhet',
+            'Genom att klicka på ”Acceptera alla” samtycker du till lagring av cookies på din enhet för att förbättra navigeringen på webbplatsen.',
+            'Du samtycker till alla cookies genom att klicka på knappen',
         ]);
     });
 
@@ -663,6 +665,8 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Recept på kakor och bullar till fikat',
             'Sök och jämför billiga flyg online. Vart vill du resa?',
             'Välkommen till ett roligare sparande i aktier och fonder',
+            'Tips för lagring av kakor så att de håller sig färska',
+            'Jag samtycker till villkoren för tävlingen',
         ]);
     });
 });
