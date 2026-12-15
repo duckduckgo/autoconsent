@@ -1,0 +1,11 @@
+{
+    "name": "regnskapsbasen.no",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?regnskapsbasen\\.no/"
+    },
+    "prehideSelectors": ["#rb-samtykke"],
+    "detectCmp": [{ "exists": "#rb-samtykke" }],
+    "detectPopup": [{ "visible": "#rb-samtykke" }],
+    "optIn": [{ "waitForThenClick": "#rb-samtykke [data-rb-samtykke='godta']" }],
+    "optOut": [{ "waitForThenClick": "#rb-samtykke [data-rb-samtykke='avvis']" }, { "waitForVisible": "#rb-samtykke", "check": "none" }]
+}

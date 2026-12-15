@@ -1,0 +1,9 @@
+{
+    "name": "common-gdpr-box",
+    "prehideSelectors": [".common-gdpr-box:has(.btn-close, .js-cookie-policy-close)"],
+    "detectCmp": [{ "exists": ".common-gdpr-box :is(.btn-close, .js-cookie-policy-close)" }],
+    "detectPopup": [{ "visible": ".common-gdpr-box" }],
+    "optIn": [{ "waitForThenClick": ".common-gdpr-box :is(.btn-info, .js-cookie-policy-accept)" }],
+    "optOut": [{ "waitForThenClick": ".common-gdpr-box :is(.btn-close, .js-cookie-policy-close)" }],
+    "test": [{ "waitForVisible": ".common-gdpr-box", "check": "none", "timeout": 2000 }]
+}

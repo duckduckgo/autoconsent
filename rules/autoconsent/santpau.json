@@ -1,0 +1,10 @@
+{
+    "name": "santpau.cat",
+    "runContext": { "urlPattern": "^https?://(www\\.)?santpau\\.cat/" },
+    "prehideSelectors": ["#configuracionCookies"],
+    "detectCmp": [{ "exists": "#CookieSantPau #epb-reject" }],
+    "detectPopup": [{ "visible": "#configuracionCookies #CookieSantPau" }],
+    "optIn": [{ "waitForThenClick": "#CookieSantPau #epb-ok" }],
+    "optOut": [{ "waitForThenClick": "#CookieSantPau #epb-reject" }, { "waitForVisible": "#configuracionCookies", "check": "none" }],
+    "test": [{ "cookieContains": "SANTPAU=%7B%22analisis%22%3A%20%22false%22" }]
+}

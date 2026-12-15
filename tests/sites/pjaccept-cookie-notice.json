@@ -1,0 +1,9 @@
+{
+    "cmp": "pjaccept-cookie-notice",
+    "tests": [
+        {
+            "note": "accept-only bar, so the rule hides it",
+            "sites": ["https://szkolamaturzystow.pl/", "https://efifoodequip.com/", "https://www.imaerp.com/"]
+        }
+    ]
+}

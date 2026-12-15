@@ -1,0 +1,17 @@
+{
+    "cmp": "budzet-obywatelski",
+    "tests": [
+        {
+            "note": "settings layer with a single optional \"functional\" toggle",
+            "sites": ["https://sbo.szczecin.eu/", "https://bo.bialystok.pl/"]
+        },
+        {
+            "note": "settings layer with an \"efficiency\" toggle instead of \"functional\"",
+            "sites": ["https://budzetobywatelski.pl/"]
+        },
+        {
+            "note": "settings layer with no optional toggles",
+            "sites": ["https://konsultuj.plock.eu/"]
+        }
+    ]
+}

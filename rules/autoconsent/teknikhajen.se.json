@@ -1,0 +1,17 @@
+{
+    "name": "teknikhajen.se",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?teknikhajen\\.se/"
+    },
+    "prehideSelectors": ["#cookie-consent"],
+    "detectCmp": [{ "exists": "#cookie-consent #cookie-customize" }],
+    "detectPopup": [{ "visible": "#cookie-consent:not(.translate-y-full) #cookie-customize" }],
+    "optIn": [{ "waitForThenClick": "#cookie-consent #cookie-accept-all" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie-consent #cookie-customize" },
+        { "waitForVisible": "#cookie-settings-modal #cookie-save-preferences" },
+        { "click": "#cookie-analytics:checked, #cookie-marketing:checked", "all": true, "optional": true },
+        { "click": "#cookie-settings-modal #cookie-save-preferences" }
+    ],
+    "test": [{ "waitFor": "#cookie-consent.translate-y-full", "timeout": 2000 }]
+}

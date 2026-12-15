@@ -1,0 +1,9 @@
+{
+    "cmp": "endource",
+    "tests": [
+        {
+            "note": "custom consent modal shared by sibling sites; the sites show our proxies a Cloudflare challenge",
+            "sites": ["https://www.endource.com/", "https://www.relove.co.uk/"]
+        }
+    ]
+}

@@ -1,0 +1,50 @@
+{
+    "name": "paf",
+    "vendorUrl": "https://www.paf.com/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(paf\\.(se|fi|es|ee|com)|pafbet\\.lv)/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "aside > div[data-nosnippet] button[data-variant=\"secondary\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "aside > div[data-nosnippet] button[data-variant=\"secondary\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "aside > div[data-nosnippet] button[data-variant=\"primary\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "aside > div[data-nosnippet] button[data-variant=\"secondary\"]"
+        },
+        {
+            "waitForVisible": "div[role=\"dialog\"] section button[data-variant=\"secondary\"]"
+        },
+        {
+            "if": {
+                "exists": "div[role=\"dialog\"] input[role=\"switch\"]:checked:not([disabled])"
+            },
+            "then": [
+                {
+                    "click": "div[role=\"dialog\"] input[role=\"switch\"]:checked:not([disabled])",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "div[role=\"dialog\"] section button[data-variant=\"secondary\"]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22tracking%22:false%2C%22marketing%22:false"
+        }
+    ]
+}

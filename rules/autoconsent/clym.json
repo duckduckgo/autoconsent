@@ -1,0 +1,18 @@
+{
+    "name": "clym",
+    "vendorUrl": "https://www.clym.io/",
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#clym-widget-discrete.clym-widget-notice" }],
+    "detectPopup": [{ "visible": "#clym-widget-discrete.clym-widget-notice .clym-widget-actions-buttons button[aria-label=\"Reject\"]" }],
+    "optIn": [
+        { "waitForThenClick": "#clym-widget-discrete.clym-widget-notice .clym-widget-actions-buttons button[aria-label=\"Accept\"]" }
+    ],
+    "optOut": [
+        { "waitForThenClick": "#clym-widget-discrete.clym-widget-notice .clym-widget-actions-buttons button[aria-label=\"Reject\"]" },
+        { "waitForVisible": "#clym-widget-discrete.clym-widget-notice", "check": "none", "timeout": 3000, "optional": true }
+    ]
+}

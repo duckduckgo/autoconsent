@@ -1,0 +1,21 @@
+{
+    "name": "black-solution",
+    "prehideSelectors": ["div[role=plugin_cookieconsent_footer]"],
+    "detectCmp": [{ "exists": "div[role=plugin_cookieconsent_footer]" }],
+    "detectPopup": [{ "visible": "div[role=plugin_cookieconsent_footer]" }],
+    "optIn": [{ "waitForThenClick": "div[role=plugin_cookieconsent_footer] #btnAcceptAll" }],
+    "optOut": [
+        {
+            "waitForThenClick": "div[role=plugin_cookieconsent_footer] button[data-bs-target='#settings'], div[role=plugin_cookieconsent_footer] button[data-target='#settings']"
+        },
+        { "waitForVisible": "#settings .plugin_cookieconsent_btn_confirm_selection" },
+        {
+            "click": "#settings .plugin_cookieconsent_checkbox_item:checked:not([data-item-action=required_cookie])",
+            "all": true,
+            "optional": true
+        },
+        { "click": "#settings .plugin_cookieconsent_btn_confirm_selection" },
+        { "waitForVisible": "div[role=plugin_cookieconsent_footer]", "check": "none", "timeout": 3000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "gdpr2=true" }, { "cookieContains": "gdpr2_marketing=true", "negated": true }]
+}

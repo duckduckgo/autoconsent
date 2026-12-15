@@ -1,0 +1,13 @@
+{
+    "cmp": "contao-eclipse-cookiebar",
+    "tests": [
+        {
+            "note": "Notice bar with a single close button, labelled Close, OK or Accept depending on the site",
+            "sites": ["https://pksoftech.ch/", "https://gebirgswald.ch/", "https://venturetec.de/", "https://gehoerlosekinder.de/"]
+        },
+        {
+            "note": "Older markup without the cookiebar_open class on body",
+            "sites": ["https://greendino.nl/"]
+        }
+    ]
+}

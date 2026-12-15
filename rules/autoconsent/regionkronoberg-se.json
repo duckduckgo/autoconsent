@@ -1,0 +1,14 @@
+{
+    "name": "regionkronoberg-se",
+    "vendorUrl": "https://www.regionkronoberg.se/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?regionkronoberg\\.se/"
+    },
+    "prehideSelectors": ["header .cookie"],
+    "detectCmp": [{ "exists": "header .cookie .cookie-close" }],
+    "detectPopup": [{ "visible": "header .cookie .cookie-close" }],
+    "optIn": [{ "waitForThenClick": "header .cookie .cookie-close" }],
+    "optOut": [{ "waitForThenClick": "header .cookie .cookie-close" }],
+    "test": [{ "cookieContains": "cookies_dismissed=true" }]
+}

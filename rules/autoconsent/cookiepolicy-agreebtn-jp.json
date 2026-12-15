@@ -1,0 +1,10 @@
+{
+    "name": "cookiepolicy-agreebtn-jp",
+    "cosmetic": true,
+    "prehideSelectors": [":is(#cookiePolicy, .cookiePolicy):has(> .cookiePolicy__flex > .agreeBtn)"],
+    "detectCmp": [{ "exists": ":is(#cookiePolicy, .cookiePolicy):has(> .cookiePolicy__flex > .agreeBtn)" }],
+    "detectPopup": [{ "visible": ":is(#cookiePolicy, .cookiePolicy):has(> .cookiePolicy__flex > .agreeBtn)" }],
+    "optIn": [{ "waitForThenClick": ":is(#cookiePolicy, .cookiePolicy) > .cookiePolicy__flex > .agreeBtn" }],
+    "optOut": [{ "hide": ":is(#cookiePolicy, .cookiePolicy):has(> .cookiePolicy__flex > .agreeBtn)" }],
+    "test": [{ "visible": ":is(#cookiePolicy, .cookiePolicy):has(> .cookiePolicy__flex > .agreeBtn)", "check": "none" }]
+}

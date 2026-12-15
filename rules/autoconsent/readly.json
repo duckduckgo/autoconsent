@@ -3,45 +3,77 @@
     "runContext": {
         "urlPattern": "^https://([a-z0-9-]+\\.)?readly\\.(com|co)/"
     },
-    "prehideSelectors": [".DialogHandlerContainer.visible:has(.cookie-dialog)", "#cookiesStrip:has([data-testid='accept-cookies'])"],
+    "prehideSelectors": [
+        ".DialogHandlerContainer.visible:has(.cookie-dialog)",
+        "[data-testid='cookies-modal-banner']:has([data-testid='skip-cookies'])",
+        "[id^='CookieConsentDialog-react-component']:has([data-testid='cookies-dialog-accept-all'])"
+    ],
     "detectCmp": [
         {
-            "exists": ".DialogHandlerContainer.visible:has(.cookie-dialog), #cookiesStrip:has([data-testid='accept-cookies'])"
+            "exists": ".DialogHandlerContainer.visible:has(.cookie-dialog), [data-testid='cookies-modal-banner']:has([data-testid='skip-cookies']), [id^='CookieConsentDialog-react-component'] [data-testid='cookies-dialog-accept-all']"
         }
     ],
     "detectPopup": [
         {
-            "visible": ".DialogHandlerContainer.visible:has(.cookie-dialog), #cookiesStrip:has([data-testid='accept-cookies'])",
+            "visible": ".DialogHandlerContainer.visible:has(.cookie-dialog), [data-testid='cookies-modal-banner']:has([data-testid='skip-cookies']), [id^='CookieConsentDialog-react-component'] [data-testid='cookies-dialog-accept-all']",
             "check": "any"
         }
     ],
     "optIn": [
         {
-            "if": { "exists": "#cookiesStrip [data-testid='accept-cookies']" },
-            "then": [{ "waitForThenClick": "#cookiesStrip [data-testid='accept-cookies']" }],
-            "else": [{ "waitForThenClick": "span.cookie-option-large+div+div>button.gui-button" }]
+            "if": { "exists": "[data-testid='cookies-modal-banner'] [data-testid='accept-cookies']" },
+            "then": [{ "waitForThenClick": "[data-testid='cookies-modal-banner'] [data-testid='accept-cookies']" }],
+            "else": [
+                {
+                    "if": { "exists": "[data-testid='cookies-dialog-accept-all']" },
+                    "then": [{ "waitForThenClick": "[data-testid='cookies-dialog-accept-all'] button" }],
+                    "else": [{ "waitForThenClick": "span.cookie-option-large+div+div>button.gui-button" }]
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "if": { "exists": "#cookiesStrip [data-testid='skip-cookies']" },
-            "then": [{ "waitForThenClick": "#cookiesStrip [data-testid='skip-cookies']" }],
+            "if": { "exists": "[data-testid='cookies-modal-banner'] [data-testid='skip-cookies']" },
+            "then": [{ "waitForThenClick": "[data-testid='cookies-modal-banner'] [data-testid='skip-cookies']" }],
             "else": [
                 {
-                    "waitForThenClick": "span.cookie-option-large>div>span.link-no-decoration.gui-text"
-                },
-                {
-                    "if": { "exists": ".cookie-dialog form .CookieConsentOption input[type='checkbox']:not([name='permanent']):checked" },
+                    "if": { "exists": "[data-testid='cookies-dialog-adjust-settings']" },
                     "then": [
+                        { "waitForThenClick": "[data-testid='cookies-dialog-adjust-settings']" },
+                        { "waitForVisible": "[data-testid='cookies-dialog-save-settings'] button" },
                         {
-                            "waitForThenClick": ".cookie-dialog form .CookieConsentOption input[type='checkbox']:not([name='permanent']):checked",
-                            "all": true
-                        }
+                            "if": { "exists": "[data-testid^='cookies-dialog-'] input[type='checkbox']:checked:not(:disabled)" },
+                            "then": [
+                                {
+                                    "waitForThenClick": "[data-testid^='cookies-dialog-'] input[type='checkbox']:checked:not(:disabled)",
+                                    "all": true
+                                }
+                            ],
+                            "else": []
+                        },
+                        { "waitForThenClick": "[data-testid='cookies-dialog-save-settings'] button" }
                     ],
-                    "else": []
-                },
-                {
-                    "waitForThenClick": ".cookie-dialog button[type='submit']"
+                    "else": [
+                        {
+                            "waitForThenClick": "span.cookie-option-large>div>span.link-no-decoration.gui-text"
+                        },
+                        {
+                            "if": {
+                                "exists": ".cookie-dialog form .CookieConsentOption input[type='checkbox']:not([name='permanent']):checked"
+                            },
+                            "then": [
+                                {
+                                    "waitForThenClick": ".cookie-dialog form .CookieConsentOption input[type='checkbox']:not([name='permanent']):checked",
+                                    "all": true
+                                }
+                            ],
+                            "else": []
+                        },
+                        {
+                            "waitForThenClick": ".cookie-dialog button[type='submit']"
+                        }
+                    ]
                 }
             ]
         }

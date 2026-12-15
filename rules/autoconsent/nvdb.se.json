@@ -1,0 +1,10 @@
+{
+    "name": "nvdb.se",
+    "runContext": { "urlPattern": "^https?://(www\\.)?nvdb\\.se/" },
+    "prehideSelectors": ["body > div.cookies"],
+    "detectCmp": [{ "exists": "body > div.cookies button" }],
+    "detectPopup": [{ "visible": "body > div.cookies" }],
+    "optIn": [{ "waitForThenClick": "body > div.cookies button" }],
+    "optOut": [{ "waitForThenClick": "body > div.cookies button" }, { "waitForVisible": "body > div.cookies", "check": "none" }],
+    "test": [{ "cookieContains": "accept=true" }]
+}

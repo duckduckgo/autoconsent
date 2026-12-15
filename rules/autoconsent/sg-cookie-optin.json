@@ -1,0 +1,63 @@
+{
+    "name": "sg-cookie-optin",
+    "vendorUrl": "https://www.sgalinski.de/typo3-produkte-webentwicklung/cookie-optin/",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#SgCookieOptin"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#SgCookieOptin .sg-cookie-optin-banner-button-accept-essential, #SgCookieOptin .sg-cookie-optin-box-button-accept-essential, #SgCookieOptin .sg-cookie-optin-banner-button-settings, #SgCookieOptin .sg-cookie-optin-box-button-accept-specific",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#SgCookieOptin .sg-cookie-optin-banner-button-accept, #SgCookieOptin .sg-cookie-optin-box-button-accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "visible": "#SgCookieOptin .sg-cookie-optin-banner-button-accept-essential, #SgCookieOptin .sg-cookie-optin-box-button-accept-essential",
+                "check": "any"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#SgCookieOptin .sg-cookie-optin-banner-button-accept-essential, #SgCookieOptin .sg-cookie-optin-box-button-accept-essential"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "visible": "#SgCookieOptin .sg-cookie-optin-banner-button-settings"
+                    },
+                    "then": [
+                        {
+                            "click": "#SgCookieOptin .sg-cookie-optin-banner-button-settings"
+                        }
+                    ]
+                },
+                {
+                    "waitForVisible": "#SgCookieOptin .sg-cookie-optin-box-button-accept-specific",
+                    "timeout": 3000
+                },
+                {
+                    "click": "#SgCookieOptin .sg-cookie-optin-checkbox:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": "#SgCookieOptin .sg-cookie-optin-box-button-accept-specific"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookie_optin="
+        }
+    ]
+}

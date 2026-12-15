@@ -1,0 +1,25 @@
+{
+    "name": "web357-cpnb-legacy",
+    "cosmetic": true,
+    "prehideSelectors": ["#w357_cpnb"],
+    "detectCmp": [
+        {
+            "exists": "#w357_cpnb #w357_cpnb_button_ok"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#w357_cpnb_outer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#w357_cpnb_button_ok"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#w357_cpnb"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "region-kalmar-cookieconsent",
+    "prehideSelectors": [".CookieConsent:has(#btnCustomizeConsent)"],
+    "detectCmp": [{ "exists": ".CookieConsent #btnCustomizeConsent" }],
+    "detectPopup": [{ "visible": ".CookieConsent #btnCustomizeConsent" }],
+    "optIn": [{ "waitForThenClick": ".CookieConsent #btnAcceptDefault" }],
+    "optOut": [
+        { "waitForThenClick": ".CookieConsent #btnCustomizeConsent" },
+        { "waitForVisible": ".CookieConsent #btnSaveCustom" },
+        {
+            "if": { "exists": ".CookieConsent input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": ".CookieConsent input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        { "click": ".CookieConsent #btnSaveCustom" }
+    ],
+    "test": [{ "cookieContains": "_consent=true" }, { "cookieContains": "marketing=false" }]
+}

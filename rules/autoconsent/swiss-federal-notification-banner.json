@@ -1,0 +1,25 @@
+{
+    "name": "swiss-federal-notification-banner",
+    "_metadata": {
+        "vendorUrl": "https://github.com/swiss/designsystem"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "#notification-banner-container .notification-banner__wrapper > button.btn--outline + button.btn--bare .icon--Cancel"
+        }
+    ],
+    "detectPopup": [{ "visible": "#notification-banner-container .notification-banner__wrapper" }],
+    "optIn": [
+        { "waitForThenClick": "#notification-banner-container .notification-banner__wrapper > button.btn--outline:has(+ button.btn--bare)" }
+    ],
+    "optOut": [
+        { "waitForThenClick": "#notification-banner-container .notification-banner__wrapper > button.btn--outline + button.btn--bare" }
+    ],
+    "test": [{ "cookieContains": "ssg_analytics_accepted=false" }]
+}
