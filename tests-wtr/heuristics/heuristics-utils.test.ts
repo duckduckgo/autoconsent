@@ -481,8 +481,15 @@ describe('checkHeuristicPatterns with Polish popups', () => {
         }
     });
 
+    it('detects Polish popups that only name necessary cookies', () => {
+        const text = 'Ustawienia cookies\nNiezbędne cookies obsługują m.in. koszyk. Ty decydujesz, czy możemy też analizować wizyty.';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Niezbędne składniki: ciasteczka owsiane i masło', 'popup').patterns).to.have.length(0);
     });
 });
 
