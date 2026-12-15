@@ -3,7 +3,14 @@
     "note": "viagogo's own banner, shown on every viagogo ccTLD in all regions; the sites sit behind DataDome, which blocks most proxy traffic",
     "tests": [
         {
-            "sites": ["https://www.viagogo.es/", "https://www.viagogo.de/"]
+            "sites": ["https://www.viagogo.de/"]
+        },
+        {
+            "note": "no popup from the AU and CH proxies",
+            "sites": ["https://www.viagogo.es/"],
+            "options": {
+                "skipRegions": ["AU", "CH"]
+            }
         }
     ]
 }
