@@ -99,6 +99,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bwe use (?:[\w-]+ )?analytics (?:to|for)\b|\bwe use google analytics\b.{0,100}\bcookie/gi,
     // short mobile notices: "Cookies for visit statistics."
     { pattern: /\bcookies? for (?:\S+ ){0,2}(?:statistics|statistical|analytics)\b/gi, input: 'popup' },
+    // "We collect visit statistics with Google Analytics (cookies)"
+    { pattern: /\bwe collect (?:\S+ ){0,3}(?:with|via|through|using) google analytics\b/gi, input: 'popup' },
     /\b(?:con|senza) il (?:tuo|vostro) consenso\b/gi,
     /\baccept or (?:reject|decline) (?:all |optional |non-essential )?cookies\b/gi,
     // the consent choice itself, as in FR/IT/ES: "continuer sans accepter"
@@ -298,6 +300,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(użyci[ea]|używani[ea]|wykorzystywani[ea]|stosowani[ea]) (ciasteczek|plików cookie)/gi,
     /wykorzystują .{0,100}cookie/gi,
     /za pomocą plików cookies.{0,100} my lub nasi partnerzy/gi,
+    // "Statystyki odwiedzin zbieramy przez Google Analytics (pliki cookie)"
+    { pattern: /\bzbieramy (?:\S+ ){0,2}(?:przez|poprzez|za pomocą) google analytics\b/gi, input: 'popup' },
     /zgodą my i nasi partnerzy możemy wykorzystywać precyzyjne dane geolokalizacyjne i identyfikację/gi,
 
     // Catalan (CA)

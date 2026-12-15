@@ -99,6 +99,20 @@ describe('checkHeuristicPatterns', () => {
         expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
     });
+
+    it('detects "we collect statistics with Google Analytics" popup notices', () => {
+        const texts = [
+            // radar-opadow.pl
+            'Cookies We collect visit statistics with Google Analytics (cookies). You can change your choice in settings at any time. Accept Decline',
+            'Pliki cookie Statystyki odwiedzin zbieramy przez Google Analytics (pliki cookie). Zgodę zmienisz w każdej chwili w ustawieniach. Akceptuję Odrzucam',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+            expect(checkHeuristicPatterns(text, 'page').patterns, text).to.have.length(0);
+        }
+        expect(checkHeuristicPatterns('We collect your feedback to improve the app. Send', 'popup').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Zbieramy opinie o aplikacji. Wyślij', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
