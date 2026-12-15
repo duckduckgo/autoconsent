@@ -563,6 +563,18 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "cookies are off unless you accept them" in popups only', () => {
+        const texts = [
+            'Cookie choices\nChoose cookies\nAnalytics and marketing cookies are off unless you accept them.\nAccept all\nReject optional',
+            'Google Analytics is on. Marketing cookies are off unless you accept them.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+        expectNotDetected(['Notifications are off unless you allow them.', 'Cookies are off the menu unless you accept a diet change.']);
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';

@@ -67,6 +67,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["continue without accepting"],
     ["cookies "],
     ["choose what "],
+    [" unless you "],
     ["utilisons"],
     ["cookies"],
     ["consentement"],
