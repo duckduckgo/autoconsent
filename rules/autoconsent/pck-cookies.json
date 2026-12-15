@@ -1,0 +1,40 @@
+{
+    "name": "pck-cookies",
+    "prehideSelectors": [".pck-flatsome-cookies"],
+    "detectCmp": [
+        {
+            "exists": ".pck-flatsome-cookies .flatsome-cookies__accept-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".pck-flatsome-cookies.flatsome-cookies--active"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".pck-flatsome-cookies .flatsome-cookies__accept-btn.cookie-set-all"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".pck-flatsome-cookies input[type=checkbox]:checked:not(:disabled)"
+            },
+            "then": [
+                {
+                    "click": ".pck-flatsome-cookies input[type=checkbox]:checked:not(:disabled)",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": ".pck-flatsome-cookies .flatsome-cookies__accept-btn:not(.cookie-set-all)"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "CookieConsent=%5B%22necessary%22%5D"
+        }
+    ]
+}
