@@ -1,0 +1,34 @@
+{
+    "name": "dicklovett",
+    "vendorUrl": "https://www.dicklovett.co.uk/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?dicklovett\\.co\\.uk/"
+    },
+    "prehideSelectors": [".cookie-banner__wrapper"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-banner__wrapper .cookie-banner__main-options"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-banner__wrapper .cookie-banner__main-options"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-banner__main-options .cookie-banner__accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-banner__main-options .cookie-banner__decine"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"marketingCookiesEnabled\":false"
+        }
+    ]
+}

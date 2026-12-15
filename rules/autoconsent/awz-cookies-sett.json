@@ -1,0 +1,10 @@
+{
+    "name": "awz-cookies-sett",
+    "vendorUrl": "https://marketplace.1c-bitrix.ru/solutions/awz.cookiessett/",
+    "prehideSelectors": [".awz_cookies_sett__message:has(#awz_cookies_sett__all_decline)"],
+    "detectCmp": [{ "exists": ".awz_cookies_sett__message #awz_cookies_sett__all_decline" }],
+    "detectPopup": [{ "visible": ".awz_cookies_sett__message #awz_cookies_sett__all_decline" }],
+    "optIn": [{ "waitForThenClick": ".awz_cookies_sett__message #awz_cookies_sett__all" }],
+    "optOut": [{ "waitForThenClick": ".awz_cookies_sett__message #awz_cookies_sett__all_decline" }],
+    "test": [{ "waitForVisible": ".awz_cookies_sett__message", "check": "none", "timeout": 1000 }]
+}

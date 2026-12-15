@@ -1,0 +1,29 @@
+{
+    "name": "van-der-valk",
+    "vendorUrl": "https://www.valk.com/",
+    "prehideSelectors": [".js-cookie-consent-msg-container:has(#cookieConsentAcceptAll.js-cookie-consent-msg-accept)"],
+    "detectCmp": [{ "exists": ".js-cookie-consent #cookieConsentAcceptAll.js-cookie-consent-msg-accept" }],
+    "detectPopup": [{ "visible": ".js-cookie-consent #cookieConsentAcceptAll.js-cookie-consent-msg-accept" }],
+    "optIn": [{ "waitForThenClick": ".js-cookie-consent #cookieConsentAcceptAll" }],
+    "optOut": [
+        {
+            "if": { "exists": ".js-cookie-consent #cookieConsentDecline" },
+            "then": [{ "waitForThenClick": ".js-cookie-consent #cookieConsentDecline" }],
+            "else": [
+                { "waitForThenClick": ".js-cookie-consent button.js-toggle-trigger[aria-controls]" },
+                { "waitForVisible": ".js-cookie-consent #cookieConsentSavePreference" },
+                {
+                    "if": { "exists": ".js-cookie-consent input#marketing:checked" },
+                    "then": [{ "click": ".js-cookie-consent input#marketing:checked" }]
+                },
+                { "click": ".js-cookie-consent #cookieConsentSavePreference" },
+                { "hide": "div.js-cookie-consent.cxo-version[cxo-visibility-status]" }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "any": [{ "cookieContains": "valk-marketing-cookie=false" }, { "cookieContains": "\"marketing\":false" }]
+        }
+    ]
+}

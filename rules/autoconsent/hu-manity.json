@@ -4,22 +4,32 @@
     "prehideSelectors": ["#hu.hu-wrapper"],
     "detectCmp": [
         {
-            "exists": "#hu.hu-wrapper .hu-levels"
+            "exists": "#hu.hu-wrapper :is(.hu-levels, #hu-cookies-notice-consent-choices)"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#hu.hu-wrapper .hu-panel"
+            "visible": "#hu.hu-wrapper :is(.hu-panel, #hu-cookies-notice)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#hu .hu-levels label.hu-level-3"
+            "if": { "exists": "#hu .hu-levels" },
+            "then": [{ "waitForThenClick": "#hu .hu-levels label.hu-level-3" }],
+            "else": [
+                { "waitForThenClick": "#hu label.hu-cookies-notice-consent-choices-3" },
+                { "waitForThenClick": "#hu #hu-cookies-save" }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#hu .hu-levels label.hu-level-1"
+            "if": { "exists": "#hu .hu-levels" },
+            "then": [{ "waitForThenClick": "#hu .hu-levels label.hu-level-1" }],
+            "else": [
+                { "waitForThenClick": "#hu label.hu-cookies-notice-consent-choices-1" },
+                { "waitForThenClick": "#hu #hu-cookies-save" }
+            ]
         }
     ],
     "test": [
