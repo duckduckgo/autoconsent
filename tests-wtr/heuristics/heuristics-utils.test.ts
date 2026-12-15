@@ -475,6 +475,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
         const texts = [
             'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
             'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+            'Używamy Google Analytics, żeby wiedzieć, które strony są przydatne. Czy zgadzasz się na statystyczne pliki cookie?',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -483,6 +484,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
 
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Czy zgadzasz się na nowy regulamin sklepu?').patterns).to.have.length(0);
     });
 });
 
