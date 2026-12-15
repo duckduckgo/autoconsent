@@ -1,0 +1,10 @@
+{
+    "name": "sis.gov.uk",
+    "runContext": { "urlPattern": "^https?://(www\\.)?sis\\.gov\\.uk/" },
+    "prehideSelectors": ["#consent_form"],
+    "detectCmp": [{ "exists": "#consent_form #privacy_preference_reject" }],
+    "detectPopup": [{ "visible": "#consent_form" }],
+    "optIn": [{ "waitForThenClick": "#privacy_preference_accept" }],
+    "optOut": [{ "waitForThenClick": "#privacy_preference_reject" }, { "waitForVisible": "#consent_form", "check": "none" }],
+    "test": [{ "cookieContains": "privacy_response=" }]
+}

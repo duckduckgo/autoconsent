@@ -1,0 +1,15 @@
+{
+    "cmp": "tiktok-embed",
+    "tests": [
+        {
+            "note": "Four embedded players, each showing its own banner. TikTok shows the banner only to EU/UK visitors",
+            "sites": ["https://educacion.imssbienestar.gob.mx/"],
+            "options": { "skipRegions": ["US"], "expectedRuns": 4 }
+        },
+        {
+            "note": "Single embedded player. TikTok shows the banner only to EU/UK visitors",
+            "sites": ["https://www.edsurge.com/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

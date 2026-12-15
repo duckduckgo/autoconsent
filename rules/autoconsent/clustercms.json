@@ -1,0 +1,34 @@
+{
+    "name": "clustercms",
+    "prehideSelectors": ["#cms_modal_options"],
+    "detectCmp": [
+        {
+            "exists": "#cms_modal_options #cms-options"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cms_modal_options .btn-cmsoption-2"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cms_modal_options .btn-cmsoption-1"
+        }
+    ],
+    "optOut": [
+        {
+            "click": "#cms-options input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#cms_modal_options .btn-cmsoption-2"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "SitePermissions={\"option1\":true,\"option2\":false"
+        }
+    ]
+}

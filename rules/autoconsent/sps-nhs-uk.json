@@ -1,0 +1,15 @@
+{
+    "name": "sps.nhs.uk",
+    "runContext": { "urlPattern": "^https?://(www\\.)?sps\\.nhs\\.uk/" },
+    "prehideSelectors": ["#sps2-cookie-banner"],
+    "detectCmp": [{ "exists": "#sps2-cookie-banner" }],
+    "detectPopup": [{ "visible": "#sps2-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#sps2-cookie-banner-form button[value='accept']" }],
+    "optOut": [
+        { "waitForThenClick": "#sps2-cookie-banner-settings-link" },
+        { "waitForVisible": "#sps2-cookie-dialog-form" },
+        { "click": "#sps2-cookie-dialog-form input[type='radio'][value='off']", "all": true },
+        { "waitForThenClick": "#sps2-cookie-dialog-form button[type='submit']" }
+    ],
+    "test": [{ "cookieContains": "%22analytics%22%3Afalse" }]
+}
