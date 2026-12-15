@@ -116,21 +116,38 @@
                                     ],
                                     "else": [
                                         {
-                                            "hide": "#html-body #notice-cookie-block, #notice-cookie"
-                                        },
-                                        {
-                                            "removeClass": "cookie-notification-active",
-                                            "selector": "body",
-                                            "optional": true
-                                        },
-                                        {
-                                            "hide": ".header-slideout-overlay-cookie",
-                                            "optional": true
-                                        },
-                                        {
-                                            "removeClass": "no-scroll",
-                                            "selector": "body",
-                                            "optional": true
+                                            "if": {
+                                                "exists": "#cookie-overlay ~ #notice-cookie-block #btn-cookie-reject"
+                                            },
+                                            "then": [
+                                                {
+                                                    "waitForVisible": "#notice-cookie-block.active",
+                                                    "timeout": 5000,
+                                                    "optional": true
+                                                },
+                                                {
+                                                    "waitForThenClick": "#notice-cookie-block #btn-cookie-reject"
+                                                }
+                                            ],
+                                            "else": [
+                                                {
+                                                    "hide": "#html-body #notice-cookie-block, #notice-cookie"
+                                                },
+                                                {
+                                                    "removeClass": "cookie-notification-active",
+                                                    "selector": "body",
+                                                    "optional": true
+                                                },
+                                                {
+                                                    "hide": ".header-slideout-overlay-cookie, #cookie-overlay",
+                                                    "optional": true
+                                                },
+                                                {
+                                                    "removeClass": "no-scroll",
+                                                    "selector": "body",
+                                                    "optional": true
+                                                }
+                                            ]
                                         }
                                     ]
                                 }
