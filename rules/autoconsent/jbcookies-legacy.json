@@ -1,0 +1,26 @@
+{
+    "name": "jbcookies-legacy",
+    "vendorUrl": "https://extensions.joomla.org/extension/jb-cookies/",
+    "cosmetic": true,
+    "prehideSelectors": [".jb.cookie:has(.jb.accept)", ".jb-cookie:has(.jb-accept)"],
+    "detectCmp": [
+        {
+            "exists": ".jb.cookie .jb.accept, .jb-cookie .jb-accept"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".jb.cookie:has(.jb.accept), .jb-cookie:has(.jb-accept)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".jb.cookie .jb.accept, .jb-cookie .jb-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".jb.cookie:has(.jb.accept), .jb-cookie:has(.jb-accept)"
+        }
+    ]
+}

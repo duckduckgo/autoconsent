@@ -1,0 +1,17 @@
+{
+    "cmp": "cookieconsent-io",
+    "tests": [
+        {
+            "note": "Banner without a reject button: opt-out unchecks the categories in the settings view and saves",
+            "sites": ["https://www.sanidump.nl/"]
+        },
+        {
+            "note": "Banner with a reject button",
+            "sites": ["https://www.schipperkozijnen.nl/", "https://www.abovomaxlead.nl/"]
+        },
+        {
+            "note": "Site loads the CMP script twice, leaving a hidden duplicate banner next to the visible one",
+            "sites": ["https://kiesmbo.nl/"]
+        }
+    ]
+}

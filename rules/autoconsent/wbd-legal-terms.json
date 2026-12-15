@@ -1,23 +1,27 @@
 {
     "name": "wbd-legal-terms",
     "vendorUrl": "https://www.wbd.com/",
-    "comment": "Terms-and-cookies notice with only an Agree button. The <dialog> variant is modal, so hiding it with CSS leaves the page inert; close it without submitting the form instead. The MUI modal variant cannot be dismissed, so it is hidden.",
+    "comment": "Terms-and-cookies notice with only an Agree button. The <dialog> variant is modal, so hiding it with CSS leaves the page inert; close it without submitting the form instead. The MUI modal variant cannot be dismissed, so it is hidden; its scroll lock is overridden with a stylesheet because the site re-applies it inline on client-side navigation. Sweepstakes pages only load their entry form (ngxFrame embed) after Agree, so the rule skips them to keep the popup available. A third variant (CNN) is an unlabelled inline-styled modal, matched by its US State Supplement link; it is hidden, its inline body scroll lock overridden, and the inert attribute it sets on the rest of the page removed.",
     "cosmetic": true,
-    "minimumRuleStepVersion": 2,
+    "minimumRuleStepVersion": 3,
     "detectCmp": [
         {
-            "exists": "dialog#ltp-dialog, [id=\"id/ltp\"]"
+            "exists": "dialog#ltp-dialog, [id=\"id/ltp\"], div[aria-hidden=\"true\"] > div[role=\"dialog\"][aria-modal=\"true\"]:has(a[href$=\"/usstatesupplement\"])"
+        },
+        {
+            "exists": "iframe[id^=\"ngxFrame\"][data-src]",
+            "negated": true
         }
     ],
     "detectPopup": [
         {
-            "visible": "dialog#ltp-dialog[open], [id=\"id/ltp/banner\"]",
+            "visible": "dialog#ltp-dialog[open], [id=\"id/ltp/banner\"], div[aria-hidden=\"true\"] > div[role=\"dialog\"][aria-modal=\"true\"]:has(a[href$=\"/usstatesupplement\"])",
             "check": "any"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#ltp-submit-btn, [id=\"id/ltp/banner/button\"]"
+            "waitForThenClick": "#ltp-submit-btn, [id=\"id/ltp/banner/button\"], div[aria-hidden=\"true\"] > div[role=\"dialog\"][aria-modal=\"true\"]:has(a[href$=\"/usstatesupplement\"]) a[role=\"button\"]"
         }
     ],
     "optOut": [
@@ -37,12 +41,30 @@
             ],
             "else": [
                 {
-                    "hide": "[id=\"id/ltp\"]"
-                },
-                {
-                    "addStyle": "overflow: auto !important",
-                    "selector": "body",
-                    "optional": true
+                    "if": {
+                        "exists": "[id=\"id/ltp\"]"
+                    },
+                    "then": [
+                        {
+                            "hide": "[id=\"id/ltp\"]"
+                        },
+                        {
+                            "stylesheet": "body:has([id=\"id/ltp\"]) { overflow: auto !important; }",
+                            "stylesheetId": "wbd-legal-terms-scroll-unlock"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "hide": "body > div[aria-hidden=\"true\"]:has(> div[role=\"dialog\"][aria-modal=\"true\"] a[href$=\"/usstatesupplement\"])"
+                        },
+                        {
+                            "stylesheet": "body:has(> div[aria-hidden=\"true\"] > div[role=\"dialog\"][aria-modal=\"true\"] a[href$=\"/usstatesupplement\"]) { overflow: auto !important; position: static !important; height: auto !important; max-height: none !important; width: auto !important; max-width: none !important; }",
+                            "stylesheetId": "wbd-legal-terms-inline-scroll-unlock"
+                        },
+                        {
+                            "eval": "EVAL_WBD_LTP_REMOVE_INERT"
+                        }
+                    ]
                 }
             ]
         }

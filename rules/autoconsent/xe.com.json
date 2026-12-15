@@ -4,33 +4,38 @@
     "runContext": {
         "urlPattern": "^https?://(www\\.)?xe\\.com/"
     },
-    "prehideSelectors": ["dialog[aria-labelledby=\"consent-title\"]", "div.animate-slideFromLeft.fixed.bottom-0.z-50"],
+    "prehideSelectors": ["dialog[aria-labelledby=\"consent-title\"]", "div.animate-slideFromLeft.fixed:has(#consent-title)"],
     "detectCmp": [
         {
-            "exists": "dialog[aria-labelledby=\"consent-title\"], div.animate-slideFromLeft.fixed.bottom-0.z-50"
+            "exists": "section:has(> div > #consent-title)"
         }
     ],
     "detectPopup": [
         {
-            "visible": "dialog[aria-labelledby=\"consent-title\"], div.animate-slideFromLeft.fixed.bottom-0.z-50"
+            "visible": "section:has(> div > #consent-title)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "dialog[aria-labelledby=\"consent-title\"] button.bg-xe-primary-500, div.animate-slideFromLeft button.bg-xe-primary-500"
+            "waitForThenClick": "section:has(> div > #consent-title) button.bg-xe-primary-500"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "dialog[aria-labelledby=\"consent-title\"] button.border-xe-primary-500, div.animate-slideFromLeft button.border-xe-primary-500",
-            "retry": 3,
-            "retryInterval": 500
+            "waitForThenClick": "section:has(> div > #consent-title) button.bg-transparent",
+            "comment": "Customize"
         },
         {
             "waitForVisible": "[data-testid=\"performance-toggle\"]"
         },
         {
-            "waitForThenClick": "dialog[aria-labelledby=\"consent-title\"] button.bg-xe-primary-500, div.animate-slideFromLeft button.bg-xe-primary-500"
+            "click": "[data-testid=\"performance-toggle\"][aria-checked=\"true\"], [data-testid=\"marketing-toggle\"][aria-checked=\"true\"]",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "section:has(> div > #consent-title) button.bg-xe-primary-500",
+            "comment": "Confirm"
         }
     ],
     "test": [

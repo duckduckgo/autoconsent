@@ -1,0 +1,17 @@
+{
+    "name": "ofertypracy.edu.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?ofertypracy\\.edu\\.pl/" },
+    "prehideSelectors": ["#app > div.fixed:has(button[aria-label='zamknij okno ciasteczek'])"],
+    "detectCmp": [{ "exists": "#app button[aria-label='zamknij okno ciasteczek']" }],
+    "detectPopup": [{ "visible": "#app button[aria-label='zamknij okno ciasteczek']" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@id='app']/div[.//button[@aria-label='zamknij okno ciasteczek']]//button[normalize-space()='Akceptuj wszystkie']"
+        }
+    ],
+    "optOut": [
+        { "waitForThenClick": "#app button[aria-label='zamknij okno ciasteczek']" },
+        { "waitForVisible": "#app button[aria-label='zamknij okno ciasteczek']", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookie_consent=1" }]
+}

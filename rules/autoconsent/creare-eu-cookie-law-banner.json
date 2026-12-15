@@ -1,0 +1,10 @@
+{
+    "name": "creare-eu-cookie-law-banner",
+    "vendorUrl": "https://wordpress.org/plugins/creare-eu-cookie-law-banner/",
+    "prehideSelectors": ["#cookie-law:has(a.close-cookie-banner)"],
+    "detectCmp": [{ "exists": "#cookie-law a.close-cookie-banner" }],
+    "detectPopup": [{ "visible": "#cookie-law a.close-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#cookie-law a.close-cookie-banner" }],
+    "optOut": [{ "waitForThenClick": "#cookie-law a.close-cookie-banner" }],
+    "test": [{ "visible": "#cookie-law a.close-cookie-banner", "check": "none" }]
+}

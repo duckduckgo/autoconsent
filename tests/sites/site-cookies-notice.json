@@ -1,0 +1,17 @@
+{
+    "cmp": "site-cookies-notice",
+    "tests": [
+        {
+            "note": "Preferences form variant without a reject button: optional categories are unchecked and saved.",
+            "sites": ["https://www.goodenergy.co.uk/"]
+        },
+        {
+            "note": "Reject-all variant, with the reject button shown at once or behind the preferences toggler.",
+            "sites": ["https://www.article19.org/", "https://www.cgxusa.com/", "https://www.engagebritain.org/"]
+        },
+        {
+            "note": "Reject button is never shown: optional toggles are left unchecked and the selection is saved.",
+            "sites": ["https://www.nu-heat.co.uk/"]
+        }
+    ]
+}

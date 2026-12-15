@@ -1,0 +1,9 @@
+{
+    "cmp": "swiss-federal-notification-banner",
+    "note": "Matomo analytics consent banner of the Swiss federal administration's web platform (notification banner from the Swiss design system with accept and decline buttons)",
+    "tests": [
+        {
+            "sites": ["https://www.epa.admin.ch/", "https://www.eda.admin.ch/", "https://www.bazg.admin.ch/"]
+        }
+    ]
+}

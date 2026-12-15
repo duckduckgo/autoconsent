@@ -1,0 +1,21 @@
+{
+    "cmp": "Complianz notice",
+    "tests": [
+        {
+            "sites": ["https://groups.io/", "https://www.tuxedocomputers.com/"]
+        },
+        {
+            "note": "banner with a blocking screen overlay",
+            "sites": ["https://harleypsychologygroup.com/tests/depression-children/"]
+        },
+        {
+            "note": "banner with a blocking screen overlay; in GB and DE the site also shows an EZoic dialog, which takes precedence over this cosmetic rule",
+            "sites": ["https://infobunny.com/"],
+            "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "note": "separate desktop and mobile dismiss buttons, one of them hidden",
+            "sites": ["https://jpn.pioneer/"]
+        }
+    ]
+}

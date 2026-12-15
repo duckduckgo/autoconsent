@@ -1,0 +1,9 @@
+{
+    "cmp": "rodo-popup",
+    "note": "Accept-only RODO popup (acceptRodo() script) shared by Polish sites; the close button also accepts, so the rule hides it",
+    "tests": [
+        {
+            "sites": ["https://tarnow.pl/", "https://tkp.com.pl/", "https://jurasowka.pl/"]
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "cmp": "transcend-studentaid",
+    "tests": [
+        {
+            "note": "the page is locked with inert until the banner is closed; the site is only reachable from the US",
+            "sites": ["https://cri.studentaid.gov/welcome"],
+            "options": { "onlyRegions": ["US"], "testOptIn": false }
+        },
+        {
+            "note": "same app with the page lock switched off",
+            "sites": ["https://nelnet.studentaid.gov/welcome"],
+            "options": { "onlyRegions": ["US"], "testOptIn": false }
+        }
+    ]
+}

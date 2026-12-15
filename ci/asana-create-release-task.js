@@ -1,20 +1,22 @@
 /* eslint-disable camelcase */
 const timersPromises = require('node:timers/promises');
 const Asana = require('asana');
-const MarkdownIt = require('markdown-it');
-const { getLink } = require('./release-utils.js');
-const md = new MarkdownIt();
+const { getLink, wrapInLi } = require('./release-utils.js');
 
 const ASANA_ACCESS_TOKEN = process.env.ASANA_ACCESS_TOKEN;
 const version = process.env.TAG;
 const releaseUrl = process.env.RELEASE_URL || 'https://example.com/';
-const releaseNotesRaw = process.env.RELEASE_NOTES || '<EMPTY RELEASE NOTES>';
-const releaseNotes = md.render(releaseNotesRaw);
 
 const templateTaskGid = '1206774921409831';
 const autoconsentProjectGid = '1201844467387842';
 const releaseSectionGid = '1202253736774466';
 const scheduledForReleaseSectionGid = '1207140808076253';
+// "Autoconsent release task" in the CPM project: the CPM release follow-ups
+// read it to tell when a fix has reached browsers.
+const releaseTaskFieldGid = '1219539452291138';
+// Asana rejects html_notes over 65,400 bytes. Once stored, a task link takes
+// about 225 bytes plus the task name, so list at most this many tasks.
+const maxListedTasks = 200;
 
 let asana;
 
@@ -67,29 +69,61 @@ const waitForJobSuccess = async (job_gid) => {
 };
 
 /**
- * Generates an HTML summary of the tasks in the "Scheduled for Release"
- * section, then marks those tasks as completed.
+ * Fetches the incomplete tasks in the "Scheduled for Release" section.
  *
- * @returns {Promise<string>}
+ * @returns {Promise<{gid: string, permalink_url: string}[]>}
  */
-const processReleaseTasks = async () => {
-    const { data: tasks } = await asana.tasks.getTasksForSection(scheduledForReleaseSectionGid, {
+const getScheduledTasks = async () => {
+    // The response is paginated (50 per page by default), so follow every
+    // page. Reading only `.data` left the rest for the next release.
+    const firstPage = await asana.tasks.getTasksForSection(scheduledForReleaseSectionGid, {
         opt_fields: 'name,permalink_url,completed',
         completed_since: 'now', // Fetch only incomplete tasks
+        limit: 100,
     });
+    return (await firstPage.fetch()) || [];
+};
 
-    if (!tasks || tasks.length === 0) {
-        return '';
-    }
-
-    let taskListHtml = '<strong>Tasks included in this release:</strong>\n<ul>\n';
+/**
+ * Marks the tasks as completed and records the release task on each.
+ *
+ * @param {{gid: string}[]} tasks
+ * @param {string} releaseTaskGid
+ */
+const markTasksReleased = async (tasks, releaseTaskGid) => {
     for (const task of tasks) {
-        taskListHtml += '<li>' + getLink(task.permalink_url) + '</li>\n';
-        await asana.tasks.updateTask(task.gid, { completed: true });
+        await asana.tasks.updateTask(task.gid, {
+            completed: true,
+            custom_fields: { [releaseTaskFieldGid]: releaseTaskGid },
+        });
     }
-    taskListHtml += '</ul>';
+};
 
-    return taskListHtml;
+/**
+ * Builds the release task's notes: a link to the GitHub release, which lists
+ * the release's PRs, and the tasks included in the release.
+ *
+ * @param {string} template
+ * @param {{permalink_url: string}[]} tasks
+ * @returns {string}
+ */
+const buildNotes = (template, tasks) => {
+    let notesHtml = `See the ${getLink(releaseUrl, 'GitHub release')}.`;
+    if (tasks.length > 0) {
+        const items = tasks.slice(0, maxListedTasks).map((task) => wrapInLi(getLink(task.permalink_url)));
+        if (tasks.length > maxListedTasks) {
+            const moreCount = tasks.length - maxListedTasks;
+            items.push(wrapInLi(`... and ${moreCount} more tasks (their "Autoconsent release task" field links here)`));
+        }
+        notesHtml += `\n\n<strong>Tasks included in this release:</strong>\n<ul>\n${items.join('\n')}\n</ul>`;
+    }
+    return (
+        template
+            // Replacer functions, so that "$" in the values is not read as a replacement pattern
+            .replace('[[version]]', () => version)
+            .replace('[[release_url]]', () => getLink(releaseUrl, 'Autoconsent Release'))
+            .replace('[[notes]]', () => notesHtml)
+    );
 };
 
 const asanaCreateTasks = async () => {
@@ -100,14 +134,8 @@ const asanaCreateTasks = async () => {
 
     const { html_notes: notes } = await asana.tasks.getTask(new_task.gid, { opt_fields: 'html_notes' });
 
-    const updatedNotes = notes
-        .replace('[[version]]', version)
-        .replace('[[release_url]]', getLink(releaseUrl, 'Autoconsent Release'))
-        .replace('[[notes]]', [await processReleaseTasks(), releaseNotes].filter(Boolean).join('\n\n'))
-        .replace(/<\/?p>/gi, '\n')
-        // Asana supports only h1 and h2
-        .replace(/<(h3|h4)>/gi, '<h2>')
-        .replace(/<\/(h3|h4)>/gi, '</h2>');
+    const scheduledTasks = await getScheduledTasks();
+    const updatedNotes = buildNotes(notes, scheduledTasks);
 
     // Updating task and moving to Release section...
     console.error('Updated notes for task', new_task.gid);
@@ -136,6 +164,11 @@ const asanaCreateTasks = async () => {
     console.error('Final notes updated for task', new_task.gid);
     await asana.tasks.updateTask(new_task.gid, { html_notes: finalNotes });
     console.error('Final task update complete:', new_task.gid);
+
+    // Only now that the release task is complete: if anything above fails,
+    // the scheduled tasks stay in place for the next release.
+    await markTasksReleased(scheduledTasks, new_task.gid);
+    console.error(`Marked ${scheduledTasks.length} scheduled tasks as released`);
 
     return { stdout: new_task.gid };
 };

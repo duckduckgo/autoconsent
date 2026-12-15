@@ -1,0 +1,33 @@
+{
+    "name": "ridestore",
+    "vendorUrl": "https://www.ridestore.com/",
+    "prehideSelectors": [".consentModal", ".cookieNotice[data-e2e=\"CBN\"]"],
+    "detectCmp": [
+        {
+            "exists": ".consentModal [data-e2e=\"cookie-consent-modal\"] button[data-e2e=\"ACTR\"], .cookieNotice[data-e2e=\"CBN\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".consentModal [data-e2e=\"cookie-consent-modal\"], .cookieNotice[data-e2e=\"CBN\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": ".consentModal [data-e2e=\"cookie-consent-modal\"]" },
+            "then": [{ "waitForThenClick": ".consentModal button[data-e2e=\"ACTR\"]" }],
+            "else": [{ "waitForThenClick": ".cookieNotice[data-e2e=\"CBN\"] .cookieNotice__close" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".consentModal [data-e2e=\"cookie-consent-modal\"]" },
+            "then": [
+                { "waitForThenClick": ".consentModal button[aria-controls=\"cookieSettingsModal\"]" },
+                { "waitForThenClick": ".consentModal .preferencesButton button" }
+            ],
+            "else": [{ "waitForThenClick": ".cookieNotice[data-e2e=\"CBN\"] .cookieNotice__close" }]
+        }
+    ],
+    "test": [{ "cookieContains": "\":true", "negated": true }]
+}

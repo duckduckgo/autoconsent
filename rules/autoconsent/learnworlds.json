@@ -1,0 +1,23 @@
+{
+    "name": "learnworlds",
+    "prehideSelectors": [".dataProtectionSettingsWrapper"],
+    "detectCmp": [{ "exists": ".dataProtectionSettingsWrapper #submitDataProtectionSettings" }],
+    "detectPopup": [{ "visible": ".dataProtectionSettingsWrapper #submitDataProtectionSettings" }],
+    "optIn": [{ "waitForThenClick": ".dataProtectionSettingsWrapper #submitDataProtectionSettings" }],
+    "optOut": [
+        {
+            "if": { "visible": ".dataProtectionSettingsWrapper #rejectProtectionSettings" },
+            "then": [{ "click": ".dataProtectionSettingsWrapper #rejectProtectionSettings" }],
+            "else": [
+                { "click": ".dataProtectionSettingsWrapper a.js-show-settings" },
+                {
+                    "click": ".dataProtectionSettingsWrapper input.dataProtectionSettings-checkbox:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ".dataProtectionSettingsWrapper #submitDataProtectionSettings" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "DPSettings=" }, { "cookieContains": "marketing%22%3Afalse" }]
+}

@@ -1,0 +1,21 @@
+{
+    "name": "lepointdevente",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?lepointdevente\\.com/"
+    },
+    "prehideSelectors": ["#modal-background"],
+    "detectCmp": [{ "exists": "#modal-background .c-utilisation" }],
+    "detectPopup": [{ "visible": "#modal-background .c-utilisation" }],
+    "optIn": [{ "waitForThenClick": "#modal-background .c-utilisation button.accept-all" }],
+    "optOut": [
+        { "waitForThenClick": "#modal-background .c-utilisation button.preferences" },
+        { "waitForVisible": "#modal-background .set-preferences button.confirm" },
+        {
+            "click": "#modal-background .set-preferences input[type=checkbox]:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "click": "#modal-background .set-preferences button.confirm" }
+    ],
+    "test": [{ "cookieContains": "%22marketing%22:false" }, { "cookieContains": "%22user_confirmed%22:true" }]
+}

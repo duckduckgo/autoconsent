@@ -1,0 +1,14 @@
+{
+    "cmp": "we-love-cookies",
+    "note": "notice-only banner whose only control is a close button; consent is implied by browsing",
+    "tests": [
+        {
+            "note": "@festland-ag/we-love-cookies package: .we-love-cookies__close, hidden with the --closed class",
+            "sites": ["https://www.kvz-schule.ch/", "https://bewegunglesen.ch/", "https://lirelemouvement.ch/"]
+        },
+        {
+            "note": "older inline variant: .close-cookie, hidden with display: none",
+            "sites": ["https://sozialgeschichte.ch/"]
+        }
+    ]
+}

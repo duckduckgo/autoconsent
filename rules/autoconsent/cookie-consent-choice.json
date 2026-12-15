@@ -1,0 +1,9 @@
+{
+    "name": "cookie-consent-choice",
+    "prehideSelectors": ["#show-cookie-consent-choice"],
+    "detectCmp": [{ "exists": "#show-cookie-consent-choice #cookieFooter #disable-cookies[onclick*='disableCookies']" }],
+    "detectPopup": [{ "visible": "#show-cookie-consent-choice #cookieFooter" }],
+    "optIn": [{ "waitForThenClick": "#show-cookie-consent-choice #accept-cookies[onclick*='acceptCookies']" }],
+    "optOut": [{ "waitForThenClick": "#show-cookie-consent-choice #disable-cookies[onclick*='disableCookies']" }],
+    "test": [{ "cookieContains": "-cookie-consent=no" }]
+}

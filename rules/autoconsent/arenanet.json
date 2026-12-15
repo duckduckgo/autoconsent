@@ -1,0 +1,20 @@
+{
+    "name": "arenanet",
+    "vendorUrl": "https://www.arena.net/",
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?(arena\\.net|guildwars2\\.com|guildwars\\.com)/"
+    },
+    "prehideSelectors": [".scrim:has(.actions button.toggle)"],
+    "detectCmp": [{ "exists": ".scrim .actions button.toggle" }],
+    "detectPopup": [{ "visible": ".scrim .actions button.toggle" }],
+    "optIn": [{ "waitForThenClick": ".scrim .actions button.accept" }],
+    "optOut": [
+        { "waitForThenClick": ".scrim .actions button.toggle" },
+        { "waitForThenClick": ".scrim .options input[name=\"settings\"][value=\"0\"]" },
+        { "waitForThenClick": ".scrim .actions button.accept:not([disabled])" },
+        { "waitForVisible": ".scrim", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "cookieConsent=false" }]
+}

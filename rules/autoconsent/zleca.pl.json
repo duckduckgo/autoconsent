@@ -1,0 +1,16 @@
+{
+    "name": "zleca.pl",
+    "vendorUrl": "https://zleca.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?zleca\\.pl/"
+    },
+    "prehideSelectors": ["#cookies-agreement"],
+    "detectCmp": [{ "exists": "#cookies-agreement .close" }],
+    "detectPopup": [{ "visible": "#cookies-agreement .close" }],
+    "optIn": [{ "waitForThenClick": "#cookies-agreement .close", "retry": 5, "retryInterval": 300 }],
+    "optOut": [
+        { "waitForThenClick": "#cookies-agreement .close", "retry": 5, "retryInterval": 300 },
+        { "hide": "#cookies-agreement", "optional": true }
+    ],
+    "test": [{ "cookieContains": "zleca-cookies-agreement=1" }]
+}

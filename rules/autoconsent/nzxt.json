@@ -1,0 +1,10 @@
+{
+    "name": "nzxt.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?nzxt\\.com/" },
+    "prehideSelectors": ["#cookie-banner"],
+    "detectCmp": [{ "exists": "#cookie-banner[role=dialog]" }],
+    "detectPopup": [{ "visible": "#cookie-banner [class*='_bar']" }],
+    "optIn": [{ "waitForThenClick": "#cookie-banner button[class*='_accept']" }],
+    "optOut": [{ "waitForThenClick": "#cookie-banner button[class*='_close']" }, { "waitForVisible": "#cookie-banner", "check": "none" }],
+    "test": [{ "cookieContains": "nzxt_consent=analytics=0&marketing=0" }]
+}
