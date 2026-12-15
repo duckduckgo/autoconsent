@@ -1,0 +1,18 @@
+{
+    "name": "krisskydd",
+    "vendorUrl": "https://krisskydd.se/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?(krisskydd\\.se|kriseskydd\\.(dk|no)|kriisiturva\\.fi)/" },
+    "prehideSelectors": [".cookie-dialog-overlay"],
+    "detectCmp": [{ "exists": "[role=dialog][aria-labelledby=cookie-dialog-title]" }],
+    "detectPopup": [{ "visible": "[role=dialog][aria-labelledby=cookie-dialog-title]" }],
+    "optIn": [{ "waitForThenClick": "[role=dialog][aria-labelledby=cookie-dialog-title] > div:last-child > button:first-child" }],
+    "optOut": [
+        { "waitForThenClick": "[role=dialog][aria-labelledby=cookie-dialog-title] > div:last-child > button:last-child" },
+        { "waitFor": "#cookie-analytics" },
+        { "if": { "exists": "#cookie-analytics[aria-checked=true]" }, "then": [{ "click": "#cookie-analytics" }] },
+        { "if": { "exists": "#cookie-marketing[aria-checked=true]" }, "then": [{ "click": "#cookie-marketing" }] },
+        { "click": "[role=dialog][aria-labelledby=cookie-dialog-title] > div:last-child > button:first-child" },
+        { "waitForVisible": "[role=dialog][aria-labelledby=cookie-dialog-title]", "check": "none" }
+    ],
+    "test": [{ "eval": "EVAL_KRISSKYDD_TEST" }]
+}

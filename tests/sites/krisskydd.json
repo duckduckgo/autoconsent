@@ -1,0 +1,9 @@
+{
+    "cmp": "krisskydd",
+    "tests": [
+        {
+            "note": "The site hides the popup when Global Privacy Control is sent; the tests run without it",
+            "sites": ["https://krisskydd.se/", "https://kriseskydd.dk/", "https://kriseskydd.no/", "https://kriisiturva.fi/"]
+        }
+    ]
+}

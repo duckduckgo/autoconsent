@@ -198,6 +198,10 @@ export const snippets = {
         const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
         return consent.marketing === 'no' && consent.analytics === 'no';
     },
+    EVAL_KRISSKYDD_TEST: () => {
+        const consent = JSON.parse(localStorage.getItem('sg_consent') || '{}');
+        return consent.analytics === false && consent.marketing === false;
+    },
     EVAL_KROWN_COOKIE_BANNER_TEST: () => localStorage.getItem('krown-cookie-banner') === 'true',
     // the decline handler listens for mouseup/touchend, which element.click() does not dispatch
     EVAL_LETHPOLYTECH_DECLINE: () =>
