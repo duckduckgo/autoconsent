@@ -348,6 +348,7 @@ export const snippets = {
         }).observe(document.body, { attributes: true, attributeFilter: ['inert'], subtree: true });
         return true;
     },
+    EVAL_TRAVELLINE_TEST: () => Object.values(JSON.parse(localStorage.getItem('chosenCookies'))).every((v) => v === false),
     // Same handler the banner buttons call; which button refuses differs per template.
     EVAL_TRUSTCOMMANDER_BANNER_SHOWN: () => {
         const wrapper = document.getElementById('tc-privacy-wrapper');

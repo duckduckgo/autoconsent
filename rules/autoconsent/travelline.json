@@ -1,0 +1,22 @@
+{
+    "name": "travelline",
+    "_metadata": {
+        "vendorUrl": "https://www.travelline.ru/"
+    },
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookie-notification", "#cookies-form"],
+    "detectCmp": [{ "exists": "#cookie-notification #change-cookies-settings-button" }],
+    "detectPopup": [{ "visible": "#cookie-notification" }],
+    "optIn": [{ "waitForThenClick": "#accept-all-cookies-notification-button" }],
+    "optOut": [
+        { "waitForThenClick": "#change-cookies-settings-button" },
+        { "waitForVisible": "#cookies-form .cookies-settings-popup" },
+        { "click": "#cookies-form input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#accept-cookies-button" },
+        { "waitForVisible": "#cookies-form .cookies-settings-popup", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "eval": "EVAL_TRAVELLINE_TEST" }]
+}
