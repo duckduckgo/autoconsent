@@ -109,7 +109,7 @@ export function normalizeConfig(providedConfig: any): Config {
         },
         performanceLoggingEnabled: false,
         heuristicPopupSearchTimeout: 100,
-        detectionBatchSize: 50,
+        detectionBatchSize: 10,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
     };
