@@ -1,0 +1,42 @@
+{
+    "name": "patagonia-au",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?patagonia\\.com\\.au/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "[data-cookie-policy] [data-cookie-policy-close]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "eval": "EVAL_PATAGONIA_AU_DETECT",
+            "comment": "the banner is shown on a 10s timer only when no choice is stored, so its visibility cannot be checked at detection time"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForVisible": "[data-cookie-policy].cookie-policy--show",
+            "timeout": 15000
+        },
+        {
+            "click": "[data-cookie-policy-button]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForVisible": "[data-cookie-policy].cookie-policy--show",
+            "timeout": 15000
+        },
+        {
+            "click": "[data-cookie-policy-close]"
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_PATAGONIA_AU_TEST"
+        }
+    ]
+}
