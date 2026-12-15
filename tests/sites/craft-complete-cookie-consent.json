@@ -1,0 +1,20 @@
+{
+    "cmp": "craft-complete-cookie-consent",
+    "tests": [
+        {
+            "sites": ["https://www.baernerbrocki.ch/", "https://www.phineo.org/", "https://www.metropoolregioeindhoven.nl/"],
+            "options": { "testSelfTest": false },
+            "note": "Optional categories shown as checkboxes with a save button. The form submit reloads the page, so the self-test result never arrives"
+        },
+        {
+            "sites": ["https://www.coulterpartners.com/", "https://www.hgem.com/", "https://www.caron.org/"],
+            "options": { "testSelfTest": false },
+            "note": "Checkboxes hidden by site CSS and the submit button labelled as accept; unchecking before submitting still saves necessary-only consent"
+        },
+        {
+            "sites": ["https://www.bazelmans.com/"],
+            "options": { "testSelfTest": false },
+            "note": "Statistics category is marked required (disabled checkbox) and is left as is"
+        }
+    ]
+}

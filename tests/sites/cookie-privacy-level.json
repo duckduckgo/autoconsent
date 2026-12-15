@@ -2,7 +2,13 @@
     "cmp": "cookie-privacy-level",
     "tests": [
         {
-            "sites": ["https://www.sein.nl/", "https://www.excap.nl/", "https://www.excap.be/", "https://excapinternational.com/"],
+            "sites": [
+                "https://www.sein.nl/",
+                "https://www.excap.nl/",
+                "https://www.excap.be/",
+                "https://excapinternational.com/",
+                "https://mijn.universiteitleiden.nl/"
+            ],
             "note": "Variant with a data-cookie-level section, a hidden attribute on the bar and a .settings-accept save button."
         },
         {
