@@ -205,6 +205,7 @@ export const snippets = {
             .querySelector('.consent-banner .cookie-decline')
             .dispatchEvent(new MouseEvent('mouseup', { bubbles: true, cancelable: true, view: window })) || true,
     // reading a cross-origin parent's document throws
+    EVAL_MEMORYLAKE_TEST: () => localStorage.getItem('cookie-consent') === 'essential',
     EVAL_MERCADOLIBRE_CROSS_ORIGIN_PARENT: () => {
         try {
             return !window.parent.document;

@@ -1,0 +1,21 @@
+{
+    "name": "memorylake",
+    "vendorUrl": "https://www.memorylake.ai/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?memorylake\\.ai/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "xpath///div[p/a[contains(@href,'/legal/cookies')]][div/button]" }],
+    "detectPopup": [{ "visible": "xpath///div[p/a[contains(@href,'/legal/cookies')]][div/button]" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[p/a[contains(@href,'/legal/cookies')]]/div/button[normalize-space(.)='Accept All' or normalize-space(.)='全部接受']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[p/a[contains(@href,'/legal/cookies')]]/div/button[normalize-space(.)='Manage Preferences' or normalize-space(.)='管理偏好']"
+        }
+    ],
+    "test": [{ "eval": "EVAL_MEMORYLAKE_TEST" }]
+}
