@@ -186,6 +186,23 @@ describe('checkHeuristicPatterns with Italian popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Polish popups', () => {
+    it('detects Polish cookie notices with punctuation before the cookie noun', () => {
+        const texts = [
+            'Za Twoją zgodą używamy Google Analytics (cookies) i Ahrefs do statystyk odwiedzin.',
+            'Używamy plików „cookies” do celów statystycznych.',
+            'Na tej stronie używamy ciasteczek.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Polish text', () => {
+        expect(checkHeuristicPatterns('Używamy mąki (pszennej) do wypieku ciastek i babeczek.').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with French popups', () => {
     it('detects French cookie notices', () => {
         const texts = [
