@@ -7,7 +7,14 @@
         },
         {
             "note": "template 2: centered or corner dialog with accept and reject buttons only",
-            "sites": ["https://mygruau.com/", "https://secmed.at/"]
+            "sites": ["https://mygruau.com/"]
+        },
+        {
+            "note": "template 2: centered or corner dialog with accept and reject buttons only; no popup from the NO proxy",
+            "sites": ["https://secmed.at/"],
+            "options": {
+                "skipRegions": ["NO"]
+            }
         },
         {
             "note": "template 4: bottom bar",
