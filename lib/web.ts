@@ -288,11 +288,6 @@ export default class AutoConsent {
                 const result = await cmp.detectCmp();
                 if (result) {
                     logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
-                    this.sendContentMessage({
-                        type: 'cmpDetected',
-                        url: location.href,
-                        cmp: cmp.name,
-                    }); // notify the browser
                     foundCMPs.push(cmp);
                 }
             } catch (e) {
@@ -300,27 +295,48 @@ export default class AutoConsent {
             }
         };
 
+        const runStages = async (stages: [string, AutoCMP[]][]) => {
+            for (const [stageName, ruleGroup] of stages) {
+                logsConfig.lifecycle &&
+                    ruleGroup.length > 0 &&
+                    console.log(
+                        `Trying ${stageName} rules`,
+                        ruleGroup.map((r) => r.name),
+                    );
+                this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
+                await Promise.all(ruleGroup.map(runDetectCmp));
+                this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
+                this.config.performanceLoggingEnabled &&
+                    performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
+
+                // exit early if we already found a CMP
+                if (foundCMPs.length > 0) {
+                    break;
+                }
+            }
+        };
+
         const mutationObserver = this.domActions.waitForMutation('html');
         mutationObserver.catch(() => {}); // ensure promise rejection is caught
 
-        for (const [stageName, ruleGroup] of rulesPriorityStages) {
-            logsConfig.lifecycle &&
-                ruleGroup.length > 0 &&
-                console.log(
-                    `Trying ${stageName} rules`,
-                    ruleGroup.map((r) => r.name),
-                );
-            this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            await Promise.all(ruleGroup.map(runDetectCmp));
-            this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
-            this.config.performanceLoggingEnabled &&
-                performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
+        await runStages(rulesPriorityStages);
 
-            // exit early if we already found a CMP
-            if (foundCMPs.length > 0) {
-                break;
+        // the popup may have rendered after the rules were checked: re-check them so they keep priority over the heuristic
+        if (heuristicRules.length > 0 && foundCMPs.length === 1 && foundCMPs[0] === heuristicRules[0]) {
+            foundCMPs.length = 0;
+            await runStages(rulesPriorityStages.slice(0, -1));
+            if (foundCMPs.length === 0) {
+                foundCMPs.push(heuristicRules[0]);
             }
         }
+
+        foundCMPs.forEach((cmp) => {
+            this.sendContentMessage({
+                type: 'cmpDetected',
+                url: location.href,
+                cmp: cmp.name,
+            }); // notify the browser
+        });
 
         this.detectHeuristics(); // run heuristics after trying rules
 

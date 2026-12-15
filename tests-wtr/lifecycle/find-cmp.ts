@@ -135,7 +135,10 @@ describe('Autoconsent.findCmp', () => {
         });
     });
 
-    describe('heuristicMode = reject', () => {
+    describe('heuristicMode = reject', function () {
+        // a heuristic match re-runs the rule stages, which doubles the detection time
+        this.timeout(5000);
+
         beforeEach(() => {
             autoconsent = new Autoconsent((msg) => Promise.resolve(), {
                 enabled: false,
@@ -182,6 +185,28 @@ describe('Autoconsent.findCmp', () => {
 
             expect(found).to.have.length(1);
             expect(found[0].name).to.equal('test');
+        });
+
+        it('prefers a declarative rule that starts matching while the heuristic runs', async () => {
+            autoconsent.addDeclarativeCMP({
+                name: 'late',
+                detectCmp: [{ exists: '#privacy-test-page-cmp-test' }],
+                detectPopup: [],
+                optIn: [],
+                optOut: [],
+            });
+            // simulate the CMP markup rendering after the rule was checked, but before the heuristic
+            const lateRule = autoconsent.rules[autoconsent.rules.length - 1];
+            const detectCmp = lateRule.detectCmp.bind(lateRule);
+            let calls = 0;
+            lateRule.detectCmp = async () => (calls++ === 0 ? false : detectCmp());
+            autoconsent.state.findCmpAttempts = 1;
+
+            const found = await autoconsent.findCmp(0);
+
+            expect(calls).to.equal(2);
+            expect(found).to.have.length(1);
+            expect(found[0].name).to.equal('late');
         });
 
         it('returns HEURISTIC-TIER1 for acknowledge-only popup when mode is Tier1', async () => {
