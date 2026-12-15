@@ -419,6 +419,8 @@ describe('checkHeuristicPatterns with Danish popups', () => {
             // debtor.dk
             'Vi bruger nødvendige sessionscookies. Google reCAPTCHA til spamkontrol af kontaktformularen aktiveres kun med dit samtykke.',
             'Vi anvender kun nødvendige cookies på denne side.',
+            // koerekort-guiden.dk
+            'Statistikvalg\nMå vi måle, hvordan siden bruges? Vi bruger Google Analytics og Usermaven på guiderne og i køreskoleregisteret.\nLæs om cookies og dine valg\nTillad statistik\nAfvis statistik',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -429,6 +431,7 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi bruger Google Analytics til at måle trafik på siden.').patterns).to.have.length(0);
     });
 });
 

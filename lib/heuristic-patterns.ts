@@ -397,6 +397,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // Danish (DA)
     // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies", "vi bruger vores egne og tredjepartscookies"
     /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
+    // e.g. "Vi bruger Google Analytics og Usermaven på guiderne. Læs om cookies og dine valg"; the link is often on its own line
+    /\bvi (?:bruger|anvender|benytter) google analytics\b[\s\S]{0,100}\bcookie/gi,
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
