@@ -425,6 +425,14 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         }
     });
 
+    it('detects Danish popups that name the cookie purposes', () => {
+        // smart.dk
+        const text =
+            'Siger du ja, kan vi huske din kurv, vise dig det rigtige lys til dit hjem og se hvad der driller i butikken — så vi kan rette det. Det kræver cookies til statistik og markedsføring, også fra Google og Meta.';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Vi bager cookies til børnefødselsdage og andre fester', 'popup').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
