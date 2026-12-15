@@ -2,7 +2,8 @@
     "cmp": "eon.pl",
     "tests": [
         {
-            "sites": ["https://eon.pl/"]
+            "note": "E.ON Polska cookiewall (clb.js), shared by its group sites",
+            "sites": ["https://eon.pl/", "https://stoen.pl/"]
         }
     ]
 }

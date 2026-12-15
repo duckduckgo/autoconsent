@@ -1,9 +1,6 @@
 {
     "name": "eon.pl",
     "vendorUrl": "https://eon.pl/",
-    "runContext": {
-        "urlPattern": "^https?://(\\w+\\.)?eon\\.pl/"
-    },
     "prehideSelectors": ["#clb.clb-container"],
     "detectCmp": [{ "exists": "#clb.clb-container #moreSettings" }],
     "detectPopup": [{ "visible": "#clb.clb-container" }],
