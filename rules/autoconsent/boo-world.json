@@ -1,0 +1,15 @@
+{
+    "name": "boo.world",
+    "runContext": { "urlPattern": "^https?://(www\\.)?boo\\.world/" },
+    "prehideSelectors": ["div[role=\"alert\"]:has(a[href*=\"/cookie-policy\"])"],
+    "detectCmp": [{ "exists": "div[role=\"alert\"] a[href*=\"/cookie-policy\"]" }],
+    "detectPopup": [{ "visible": "div[role=\"alert\"]:has(a[href*=\"/cookie-policy\"])" }],
+    "optIn": [{ "waitForThenClick": "div[role=\"alert\"]:has(a[href*=\"/cookie-policy\"]) button.bg-accent:not([role=\"switch\"])" }],
+    "optOut": [
+        { "waitForThenClick": "div[role=\"alert\"]:has(a[href*=\"/cookie-policy\"]) button.bg-primary:not([role=\"switch\"])" },
+        { "waitForVisible": "div[role=\"alert\"] button[role=\"switch\"]" },
+        { "waitForThenClick": "div[role=\"alert\"]:has(button[role=\"switch\"]) button.bg-primary:not([role=\"switch\"])" },
+        { "waitForVisible": "div[role=\"alert\"]:has(a[href*=\"/cookie-policy\"])", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookieConsentCheck=true" }, { "cookieContains": "cookieConsentAnalytics=true", "negated": true }]
+}
