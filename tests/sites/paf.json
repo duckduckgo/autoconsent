@@ -2,7 +2,7 @@
     "cmp": "paf",
     "tests": [
         {
-            "note": "Paf's sites block UK visitors with a location restriction page",
+            "note": "Paf's sites block UK visitors with a location restriction page; no popup from the CA and CH proxies",
             "sites": [
                 "https://www.paf.se/",
                 "https://www.paf.fi/",
@@ -13,11 +13,16 @@
                 "https://www.speedybet.com/",
                 "https://www.speedybet.es/"
             ],
-            "options": { "skipRegions": ["GB"] }
+            "options": {
+                "skipRegions": ["GB", "CA", "CH"]
+            }
         },
         {
-            "note": "mycasino.ch runs on the Paf platform and shows the same banner in all regions",
-            "sites": ["https://www.mycasino.ch/"]
+            "note": "mycasino.ch runs on the Paf platform and shows the same banner in all regions; no popup from the CA proxy",
+            "sites": ["https://www.mycasino.ch/"],
+            "options": {
+                "skipRegions": ["CA"]
+            }
         }
     ]
 }
