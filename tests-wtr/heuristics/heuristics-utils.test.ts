@@ -192,6 +192,7 @@ describe('checkHeuristicPatterns with French popups', () => {
             // change.org
             'Vos paramètres de confidentialité. Nous utilisons nos propres cookies et ceux de tiers. Accepter les cookies Rejeter les cookies non essentiels Gérer les cookies',
             'Nous utilisons nos propres cookies et ceux de tiers',
+            'Les cookies nécessaires assurent le fonctionnement du site. Si vous acceptez la mesure d’audience, Google reçoit un identifiant de navigateur.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -206,6 +207,7 @@ describe('checkHeuristicPatterns with French popups', () => {
             'Vous pouvez refuser les cookies dans les paramètres de votre navigateur.',
             // "cookies" more than two words after "nous utilisons"
             'Nous utilisons nos propres recettes pour préparer les cookies.',
+            'Les mises à jour nécessaires assurent le fonctionnement du site.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
@@ -492,6 +494,8 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
             'Kan vi bruke valgfrie informasjonskapsler for å forbedre tjenestene våre?',
             'Vi bruker informasjonskapsler for å gi deg en bedre opplevelse.',
             'Nettstedet bruker cookies til statistikk.',
+            'Nødvendige informasjonskapsler får nettstedet til å fungere. Godtar du analyse, får Google en nettleseridentifikator.',
+            'Nødvendige informasjonskapsler holder nettstedet i gang. Analyse (Google) brukes bare hvis du godtar.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -500,6 +504,7 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
 
     it('does not detect unrelated Norwegian text', () => {
         expect(checkHeuristicPatterns('Vi bruker skattemeldingen til å beregne skatten din').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Nødvendige oppdateringer holder nettstedet i gang').patterns).to.have.length(0);
     });
 });
 
@@ -534,6 +539,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
             'Continue without accepting\nProtecting your privacy is our priority',
             'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
+            'Necessary cookies keep the site working. Analytics (Google) only if you accept. Cookie Policy',
         ]);
     });
 
@@ -596,6 +602,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Continue without signing in',
             'Choose between chocolate or oatmeal cookies for the party.',
             'JavaScript is required for the site to work.',
+            'Necessary updates keep the site working smoothly.',
             'Choose what this site should show first on the home page.',
         ]);
     });

@@ -105,6 +105,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bcontinue without accepting\b/gi,
     // "choose between essential cookies that are required for the site to work or all cookies"
     /\bcookies (?:that are )?(?:strictly )?(?:required|necessary|needed) for (?:the|this|our) (?:web)?site to (?:work|function)\b/gi,
+    // "Necessary cookies keep the site working. If you accept analytics, ..."
+    /\b(?:necessary|essential|required) cookies (?:keep|make) (?:the|this|our) (?:web)?site (?:work|working|function|functioning)\b/gi,
     // the consent choice itself: "Choose what this site may store and measure"
     { pattern: /\bchoose what (?:this|our) (?:web)?site (?:may|can) (?:store|save)\b/gi, input: 'popup' },
 
@@ -135,6 +137,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\bvous consentez\b.{0,60}\bcookies\b/gi,
     /\baccepter ou refuser (?:\S+ ){0,3}cookies\b/gi,
     /\bles cookies nous (?:sont|permettent|aident)\b/gi,
+    // "les cookies nécessaires assurent le fonctionnement du site"
+    /\bcookies (?:nécessaires|essentiels|indispensables) (?:assurent|garantissent|permettent) le (?:bon )?fonctionnement du site\b/gi,
     /\btraceurs (?:optionnels|publicitaires|non essentiels)\b/gi,
     /seulement nécessaires/gi,
     /je désactive les finalités non essentielles/gi,
@@ -403,6 +407,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
+    // e.g. "nødvendige informasjonskapsler får nettstedet til å fungere", "... holder nettstedet i gang"
+    /\b(?:nødvendige|essensielle) (?:informasjonskapsler|cookies) (?:får|holder|gjør) (?:nettstedet|nettsiden|siden)\b/gi,
 
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
     // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
