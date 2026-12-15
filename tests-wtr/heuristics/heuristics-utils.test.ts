@@ -430,6 +430,21 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
     });
+
+    it('detects Danish consent questions in popups', () => {
+        const texts = [
+            // mubase.dk
+            'Må vi bruge statistik? Hvis du accepterer, bruger MuBase Google Analytics til at forstå, hvordan hjemmesiden bliver brugt.',
+            'Må vi bruge statistik og annoncemåling?',
+            'Må vi bruge statistik-cookies?',
+            'Kan vi bruge valgfrie cookies til at forbedre siden?',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('Må vi bruge statistik?', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Må vi bruge dit billede i vores nyhedsbrev?', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Turkish popups', () => {
