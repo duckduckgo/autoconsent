@@ -1,0 +1,25 @@
+{
+    "name": "instant-audio",
+    "vendorUrl": "https://instant.audio/",
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".cookie-consent[aria-describedby='cookieconsent:desc'] .cookie-consent__button" }],
+    "detectPopup": [{ "visible": ".cookie-consent.is-visible[aria-describedby='cookieconsent:desc']" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-consent.is-visible[aria-describedby='cookieconsent:desc'] .cookie-consent__button" },
+        { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 5000, "optional": true },
+        {
+            "if": { "visible": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                { "waitForThenClick": ".fc-consent-root .fc-cta-do-not-consent,.fc-consent-root .fc-cta-manage-options" },
+                {
+                    "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
+    ],
+    "optIn": [{ "waitForThenClick": ".cookie-consent.is-visible[aria-describedby='cookieconsent:desc'] .cookie-consent__button" }],
+    "test": [{ "cookieContains": "cookie-consent-seen" }]
+}
