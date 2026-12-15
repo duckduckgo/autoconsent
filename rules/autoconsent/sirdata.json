@@ -58,11 +58,30 @@
                     ],
                     "else": [
                         {
-                            "waitForVisible": "#sd-cmp [role='button'][title='Close']",
-                            "check": "any"
-                        },
-                        {
-                            "click": "#sd-cmp [role='button'][title='Close']"
+                            "if": {
+                                "visible": "#sd-cmp strong.purposes[role='button']",
+                                "check": "any"
+                            },
+                            "then": [
+                                {
+                                    "click": "#sd-cmp strong.purposes[role='button']"
+                                },
+                                {
+                                    "waitForThenClick": [
+                                        "#sd-cmp",
+                                        "xpath///span[contains(., 'Отхвърлям всичко') or contains(., 'Odmítnout vše') or contains(., 'Afvis alt') or contains(., 'Alle ablehnen') or contains(., 'Απόρριψη όλων') or contains(., 'Reject all') or contains(., 'Rechazar todo') or contains(., 'Tout refuser') or contains(., 'Mind elutasítása') or contains(., 'Rifiuta tutto') or contains(., 'Alles weigeren') or contains(., 'Odrzuć wszystkie') or contains(., 'Rejeitar todos') or contains(., 'Respingeți toate') or contains(., 'Avvisa allt')]"
+                                    ]
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "waitForVisible": "#sd-cmp [role='button'][title='Close']",
+                                    "check": "any"
+                                },
+                                {
+                                    "click": "#sd-cmp [role='button'][title='Close']"
+                                }
+                            ]
                         }
                     ]
                 }

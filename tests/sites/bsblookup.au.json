@@ -1,0 +1,9 @@
+{
+    "cmp": "bsblookup.au",
+    "tests": [
+        {
+            "sites": ["https://bsblookup.au/", "http://bsbnumber.com.au/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

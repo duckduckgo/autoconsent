@@ -1,0 +1,44 @@
+{
+    "name": "cs2gdpr",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cs2gdpr-cookiebanner", "#gdrp-cookieoverlay .cookiecontent"],
+    "detectCmp": [{ "exists": "#gdrp-cookieoverlay #cs2gdpr-cookiebanner, #gdrp-cookieoverlay .cookiecontent" }],
+    "detectPopup": [{ "visible": "#cs2gdpr-cookiebanner, #gdrp-cookieoverlay .cookiecontent", "check": "any" }],
+    "optIn": [
+        {
+            "if": { "exists": "#btn-accept-banner" },
+            "then": [{ "waitForThenClick": "#btn-accept-banner" }],
+            "else": [{ "waitForThenClick": "#gdrp-cookieoverlay .cookiecontent .close-gdpr button" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cs2gdpr-cookiebanner #btn-accept-required-banner" },
+            "then": [{ "waitForThenClick": "#cs2gdpr-cookiebanner #btn-accept-required-banner" }],
+            "else": [
+                {
+                    "if": { "exists": "#cs2gdpr-cookiebanner #btn-deny-banner" },
+                    "then": [{ "waitForThenClick": "#cs2gdpr-cookiebanner #btn-deny-banner" }],
+                    "else": [
+                        {
+                            "if": { "exists": "#cs2gdpr-form input[type=checkbox]" },
+                            "then": [{ "hide": "#cs2gdpr-cookiebanner, #gdrp-cookieoverlay .cookiecontent" }],
+                            "else": [{ "waitForThenClick": "#gdrp-cookieoverlay .cookiecontent .close-gdpr button" }]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "waitForVisible": "#cs2gdpr-cookiebanner, #gdrp-cookieoverlay .cookiecontent",
+            "check": "none",
+            "timeout": 2000,
+            "optional": true
+        }
+    ],
+    "test": [{ "visible": "#cs2gdpr-cookiebanner, #gdrp-cookieoverlay .cookiecontent", "check": "none" }]
+}

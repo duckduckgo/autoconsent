@@ -1,0 +1,13 @@
+{
+    "cmp": "wielink-cookiebar",
+    "tests": [
+        {
+            "note": "banner with settings modal only, no reject button",
+            "sites": ["https://www.tomado.com/", "https://www.maxibikes.nl/", "https://knulsthoutenvloeren.nl/"]
+        },
+        {
+            "note": "variants with a reject or decline button on the banner",
+            "sites": ["https://dakkwartier.nl/", "https://www.summitstairlifts.ca/"]
+        }
+    ]
+}

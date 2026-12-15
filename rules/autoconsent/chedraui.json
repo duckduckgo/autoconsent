@@ -1,0 +1,29 @@
+{
+    "name": "chedraui",
+    "vendorUrl": "https://www.chedraui.com.mx/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?chedraui\\.com\\.mx/"
+    },
+    "prehideSelectors": ["section[class*=\"-x-cookiesContainer\"]"],
+    "detectCmp": [
+        {
+            "exists": "section[class*=\"-x-cookiesContainer\"] [class*=\"-x-cookiesButtonAccept\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "section[class*=\"-x-cookiesContainer\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "section[class*=\"-x-cookiesContainer\"] [class*=\"-x-cookiesButtonAccept\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "section[class*=\"-x-cookiesContainer\"]"
+        }
+    ]
+}

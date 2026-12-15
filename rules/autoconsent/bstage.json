@@ -1,0 +1,19 @@
+{
+    "name": "bstage",
+    "vendorUrl": "https://bstage.in/",
+    "prehideSelectors": ["[class*=CookieCustomBottomSheet_bottomSheet]:has([class*=CookieBottomSheet_setting])"],
+    "detectCmp": [{ "exists": "[class*=CookieBottomSheet_button] [class*=CookieBottomSheet_setting]" }],
+    "detectPopup": [{ "visible": "[class*=CookieBottomSheet_button] [class*=CookieBottomSheet_setting]" }],
+    "optIn": [{ "waitForThenClick": "[class*=CookieBottomSheet_button] button:not([class*=CookieBottomSheet_setting])" }],
+    "optOut": [
+        { "waitForThenClick": "[class*=CookieBottomSheet_button] [class*=CookieBottomSheet_setting]" },
+        { "waitForVisible": "[class*=CookieSettingContainer_buttons] button" },
+        {
+            "click": "[class*=CookieSettingContainer_itemHeader] label:has(> input[type=checkbox]:checked:not(:disabled))",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "[class*=CookieSettingContainer_buttons] button" }
+    ],
+    "test": [{ "cookieContains": "bmf_bstage_accept_cookie=%7B%22e%22%3Atrue%2C%22f%22%3Afalse%2C%22a%22%3Afalse" }]
+}

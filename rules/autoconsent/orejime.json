@@ -29,7 +29,17 @@
                     "timeout": 1000
                 },
                 {
-                    "waitForThenClick": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                    "wait": 500
+                },
+                {
+                    "if": {
+                        "exists": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                        }
+                    ]
                 }
             ]
         }
@@ -51,7 +61,17 @@
                     "timeout": 1000
                 },
                 {
-                    "waitForThenClick": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                    "wait": 500
+                },
+                {
+                    "if": {
+                        "exists": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": ".orejime-ModalWrapper .orejime-Modal-saveButton"
+                        }
+                    ]
                 }
             ]
         }

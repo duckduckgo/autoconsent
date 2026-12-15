@@ -1,0 +1,24 @@
+{
+    "name": "ethiopianairlines.com",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?ethiopianairlines\\.com/" },
+    "prehideSelectors": [".cookie-consent-overlay"],
+    "detectCmp": [{ "exists": ".cookie-consent-overlay #consent-modal #btnCookiePreferences" }],
+    "detectPopup": [{ "visible": ".cookie-consent-overlay #btnCookiePreferences", "check": "any" }],
+    "optIn": [{ "waitForThenClick": ".cookie-consent-overlay #btnAcceptCookies" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-consent-overlay #btnCookiePreferences" },
+        { "waitForVisible": ".cookie-consent-overlay #btnSaveCookieSettings", "check": "any" },
+        {
+            "click": ".cookie-consent-overlay input.cookie-setting-checkbox:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "click": ".cookie-consent-overlay #btnSaveCookieSettings" },
+        { "waitForVisible": ".cookie-consent-overlay", "check": "none" }
+    ],
+    "test": [
+        { "cookieContains": "sf-tracking-consent=true" },
+        { "cookieContains": "etw_marketing=N" },
+        { "cookieContains": "etw_analytics=N" }
+    ]
+}
