@@ -950,6 +950,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
     });
 
+    it('matches "non-mandatory" qualifier', () => {
+        expect(classifyButtonTextRegex('Reject Non-Mandatory Cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject non mandatory')).to.equal('reject');
+        expect(classifyButtonTextRegex('Non-mandatory cookies')).to.not.equal('reject');
+    });
+
     it('matches "do not accept" variants', () => {
         expect(classifyButtonTextRegex('I do not accept')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not accept cookies')).to.equal('reject');
