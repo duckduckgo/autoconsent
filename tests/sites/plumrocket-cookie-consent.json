@@ -10,9 +10,12 @@
             "sites": ["https://sarto.de/"]
         },
         {
-            "note": "Bottom bar variant without Decline: categories are unchecked and confirmed, which reloads the page, so the self-test message is lost",
+            "note": "Bottom bar variant without Decline: categories are unchecked and confirmed, which reloads the page, so the self-test message is lost; no popup from the NO and US proxies",
             "sites": ["https://www.prylstaden.se/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false,
+                "skipRegions": ["NO", "US"]
+            }
         },
         {
             "note": "Hyva (Alpine) bottom bar with Decline in the notice",
@@ -21,12 +24,16 @@
         {
             "note": "Hyva (Alpine) bottom bar with Decline in the notice, which reloads the page, so the self-test message is lost",
             "sites": ["https://templespa.com/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false
+            }
         },
         {
             "note": "Hyva (Alpine) bottom bar without Decline: Decline All is clicked in the settings panel, which can reload the page and lose the self-test message; compandsave also has an empty Magento #notice-cookie-block",
             "sites": ["https://www.drinksupermarket.com/", "https://www.fluance.com/", "https://www.compandsave.com/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false
+            }
         }
     ]
 }
