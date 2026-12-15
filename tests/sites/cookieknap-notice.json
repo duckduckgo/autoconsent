@@ -1,0 +1,13 @@
+{
+    "cmp": "cookieknap-notice",
+    "tests": [
+        {
+            "note": "Danish CMS notice-only bar (implied consent); its only control is an accept link to /?cookie=yes, so the rule hides it.",
+            "sites": ["https://www.juul-sko.dk/", "https://www.scanbag.dk/", "https://www.havnaer.dk/"]
+        },
+        {
+            "note": "Variant with a \"Forstået\" (understood) link inside a .cookie-box row.",
+            "sites": ["https://www.pejeppesen-son.dk/"]
+        }
+    ]
+}

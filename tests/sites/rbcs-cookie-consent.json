@@ -1,0 +1,9 @@
+{
+    "cmp": "rbcs-cookie-consent",
+    "tests": [
+        {
+            "note": "Custom consent modal shared by Swedish tour operator sites; consent is stored in localStorage (rbcs).",
+            "sites": ["https://www.solresor.se/", "https://www.rolfsflyg.se/"]
+        }
+    ]
+}

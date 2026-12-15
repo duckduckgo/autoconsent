@@ -1,0 +1,14 @@
+{
+    "cmp": "hak.hr",
+    "note": "the close button deletes cookies instead of storing consent, so the banner returns on every load",
+    "tests": [
+        {
+            "sites": ["http://m.hak.hr/"]
+        },
+        {
+            "note": "mobile user agents get a different page layout with the same banner",
+            "sites": ["http://m.hak.hr/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

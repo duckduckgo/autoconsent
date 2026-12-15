@@ -16,6 +16,10 @@
             ]
         },
         {
+            "sites": ["https://www.w-hs.de/"],
+            "note": "Banner with a Save button and no settings toggle (aria-controls cookieman-settings); the rule saves without opening the settings form"
+        },
+        {
             "sites": ["https://www.transn.ch/"],
             "note": "Swiss site that refuses visitors from outside Switzerland and Germany",
             "options": {

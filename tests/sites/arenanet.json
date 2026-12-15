@@ -1,0 +1,9 @@
+{
+    "cmp": "arenanet",
+    "tests": [
+        {
+            "note": "Notice is skipped when GPC is sent, as the site then stores a rejection itself",
+            "sites": ["https://www.guildwars2.com/", "https://www.arena.net/", "https://www.guildwars.com/"]
+        }
+    ]
+}

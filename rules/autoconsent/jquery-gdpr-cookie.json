@@ -32,9 +32,18 @@
             ],
             "else": [
                 { "waitForThenClick": ".gdprcookie .gdprcookie-buttons > :last-child" },
-                { "waitForVisible": ".gdprcookie .gdprcookie-types" },
-                { "click": ".gdprcookie .gdprcookie-types input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
-                { "click": ".gdprcookie .gdprcookie-buttons > :first-child" }
+                { "waitForVisible": ".gdprcookie .gdprcookie-types", "timeout": 1000, "optional": true },
+                {
+                    "if": { "visible": ".gdprcookie .gdprcookie-types" },
+                    "then": [
+                        {
+                            "click": ".gdprcookie .gdprcookie-types input[type=checkbox]:checked:not(:disabled)",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": ".gdprcookie .gdprcookie-buttons > :first-child" }
+                    ]
+                }
             ]
         },
         { "waitForVisible": ".gdprcookie", "check": "none", "timeout": 2000, "optional": true }

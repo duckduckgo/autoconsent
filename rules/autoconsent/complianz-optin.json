@@ -73,18 +73,54 @@
                             ],
                             "else": [
                                 {
-                                    "click": ".cmp-pref-link"
-                                },
-                                {
-                                    "waitForVisible": ".cmp-body .cmp-save-btn"
-                                },
-                                {
-                                    "click": ".cmp-body [id*=rejectAll]",
-                                    "optional": true,
-                                    "comment": "absent when the only category is the read-only essential one"
-                                },
-                                {
-                                    "click": ".cmp-body .cmp-save-btn"
+                                    "if": {
+                                        "exists": ".cmp-pref-link"
+                                    },
+                                    "then": [
+                                        {
+                                            "click": ".cmp-pref-link"
+                                        },
+                                        {
+                                            "waitForVisible": ".cmp-body .cmp-save-btn"
+                                        },
+                                        {
+                                            "click": ".cmp-body [id*=rejectAll]",
+                                            "optional": true,
+                                            "comment": "absent when the only category is the read-only essential one"
+                                        },
+                                        {
+                                            "click": ".cmp-body .cmp-save-btn"
+                                        }
+                                    ],
+                                    "else": [
+                                        {
+                                            "if": {
+                                                "exists": ".cc-configure"
+                                            },
+                                            "then": [
+                                                {
+                                                    "click": ".cc-configure"
+                                                },
+                                                {
+                                                    "waitForVisible": ".cc-save"
+                                                },
+                                                {
+                                                    "click": ".cc-cookielist input[type=checkbox]:not([disabled]):checked",
+                                                    "all": true,
+                                                    "optional": true
+                                                },
+                                                {
+                                                    "click": ".cc-save"
+                                                }
+                                            ],
+                                            "else": [
+                                                {
+                                                    "hide": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]",
+                                                    "comment": "allow-only banner: the single button grants consent, so hide instead"
+                                                }
+                                            ]
+                                        }
+                                    ]
                                 }
                             ]
                         }

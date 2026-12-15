@@ -169,6 +169,68 @@ describe('RuleCompaction', () => {
         validateRulesetIndex(encoded);
     });
 
+    describe('encodeRules: selfTests: false', () => {
+        const rules: AutoConsentCMPRule[] = [
+            {
+                name: 'with-test',
+                detectCmp: [{ exists: 'shared' }],
+                detectPopup: [{ visible: 'shared' }],
+                optOut: [{ click: 'optout' }],
+                optIn: [],
+                test: [{ visible: 'test-only', check: 'none' }, { exists: 'shared' }],
+            },
+            {
+                name: 'site-with-test',
+                runContext: { urlPattern: '^https?://(www\\.)?example\\.com/' },
+                detectCmp: [{ exists: 'site' }],
+                detectPopup: [{ visible: 'site' }],
+                optOut: [{ click: 'site-optout' }],
+                optIn: [],
+                test: [{ cookieContains: 'site-test-only' }],
+            },
+        ];
+
+        it('encodes every self-test as an empty list, keeping the slot', () => {
+            const encoded = encodeRules(JSON.parse(JSON.stringify(rules)), null, { selfTests: false });
+            encoded.r.forEach((r) => {
+                expect(r.length).to.equal(11);
+                expect(r[9]).to.deep.equal([]);
+            });
+        });
+
+        it('drops strings used only by self-tests', () => {
+            const encoded = encodeRules(JSON.parse(JSON.stringify(rules)), null, { selfTests: false });
+            expect(encoded.s).to.not.include('test-only');
+            expect(encoded.s).to.not.include('site-test-only');
+            expect(encoded.s).to.include('shared');
+            validateRulesetIndex(encoded);
+        });
+
+        it('decodes to the same rules except for test', () => {
+            const all: AutoConsentCMPRule[] = JSON.parse(JSON.stringify(autoconsent));
+            const withTests = decodeRules(encodeRules(JSON.parse(JSON.stringify(all)), null));
+            const withoutTests = decodeRules(encodeRules(JSON.parse(JSON.stringify(all)), null, { selfTests: false }));
+            expect(withoutTests.length).to.equal(withTests.length);
+            const keys = [
+                'name',
+                'cosmetic',
+                'runContext',
+                'prehideSelectors',
+                'intermediate',
+                'detectCmp',
+                'detectPopup',
+                'optOut',
+            ] as const;
+            withoutTests.forEach((rule, i) => {
+                for (const key of keys) {
+                    expect(rule[key]).to.deep.equal(withTests[i][key], `${rule.name}: ${key} is unchanged`);
+                }
+                expect(rule.minimumRuleStepVersion).to.equal(withTests[i].minimumRuleStepVersion);
+                expect(rule.test).to.deep.equal([]);
+            });
+        });
+    });
+
     describe('buildStrings: minimizes string index diff', () => {
         it('remove and add strings', () => {
             const rules: AutoConsentCMPRule[] = [
