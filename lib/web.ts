@@ -28,9 +28,22 @@ export function filterCMPs(rules: AutoCMP[], config: Config) {
     });
 }
 
-/** Record how long the generic stage blocked the main thread in one go, for measurePerformance */
-function recordBlocking(stageName: string, start: number, duration: number) {
-    performance.measure(`findCmpBlocking_${stageName}`, { start, duration });
+/**
+ * How long the task that started `checks` at `start` ran, in ms: until the last of them settled within it. Checks that wait
+ * on a timer or an eval settle in later tasks and don't count, so a task scheduled now closes the window.
+ */
+function timeTask(checks: Promise<void>[], start: number): Promise<number> {
+    let end = performance.now();
+    let taskOver = false;
+    checks.forEach((check) =>
+        check.then(() => {
+            if (!taskOver) end = performance.now();
+        }),
+    );
+    return yieldToMain().then(() => {
+        taskOver = true;
+        return end - start;
+    });
 }
 
 export default class AutoConsent {
@@ -358,69 +371,30 @@ export default class AutoConsent {
     }
 
     /**
-     * Run the generic stage's detectCmp checks in time slices, so a large ruleset doesn't block the page in one long task.
-     * CMPs start in rule order. Each check is awaited until it settles or the current task ends, whichever comes first,
-     * so a check that waits on a timer or a message ends the slice and carries on in the background. Once a slice has run
-     * for config.detectionTimeSlice ms, the stage yields to the event loop. In a hidden document, where timers are
-     * throttled, checks start without waiting. With detectionTimeSlice 0, every check starts at once, in one task.
+     * Run the generic stage's detectCmp checks in batches of config.detectionBatchSize rules, yielding to the event loop
+     * between batches, so a large ruleset doesn't block the page in one long task. Checks in a batch start together and are
+     * not awaited, so a check that waits on a timer or an eval doesn't hold up later batches. In a hidden document, where
+     * timers are throttled, there is no pause. With detectionBatchSize 0, every check starts at once, in one task.
      */
     async runGenericStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
-        const sliceBudget = this.config.detectionTimeSlice;
+        const batchSize = this.config.detectionBatchSize > 0 ? this.config.detectionBatchSize : ruleGroup.length;
         const stageStart = performance.now();
-        if (!(sliceBudget > 0)) {
-            const allChecks = ruleGroup.map(runDetectCmp);
-            if (this.config.performanceLoggingEnabled) {
-                // The stage runs in one task. Checks that never wait settle inside it, so the last of them marks roughly when
-                // it ends. Checks that wait on a timer or an eval settle in later tasks and must not count, so a task scheduled
-                // now closes the window. A wait short enough to resume before that task (a near-zero timer) still counts.
-                let taskEnd = performance.now();
-                let taskOver = false;
-                allChecks.forEach((check) =>
-                    check.then(() => {
-                        if (!taskOver) taskEnd = performance.now();
-                    }),
-                );
-                yieldToMain().then(() => {
-                    taskOver = true;
-                    recordBlocking(stageName, stageStart, taskEnd - stageStart);
-                });
-            }
-            await Promise.all(allChecks);
-            return;
-        }
         const checks: Promise<void>[] = [];
-        let nextTask = yieldToMain(); // settles once the task running this slice has ended
-        let sliceStart = stageStart;
-        let longestSlice = 0;
-        const startSlice = (lastSliceEnd: number) => {
-            longestSlice = Math.max(longestSlice, lastSliceEnd - sliceStart);
-            nextTask = yieldToMain();
-            sliceStart = performance.now();
-        };
-        for (const cmp of ruleGroup) {
-            const hidden = document.visibilityState === 'hidden';
-            if (!hidden && performance.now() - sliceStart >= sliceBudget) {
-                const sliceEnd = performance.now();
-                await nextTask;
-                startSlice(sliceEnd);
+        const batchTimes: Promise<number>[] = [];
+        for (let i = 0; i < ruleGroup.length; i += batchSize) {
+            if (i > 0 && document.visibilityState !== 'hidden') {
+                await yieldToMain();
             }
-            const check = runDetectCmp(cmp);
-            checks.push(check);
-            if (hidden) {
-                continue;
-            }
-            // Await the check so its work stays in this slice. A check that waits on a timer or an eval would hold up
-            // every later rule, so race it against nextTask: once the task ends, the check carries on in the background
-            // and the next rules run in a new slice. Its slice ended when it started waiting, not when nextTask ran.
-            const started = performance.now();
-            const settledInTask = await Promise.race([check.then(() => true), nextTask.then(() => false)]);
-            if (!settledInTask) {
-                startSlice(started);
-            }
+            const batchStart = performance.now();
+            const batch = ruleGroup.slice(i, i + batchSize).map(runDetectCmp);
+            checks.push(...batch);
+            this.config.performanceLoggingEnabled && batchTimes.push(timeTask(batch, batchStart));
         }
-        longestSlice = Math.max(longestSlice, performance.now() - sliceStart);
-        this.config.performanceLoggingEnabled && recordBlocking(stageName, stageStart, longestSlice);
         await Promise.all(checks);
+        if (this.config.performanceLoggingEnabled) {
+            const longestBatch = Math.max(0, ...(await Promise.all(batchTimes)));
+            performance.measure(`findCmpBlocking_${stageName}`, { start: stageStart, duration: longestBatch });
+        }
     }
 
     detectHeuristics() {

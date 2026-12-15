@@ -29,15 +29,14 @@ describe('generic stage blocking measure', () => {
         expect(perf.findCmpBlockingGeneric[0]).to.be.at.least(0);
     });
 
-    it('records the blocking time with slicing disabled', async () => {
-        autoconsent.config.detectionTimeSlice = 0;
+    it('records the blocking time with batching disabled', async () => {
+        autoconsent.config.detectionBatchSize = 0;
         await autoconsent.findCmp(0);
-        await Promise.resolve(); // the unsliced measure is recorded once the synchronous checks settle
         const perf = autoconsent.measurePerformance();
         expect(perf.findCmpBlockingGeneric).to.have.length(1);
     });
 
-    it('yields between CMPs only when slicing is enabled', async function () {
+    it('yields between batches only when batching is enabled', async function () {
         this.timeout(5000); // each attempt waits for the code-based CMPs' eval timeout
         for (let i = 0; i < 5; i++) {
             autoconsent.addDeclarativeCMP({
@@ -56,11 +55,11 @@ describe('generic stage blocking measure', () => {
             return postTask.apply(scheduler, args);
         };
         try {
-            autoconsent.config.performanceLoggingEnabled = false; // the unsliced measure schedules one task of its own
-            autoconsent.config.detectionTimeSlice = 0;
+            autoconsent.config.performanceLoggingEnabled = false; // the blocking measure schedules tasks of its own
+            autoconsent.config.detectionBatchSize = 0;
             await autoconsent.findCmp(0);
             expect(yields).to.equal(0);
-            autoconsent.config.detectionTimeSlice = Number.MIN_VALUE; // every slice is over budget
+            autoconsent.config.detectionBatchSize = 1;
             await autoconsent.findCmp(0);
             expect(yields).to.be.greaterThan(0);
         } finally {
