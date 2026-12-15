@@ -1,0 +1,13 @@
+{
+    "name": "chalmersstudentbostader",
+    "vendorUrl": "https://www.chalmersstudentbostader.se/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?chalmersstudentbostader\\.se/"
+    },
+    "prehideSelectors": [".cookie-consent .cc-banner__wrapper"],
+    "detectCmp": [{ "exists": ".cookie-consent .cc-banner__wrapper #checkbox_cookies" }],
+    "detectPopup": [{ "visible": ".cookie-consent .cc-banner__wrapper .cc_banner" }],
+    "optIn": [{ "waitForThenClick": "#checkbox_cookies" }, { "waitForThenClick": ".cc-banner__wrapper .cc_btn_accept_all" }],
+    "optOut": [{ "hide": ".cookie-consent" }]
+}

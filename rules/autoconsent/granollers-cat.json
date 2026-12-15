@@ -1,0 +1,12 @@
+{
+    "name": "granollers-cat",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?granollers\\.cat/"
+    },
+    "prehideSelectors": ["#avecookiecontrol #cookiealert"],
+    "detectCmp": [{ "exists": "#avecookiecontrol #cookiealert #ccacepto" }],
+    "detectPopup": [{ "visible": "#avecookiecontrol #cookiealert" }],
+    "optIn": [{ "waitForThenClick": "#avecookiecontrol #ccacepto" }],
+    "optOut": [{ "hide": "#avecookiecontrol" }]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "svr.nl",
+    "tests": [
+        {
+            "sites": ["https://svr.nl/", "https://svrcamping.de/"],
+            "note": "Opt-out opens the /cookies settings page and saves with the optional categories off, so the rule runs once on each page.",
+            "options": { "expectedRuns": 2 }
+        }
+    ]
+}

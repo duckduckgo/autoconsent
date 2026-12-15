@@ -1,0 +1,28 @@
+{
+    "name": "toben-or-jp",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?toben\\.or\\.jp/"
+    },
+    "prehideSelectors": [".cookie_consent_layout.js-cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": ".cookie_consent_layout.js-cookie-consent .js-cookie_consent_button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie_consent_layout.js-cookie-consent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie_consent_layout .js-cookie_consent_button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie_consent_layout"
+        }
+    ]
+}

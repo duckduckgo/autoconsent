@@ -1,0 +1,13 @@
+{
+    "cmp": "vm-gdpr",
+    "tests": [
+        {
+            "note": "reject and accept controls are divs",
+            "sites": ["https://www.historie-online.dk/"]
+        },
+        {
+            "note": "reject and accept controls are buttons",
+            "sites": ["https://www.abc-lavpris.dk/", "https://www.danskeherregaarde.dk/", "https://www.evmetal.dk/"]
+        }
+    ]
+}

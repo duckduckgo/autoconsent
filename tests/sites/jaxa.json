@@ -1,0 +1,13 @@
+{
+    "cmp": "jaxa.jp",
+    "tests": [
+        {
+            "note": "Vue cookie-policy component; the close icon declines without storing a cookie",
+            "sites": ["https://www.jaxa.jp/"]
+        },
+        {
+            "note": "static elem-cookie-policy variant; the close icon stores agreePolicy=false",
+            "sites": ["https://fanfun.jaxa.jp/"]
+        }
+    ]
+}

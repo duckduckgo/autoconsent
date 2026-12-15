@@ -1,0 +1,19 @@
+{
+    "cmp": "xvideos",
+    "tests": [
+        {
+            "sites": ["https://www.xvideos.com/", "https://www.xnxx.com/"],
+            "options": {
+                "onlyRegions": ["GB"]
+            },
+            "note": "the disclaimer is only shown without a preceding age gate in the UK"
+        },
+        {
+            "sites": ["https://info.xvideos.net/", "https://info.xnxx.com/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "FR", "SE"]
+            },
+            "note": "info pages show a bottom bar with a close button and a link to the essential-cookies list; not shown outside Europe"
+        }
+    ]
+}

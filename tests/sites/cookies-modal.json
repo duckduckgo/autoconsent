@@ -1,0 +1,18 @@
+{
+    "cmp": "cookies-modal",
+    "tests": [
+        {
+            "note": "Reject is an \"X\" close button in the dialog header; the Lublin city sites are not reachable from outside Europe",
+            "sites": ["https://lublin.eu/", "https://bip.lublin.eu/"],
+            "options": { "skipRegions": ["US", "CA", "AU", "JP"] }
+        },
+        {
+            "note": "Reject is an \"X\" close button in the dialog header",
+            "sites": ["https://silesianpharma.pl/"]
+        },
+        {
+            "note": "Reject is an \"Odrzuć wszystko\" button",
+            "sites": ["https://proakademia.eu/", "https://bioenergiadlaregionu.eu/"]
+        }
+    ]
+}

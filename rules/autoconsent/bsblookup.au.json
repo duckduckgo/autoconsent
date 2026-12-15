@@ -1,0 +1,32 @@
+{
+    "name": "bsblookup.au",
+    "runContext": { "urlPattern": "^https?://(www\\.)?(bsblookup\\.au|bsbnumber\\.com\\.au)/" },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///div[contains(@class, 'pointer-events-auto')][.//a[@href='/privacy-policy/']]//button[normalize-space()='Accept All']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[contains(@class, 'pointer-events-auto')][.//a[@href='/privacy-policy/']]//button[normalize-space()='Accept All']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'pointer-events-auto')]//button[normalize-space()='Accept All']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'pointer-events-auto')]//button[normalize-space()='Settings']"
+        },
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'pointer-events-auto')]//button[normalize-space()='Reject All']"
+        },
+        {
+            "waitForVisible": "xpath///div[contains(@class, 'pointer-events-auto')]//button[normalize-space()='Reject All']",
+            "check": "none"
+        }
+    ]
+}

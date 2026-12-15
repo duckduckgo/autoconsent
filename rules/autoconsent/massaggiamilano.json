@@ -4,7 +4,7 @@
         "vendorUrl": "https://www.massaggiamilano.it/"
     },
     "runContext": {
-        "urlPattern": "^https?://(www\\.)?massagg(iamilano|iemozionali)\\.it/"
+        "urlPattern": "^https?://(www\\.)?(massagg(iamilano|iemozionali)|annunci-massaggi)\\.it/"
     },
     "prehideSelectors": [".navbar-privacy"],
     "detectCmp": [{ "exists": "nav.navbar-privacy .privacy-continue" }],

@@ -1,0 +1,71 @@
+{
+    "name": "xanweb-active-cookie-consent",
+    "_metadata": {
+        "vendorUrl": "https://www.xanweb.com/"
+    },
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [".ccm-page > .acc-popup"],
+    "detectCmp": [
+        {
+            "exists": ".ccm-page > .acc-popup .js-btn-accept"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".ccm-page > .acc-popup"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": ".acc-popup .js-btn-accept-all"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".acc-popup .js-btn-accept-all"
+                }
+            ],
+            "else": [
+                {
+                    "click": ".acc-popup .acc-optout-options .js-type-switcher:not(:checked)",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": ".acc-popup .js-btn-accept"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".acc-popup .js-btn-accept-essentials"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".acc-popup .js-btn-accept-essentials"
+                }
+            ],
+            "else": [
+                {
+                    "click": ".acc-popup .acc-optout-options .js-type-switcher:checked",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": ".acc-popup .js-btn-accept"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".acc-popup",
+            "check": "none"
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "cmp": "polskitorrent.pl",
+    "tests": [
+        {
+            "sites": ["https://polskitorrent.pl/"],
+            "note": "the acknowledge button submits a form and reloads the page, so the self-test cannot run on the same document",
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

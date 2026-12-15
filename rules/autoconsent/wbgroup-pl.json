@@ -1,0 +1,31 @@
+{
+    "name": "wbgroup-pl",
+    "_metadata": {
+        "vendorUrl": "https://www.wbgroup.pl/"
+    },
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?wbgroup\\.pl/"
+    },
+    "prehideSelectors": [".CookieBar"],
+    "detectCmp": [
+        {
+            "exists": ".CookieBar a.CookieBar-button[href*=\"cookie-closed=1\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".CookieBar"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".CookieBar a.CookieBar-button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".CookieBar"
+        }
+    ]
+}

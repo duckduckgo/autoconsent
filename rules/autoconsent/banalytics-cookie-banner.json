@@ -1,0 +1,46 @@
+{
+    "name": "banalytics-cookie-banner",
+    "prehideSelectors": ["#cookie-banner.cb-backdrop", "#cb-detail.cb-backdrop"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner.cb-backdrop #cb-info"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner .cb-card"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner #cb-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "visible": "#cookie-banner #cb-reject"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#cookie-banner #cb-reject"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#cookie-banner #cb-info"
+                },
+                {
+                    "waitForThenClick": "#cb-detail #cb-detail-reject"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookie-banner .cb-card, #cb-detail .cb-detail-card",
+            "check": "none",
+            "timeout": 1000
+        }
+    ]
+}

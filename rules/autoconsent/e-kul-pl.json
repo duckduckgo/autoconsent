@@ -1,0 +1,12 @@
+{
+    "name": "e-kul-pl",
+    "runContext": {
+        "urlPattern": "^https?://e\\.kul\\.pl/"
+    },
+    "prehideSelectors": [".cookie-alert"],
+    "detectCmp": [{ "exists": ".cookie-alert .alert-dismissible button.close" }],
+    "detectPopup": [{ "visible": ".cookie-alert .alert-dismissible" }],
+    "optIn": [{ "waitForThenClick": ".cookie-alert .alert-dismissible button.close" }],
+    "optOut": [{ "waitForThenClick": ".cookie-alert .alert-dismissible button.close" }],
+    "test": [{ "cookieContains": "cookie_accept=accept" }]
+}

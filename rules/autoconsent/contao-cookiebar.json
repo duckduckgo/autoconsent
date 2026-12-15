@@ -1,0 +1,48 @@
+{
+    "name": "contao-cookiebar",
+    "comment": "Contao Cookiebar bundle by Oveleon. Without a deny button, saving the selection with every optional cookie unchecked rejects them.",
+    "prehideSelectors": [".contao-cookiebar.cc-active"],
+    "detectCmp": [
+        {
+            "exists": ".contao-cookiebar [data-accept-all]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".contao-cookiebar.cc-active .cc-inner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".contao-cookiebar.cc-active [data-accept-all]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".contao-cookiebar.cc-active [data-deny-all]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".contao-cookiebar.cc-active [data-deny-all]"
+                }
+            ],
+            "else": [
+                {
+                    "click": ".contao-cookiebar.cc-active input[name=\"cookie[]\"]:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": ".contao-cookiebar.cc-active [data-save]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "exists": ".contao-cookiebar input[name=\"cookie[]\"]:checked:not([disabled])",
+            "negated": true
+        }
+    ]
+}

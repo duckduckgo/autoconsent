@@ -1,0 +1,9 @@
+{
+    "name": "cookies-wrapper-closecookie",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookies-wrapper:has(#accept-check[href*='Cookies.closeCookie'])"],
+    "detectCmp": [{ "exists": "#cookies-wrapper #accept-check[href*='Cookies.closeCookie']" }],
+    "detectPopup": [{ "visible": "#cookies-wrapper:has(#accept-check[href*='Cookies.closeCookie'])" }],
+    "optIn": [{ "waitForThenClick": "#cookies-wrapper #accept-check[href*='Cookies.closeCookie']" }],
+    "optOut": [{ "hide": "#cookies-wrapper:has(#accept-check[href*='Cookies.closeCookie'])" }]
+}

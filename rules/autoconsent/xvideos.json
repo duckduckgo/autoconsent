@@ -1,28 +1,63 @@
 {
     "name": "xvideos",
     "vendorUrl": "https://xvideos.com",
-    "runContext": {
-        "urlPattern": "^https://[a-z]*\\.xvideos\\.com/"
-    },
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": ".disclaimer-opened #disclaimer-reject_cookies"
+            "any": [
+                {
+                    "exists": ".disclaimer-opened #disclaimer-reject_cookies"
+                },
+                {
+                    "exists": ".disclaimer-opened .disclaimer-bottom-msg .close"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": ".disclaimer-opened #disclaimer-cookies"
+            "any": [
+                {
+                    "visible": ".disclaimer-opened #disclaimer-cookies"
+                },
+                {
+                    "visible": ".disclaimer-opened .disclaimer-bottom-msg"
+                }
+            ]
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#disclaimer-accept_cookies"
+            "if": {
+                "exists": "#disclaimer-accept_cookies"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#disclaimer-accept_cookies"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".disclaimer-bottom-msg .close"
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#disclaimer-reject_cookies"
+            "if": {
+                "exists": "#disclaimer-reject_cookies"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#disclaimer-reject_cookies"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".disclaimer-bottom-msg .close"
+                }
+            ]
         }
     ]
 }

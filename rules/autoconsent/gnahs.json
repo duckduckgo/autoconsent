@@ -1,0 +1,38 @@
+{
+    "name": "gnahs",
+    "vendorUrl": "https://gnahs.com/",
+    "prehideSelectors": ["#cookies-banner:has(#cookies-configuration[data-open-modal])"],
+    "detectCmp": [{ "exists": "#cookies-banner #cookies-configuration[data-open-modal='.cookies-configuration-modal']" }],
+    "detectPopup": [{ "visible": "#cookies-banner" }, { "exists": ".cookies-configuration-modal form" }],
+    "optIn": [{ "waitForThenClick": "#cookies-banner #cookies-accept-all" }],
+    "optOut": [
+        {
+            "if": { "exists": "#cookies-banner #cookies-reject-all" },
+            "then": [{ "click": "#cookies-banner #cookies-reject-all" }, { "waitForVisible": "#cookies-banner", "check": "none" }],
+            "else": [
+                { "click": "#cookies-banner #cookies-configuration" },
+                { "waitForVisible": ".cookies-configuration-modal form" },
+                {
+                    "click": ".cookies-configuration-modal form input[type=checkbox]:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ".cookies-configuration-modal form [type=submit]" },
+                { "waitForVisible": "#cookies-banner", "check": "none", "timeout": 3000, "optional": true },
+                {
+                    "if": { "visible": "#cookies-banner" },
+                    "comment": "some backends store the choice but return a malformed response, so the script never removes the banner",
+                    "then": [
+                        { "click": ".cookies-configuration-modal [data-close-modal]", "optional": true },
+                        { "hide": "#cookies-banner" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "any": [{ "cookieContains": "cookies=eyJhY2NlcHRlZCI6W119" }, { "cookieContains": "cookies=eyJhY2NlcHRlZCI6WyJkdW1teSJdfQ" }]
+        }
+    ]
+}

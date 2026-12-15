@@ -1,0 +1,13 @@
+{
+    "name": "guidaservizi-fascicolo-sanitario",
+    "vendorUrl": "https://guidaservizi.fascicolo-sanitario.it/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://guidaservizi\\.fascicolo-sanitario\\.it/"
+    },
+    "prehideSelectors": ["#cookie_guidaservizi"],
+    "detectCmp": [{ "exists": "#cookie_guidaservizi #ok_cookie" }],
+    "detectPopup": [{ "visible": "#cookie_guidaservizi" }],
+    "optIn": [{ "waitForThenClick": "#cookie_guidaservizi #ok_cookie" }],
+    "optOut": [{ "hide": "#cookie_guidaservizi" }]
+}

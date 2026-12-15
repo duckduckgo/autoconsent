@@ -1,0 +1,15 @@
+{
+    "cmp": "wbd-legal-terms",
+    "tests": [
+        {
+            "note": "shown only in some US states",
+            "sites": ["https://www.golfdigest.com/", "https://bleacherreport.com/", "https://bleacherreport.com/nba"],
+            "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false }
+        },
+        {
+            "note": "inline-styled modal variant without ids, shown only in some US states",
+            "sites": ["https://www.cnn.com/"],
+            "options": { "onlyRegions": ["US"], "gpc": true, "testOptIn": false, "testSelfTest": false }
+        }
+    ]
+}

@@ -1,0 +1,24 @@
+{
+    "name": "shuriken",
+    "prehideSelectors": ["#cookie_banner"],
+    "detectCmp": [{ "exists": "#cookie_banner #cookie_banner_content button.cookie_button[name='opt_in']" }],
+    "detectPopup": [{ "visible": "#cookie_banner #cookie_banner_content" }],
+    "optIn": [{ "waitForThenClick": "#cookie_banner button.cookie_button[name='opt_in']", "retry": 10, "retryInterval": 500 }],
+    "optOut": [
+        {
+            "if": { "exists": "#cookie_banner button.cookie_button[name='opt_out']" },
+            "then": [{ "waitForThenClick": "#cookie_banner button.cookie_button[name='opt_out']", "retry": 10, "retryInterval": 500 }],
+            "else": [
+                { "click": "#cookie_banner #more_info_button" },
+                { "waitForVisible": "#cookie_banner button.cookie_button[name='save']" },
+                {
+                    "if": { "exists": "#cookie_banner #analytics:checked" },
+                    "then": [{ "click": "#cookie_banner #analytics" }]
+                },
+                { "waitForThenClick": "#cookie_banner button.cookie_button[name='save']", "retry": 10, "retryInterval": 500 }
+            ]
+        },
+        { "waitForVisible": "#cookie_banner", "check": "none", "timeout": 5000 }
+    ],
+    "test": [{ "cookieContains": "opt_in=0" }]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "bpm-shop",
+    "note": "older bpm shop cookie banner with only \"Alle Cookies akzeptieren\" and \"Einstellungen\"; the opt-out saves the settings dialog with all optional categories off. Newer bpm shops use a <dialog class=\"cookie\"> with a \"Nur erforderliche akzeptieren\" button, which the heuristic handles",
+    "tests": [
+        {
+            "note": "Swiss shops behind a Cloudflare challenge, so CI reaches them only through Oxylabs",
+            "sites": ["https://www.lesestoff.ch/", "https://schulshop.lesestoff.ch/"]
+        }
+    ]
+}

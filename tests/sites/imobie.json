@@ -1,0 +1,14 @@
+{
+    "cmp": "imobie",
+    "note": "notice-only banner whose only control is a close/acknowledge link calling prvag()",
+    "tests": [
+        {
+            "note": "the control is a <p class=\"prvagree\">, which the heuristic does not treat as a button",
+            "sites": ["https://www.imobie.jp/", "https://www.imobie.com/"]
+        },
+        {
+            "note": "the control is a <button class=\"prvagree\">",
+            "sites": ["https://www.imobie.de/", "https://www.imobie.com/es/"]
+        }
+    ]
+}
