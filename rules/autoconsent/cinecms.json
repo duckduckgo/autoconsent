@@ -1,8 +1,8 @@
 {
     "name": "cinecms",
     "prehideSelectors": ["#root [data-testid=\"cookie-banner\"][role=\"dialog\"]"],
-    "detectCmp": [{ "exists": "[data-testid=\"cookie-banner\"]" }, { "exists": "[data-testid=\"footer-cookie-settings\"]" }],
-    "detectPopup": [{ "visible": "[data-testid=\"cookie-banner\"]" }],
+    "detectCmp": [{ "exists": "#root [data-testid=\"cookie-banner\"]" }, { "exists": "#root [data-testid=\"footer-cookie-settings\"]" }],
+    "detectPopup": [{ "visible": "#root [data-testid=\"cookie-banner\"]" }],
     "optIn": [
         { "click": "[data-testid=\"footer-cookie-settings\"]" },
         { "waitForThenClick": "[data-testid=\"cookie-preferences\"] button.bg-primary" }
