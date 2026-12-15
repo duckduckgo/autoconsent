@@ -397,6 +397,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // Danish (DA)
     // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies", "vi bruger vores egne og tredjepartscookies"
     /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
+    // e.g. "Læs mere om cookies", "læs mere om vores brug af cookies"; footers link this too, so popup text only
+    { pattern: /\blæs mere om (?:\S+ ){0,3}cookies\b/gi, input: 'popup' },
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"

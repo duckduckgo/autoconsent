@@ -425,6 +425,14 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         }
     });
 
+    it('detects a Danish notice that only links to more about cookies, in popup text', () => {
+        const text = 'Siger du ja, husker vi, hvad du har læst. Læs mere om cookies\nAfvis\nTilpas\nAccepter';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Læs mere om vores brug af cookies', 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Læs mere om cookies', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Læs mere om vores bager', 'popup').patterns).to.have.length(0);
+    });
+
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
@@ -886,6 +894,16 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup('You must be 18+ to use this site.\nWe use cookies to remember your preferences.\nEssential only\nAccept'))
             .to.be.false;
         expect(isExcludedPopup('You must be 18 to use this site.\nWe use cookies.\nOnly necessary\nAccept all')).to.be.false;
+    });
+
+    it('does not flag a Danish cookie notice that mentions the age and offers a reject', () => {
+        // degraasider.com
+        const notice =
+            'Vi gemmer altid det nødvendige på din enhed: at du er over 18, dit login og dine egne valg som tema og skriftstørrelse. ' +
+            'Du kan altid ændre dit valg under «Cookieindstillinger» nederst på siden. Læs mere om cookies\nAfvis\nTilpas\nAccepter';
+        expect(isExcludedPopup(notice)).to.be.false;
+        expect(hasHeuristicPatterns(notice, 'popup')).to.be.true;
+        expect(isExcludedPopup('Du skal være over 18 for at se siden. Læs mere om cookies\nJeg er over 18 år\nForlad siden')).to.be.true;
     });
 
     it('suppresses every match of an excluded popup, and leaves page text alone', () => {

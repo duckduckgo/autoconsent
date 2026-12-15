@@ -46,6 +46,7 @@ const COOKIE_CHOICE = [
     '\\b(?:tout )?refuser\\b',
     '\\brechazar(?: todas?)?\\b',
     '\\brifiuta(?: tutti)?\\b',
+    '\\bafvis(?: alle)?\\b',
     // purposes and vendors as a button or heading line: some consent dialogs ask "under 18?"
     '^[^\\n]{0,40}\\b(?:purposes|finalités|propósitos|zwecke|doeleinden|finalità|vendors|fournisseurs|proveedores|leveranciers|fornitori)(?!\\w)[^\\n]{0,10}$',
     '\\b(?:legitimate (?:business )?interest|intérêt légitime|interés legítimo|berechtigtes interesse|gerechtvaardigd belang|legittimo interesse)\\b',
