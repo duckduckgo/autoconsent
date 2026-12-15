@@ -1229,4 +1229,7 @@ export const ACKNOWLEDGE_PATTERNS = [
 
     // Chinese (ZH), e.g. "我知道了" / "知道了" (got it), "我了解了" (understood)
     /^(我)?(知道了|了解了?|明白了?)[!！.。]*$/,
+
+    // Norwegian (NO), e.g. "den er grei" / "det er greit" (that's fine), "jeg forstår", "skjønner" (got it)
+    /^(ok[ .!,]*)?(den er grei|det er greit|greit|jeg forstår|forstått|skjønner)[ !.]*$/is,
 ];

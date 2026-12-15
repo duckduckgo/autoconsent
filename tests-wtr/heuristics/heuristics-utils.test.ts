@@ -983,6 +983,15 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
     });
 
+    it('matches Norwegian acknowledgements', () => {
+        expect(classifyButtonTextRegex('Den er grei')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Det er greit')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('OK, greit')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Jeg forstår')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Skjønner')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Den er grei, men nei takk')).to.equal('other');
+    });
+
     it('does not treat Polish subscription links as reject', () => {
         expect(classifyButtonTextRegex('Zarządzaj subskrypcjami lub z nich zrezygnuj')).to.equal('other');
         expect(classifyButtonTextRegex('Rezygnuję')).to.equal('reject');
