@@ -151,6 +151,9 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:en continuant.{0,100}cookie)|(?:cookie.{0,100}en continuant)/gi,
     /\ben (?:naviguant|poursuivant|continuant)\b.{0,100}confidentialité/gi,
     { pattern: /\bchoisissez ce que (?:ce|notre) site peut (?:enregistrer|stocker)\b/gi, input: 'popup' },
+    // Quebec French "témoins" (cookies); "témoins" alone also means witnesses
+    /\btémoins \(cookies\)|\bcookies \(témoins\)/gi,
+    /\b(?:utilise|utilisent|utilisons)(?: \S+){0,2} témoins\b/gi,
 
     // DE
     /wir.{0,100}verwenden.{0,100}cookies/gi,

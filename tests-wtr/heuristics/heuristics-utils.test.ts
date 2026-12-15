@@ -192,6 +192,10 @@ describe('checkHeuristicPatterns with French popups', () => {
             // change.org
             'Vos paramètres de confidentialité. Nous utilisons nos propres cookies et ceux de tiers. Accepter les cookies Rejeter les cookies non essentiels Gérer les cookies',
             'Nous utilisons nos propres cookies et ceux de tiers',
+            // Quebec French "témoins" for cookies
+            'Témoins (cookies) et vie privée',
+            'Le SPVM utilise des témoins nécessaires au fonctionnement du site.',
+            'Nous utilisons des témoins de navigation pour améliorer votre expérience.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -206,6 +210,9 @@ describe('checkHeuristicPatterns with French popups', () => {
             'Vous pouvez refuser les cookies dans les paramètres de votre navigateur.',
             // "cookies" more than two words after "nous utilisons"
             'Nous utilisons nos propres recettes pour préparer les cookies.',
+            // "témoins" as witnesses
+            'Appel à témoins : la police recherche des témoins de l’incident.',
+            'Les enquêteurs ont rencontré plusieurs témoins.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
