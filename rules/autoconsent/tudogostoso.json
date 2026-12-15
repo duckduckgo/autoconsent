@@ -1,0 +1,35 @@
+{
+    "name": "tudogostoso",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?tudogostoso\\.com\\.br/" },
+    "prehideSelectors": ["#js-cookie-banner.cookie-banner"],
+    "detectCmp": [{ "exists": "script[src*='/build/js/app.']" }],
+    "detectPopup": [
+        { "exists": "script[src*='/build/js/app.']" },
+        { "comment": "notice not acknowledged yet", "cookieContains": "food-tdg-cookie-banner=", "negated": true }
+    ],
+    "optIn": [
+        { "waitFor": "#js-cookie-banner .cookie-banner-close", "timeout": 45000 },
+        { "waitForThenClick": "#js-cookie-banner .cookie-banner-close" }
+    ],
+    "optOut": [
+        {
+            "comment": "the notice is injected on window load, which can come after CMP detection gives up; in the EU a Funding Choices dialog can show first",
+            "waitFor": "#js-cookie-banner .cookie-banner-close, .fc-dialog-container",
+            "timeout": 45000
+        },
+        {
+            "if": { "exists": ".fc-dialog-container" },
+            "then": [
+                {
+                    "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                    "then": [{ "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" }]
+                },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true },
+                { "waitForThenClick": "#js-cookie-banner .cookie-banner-close", "timeout": 45000, "optional": true }
+            ],
+            "else": [{ "waitForThenClick": "#js-cookie-banner .cookie-banner-close" }]
+        }
+    ],
+    "test": [{ "cookieContains": "food-tdg-cookie-banner=1" }]
+}

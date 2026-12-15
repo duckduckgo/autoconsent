@@ -1,0 +1,10 @@
+{
+    "cmp": "tudogostoso",
+    "note": "Notice-only banner (\"if you continue browsing you accept cookies\") whose only control is an \"OK\" acknowledge button. It is injected on window load, after the ads finish loading, so it can show long after the page renders. In GDPR regions a Funding Choices dialog can show first; the rule opts out of it and then dismisses the notice.",
+    "tests": [
+        {
+            "sites": ["https://www.tudogostoso.com.br/"],
+            "options": { "timeout": 90000 }
+        }
+    ]
+}
