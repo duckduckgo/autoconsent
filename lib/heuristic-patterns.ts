@@ -714,6 +714,8 @@ const REJECT_PATTERNS_JAPANESE = [
     /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
     '同意しない',
     '同意しません',
+    // (accept) necessary only, e.g. "必須のみ", "必要なcookieのみ許可", "必須クッキーのみの利用を承諾する"
+    /^(必須|必要な?)(の)?\s?(cookie|クッキー)?\s?(のみ|だけ)(の(利用|使用))?(を)?(許可|承諾|同意|受け入れ|利用|使用)?(する|る)?$/i,
 ];
 
 const REJECT_PATTERNS_CHINESE = [
