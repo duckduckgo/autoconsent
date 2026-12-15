@@ -430,6 +430,16 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
     });
+
+    it('detects a "læs mere om cookies" link in popup text only', () => {
+        // oomph.dk
+        const text =
+            'Cookies på Oomph Oomph kan huske dine valg på denne enhed og bruge Matomo til anonym statistik. Læs mere om cookies og privatliv';
+        expect(checkHeuristicPatterns(text, 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Læs mere om vores cookies', 'popup').patterns.length).to.be.greaterThan(0);
+        expect(checkHeuristicPatterns('Læs mere om cookies og privatliv', 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Læs mere om vores hjemmelavede småkager', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with Turkish popups', () => {
