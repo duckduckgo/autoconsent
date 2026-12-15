@@ -290,6 +290,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["閲覧履歴","端末情報","利用者情報"],
     ["cookie"],
     ["cookies"],
+    [" nødvendige"],
     ["informasjonskapsler","cookies"],
     ["vi benytter"],
     ["bruk av "],
