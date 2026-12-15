@@ -977,10 +977,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
-    it('matches German, Italian and Swedish "I understand" acknowledgements', () => {
+    it('matches German, Italian, Swedish and Norwegian/Danish "I understand" acknowledgements', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Jag förstår')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Jeg forstår')).to.equal('acknowledge');
     });
 
     it('does not treat Polish subscription links as reject', () => {
