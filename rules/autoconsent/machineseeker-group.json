@@ -1,0 +1,16 @@
+{
+    "name": "machineseeker-group",
+    "_metadata": {
+        "vendorUrl": "https://www.machineseeker.com/"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookie-notification"],
+    "detectCmp": [{ "exists": "#cookie-notification button[onclick*='frontend.consent.acceptAll']" }],
+    "detectPopup": [{ "visible": "#cookie-notification" }],
+    "optIn": [{ "waitForThenClick": "#cookie-notification button[onclick*='frontend.consent.acceptAll']" }],
+    "optOut": [{ "eval": "EVAL_MACHINESEEKER_GROUP_OPT_OUT" }, { "hide": "#cookie-notification" }]
+}

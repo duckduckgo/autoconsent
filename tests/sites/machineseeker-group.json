@@ -1,0 +1,9 @@
+{
+    "cmp": "machineseeker-group",
+    "note": "shared banner of the Machineseeker Group portals (machineseeker, maschinensucher, truckscout24, werktuigen, landwirt); the server omits it when the user agent or sec-ch-ua names HeadlessChrome, so local headless Chrome runs see no popup while WebKit and Oxylabs runs do",
+    "tests": [
+        {
+            "sites": ["https://www.machineseeker.pl/", "https://www.maschinensucher.de/", "https://www.truckscout24.de/"]
+        }
+    ]
+}

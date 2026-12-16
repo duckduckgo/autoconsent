@@ -219,6 +219,20 @@ export const snippets = {
     },
     // the embedded preferences page saves its current toggles on this message, normally sent by the parent's Save button
     EVAL_MERCADOLIBRE_SAVE: () => window.postMessage({ eventName: 'saveCookiesPreference' }, '*') || true,
+    // the banner has no reject button; also unbinds its handler that treats any link click as "accept all"
+    EVAL_MACHINESEEKER_GROUP_OPT_OUT: () => {
+        if (typeof window.frontend?.consent?.denyAll !== 'function') return false;
+        window.frontend.consent.denyAll();
+        const $ = window.jQuery;
+        if ($?._data) {
+            document.querySelectorAll('a').forEach((a) => {
+                ($._data(a, 'events')?.click || [])
+                    .filter((h) => String(h.handler).includes('consent.acceptAll'))
+                    .forEach((h) => $(a).off('click', h.handler));
+            });
+        }
+        return true;
+    },
     EVAL_MICROSOFT_0: () =>
         Array.from(document.querySelectorAll('div > button'))
             .filter((el) => el.innerText.match('Reject|Ablehnen'))[0]
