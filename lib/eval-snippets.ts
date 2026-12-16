@@ -183,6 +183,22 @@ export const snippets = {
     // turn the single-button form into a decline submission, same fields as the CMP's own decline form
     EVAL_EE_CONSENT_DECLINE_0: () =>
         document.querySelectorAll('#cookieConsentFormAccept input[name^="ee:cookies_"]').forEach((i) => (i.value = 'n')) || true,
+    // the refuse button asks for window.confirm() when this text is set, and a dismissed dialog cancels the refusal
+    EVAL_ENFOLD_DISABLE_REFUSE_ALERT: () => {
+        if (window.AviaPrivacyCookieAdditionalData) {
+            window.AviaPrivacyCookieAdditionalData.cookie_refuse_button_alert = '';
+        }
+        return true;
+    },
+    EVAL_ENFOLD_TEST: () => {
+        if (sessionStorage.getItem('aviaCookieRefused')) return true;
+        // essential-only sites save the default settings instead, with no optional toggle enabled
+        const contents = document.querySelector('.avia-cookie-consent')?.getAttribute('data-contents');
+        const optionalEnabled = document.querySelector(
+            '#av-consent-extra-info input[type=checkbox]:checked:not(.aviaPrivacyRefuseCookiesHideBar, .aviaPrivacyEssentialCookiesEnabled)',
+        );
+        return !!contents && document.cookie.includes(`aviaCookieConsent=${contents}`) && !optionalEnabled;
+    },
     EVAL_ETSY_0: () =>
         document.querySelectorAll('.gdpr-overlay-body input').forEach((toggle) => {
             toggle.checked = false;

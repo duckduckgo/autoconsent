@@ -1,0 +1,44 @@
+{
+    "name": "enfold",
+    "vendorUrl": "https://kriesi.at/documentation/enfold/privacy-cookies/",
+    "prehideSelectors": [".avia-cookie-consent-wrap"],
+    "detectCmp": [{ "exists": ".avia-cookie-consent-wrap .avia-cookie-hide-notification" }],
+    "detectPopup": [{ "visible": ".avia-cookie-consent:not(.cookiebar-hidden)" }],
+    "optIn": [
+        {
+            "if": { "exists": ".avia-cookie-consent .avia-cookie-select-all" },
+            "then": [{ "waitForThenClick": ".avia-cookie-consent .avia-cookie-select-all" }],
+            "else": [{ "waitForThenClick": ".avia-cookie-consent .avia-cookie-close-bar" }]
+        }
+    ],
+    "optOut": [
+        { "eval": "EVAL_ENFOLD_DISABLE_REFUSE_ALERT" },
+        {
+            "if": {
+                "exists": "html.av-cookies-essential-only:not(:has(#av-consent-extra-info input[type=checkbox]:checked:not(.aviaPrivacyRefuseCookiesHideBar, .aviaPrivacyEssentialCookiesEnabled))) #av-consent-extra-info .avia-cookie-close-bar:not(.avia-cookie-select-all)"
+            },
+            "then": [
+                {
+                    "click": "html.av-cookies-essential-only #av-consent-extra-info .avia-cookie-close-bar:not(.avia-cookie-select-all)"
+                }
+            ],
+            "else": [
+                {
+                    "if": { "visible": ".avia-cookie-consent .avia-cookie-hide-notification" },
+                    "then": [{ "click": ".avia-cookie-consent .avia-cookie-hide-notification" }],
+                    "else": [
+                        {
+                            "if": { "exists": ".avia-cookie-consent .avia-cookie-info-btn" },
+                            "then": [
+                                { "click": ".avia-cookie-consent .avia-cookie-info-btn" },
+                                { "waitForThenClick": ".mfp-content .avia-cookie-hide-notification" }
+                            ],
+                            "else": [{ "click": "#av-consent-extra-info .avia-cookie-hide-notification" }]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "eval": "EVAL_ENFOLD_TEST" }]
+}

@@ -1,0 +1,18 @@
+{
+    "cmp": "enfold",
+    "tests": [
+        {
+            "note": "refuse button only in the settings dialog behind the bar's settings button",
+            "sites": ["https://www.healthadvisor.ch/", "https://ecma-international.org/"]
+        },
+        {
+            "note": "refuse button in the bar itself",
+            "sites": ["https://www.vigience.com/", "https://www.dgh.de/"]
+        },
+        {
+            "note": "essential-only mode, where a refusal is forgotten on the next page view, so the default settings are saved instead; the page reloads after the click",
+            "sites": ["https://eurotours.at/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
