@@ -383,6 +383,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\blagra och\/eller (?:få åtkomst till|komma åt) information\b/gi,
     /\b(?:dess|våra) partners?\b.{0,100}\b(?:cookies|kakor)\b/gi,
     /\btekniker (?:såsom|som) (?:cookies|kakor)\b/gi,
+    // analytics consent: "Vi vill använda Google Analytics för att … Säger du nej sparas inga sådana cookies."
+    { pattern: /\bvi (?:använder|vill använda) google analytics\b.{0,150}\b(?:cookies|kakor)\b/gi, input: 'popup' },
 
     // Japanese (JA)
     // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"
@@ -607,6 +609,9 @@ const REJECT_PATTERNS_SWEDISH = [
 
     'tillåt inte cookies',
     'jag accepterar endast grundläggande kakor',
+
+    // "nej" / "nej tack" (no thanks)
+    /^nej(,?\s+tack)?$/is,
 ];
 
 const REJECT_PATTERNS_DANISH = [

@@ -653,6 +653,7 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Välj nedan vilka cookies du tillåter oss att använda. Acceptera alla Endast nödvändiga',
             'momondo och dess partners vill använda cookies eller liknande teknik för att lagra och/eller komma åt information på och om din enhet',
             'Lagra och/eller få åtkomst till information på en enhet',
+            'Vi vill använda Google Analytics för att se vilka sidor som läses och vilka länkar som klickas. Säger du nej sparas inga sådana cookies.',
         ]);
     });
 
@@ -663,6 +664,7 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Recept på kakor och bullar till fikat',
             'Sök och jämför billiga flyg online. Vart vill du resa?',
             'Välkommen till ett roligare sparande i aktier och fonder',
+            'Vi använder Google Analytics för att förbättra webbplatsen.',
         ]);
     });
 });
@@ -1253,6 +1255,7 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Nee, ik wil geen optimale cookies',
             'Ik wil geen cookies',
             'Du kan sige nej tak til statistik',
+            'Nej tack',
             'Avslå',
             'Avvis alle cookies',
         ]) {
