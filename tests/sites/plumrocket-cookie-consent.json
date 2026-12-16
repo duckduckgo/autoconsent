@@ -10,11 +10,11 @@
             "sites": ["https://sarto.de/"]
         },
         {
-            "note": "Bottom bar variant without Decline: categories are unchecked and confirmed, which reloads the page, so the self-test message is lost; no popup from the NO and US proxies",
+            "note": "Bottom bar variant without Decline: categories are unchecked and confirmed, which reloads the page, so the self-test message is lost; no popup from the NO, US and AU proxies",
             "sites": ["https://www.prylstaden.se/"],
             "options": {
                 "testSelfTest": false,
-                "skipRegions": ["NO", "US"]
+                "skipRegions": ["NO", "US", "AU"]
             }
         },
         {
