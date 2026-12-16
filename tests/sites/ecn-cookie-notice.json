@@ -3,7 +3,14 @@
     "tests": [
         {
             "note": "\"Cookie settings\" toggle enables the disabled, pre-checked category checkboxes",
-            "sites": ["https://dordtsedecemberdagen.nl/", "https://sefa.nl/", "https://micronic.com/", "https://tvvl.nl/"]
+            "sites": ["https://dordtsedecemberdagen.nl/", "https://sefa.nl/", "https://tvvl.nl/"]
+        },
+        {
+            "note": "\"Cookie settings\" toggle enables the disabled, pre-checked category checkboxes; no banner from the AU proxy",
+            "sites": ["https://micronic.com/"],
+            "options": {
+                "skipRegions": ["AU"]
+            }
         },
         {
             "note": "no .js-cookie-notice-toggle: the category checkboxes are enabled from the start",
