@@ -1033,6 +1033,27 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });
 
+    it('matches Japanese accept buttons', () => {
+        for (const text of [
+            '同意する',
+            '同意',
+            '同意します',
+            'すべて許可',
+            'すべてに同意する',
+            '全てを許可する',
+            'すべてのcookie利用を承諾する',
+            'Cookieを受け入れる',
+            'クッキーの使用に同意する',
+            '同意して閉じる',
+            '受諾',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('accept');
+        }
+        for (const text of ['同意しない', '同意しません', '必須クッキーのみの利用を承諾する', 'クッキーの許可設定', '確認する']) {
+            expect(classifyButtonTextRegex(text), text).to.not.equal('accept');
+        }
+    });
+
     it('matches Chinese reject buttons', () => {
         expect(classifyButtonTextRegex('拒绝')).to.equal('reject');
         expect(classifyButtonTextRegex('拒绝所有')).to.equal('reject');
