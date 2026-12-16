@@ -1223,6 +1223,23 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Я согласен')).to.equal('accept');
     });
 
+    it('matches Japanese accept buttons', () => {
+        for (const text of [
+            '同意する',
+            '同意します',
+            '同意',
+            'すべてのCookieを許可',
+            'Cookieの使用に同意します',
+            'すべてのcookie利用を承諾する',
+            '同意して閉じる',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('accept');
+        }
+        for (const text of ['同意しない', '必須クッキーのみの利用を承諾する', '確認して同意する', 'クッキーの許可設定']) {
+            expect(classifyButtonTextRegex(text), text).to.not.equal('accept');
+        }
+    });
+
     it('does not treat revoke links as reject buttons', () => {
         expect(classifyButtonTextRegex('Widerrufen')).to.equal('other');
     });
