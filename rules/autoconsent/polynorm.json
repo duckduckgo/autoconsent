@@ -1,0 +1,24 @@
+{
+    "name": "polynorm",
+    "detectCmp": [
+        {
+            "exists": "xpath///div[@data-cookie-message]//button[contains(@*[name()='@click'], 'closed_cookie_tip')][not(normalize-space())]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[@data-cookie-message]//button[contains(@*[name()='@click'], 'closed_cookie_tip')][not(normalize-space())]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@data-cookie-message]//button[contains(@*[name()='@click'], 'closed_cookie_tip')][not(normalize-space())]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[@data-cookie-message]//button[contains(@*[name()='@click'], 'closed_cookie_tip')][not(normalize-space())]"
+        }
+    ],
+    "test": [{ "cookieContains": "closed_cookie_tip=1" }]
+}
