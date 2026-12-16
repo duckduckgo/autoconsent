@@ -6,10 +6,10 @@
             "sites": ["https://www.viagogo.de/"]
         },
         {
-            "note": "no popup from the AU and CH proxies",
+            "note": "no popup from the AU, CH, CA and US proxies",
             "sites": ["https://www.viagogo.es/"],
             "options": {
-                "skipRegions": ["AU", "CH"]
+                "skipRegions": ["AU", "CH", "CA", "US"]
             }
         }
     ]
