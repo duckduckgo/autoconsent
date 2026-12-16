@@ -304,6 +304,11 @@ export const snippets = {
     },
     EVAL_SS_COM_OPT_OUT: () => _gdpr_confirm(false) || true,
     EVAL_SS_COM_TEST: () => /-necessary$/.test(localStorage.getItem('ss_cc')),
+    EVAL_SWISSCARD_TEST: () => {
+        const settings = JSON.parse(localStorage.getItem('sc-privacy-settings'));
+        // cc1 is the always-on technical category
+        return Object.entries(settings).every(([category, state]) => category === 'cc1' || state !== 'enabled');
+    },
     EVAL_STEAMPOWERED_0: () =>
         JSON.parse(
             decodeURIComponent(
