@@ -540,7 +540,7 @@ const REJECT_PATTERNS_GERMAN = [
 
 const REJECT_PATTERNS_ITALIAN = [
     // rifiuta / rifiutare / rifiuto / nega / negare / blocca (reject verbs)
-    /(^|\s)(rifiut|neg(a|are|hi)|blocca i cookie)/is,
+    /(^|[\s(])(rifiut|neg(a|are|hi)|blocca i cookie)/is,
 
     // accept/use only necessary / essential / technical
     /^\s*(accetta|accettare|usa|installa|consenti|chiudi e prosegui( solo con)?)?\s*(solo|soltanto|unicamente)?\s*(i\s+|gli\s+)?(cookies?\s+)?(strettamente\s+)?(necessari|necessary|essenziali|tecnici|di navigazione)\s*(necessari|tecnici|essenziali)?\s*$/is,

@@ -977,6 +977,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
+    it('matches Italian reject verbs in parentheses', () => {
+        expect(classifyButtonTextRegex('Solo tecnici (Rifiuta)')).to.equal('reject');
+        expect(classifyButtonTextRegex('Rifiuta')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accetta (consigliato)')).to.equal('other');
+    });
+
     it('matches German, Italian and Swedish "I understand" acknowledgements', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
