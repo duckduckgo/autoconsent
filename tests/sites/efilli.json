@@ -1,0 +1,17 @@
+{
+    "cmp": "efilli",
+    "tests": [
+        {
+            "sites": [
+                "https://www.migros.com.tr/",
+                "https://www.webrazzi.com/",
+                "https://www.turktelekom.com.tr/",
+                "https://www.akakce.com/",
+                "https://www.koton.com/",
+                "https://www.turkcell.com.tr/",
+                "https://www.araskargo.com.tr/"
+            ],
+            "note": "Custom per-site layouts in the same efilli-layout-dynamic shadow root: Banner/Popup (migros, webrazzi, turktelekom), single banner (akakce), Banner Less/More (koton), Banner A (turkcell), banner background with edit-consent float button (araskargo)"
+        }
+    ]
+}

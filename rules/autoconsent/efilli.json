@@ -1,0 +1,37 @@
+{
+    "name": "efilli",
+    "vendorUrl": "https://efilli.com/",
+    "prehideSelectors": ["efilli-layout-dynamic"],
+    "detectCmp": [
+        {
+            "exists": ["efilli-layout-dynamic", "[data-name='Root']"]
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ["efilli-layout-dynamic", "[data-name='Root'][efl-consent-not-saved] > [data-name]"],
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "eval": "EVAL_EFILLI_OPT_IN"
+        },
+        {
+            "waitFor": ["efilli-layout-dynamic", "[data-name='Root'][efl-consent-saved]"]
+        }
+    ],
+    "optOut": [
+        {
+            "eval": "EVAL_EFILLI_OPT_OUT"
+        },
+        {
+            "waitFor": ["efilli-layout-dynamic", "[data-name='Root'][efl-consent-saved]"]
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_EFILLI_TEST"
+        }
+    ]
+}
