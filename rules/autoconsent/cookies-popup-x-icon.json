@@ -1,0 +1,29 @@
+{
+    "name": "cookies-popup-x-icon",
+    "prehideSelectors": [".cookies_popup"],
+    "detectCmp": [
+        {
+            "exists": ".cookies_popup > .cookies_popup_inner > .cookies_popup_info + .cookies_popup_close > .x_icon"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookies_popup > .cookies_popup_inner > .cookies_popup_close"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookies_popup > .cookies_popup_inner > .cookies_popup_close"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookies_popup > .cookies_popup_inner > .cookies_popup_close"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookieAccept=active"
+        }
+    ]
+}
