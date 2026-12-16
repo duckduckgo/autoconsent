@@ -1,0 +1,13 @@
+{
+    "cmp": "jquery-cookies-message",
+    "tests": [
+        {
+            "sites": ["https://vszutphen.nl/", "https://antikvariaty.cz/", "https://pijarzy.katowice.pl/", "https://cosmeticbase.ch/"]
+        },
+        {
+            "note": "Accept button disabled, only the close control is shown, so there is nothing to opt in with.",
+            "sites": ["https://taurusquest.com/"],
+            "options": { "testOptIn": false }
+        }
+    ]
+}

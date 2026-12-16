@@ -1,11 +1,9 @@
 {
-    "name": "vszutphen.nl",
+    "name": "jquery-cookies-message",
     "vendorUrl": "https://github.com/giuseppegarbin/JQuery-Cookies-Message",
-    "runContext": {
-        "urlPattern": "^https?://(www\\.)?vszutphen\\.nl/"
-    },
+    "comment": "Variant with the close (X) control enabled. Accept-only and double-initialised banners (where the close control only toggles the first band) are handled by jquery-cookies-message-cosmetic.",
     "prehideSelectors": ["#band-cookies"],
-    "detectCmp": [{ "exists": "#band-cookies" }],
+    "detectCmp": [{ "exists": "#band-cookies #band-cookies-close" }, { "exists": "#band-cookies ~ #band-cookies", "negated": true }],
     "detectPopup": [{ "visible": "#band-cookies" }],
     "optIn": [{ "waitForThenClick": "#band-cookies-ok" }],
     "optOut": [{ "waitForThenClick": "#band-cookies-close" }],

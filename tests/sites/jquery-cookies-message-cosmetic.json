@@ -1,0 +1,13 @@
+{
+    "cmp": "jquery-cookies-message-cosmetic",
+    "tests": [
+        {
+            "note": "Accept-only banners with the close control disabled.",
+            "sites": ["https://podkarpackie.pl/", "https://wisdomcybernetics.com/"]
+        },
+        {
+            "note": "Banner initialised twice, so two stacked bands that the close control cannot both dismiss.",
+            "sites": ["https://zstio2.katowice.pl/"]
+        }
+    ]
+}

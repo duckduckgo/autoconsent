@@ -1,0 +1,15 @@
+{
+    "name": "jquery-cookies-message-cosmetic",
+    "vendorUrl": "https://github.com/giuseppegarbin/JQuery-Cookies-Message",
+    "comment": "Notice-only variant with the close control disabled (single accept button), or a banner initialised twice, which its close control cannot dismiss.",
+    "cosmetic": true,
+    "prehideSelectors": ["#band-cookies"],
+    "detectCmp": [
+        { "exists": "#band-cookies" },
+        { "any": [{ "exists": "#band-cookies #band-cookies-close", "negated": true }, { "exists": "#band-cookies ~ #band-cookies" }] }
+    ],
+    "detectPopup": [{ "visible": "#band-cookies", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "#band-cookies-ok" }],
+    "optOut": [{ "hide": "#band-cookies" }],
+    "test": [{ "visible": "#band-cookies", "check": "none" }]
+}
