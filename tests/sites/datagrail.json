@@ -14,10 +14,10 @@
             "sites": ["https://www.getmyperks.com/"]
         },
         {
-            "note": "dg-bottom position variant; in US/CA the preference layer only has \"Confirm My Choices\", toggles must be unchecked first; no banner is shown in CH",
+            "note": "dg-bottom position variant; in US/CA the preference layer only has \"Confirm My Choices\", toggles must be unchecked first; no banner is shown in CH; no banner from the AU proxy",
             "sites": ["https://www.fortinet.com/"],
             "options": {
-                "skipRegions": ["CH"]
+                "skipRegions": ["AU", "CH"]
             }
         },
         {
