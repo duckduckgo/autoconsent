@@ -1,0 +1,8 @@
+{
+    "name": "bw-newstack-lgpd",
+    "cosmetic": true,
+    "detectCmp": [{ "exists": "[data-bwgr-lgpd-consent-box]" }],
+    "detectPopup": [{ "exists": "[data-bwgr-lgpd-consent-box]" }],
+    "optIn": [{ "waitForThenClick": "[data-bwgr-lgpd-accept]" }],
+    "optOut": [{ "hide": "[data-bwgr-lgpd-consent-box]" }]
+}
