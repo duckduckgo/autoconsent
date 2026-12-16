@@ -1,0 +1,36 @@
+{
+    "name": "livearena-sports",
+    "vendorUrl": "https://livearenasports.com/",
+    "prehideSelectors": ["ion-modal:has(> app-cookie-settings-modal)"],
+    "detectCmp": [{ "exists": "ion-modal app-cookie-settings-modal" }],
+    "detectPopup": [{ "visible": "ion-modal app-cookie-settings-modal app-modal-footer" }],
+    "optIn": [
+        {
+            "if": {
+                "exists": "app-cookie-settings-modal app-cookie-selection ion-list > div > ion-toggle[aria-checked=\"false\"]:not(.toggle-disabled)"
+            },
+            "then": [
+                {
+                    "click": "app-cookie-settings-modal app-cookie-selection ion-list > div > ion-toggle[aria-checked=\"false\"]:not(.toggle-disabled)",
+                    "all": true
+                }
+            ]
+        },
+        { "waitForThenClick": "app-cookie-settings-modal app-modal-footer ion-button:has(ion-icon[name=\"checkmark\"])" }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "app-cookie-settings-modal app-cookie-selection ion-list > div > ion-toggle[aria-checked=\"true\"]:not(.toggle-disabled)"
+            },
+            "then": [
+                {
+                    "click": "app-cookie-settings-modal app-cookie-selection ion-list > div > ion-toggle[aria-checked=\"true\"]:not(.toggle-disabled)",
+                    "all": true
+                }
+            ]
+        },
+        { "waitForThenClick": "app-cookie-settings-modal app-modal-footer ion-button:has(ion-icon[name=\"checkmark\"])" }
+    ],
+    "test": [{ "waitForVisible": "app-cookie-settings-modal", "check": "none", "timeout": 2000 }]
+}
