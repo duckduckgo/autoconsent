@@ -399,8 +399,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
 
     // Norwegian (NO)
-    // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
-    /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
+    // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies", "X og deres partnere bruker informasjonskapsler"
+    /\b(?:vi|nettstedet|nettsiden|siden|partnere|partnerne)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
 
@@ -630,6 +630,9 @@ const REJECT_PATTERNS_NORWEGIAN = [
 
     // "nei" / "nei takk" (no thanks)
     /^nei(,?\s+takk)?$/is,
+
+    // continue without accepting / consenting
+    /^fortsett\s+uten\s+å\s+(godta|akseptere|samtykke)/is,
 ];
 
 const REJECT_PATTERNS_GREEK = [
