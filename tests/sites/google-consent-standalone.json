@@ -2,7 +2,13 @@
     "cmp": "google-consent-standalone",
     "tests": [
         {
-            "sites": ["https://business.google.com/", "https://translate.google.com/", "https://www.youtube.com/@veritasium"],
+            "note": "Google serves two consent page variants at random on the same URLs: the older one with a /save form (consent.google.*/m) and a newer one without a form (consent.google.*/c/o), where the buttons are matched by their jslog metadata",
+            "sites": [
+                "https://business.google.com/",
+                "https://translate.google.com/",
+                "https://translate.google.de/",
+                "https://www.youtube.com/@veritasium"
+            ],
             "options": { "skipRegions": ["US", "CA", "AU"] }
         }
     ]
