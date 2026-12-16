@@ -1,0 +1,10 @@
+{
+    "cmp": "vintagery",
+    "tests": [
+        {
+            "sites": ["https://vintagery.it/"],
+            "note": "Site-specific statistics consent banner; consent is stored in localStorage, so there is no self-test",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
