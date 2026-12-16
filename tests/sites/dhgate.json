@@ -11,11 +11,12 @@
             }
         },
         {
-            "note": "mobile layout (.j-one-cookie); no popup from the CA and NO proxies",
+            "note": "mobile layout (.j-one-cookie); no popup from the CA and NO proxies; the mobile test times out in every region",
             "sites": ["https://www.dhgate.com/"],
             "options": {
                 "skipRegions": ["CA", "NO", "US"],
-                "mobile": true
+                "mobile": true,
+                "timeout": 60000
             }
         }
     ]
