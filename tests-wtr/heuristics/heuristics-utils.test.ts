@@ -1186,6 +1186,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Eficiente')).to.equal('other');
     });
 
+    it('matches Danish and Norwegian close buttons as acknowledge', () => {
+        expect(classifyButtonTextRegex('Luk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukk')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Accepter og luk')).to.not.equal('acknowledge');
+        expect(classifyButtonTextRegex('Lukket')).to.equal('other');
+    });
+
     it('matches Catalan necessary-only buttons as reject', () => {
         expect(classifyButtonTextRegex('Només les necessàries')).to.equal('reject');
         expect(classifyButtonTextRegex('Només necessàries')).to.equal('reject');
