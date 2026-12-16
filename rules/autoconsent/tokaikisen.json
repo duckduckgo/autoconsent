@@ -1,0 +1,13 @@
+{
+    "name": "tokaikisen.co.jp",
+    "runContext": { "urlPattern": "^https?://(www\\.)?tokaikisen\\.co\\.jp/" },
+    "prehideSelectors": ["#gdprBanner"],
+    "detectCmp": [{ "exists": "#gdprBanner" }],
+    "detectPopup": [{ "visible": "#gdprBanner" }],
+    "optIn": [{ "waitForThenClick": "#gdprBanner button[data-gdpr='accept']" }],
+    "optOut": [
+        { "waitForThenClick": "#gdprBanner button[data-gdpr='close']", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": "#gdprBanner", "check": "none" }
+    ],
+    "test": [{ "visible": "#gdprBanner", "check": "none" }]
+}
