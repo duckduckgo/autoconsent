@@ -1,0 +1,25 @@
+{
+    "name": "cookie-disclaimer-close-btn",
+    "cosmetic": true,
+    "prehideSelectors": [".container-cookie-disclaimer-outer:has(#the-close-disclaimer-btn)"],
+    "detectCmp": [
+        {
+            "exists": ".container-cookie-disclaimer-outer #the-close-disclaimer-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".container-cookie-disclaimer-outer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".container-cookie-disclaimer-outer #the-close-disclaimer-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".container-cookie-disclaimer-outer"
+        }
+    ]
+}

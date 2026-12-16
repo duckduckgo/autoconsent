@@ -1,0 +1,23 @@
+{
+    "name": "cs-cookie-banner",
+    "prehideSelectors": [".cs-cookie__wrapper", ".cs-cookie-layer.js-cookie-layer"],
+    "detectCmp": [{ "exists": ".cs-cookie__wrapper .js-save-cookie-settings" }],
+    "detectPopup": [{ "visible": ".cs-cookie__wrapper.cs-show-modal .cs-cookie__box, .cs-cookie-layer.js-cookie-layer", "check": "any" }],
+    "optIn": [{ "waitForThenClick": ".cs-cookie__wrapper .js-save-all-cookies, .js-cookie-layer .js-save-all-cookies" }],
+    "optOut": [
+        {
+            "if": { "visible": ".cs-cookie-layer.js-cookie-layer .js-cookie-open-modal" },
+            "then": [{ "click": ".cs-cookie-layer.js-cookie-layer .js-cookie-open-modal" }]
+        },
+        { "waitForVisible": ".cs-cookie__wrapper.cs-show-modal .js-save-cookie-settings" },
+        {
+            "if": { "exists": ".cs-cookie__wrapper .js-cookie-input-checkbox:checked:not(:disabled)" },
+            "then": [{ "click": ".cs-cookie__wrapper .js-cookie-input-checkbox:checked:not(:disabled)", "all": true }]
+        },
+        { "click": ".cs-cookie__wrapper.cs-show-modal .js-save-cookie-settings" }
+    ],
+    "test": [
+        { "cookieContains": "cs-cookie-banner=" },
+        { "exists": ".cs-cookie__wrapper .js-cookie-input-checkbox:checked:not(:disabled)", "negated": true }
+    ]
+}

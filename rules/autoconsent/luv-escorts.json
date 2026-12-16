@@ -1,0 +1,19 @@
+{
+    "name": "luv-escorts",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?luv-escorts\\.com/"
+    },
+    "prehideSelectors": ["[data-cookie-notice]"],
+    "detectCmp": [{ "exists": "[data-cookie-notice]" }],
+    "detectPopup": [
+        { "visible": "[data-cookie-notice]" },
+        {
+            "comment": "server-rendered notice is dropped on hydration once a choice is stored",
+            "cookieContains": "luv_analytics_consent=",
+            "negated": true
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "[data-cookie-notice] button[data-variant=default]" }],
+    "optOut": [{ "waitForThenClick": "[data-cookie-notice] button[data-variant=ghost]" }],
+    "test": [{ "cookieContains": "luv_analytics_consent=v1:denied" }]
+}

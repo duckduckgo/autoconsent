@@ -1,0 +1,9 @@
+{
+    "name": "whcookies",
+    "prehideSelectors": ["#cookies-message-container #cookies-message"],
+    "detectCmp": [{ "exists": "#cookies-message-container #accept-cookies-checkbox" }],
+    "detectPopup": [{ "visible": "#cookies-message-container #accept-cookies-checkbox" }],
+    "optIn": [{ "waitForThenClick": "#cookies-message-container #accept-cookies-checkbox" }],
+    "optOut": [{ "waitForThenClick": "#cookies-message-container #accept-cookies-checkbox" }],
+    "test": [{ "cookieContains": "cookies_accepted=T" }]
+}
