@@ -1,0 +1,9 @@
+{
+    "cmp": "mercusys",
+    "tests": [
+        {
+            "note": "the banner is served on the European locale paths; the global /en/ site shows no banner",
+            "sites": ["https://www.mercusys.com/uk/", "https://www.mercusys.com/de/", "https://www.mercusys.com/it/"]
+        }
+    ]
+}
