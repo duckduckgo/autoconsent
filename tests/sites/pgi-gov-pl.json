@@ -1,0 +1,9 @@
+{
+    "cmp": "pgi.gov.pl",
+    "tests": [
+        {
+            "note": "ArcGIS Experience Builder splash dialog with a cookie notice; it shows on every load, as the site stores no consent state",
+            "sites": ["https://geologia.pgi.gov.pl/mapy/"]
+        }
+    ]
+}

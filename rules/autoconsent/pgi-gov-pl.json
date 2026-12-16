@@ -1,0 +1,43 @@
+{
+    "name": "pgi.gov.pl",
+    "vendorUrl": "https://www.pgi.gov.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?pgi\\.gov\\.pl/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".app-dialog-modal .dialog-footer input[type=checkbox]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".app-dialog-modal .dialog-footer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".app-dialog-modal .dialog-footer input[type=checkbox]:not(:checked)",
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".app-dialog-modal .dialog-footer button:not([disabled])"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "notice-only splash: the OK button stays disabled until the acknowledgement box is ticked",
+            "waitForThenClick": ".app-dialog-modal .dialog-footer input[type=checkbox]:not(:checked)",
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".app-dialog-modal .dialog-footer button:not([disabled])"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".app-dialog-modal",
+            "check": "none"
+        }
+    ]
+}
