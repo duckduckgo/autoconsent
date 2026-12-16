@@ -1,0 +1,10 @@
+{
+    "name": "visma-gat",
+    "vendorUrl": "https://www.visma.no/gat/",
+    "prehideSelectors": ["vwfm-cookie-disclaimer"],
+    "detectCmp": [{ "exists": "vwfm-cookie-disclaimer" }],
+    "detectPopup": [{ "visible": "vwfm-cookie-disclaimer" }],
+    "optIn": [{ "waitForThenClick": "vwfm-cookie-disclaimer button" }],
+    "optOut": [{ "waitForThenClick": "vwfm-cookie-disclaimer button" }],
+    "test": [{ "cookieContains": "cookie-consent=true" }]
+}
