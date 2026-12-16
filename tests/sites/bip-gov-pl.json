@@ -1,0 +1,10 @@
+{
+    "cmp": "bip-gov-pl",
+    "tests": [
+        {
+            "note": "GDPR information notice of the shared BIP platform (*.bip.gov.pl), acknowledge button only; the sites deny access from outside Poland",
+            "sites": ["https://wodypolskie.bip.gov.pl/", "https://gddkia.bip.gov.pl/", "https://archiwum_mc.bip.gov.pl/"],
+            "options": { "onlyRegions": ["PL"] }
+        }
+    ]
+}

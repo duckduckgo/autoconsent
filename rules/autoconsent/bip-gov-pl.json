@@ -1,0 +1,15 @@
+{
+    "name": "bip-gov-pl",
+    "prehideSelectors": ["#gdprCoverMessage", "#gdprCover"],
+    "detectCmp": [{ "exists": "#gdprCoverMessage.flashCoverMessage #gdprConfirm" }],
+    "detectPopup": [{ "visible": "#gdprCoverMessage" }],
+    "optIn": [
+        { "waitForThenClick": "#gdprCoverMessage #gdprConfirm", "retry": 5, "retryInterval": 600 },
+        { "waitForVisible": "#gdprCoverMessage", "check": "none" }
+    ],
+    "optOut": [
+        { "waitForThenClick": "#gdprCoverMessage #gdprConfirm", "retry": 5, "retryInterval": 600 },
+        { "waitForVisible": "#gdprCoverMessage", "check": "none" }
+    ],
+    "test": [{ "waitForVisible": "#gdprCoverMessage", "check": "none" }]
+}
