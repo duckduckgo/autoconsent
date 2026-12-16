@@ -1,0 +1,10 @@
+{
+    "name": "kurspisania.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?kurspisania\\.pl/" },
+    "prehideSelectors": ["footer > .cookie"],
+    "detectCmp": [{ "exists": "footer > .cookie:not(.hidden) .cookie-close" }],
+    "detectPopup": [{ "visible": "footer > .cookie" }],
+    "optIn": [{ "waitForThenClick": "footer > .cookie .cookie-close" }],
+    "optOut": [{ "waitForThenClick": "footer > .cookie .cookie-close" }, { "waitForVisible": "footer > .cookie", "check": "none" }],
+    "test": [{ "cookieContains": "agreeCookie=1" }]
+}
