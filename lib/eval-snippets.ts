@@ -228,6 +228,7 @@ export const snippets = {
             .filter((el) => el.innerText.match('Accept|Annehmen'))[0]
             .click() || true,
     EVAL_MICROSOFT_2: () => !!document.cookie.match('MSCC|GHCC'),
+    EVAL_MONSIDO_TEST: () => JSON.stringify(window.monsidoConsentManager.cookiesConsent.cookies) === '["essential"]',
     EVAL_MOOVE_0: () =>
         document.querySelectorAll('#moove_gdpr_cookie_modal input').forEach((i) => {
             if (!i.disabled) i.checked = i.name === 'moove_gdpr_strict_cookies' || i.id === 'moove_gdpr_strict_cookies';

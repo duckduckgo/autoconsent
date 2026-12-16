@@ -1,0 +1,30 @@
+{
+    "name": "monsido",
+    "vendorUrl": "https://www.acquia.com/products/monsido",
+    "prehideSelectors": ["mon-cb-main"],
+    "detectCmp": [
+        {
+            "exists": ["mon-cb-main", "mon-cb-home"]
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ["mon-cb-main", ".mon-cb-wrapper:not(.minimized) mon-cb-home"]
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ["mon-cb-main", "mon-cb-home", "mon-cb-button:last-of-type", "button"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ["mon-cb-main", "mon-cb-home", "mon-cb-button:first-of-type", "button"]
+        }
+    ],
+    "test": [
+        {
+            "eval": "EVAL_MONSIDO_TEST"
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "monsido",
+    "tests": [
+        {
+            "note": "\"Only essential cookies\" variant of the first layer",
+            "sites": ["https://frederikshavn.dk/", "https://aabenraa.dk/", "https://oftec.org/"]
+        },
+        {
+            "note": "\"Reject All Cookies\" variant of the first layer",
+            "sites": ["https://www.pointloma.edu/", "https://www.mcdermott.com/"]
+        }
+    ]
+}
