@@ -4,6 +4,11 @@
         {
             "sites": ["https://business.google.com/", "https://translate.google.com/", "https://www.youtube.com/@veritasium"],
             "options": { "skipRegions": ["US", "CA", "AU"] }
+        },
+        {
+            "note": "Sometimes redirects to the newer consent.google.co.in/c/o page without /save forms, handled via the jslog button selectors",
+            "sites": ["https://translate.google.co.in/"],
+            "options": { "skipRegions": ["US", "CA", "AU"] }
         }
     ]
 }
