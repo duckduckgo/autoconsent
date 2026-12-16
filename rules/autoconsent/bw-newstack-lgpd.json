@@ -1,0 +1,32 @@
+{
+    "name": "bw-newstack-lgpd",
+    "cosmetic": true,
+    "prehideSelectors": ["[data-bwgr-lgpd-consent-box]"],
+    "detectCmp": [
+        {
+            "any": [
+                {
+                    "exists": "html:not(:has(link[href*=\"fundingchoicesmessages.google.com\"])) [data-bwgr-lgpd-consent-box] [data-bwgr-lgpd-accept]"
+                },
+                {
+                    "exists": "[data-bwgr-lgpd-consent-box].bwgr-lgpd-consent-box--is-visible [data-bwgr-lgpd-accept]"
+                }
+            ]
+        }
+    ],
+    "detectPopup": [
+        {
+            "exists": "[data-bwgr-lgpd-consent-box]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-bwgr-lgpd-consent-box] [data-bwgr-lgpd-accept]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "[data-bwgr-lgpd-consent-box]"
+        }
+    ]
+}

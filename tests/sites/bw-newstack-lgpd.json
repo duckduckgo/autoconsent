@@ -1,0 +1,9 @@
+{
+    "cmp": "bw-newstack-lgpd",
+    "note": "LGPD box of the bw-newstack WordPress plugin, with only an Accept button, so the rule hides it. It is revealed 2s after window load, which on these ad-heavy pages can be after detection ends, so the rule detects the server-rendered box early.",
+    "tests": [
+        {
+            "sites": ["https://www.diariodolitoral.com.br/", "https://www.gazetasp.com.br/"]
+        }
+    ]
+}
