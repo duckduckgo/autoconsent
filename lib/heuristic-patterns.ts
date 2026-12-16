@@ -603,6 +603,9 @@ const REJECT_PATTERNS_SWEDISH = [
     // continue without accepting
     /fortsätt utan att (acceptera|godkänna)/is,
 
+    // "nej, jag samtycker inte" (no, I do not consent)
+    /^(nej,?\s+)?(jag\s+)?(samtycker|godkänner|accepterar)\s+inte\.?$/is,
+
     /strikt nödvändig/is,
 
     'tillåt inte cookies',

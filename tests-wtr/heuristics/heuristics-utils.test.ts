@@ -1255,10 +1255,12 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Du kan sige nej tak til statistik',
             'Avslå',
             'Avvis alle cookies',
+            'Nej, jag samtycker inte',
+            'Jag godkänner inte',
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('reject');
         }
-        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak']) {
+        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak', 'Ja, jag samtycker']) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('reject');
         }
     });
