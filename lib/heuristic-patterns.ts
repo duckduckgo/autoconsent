@@ -543,7 +543,7 @@ const REJECT_PATTERNS_ITALIAN = [
     /(^|\s)(rifiut|neg(a|are|hi)|blocca i cookie)/is,
 
     // accept/use only necessary / essential / technical
-    /^\s*(accetta|accettare|usa|installa|consenti|chiudi e prosegui( solo con)?)?\s*(solo|soltanto|unicamente)?\s*(i\s+|gli\s+)?(cookies?\s+)?(strettamente\s+)?(necessari|necessary|essenziali|tecnici|di navigazione)\s*(necessari|tecnici|essenziali)?\s*$/is,
+    /^\s*(accetta|accettare|autorizza|autorizzo|usa|installa|consenti|chiudi e prosegui( solo con)?)?\s*(solo|soltanto|unicamente)?\s*(i\s+|gli\s+)?(cookies?\s+)?(strettamente\s+)?(necessari|necessary|essenziali|tecnici|di navigazione)\s*(necessari|tecnici|essenziali)?\s*$/is,
 
     // continue without accepting
     /continua(re)? senza accettare/is,
