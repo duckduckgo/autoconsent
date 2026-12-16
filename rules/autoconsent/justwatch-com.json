@@ -11,6 +11,20 @@
         { "waitForThenClick": ".consent-modal .base-modal__body a", "all": true },
         { "click": "label.consent-switch input[type=checkbox]:checked", "all": true, "optional": true },
         { "waitForVisible": ".consent-modal__footer button.basic-button.primary" },
-        { "click": ".consent-modal__footer button.basic-button.primary" }
+        { "click": ".consent-modal__footer button.basic-button.primary" },
+        {
+            "comment": "outside the US, a Funding Choices dialog follows on the same page",
+            "waitFor": ".fc-consent-root .fc-dialog-container",
+            "timeout": 4000,
+            "optional": true
+        },
+        {
+            "if": { "exists": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                { "waitForThenClick": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
     ]
 }
