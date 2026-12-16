@@ -1,0 +1,22 @@
+{
+    "name": "elwotools",
+    "vendorUrl": "https://www.elwotools.se/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?elwotools\\.se/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".modal .consent-btns .approve-all-cookies-btn" }],
+    "detectPopup": [{ "visible": ".modal .consent-btns .approve-all-cookies-btn" }],
+    "optIn": [{ "waitForThenClick": ".modal .consent-btns .approve-all-cookies-btn" }],
+    "optOut": [
+        { "waitForThenClick": ".modal .consent-btns .change-cookie-settings-btn" },
+        { "waitFor": "form[name=consentForm] #ad_storage" },
+        {
+            "if": { "exists": "form[name=consentForm] #ad_storage:checked" },
+            "then": [{ "click": "form[name=consentForm] #ad_storage" }]
+        },
+        { "click": "form[name=consentForm] .change-cookie-settings-btn" }
+    ],
+    "test": [{ "eval": "EVAL_ELWOTOOLS_TEST" }]
+}
