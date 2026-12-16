@@ -1,0 +1,18 @@
+{
+    "cmp": "cookie-policy-js-notice",
+    "note": "notice-only bar from the cookie.policy.min.js script, newer variant whose only button is \"Zgadzam się\" (I agree) inside #cookieColRight; hidden cosmetically since there is no reject or close control",
+    "tests": [
+        {
+            "sites": [
+                "http://skrzyczne.cos.pl/",
+                "https://www.szczyrk.pl/",
+                "https://piast-gliwice.eu/",
+                "https://www.wojsko-polskie.pl/wat/"
+            ]
+        },
+        {
+            "note": "script runs twice and leaves a second, hidden #cookiePolicy next to the visible one",
+            "sites": ["https://tspodbeskidzie.pl/"]
+        }
+    ]
+}
