@@ -237,6 +237,8 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
             '当サイトはサービス改善のためCookieを使用しています。',
             '当ウェブサイトではクッキーを利用しています',
             'このサイトはクッキー（Cookie）を使用しています',
+            // zipair.net
+            'このウェブサイトでは、サイトの利便性を向上させ、パーソナライズされたコンテンツを表示するために、ブラウザにCookieを保存します。',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -245,6 +247,7 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
 
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('お気に入りの写真をブラウザに保存します').patterns).to.have.length(0);
     });
 });
 
@@ -1031,6 +1034,24 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
+    });
+
+    it('matches Japanese accept buttons', () => {
+        for (const text of [
+            '同意する',
+            '同意',
+            '同意します',
+            'すべて同意する',
+            'すべてのcookie利用を承諾する',
+            '受諾',
+            '許可する',
+            '同意して閉じる',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('accept');
+        }
+        for (const text of ['必須クッキーのみの利用を承諾する', 'クッキーの許可設定', '同意しない', '確認して同意する']) {
+            expect(classifyButtonTextRegex(text), text).to.not.equal('accept');
+        }
     });
 
     it('matches Chinese reject buttons', () => {

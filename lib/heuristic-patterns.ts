@@ -385,8 +385,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\btekniker (?:såsom|som) (?:cookies|kakor)\b/gi,
 
     // Japanese (JA)
-    // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"
-    /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
+    // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています", "ブラウザにCookieを保存します"
+    /(?:cookie|クッキー).{0,20}を(?:使用|利用|保存)/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
@@ -1135,6 +1135,9 @@ export const ACCEPT_PATTERNS = [
     'accetta',
     'accetta tutti i cookie',
     'accetto tutti i cookie',
+    // Japanese (JA), e.g. "同意する", "すべて同意する", "すべてのcookie利用を承諾する", "許可します", "同意して閉じる";
+    // not "必須クッキーのみの利用を承諾する" (essential only)
+    /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(の)?(利用)?(に|を)?(同意|承諾|受諾|許可)(する|します)?(して閉じる)?$/i,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [
