@@ -1,0 +1,25 @@
+{
+    "name": "bip-lovi-cookies-info",
+    "cosmetic": true,
+    "prehideSelectors": [".biplovip #cookies-info"],
+    "detectCmp": [
+        {
+            "exists": ".biplovip #cookies-info > button.close-cookies-info"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".biplovip #cookies-info"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".biplovip #cookies-info > button.close-cookies-info"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".biplovip #cookies-info"
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "cmp": "bip-lovi-cookies-info",
+    "note": "Notice-only cookie banner of the Polish BIP (Biuletyn Informacji Publicznej) platform; its only button is \"Akceptuję\", so the rule hides it",
+    "tests": [
+        {
+            "note": "banner with the button inline after the text",
+            "sites": ["https://bip.pan.pl/", "https://bip.umk.pl/"]
+        },
+        {
+            "note": "flex banner variant",
+            "sites": ["https://bip.jastrzebie.pl/", "https://bip.kowary.pl/"]
+        }
+    ]
+}
