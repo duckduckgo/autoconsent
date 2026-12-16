@@ -1,0 +1,15 @@
+{
+    "name": "e37-infobar",
+    "prehideSelectors": [],
+    "detectCmp": [
+        { "exists": "#mp_infobar > ul > li:not(#mp_infobar_nocookies)" },
+        {
+            "exists": "script[src*='cookiebot.com'], script[src*='cookieinformation.com'], script[src*='cookielaw.org'], script[src*='usercentrics.eu'], script[src*='cookiefirst.com'], script[src*='cookieyes.com']",
+            "negated": true
+        }
+    ],
+    "detectPopup": [{ "visible": "#mp_infobar > ul > li:not(#mp_infobar_nocookies)" }],
+    "optIn": [{ "waitForThenClick": "#mp_infobar a.close" }],
+    "optOut": [{ "waitForThenClick": "#mp_infobar a.close" }],
+    "test": [{ "visible": "#mp_infobar", "check": "none" }]
+}

@@ -1172,6 +1172,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Сохранить и закрыть')).to.equal('acknowledge');
     });
 
+    it('matches Swedish close buttons', () => {
+        expect(classifyButtonTextRegex('Stäng')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex(' Stäng')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('X Stäng')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Godkänn och stäng')).to.not.equal('acknowledge');
+        expect(classifyButtonTextRegex('Stäng av')).to.equal('other');
+    });
+
     it('matches Catalan acknowledge buttons', () => {
         expect(classifyButtonTextRegex('Entenc')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho entenc')).to.equal('acknowledge');

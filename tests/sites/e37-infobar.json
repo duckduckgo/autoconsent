@@ -1,0 +1,18 @@
+{
+    "cmp": "e37-infobar",
+    "note": "Notice-only cookie bar of the e37 webshop platform, closed with its close link; it is shown once per visitor",
+    "tests": [
+        {
+            "sites": ["https://www.aikshop.se/", "https://www.vartex.se/", "https://www.masterfitness.se/"]
+        },
+        {
+            "note": "English notice text and close label",
+            "sites": ["https://www.el-duco.se/"]
+        },
+        {
+            "note": "on mobile the close link shows only an icon",
+            "sites": ["https://www.aikshop.se/"],
+            "options": { "mobile": true }
+        }
+    ]
+}
