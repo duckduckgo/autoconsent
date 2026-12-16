@@ -387,6 +387,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // Japanese (JA)
     // e.g. "当サイトはCookieを使用しています", "クッキー（Cookie）を利用しています"
     /(?:cookie|クッキー).{0,20}を(?:使用|利用)/gi,
+    // noun form: "Cookie利用を選べます", "クッキーの使用について"
+    /(?:cookie|クッキー)の?(?:使用|利用)(?:を|に|について)/gi,
     // e.g. "閲覧履歴を外部サービスに送信"
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
@@ -712,6 +714,8 @@ const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 const REJECT_PATTERNS_JAPANESE = [
     // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否"
     /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
+    // e.g. "必須のみ", "必要なCookieのみ許可", "必須クッキーのみの利用を承諾する"
+    /^(必須|必要)(な)?\s?(cookie|クッキー)?\s?のみ(の利用)?(を)?(許可|承諾|同意|利用)?(する)?$/i,
     '同意しない',
     '同意しません',
 ];

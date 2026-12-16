@@ -237,6 +237,8 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
             '当サイトはサービス改善のためCookieを使用しています。',
             '当ウェブサイトではクッキーを利用しています',
             'このサイトはクッキー（Cookie）を使用しています',
+            'アクセス解析・広告のCookie利用を選べます。選択は後から変更できます。',
+            'クッキーの使用について',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -245,6 +247,7 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
 
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('クッキー利用規約').patterns).to.have.length(0);
     });
 });
 
@@ -1030,6 +1033,10 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('同意しない')).to.equal('reject');
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須のみ')).to.equal('reject');
+        expect(classifyButtonTextRegex('必要なCookieのみ許可')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須クッキーのみの利用を承諾する')).to.equal('reject');
+        expect(classifyButtonTextRegex('必須項目')).not.to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });
 
