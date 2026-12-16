@@ -1,0 +1,10 @@
+{
+    "name": "jobrapido",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?jobrapido\\.com/" },
+    "prehideSelectors": [".js-cookie-consent-wrapper .js-cookie-consent"],
+    "detectCmp": [{ "exists": ".js-cookie-consent-wrapper .js-cookie-consent .cookie-disclaimer" }],
+    "detectPopup": [{ "visible": ".js-cookie-consent-wrapper.opened .js-cookie-consent .cookie-disclaimer" }],
+    "optIn": [{ "waitForThenClick": ".js-cookie-consent .icon-cancel" }],
+    "optOut": [{ "waitForThenClick": ".js-cookie-consent .icon-cancel" }, { "waitForVisible": ".js-cookie-consent", "check": "none" }],
+    "test": [{ "cookieContains": "JEC=%7B%22clc%22%3Atrue" }]
+}
