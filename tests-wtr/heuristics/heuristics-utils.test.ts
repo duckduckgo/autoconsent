@@ -945,6 +945,12 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject All (except Necessary)')).to.equal('reject');
     });
 
+    it('matches "(necessary only)" qualifier', () => {
+        expect(classifyButtonTextRegex('Reject All\n(Necessary Only)')).to.equal('reject');
+        expect(classifyButtonTextRegex('Deny all (essential cookies only)')).to.equal('reject');
+        expect(classifyButtonTextRegex('Accept All (Necessary Only)')).not.to.equal('reject');
+    });
+
     it('matches plural "non-essentials"', () => {
         expect(classifyButtonTextRegex('Reject non-essentials')).to.equal('reject');
         expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
@@ -1029,6 +1035,7 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookieを拒否')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しない')).to.equal('reject');
         expect(classifyButtonTextRegex('すべて　拒否')).to.equal('reject');
+        expect(classifyButtonTextRegex('すべて拒否\n（必須のみ許可）')).to.equal('reject');
         expect(classifyButtonTextRegex('同意しません')).to.equal('reject');
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });

@@ -453,6 +453,9 @@ const REJECT_PATTERNS_ENGLISH = [
     // e.g. "reject all except strictly necessary", "reject all (except necessary cookies)"
     /except\s+(strictly\s+)?necessary/is,
 
+    // e.g. "reject all (necessary only)", "deny all (essential cookies only)"
+    /^\s*(reject|deny|refuse|decline)\s+all\s*\(\s*(strictly\s+)?(necessary|essential)\s+(cookies\s+)?only\s*\)\s*$/is,
+
     // e.g. "disagree", "i disagree", "disagree and close"
     /^(i\s+)?disagree\s*(and\s+close)?$/i,
 
@@ -710,8 +713,8 @@ const REJECT_PATTERNS_TURKISH = [
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
 
 const REJECT_PATTERNS_JAPANESE = [
-    // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否"
-    /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?$/i,
+    // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否", "すべて拒否（必須のみ許可）"
+    /^(すべて|全て)?\s?(の)?(cookie|クッキー)?\s?(を)?拒否(する)?(\s?[（(]必須(cookie|クッキー)?のみ(を)?許可(する)?[）)])?$/i,
     '同意しない',
     '同意しません',
 ];
