@@ -421,6 +421,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /απ[οό]ρριψη\s+[οό]λων/gi,
     // Arabic "we use cookies" / "this site uses cookies"
     /(?:نستخدم|يستخدم (?:هذا الموقع|موقعنا)) (?:\S+ ){0,2}(?:ملفات تعريف الارتباط|الكوكيز)/g,
+    // Indonesian (ID), e.g. "kami menggunakan cookie", "situs ini menggunakan cookie pihak ketiga"
+    /\bmenggunakan (?:\S+ ){0,2}(?:cookies?|kuki)\b/gi,
 ];
 
 const REJECT_PATTERNS_ENGLISH = [
@@ -707,7 +709,10 @@ const REJECT_PATTERNS_TURKISH = [
     'kabul etmiyorum',
 ];
 
-const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
+const REJECT_PATTERNS_INDONESIAN = [
+    // e.g. "tolak", "tolak semua", "tolak cookie"
+    /^tolak( semua)?( (cookies?|kuki))?$/,
+];
 
 const REJECT_PATTERNS_JAPANESE = [
     // e.g. "拒否", "すべて拒否", "全て拒否する", "cookieを拒否"
@@ -1127,6 +1132,9 @@ export const ACCEPT_PATTERNS = [
 
     // Turkish (TR)
     'kabul et',
+
+    // Indonesian (ID), e.g. "terima", "terima semua cookie", "saya setuju", "izinkan semua"
+    /^(saya )?(terima|setuju|menerima|izinkan)( semua)?( (cookies?|kuki))?$/,
 
     // Greek (EL), e.g. "αποδοχή", "αποδοχή όλων", "αποδέχομαι όλα τα cookies", "να επιτρέπονται όλα", "επιτρέπεται η επιλογή"
     /^(ναι,?\s+)?(αποδοχ[ηή]|αποδ[εέ]χομαι|αποδεχτε[ιί]τε|συμφων[ωώ]|συναιν[ωώ]|επιτρ[εέ]ψτε|(να\s+)?επιτρ[εέ]π(ονται|εται))(\s+(τα\s+|η\s+)?([οό]λ(α|ων)|επιλεγμ[εέ]ν(α|ων)|επιλογ[ηή]))?(\s+(τα\s+|των\s+)?(cookies?|μπισκ[οό]τ(α|ων)))?(\s+(και|&)\s+(κλε[ιί]σιμο|συν[εέ]χεια))?$/is,

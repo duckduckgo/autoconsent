@@ -284,6 +284,24 @@ describe('checkHeuristicPatterns with Arabic popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Indonesian popups', () => {
+    it('detects Indonesian cookie notices', () => {
+        const texts = [
+            'Kami menggunakan cookie untuk meningkatkan pengalaman Anda.',
+            'Situs ini menggunakan cookie pihak ketiga untuk analitik.',
+            'Website ini menggunakan kuki agar berfungsi dengan baik.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Indonesian text', () => {
+        expect(checkHeuristicPatterns('Kami menggunakan teknologi terbaru dalam pendidikan').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Kebijakan Cookie').patterns).to.have.length(0);
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -1080,6 +1098,17 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Kabul Etmiyorum')).to.equal('reject');
         expect(classifyButtonTextRegex('Kabul Et')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Reddetme hakkınız hakkında bilgi')).not.to.equal('reject');
+    });
+
+    it('matches Indonesian buttons', () => {
+        expect(classifyButtonTextRegex('Tolak')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tolak Semua')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tolak cookie')).to.equal('reject');
+        expect(classifyButtonTextRegex('Terima')).to.equal('accept');
+        expect(classifyButtonTextRegex('Terima semua cookie')).to.equal('accept');
+        expect(classifyButtonTextRegex('Saya setuju')).to.equal('accept');
+        expect(classifyButtonTextRegex('Terima kasih')).to.equal('other');
+        expect(classifyButtonTextRegex('Pelajari lebih lanjut')).to.equal('other');
     });
 
     it('matches Turkish settings buttons', () => {
