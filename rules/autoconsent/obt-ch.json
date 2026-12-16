@@ -1,0 +1,13 @@
+{
+    "name": "obt.ch",
+    "runContext": { "urlPattern": "^https?://(www\\.)?obt\\.ch/" },
+    "prehideSelectors": [".js-cookiebanner"],
+    "detectCmp": [{ "exists": ".js-cookiebanner .cookiebanner__close" }],
+    "detectPopup": [{ "visible": ".js-cookiebanner" }],
+    "optIn": [{ "waitForThenClick": ".js-cookiebanner .cookiebanner__close" }],
+    "optOut": [
+        { "waitForThenClick": ".js-cookiebanner .cookiebanner__close", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".js-cookiebanner", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookiepolicy=" }]
+}
