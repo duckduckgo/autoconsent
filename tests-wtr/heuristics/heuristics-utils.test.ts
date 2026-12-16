@@ -1078,6 +1078,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reddet ve Kapat')).to.equal('reject');
         expect(classifyButtonTextRegex('Reddediyorum')).to.equal('reject');
         expect(classifyButtonTextRegex('Kabul Etmiyorum')).to.equal('reject');
+        expect(classifyButtonTextRegex('Sadece zorunlu çerezleri kabul ediyorum')).to.equal('reject');
+        expect(classifyButtonTextRegex('Yalnızca Gerekli Çerezlere İzin Ver')).to.equal('reject');
+        expect(classifyButtonTextRegex('YALNIZCA ZORUNLU ÇEREZLER')).to.equal('reject');
+        expect(classifyButtonTextRegex('Sadece zorunlu tanımlama bilgilerine izin ver')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tüm çerezleri kabul ediyorum')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Kabul Et')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Reddetme hakkınız hakkında bilgi')).not.to.equal('reject');
     });

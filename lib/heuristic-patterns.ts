@@ -705,6 +705,8 @@ const REJECT_PATTERNS_TURKISH = [
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
     'reddediyorum',
     'kabul etmiyorum',
+    // e.g. "sadece zorunlu çerezleri kabul ediyorum", "yalnızca gerekli çerezlere izin ver"
+    /^(sadece|yaln[ıi]zca) (zorunlu|gerekli)( (çerezler[ie]?|tan[ıi]mlama bilgileri(ni|ne)?))?( (kabul et|kabul ediyorum|izin ver))?$/,
 ];
 
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
