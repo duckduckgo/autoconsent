@@ -1,28 +1,44 @@
 {
     "name": "skatteverket-se",
     "vendorUrl": "https://www.skatteverket.se/",
-    "runContext": {
-        "urlPattern": "^https?://(www\\.)?skatteverket\\.se/"
-    },
-    "prehideSelectors": ["skv-cookie-banner"],
+    "prehideSelectors": ["skv-cookie-banner", "externwebben-app-skv-cookie-banner"],
     "detectCmp": [
         {
-            "exists": ["skv-cookie-banner", ".skv-cookie-banner-root"]
+            "exists": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "[class*=\"skv-cookie-banner-root\"]"]
         }
     ],
     "detectPopup": [
         {
-            "visible": ["skv-cookie-banner", ".skv-cookie-banner-root"]
+            "visible": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "[class*=\"skv-cookie-banner-root\"]"]
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": ["skv-cookie-banner", "#accept-all"]
+            "waitForThenClick": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "#accept-all"]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": ["skv-cookie-banner", "#deny-all"]
+            "if": {
+                "exists": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "#deny-all"]
+            },
+            "then": [
+                {
+                    "click": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "#deny-all"]
+                }
+            ],
+            "else": [
+                {
+                    "click": ["skv-cookie-banner, externwebben-app-skv-cookie-banner", "#show-manager"]
+                },
+                {
+                    "waitForThenClick": [
+                        "skv-cookie-banner, externwebben-app-skv-cookie-banner",
+                        "[texts][cookies]",
+                        "[class$=\"-buttons\"] > [class$=\"-button\"]:nth-child(2)"
+                    ]
+                }
+            ]
         }
     ],
     "test": [

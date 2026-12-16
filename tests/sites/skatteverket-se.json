@@ -2,7 +2,12 @@
     "cmp": "skatteverket-se",
     "tests": [
         {
+            "note": "Banner with a reject button (#deny-all) on the first layer",
             "sites": ["https://www.skatteverket.se/"]
+        },
+        {
+            "note": "externwebben-app-skv-cookie-banner variant without a first-layer reject: rejects via the 'Hantera kakor' manager",
+            "sites": ["https://statenspersonadressregister.se/"]
         }
     ]
 }
