@@ -1194,6 +1194,10 @@ export const ACKNOWLEDGE_PATTERNS = [
     /^(estou )?ciente[ !.]*$/s,
     /^entendi[ !.]*$/s,
 
+    // Danish (DA) / Norwegian (NO)
+    // e.g. "forstået", "det er forstået!" (understood), "ok, forstået", "jeg forstår" (I understand), "forstått"
+    /^(ok[ .!,]*)?((det er|jeg har) )?(forstået|forstått|jeg forstår)[ !.]*$/s,
+
     // Polish (PL)
     'kontynuuj',
     'ok, zrozumiałem',
