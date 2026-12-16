@@ -600,8 +600,8 @@ const REJECT_PATTERNS_SWEDISH = [
     // "godkänn/acceptera/använd/tillåt (bara/endast/enbart) nödvändiga (cookies/kakor)"
     /^(ok,?\s+|nej,?\s+)?(jag\s+)?(godkänn\w*|godta|acceptera\w*|använd\w*|tillåt|spara)?\s*(bara|endast|enbart)?\s*(strikt\s+)?nödvändiga?t?( (cookies|kakor|tjänster))?\.?$/is,
 
-    // continue without accepting
-    /fortsätt utan att (acceptera|godkänna)/is,
+    // continue without accepting / without consent
+    /fortsätt utan (att (acceptera|godkänna)|samtycke)/is,
 
     /strikt nödvändig/is,
 

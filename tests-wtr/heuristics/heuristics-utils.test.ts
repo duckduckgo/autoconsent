@@ -977,6 +977,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Cookies akzeptieren')).to.equal('accept');
     });
 
+    it('matches Swedish continue-without-consent variants', () => {
+        expect(classifyButtonTextRegex('Fortsätt utan att acceptera')).to.equal('reject');
+        expect(classifyButtonTextRegex('Fortsätt utan samtycke')).to.equal('reject');
+    });
+
     it('matches German, Italian and Swedish "I understand" acknowledgements', () => {
         expect(classifyButtonTextRegex('Ich verstehe')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Ho capito')).to.equal('acknowledge');
