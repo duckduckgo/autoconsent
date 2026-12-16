@@ -475,6 +475,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
         const texts = [
             'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
             'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+            'Na stronach internetowych Politechniki Lubelskiej stosowane są pliki „cookies” zgodnie z polityką prywatności.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -483,6 +484,7 @@ describe('checkHeuristicPatterns with Polish popups', () => {
 
     it('does not detect unrelated Polish text', () => {
         expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Stosowane są metody badawcze opisane w pliku PDF').patterns).to.have.length(0);
     });
 });
 
