@@ -2,12 +2,12 @@
     "cmp": "blogger-cookie-notice",
     "tests": [
         {
-            "sites": [
-                "http://petrusko.blogspot.com/",
-                "https://www.irasutoya.com/",
-                "https://www.surrenderat20.net/",
-                "https://forgetfulbc.blogspot.com/"
-            ],
+            "sites": ["http://petrusko.blogspot.com/", "http://bullsnews.blogspot.com/", "https://forgetfulbc.blogspot.com/"],
+            "options": { "onlyRegions": ["GB", "DE", "FR", "SE"] }
+        },
+        {
+            "note": "Shows the Blogger notice together with a Google Funding Choices popup (classic, legitimate-interest-only or soft variant), which the opt-out also rejects",
+            "sites": ["https://www.irasutoya.com/"],
             "options": { "onlyRegions": ["GB", "DE", "FR", "SE"] }
         }
     ]
