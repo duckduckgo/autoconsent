@@ -24,6 +24,10 @@
         {
             "note": "the settings link in the first layer is a button without an id, inside the banner description",
             "sites": ["https://housefoods.jp/", "https://www.megahouse.co.jp/"]
+        },
+        {
+            "note": "in Japan the first layer has only a close button and accept, with no reject or settings link; elsewhere it shows a settings link",
+            "sites": ["https://jafnavi.jp/"]
         }
     ]
 }
