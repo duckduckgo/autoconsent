@@ -400,10 +400,10 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:bruger|anvender|benytter) (?:\S+ ){0,3}?\S*cookies\b/gi,
 
     // Norwegian (NO)
-    // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies"
-    /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
-    /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
-    /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
+    // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies", Nynorsk "vi brukar informasjonskapslar"
+    /\b(?:vi|nettstedet|nettsiden|siden|nettstaden|nettsida)\s+bruk(?:er?|ar?)\s.{0,60}?(?:informasjonskapsl[ea]r|cookies)/gi,
+    /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsl[ea]r)\b/gi,
+    /\bbruk av (?:cookies|informasjonskapsl[ea]r)\b/gi,
 
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
     // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
@@ -626,8 +626,8 @@ const REJECT_PATTERNS_NORWEGIAN = [
     // avvis / avslå (reject verbs), not the status "avslått" (rejected)
     /(^|\s)(avvis|avslå)(\s|$)/is,
 
-    // (accept/allow/use) only necessary cookies
-    /^(godta\s+|tillat\s+|aksepter\s+|bruk\s+)?(kun|bare)\s+(strengt\s+)?nødvendige( (informasjonskapsler|cookies))?$/is,
+    // (accept/allow/use) only necessary cookies, also Nynorsk "berre naudsynte"
+    /^(godta\s+|tillat\s+|aksepter\s+|bruk\s+)?(kun|bare|berre)\s+(strengt\s+)?(nødvendige|naudsynte|naudsynlege)( (informasjonskapsl[ea]r|cookies))?$/is,
 
     // "nei" / "nei takk" (no thanks)
     /^nei(,?\s+takk)?$/is,

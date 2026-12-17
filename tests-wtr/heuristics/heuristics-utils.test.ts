@@ -496,6 +496,7 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
             'Kan vi bruke valgfrie informasjonskapsler for å forbedre tjenestene våre?',
             'Vi bruker informasjonskapsler for å gi deg en bedre opplevelse.',
             'Nettstedet bruker cookies til statistikk.',
+            'Vi brukar berre informasjonskapslar som trengst for at nettstaden skal fungere.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -504,6 +505,7 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
 
     it('does not detect unrelated Norwegian text', () => {
         expect(checkHeuristicPatterns('Vi bruker skattemeldingen til å beregne skatten din').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi brukar skattemeldinga til å rekne ut skatten din').patterns).to.have.length(0);
     });
 });
 
@@ -1108,6 +1110,7 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Avslå')).to.equal('reject');
         expect(classifyButtonTextRegex('Godta kun nødvendige')).to.equal('reject');
         expect(classifyButtonTextRegex('Bare nødvendige informasjonskapsler')).to.equal('reject');
+        expect(classifyButtonTextRegex('Berre naudsynte')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Les mer om hvordan vi bruker informasjonskapsler')).not.to.equal('reject');
     });
