@@ -1,0 +1,15 @@
+{
+    "name": "silverstripe-gdpr-cookies",
+    "vendorUrl": "https://github.com/lundco/silverstripe-gdpr-cookies",
+    "prehideSelectors": ["#gdpr-widget__popup-notice"],
+    "detectCmp": [{ "exists": "#gdpr-widget__popup-notice .gdpr-show" }],
+    "detectPopup": [{ "visible": "#gdpr-widget__popup-notice" }],
+    "optIn": [{ "waitForThenClick": "#gdpr-widget__popup-notice .gdpr-close" }],
+    "optOut": [
+        { "click": "#gdpr-widget__popup-notice .gdpr-show" },
+        { "waitForVisible": "#gdpr-widget__popup" },
+        { "click": "#gdpr-widget__popup input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#gdpr-widget__popup .gdpr-widget__popup-footer button" }
+    ],
+    "test": [{ "cookieContains": "targetingCookies=false" }]
+}

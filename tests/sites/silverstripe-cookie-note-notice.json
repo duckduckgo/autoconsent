@@ -1,0 +1,13 @@
+{
+    "cmp": "silverstripe-cookie-note-notice",
+    "tests": [
+        {
+            "note": "notice with a single \"Speichern\" button and no choice",
+            "sites": ["https://sbk-asi.ch/", "https://oddfellows.ch/", "https://www.gastrojournal.ch/"]
+        },
+        {
+            "note": "notice with a single \"Zustimmen\" button",
+            "sites": ["https://jagdschweiz.ch/", "https://www.advisca.ch/"]
+        }
+    ]
+}

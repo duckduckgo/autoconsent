@@ -1,0 +1,18 @@
+{
+    "cmp": "gnahs",
+    "tests": [
+        {
+            "note": "Banner without a reject button: opt-out unchecks and saves the configuration modal",
+            "sites": ["https://www.teisa-bus.com/"]
+        },
+        {
+            "note": "Banner with a reject button, consent cookie stored as plain base64 JSON",
+            "sites": ["https://gnahs.com/", "https://gnacampingsolutions.com/"]
+        },
+        {
+            "note": "Banner with a reject button; these sites encrypt the consent cookie, so the self-test cannot read it",
+            "sites": ["https://www.hotelcastellarnau.com/", "https://techtourismcluster.org/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

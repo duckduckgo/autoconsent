@@ -1,0 +1,35 @@
+{
+    "name": "scommerce-gdpr",
+    "_metadata": {
+        "vendorUrl": "https://www.scommerce-mage.com/magento-2-gdpr.html"
+    },
+    "prehideSelectors": ["#js-cookienotice.scommerce-gdpr-cookienotice"],
+    "detectCmp": [
+        {
+            "exists": "#js-cookienotice.scommerce-gdpr-cookienotice button#js-gdpr-decline, #js-cookienotice.scommerce-gdpr-cookienotice .js-cookie-settings"
+        }
+    ],
+    "detectPopup": [
+        { "visible": "#js-cookienotice.scommerce-gdpr-cookienotice" },
+        { "any": [{ "visible": "#js-cookienotice button#js-gdpr-decline" }, { "exists": "#js-cookienotice .js-cookie-settings" }] }
+    ],
+    "optIn": [{ "waitForThenClick": "#js-cookienotice #js-gdpr-accept" }],
+    "optOut": [
+        {
+            "if": { "visible": "#js-cookienotice button#js-gdpr-decline" },
+            "then": [{ "click": "#js-cookienotice button#js-gdpr-decline" }],
+            "else": [
+                { "click": "#js-cookienotice .js-cookie-settings" },
+                { "waitForVisible": "#cookiePopupForm" },
+                { "click": "#cookiePopupForm .cookie-choice-check:checked:not([disabled])", "all": true, "optional": true },
+                { "waitForThenClick": "#cookieSaveChoice" },
+                { "hide": "#js-cookienotice", "optional": true }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "any": [{ "cookieContains": "cookie_declined=1" }, { "cookieContains": "choice_saved=1" }]
+        }
+    ]
+}

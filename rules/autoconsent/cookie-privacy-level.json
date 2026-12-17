@@ -1,0 +1,37 @@
+{
+    "name": "cookie-privacy-level",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        { "exists": "section.cookie-notice .cookie-bar" },
+        { "exists": "section.cookie-notice .cookie-settings input[type=radio][name$=level][value='0']" }
+    ],
+    "detectPopup": [
+        {
+            "visible": "section.cookie-notice[data-cookie-level] .cookie-bar:not([hidden]), section.cookie-notice .cookie-bar.active",
+            "check": "any"
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "section.cookie-notice .cookie-bar button.highlight" }],
+    "optOut": [
+        {
+            "waitForThenClick": "section.cookie-notice .cookie-bar [aria-controls=cookie-settings], section.cookie-notice .cookie-bar [data-cookie-settings]"
+        },
+        { "click": "section.cookie-notice .cookie-settings input[type=radio][name$=level][value='0']" },
+        {
+            "waitForThenClick": "section.cookie-notice .cookie-settings .settings-accept, section.cookie-notice .cookie-settings .cookie-accept"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "section.cookie-notice[data-cookie-level] .cookie-bar:not([hidden]), section.cookie-notice .cookie-bar.active",
+            "check": "none",
+            "timeout": 1000
+        },
+        { "exists": "section.cookie-notice .cookie-settings input[type=radio][name$=level][value='0']:checked" }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "name": "parchment-digitary",
+    "vendorUrl": "https://www.parchment.com/",
+    "prehideSelectors": [
+        ".MuiDialog-root:has([role=dialog] button[aria-label='Manage cookies'] + button[aria-label='Accept all cookies'])"
+    ],
+    "detectCmp": [{ "exists": "[role=dialog] button[aria-label='Manage cookies'] + button[aria-label='Accept all cookies']" }],
+    "detectPopup": [{ "visible": "[role=dialog] button[aria-label='Manage cookies'] + button[aria-label='Accept all cookies']" }],
+    "optIn": [{ "waitForThenClick": "[role=dialog] button[aria-label='Manage cookies'] + button[aria-label='Accept all cookies']" }],
+    "optOut": [
+        { "waitForThenClick": "[role=dialog] button[aria-label='Manage cookies']:has(+ button[aria-label='Accept all cookies'])" },
+        { "waitFor": "[role=dialog] button[aria-label='Confirm your preferences']", "timeout": 3000 },
+        { "click": "[role=dialog] input[type=checkbox][name=performance]:checked", "optional": true },
+        { "click": "[role=dialog] button[aria-label='Confirm your preferences']" }
+    ]
+}

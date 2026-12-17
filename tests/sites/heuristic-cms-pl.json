@@ -1,0 +1,13 @@
+{
+    "cmp": "heuristic-cms-pl",
+    "tests": [
+        {
+            "note": "Notice-only bar with the icon-only close link inside .cookies-text; plwat.pl also opens a GDPR information modal in a colorbox, dismissed with its close button.",
+            "sites": ["https://plwat.pl/", "https://krokdalej.org/"]
+        },
+        {
+            "note": "Notice-only bar with the icon-only close link before .cookies-text.",
+            "sites": ["https://kantor-krosno.pl/", "https://hotelsudetia.pl/"]
+        }
+    ]
+}

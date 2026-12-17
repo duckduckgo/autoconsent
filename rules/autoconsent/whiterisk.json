@@ -1,0 +1,15 @@
+{
+    "name": "whiterisk.ch",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?whiterisk\\.ch/"
+    },
+    "prehideSelectors": ["wr-cookie-banner .cookie-banner-container"],
+    "detectCmp": [{ "exists": "wr-cookie-banner .cookie-banner-container" }],
+    "detectPopup": [{ "visible": "wr-cookie-banner .cookie-banner-container" }],
+    "optIn": [{ "waitForThenClick": "wr-cookie-banner .cookie-banner-container .button fa-icon", "retry": 10, "retryInterval": 500 }],
+    "optOut": [
+        { "waitForThenClick": "wr-cookie-banner .cookie-banner-container .button fa-icon", "retry": 10, "retryInterval": 500 },
+        { "waitForVisible": "wr-cookie-banner .cookie-banner-container", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "wr-cookies-accepted=true" }]
+}

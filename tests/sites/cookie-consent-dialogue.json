@@ -1,0 +1,17 @@
+{
+    "cmp": "cookie-consent-dialogue",
+    "tests": [
+        {
+            "note": "Checkbox form with reject (deselect all) and save buttons",
+            "sites": ["https://www.lra-toelz.de/", "https://www.speyer.de/", "https://www.dfs.de/", "https://www.hilden.de/"]
+        },
+        {
+            "note": "Form with per-group permit/reject buttons and a disabled technical cookies checkbox",
+            "sites": ["https://www.siegburg.de/", "https://www.dstgb.de/"]
+        },
+        {
+            "note": "Extended hint variant: manage button opens the checkbox form",
+            "sites": ["https://www.all4shooters.com/"]
+        }
+    ]
+}

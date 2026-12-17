@@ -1,0 +1,64 @@
+{
+    "name": "svemo",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?svemo\\.se/"
+    },
+    "prehideSelectors": [".toast-container .cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-banner #cookiechoices"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-banner button.btn-yellow100"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-banner button.btn-outline-white"
+        },
+        {
+            "waitForVisible": ".cookie-banner #cookiechoices.show"
+        },
+        {
+            "if": {
+                "exists": ".cookie-banner #statistik:checked"
+            },
+            "then": [
+                {
+                    "click": ".cookie-banner #statistik"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": ".cookie-banner #funtionella:checked"
+            },
+            "then": [
+                {
+                    "click": ".cookie-banner #funtionella"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": ".cookie-banner button.btn-outline-white",
+            "retry": 3,
+            "retryInterval": 500
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "hasAccepted=true"
+        },
+        {
+            "cookieContains": "statistics=true",
+            "negated": true
+        }
+    ]
+}

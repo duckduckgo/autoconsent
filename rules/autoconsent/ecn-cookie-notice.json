@@ -1,0 +1,16 @@
+{
+    "name": "ecn-cookie-notice",
+    "prehideSelectors": [".js-cookie-notice"],
+    "detectCmp": [{ "exists": ".js-cookie-notice .js-cookie-input" }, { "exists": ".js-cookie-notice .js-cookie-notice-button" }],
+    "detectPopup": [{ "visible": ".js-cookie-notice.is-visible .js-cookie-notice-button" }],
+    "optIn": [{ "waitForThenClick": ".js-cookie-notice .js-cookie-notice-button" }],
+    "optOut": [
+        {
+            "if": { "exists": ".js-cookie-notice .js-cookie-input[disabled]" },
+            "then": [{ "click": ".js-cookie-notice .js-cookie-notice-toggle" }]
+        },
+        { "click": ".js-cookie-notice .js-cookie-input:checked:not([disabled])", "all": true, "optional": true },
+        { "waitForThenClick": ".js-cookie-notice .js-cookie-notice-button" }
+    ],
+    "test": [{ "cookieContains": "ecn_permission=" }, { "cookieContains": "\":true", "negated": true }]
+}

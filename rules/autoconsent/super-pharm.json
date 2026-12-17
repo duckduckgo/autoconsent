@@ -1,0 +1,35 @@
+{
+    "name": "super-pharm",
+    "vendorUrl": "https://shop.super-pharm.co.il/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?super-pharm\\.co\\.il/"
+    },
+    "prehideSelectors": [".dy_bottom_notification:has(.phcBlockCookiesWrap)"],
+    "detectCmp": [
+        {
+            "exists": ".phcBlockCookiesWrap .phcCookiesBtn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".phcBlockCookiesWrap"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".phcBlockCookiesWrap .phcCookiesBtn a"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".dy_bottom_notification:has(.phcBlockCookiesWrap)"
+        }
+    ],
+    "test": [
+        {
+            "visible": ".phcBlockCookiesWrap",
+            "check": "none"
+        }
+    ]
+}

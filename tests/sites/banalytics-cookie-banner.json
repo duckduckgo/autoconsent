@@ -1,0 +1,10 @@
+{
+    "cmp": "banalytics-cookie-banner",
+    "note": "custom banner shared by sibling Dutch comparison sites (stores choice in localStorage banalytics_consent)",
+    "tests": [
+        {
+            "note": "first layer has only an accept button; reject (\"Functionele cookies\") is in the detail layer",
+            "sites": ["https://www.zorgverzekeringwijzer.nl/", "https://www.providers.nl/", "https://www.laadpas.net/"]
+        }
+    ]
+}

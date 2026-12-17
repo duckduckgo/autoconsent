@@ -1,0 +1,35 @@
+{
+    "name": "klicket-se",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?klicket\\.se/"
+    },
+    "prehideSelectors": ["div.fixed.inset-0:has(button[role='switch']):has(a[href='/cookiepolicy'])"],
+    "detectCmp": [{ "exists": "div.fixed.inset-0:has(button[role='switch']):has(a[href='/cookiepolicy'])" }],
+    "detectPopup": [{ "visible": "div.fixed.inset-0:has(button[role='switch']):has(a[href='/cookiepolicy'])" }],
+    "optIn": [
+        {
+            "waitForThenClick": "div.fixed.inset-0:has(button[role='switch']) div:has(+ div > a[href='/cookiepolicy']) > button:first-child"
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "div.fixed.inset-0 button[role='switch'][aria-checked='true']:not([disabled])" },
+            "then": [
+                {
+                    "click": "div.fixed.inset-0 button[role='switch'][aria-checked='true']:not([disabled])",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "div.fixed.inset-0:has(button[role='switch']) div:has(+ div > a[href='/cookiepolicy']) > button:last-child"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "div.fixed.inset-0:has(button[role='switch']):has(a[href='/cookiepolicy'])",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

@@ -1,0 +1,38 @@
+{
+    "name": "heuristic-cms-pl",
+    "vendorUrl": "https://www.heuristic.pl/",
+    "prehideSelectors": ["#cookies:has(> .cookies-text)"],
+    "detectCmp": [
+        {
+            "any": [{ "exists": "#cookies:has(> .cookies-text) a.cookies-close" }, { "exists": "#cboxLoadedContent > #rodoPopup" }]
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [{ "visible": "#cookies:has(> .cookies-text)" }, { "visible": "#cboxLoadedContent > #rodoPopup" }]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": "#cookies:has(> .cookies-text) a.cookies-close" },
+            "then": [{ "waitForThenClick": "#cookies:has(> .cookies-text) a.cookies-close", "retry": 3 }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cookies:has(> .cookies-text) a.cookies-close" },
+            "then": [{ "waitForThenClick": "#cookies:has(> .cookies-text) a.cookies-close", "retry": 3 }]
+        },
+        {
+            "if": { "exists": "#rodoPopup" },
+            "then": [
+                {
+                    "waitForThenClick": "#colorbox:has(#cboxLoadedContent > #rodoPopup) #cboxClose",
+                    "timeout": 2000,
+                    "optional": true
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": "#cookies:has(> .cookies-text), #cboxLoadedContent > #rodoPopup", "timeout": 2000, "check": "none" }]
+}

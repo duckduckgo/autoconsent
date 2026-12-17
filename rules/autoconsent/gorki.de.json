@@ -1,0 +1,34 @@
+{
+    "name": "gorki.de",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?gorki\\.de/"
+    },
+    "prehideSelectors": ["[class*='CookieBanner-module'][class*='__inline']"],
+    "detectCmp": [
+        {
+            "exists": "[class*='CookieBanner-module'][class*='__inline']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class*='CookieBanner-module'][class*='__inline']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[class*='CookieBanner-module'][class*='__inline'] button:first-of-type"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[class*='CookieBanner-module'][class*='__inline'] button:last-of-type"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[class*='CookieBanner-module'][class*='__inline']",
+            "timeout": 1000,
+            "check": "none"
+        }
+    ]
+}
