@@ -1,29 +1,41 @@
 {
     "name": "leafly",
     "vendorUrl": "https://www.leafly.com/",
-    "cosmetic": true,
     "runContext": {
         "urlPattern": "^https://(www\\.)?leafly\\.com/"
     },
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "div:has(> div > a[href*='/privacy-policy'])"
+            "exists": "div:has(> div > a[href*='/privacy-policy']) > button"
         }
     ],
     "detectPopup": [
         {
-            "visible": "div:has(> div > a[href*='/privacy-policy'])"
+            "visible": "div:has(> div > a[href*='/privacy-policy']):has(> button)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) button"
+            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) > button"
         }
     ],
     "optOut": [
         {
-            "hide": "div:has(> div > a[href*='/privacy-policy'])"
+            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) > button"
+        },
+        {
+            "waitFor": ".fc-dialog-container .fc-cta-do-not-consent,.fc-dialog-container .fc-cta-manage-options",
+            "timeout": 8000,
+            "optional": true
+        },
+        {
+            "if": { "exists": ".fc-dialog-container .fc-cta-do-not-consent,.fc-dialog-container .fc-cta-manage-options" },
+            "then": [
+                { "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
         }
     ]
 }

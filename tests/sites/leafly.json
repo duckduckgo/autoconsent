@@ -2,7 +2,8 @@
     "cmp": "leafly",
     "tests": [
         {
-            "sites": ["https://www.leafly.com/"]
+            "sites": ["https://www.leafly.com/"],
+            "note": "a cookie notice in all regions; in GB and DE a Funding Choices dialog follows it, which the rule also rejects"
         }
     ]
 }
