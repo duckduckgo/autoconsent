@@ -99,6 +99,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["les cookies nous permettent","nos partenaires et nous"],
     ["accepter "],
     ["on utilise","nous utilisons"],
+    ["utilise "],
     ["naviguant","poursuivant"],
     [],
     ["confidentialité"],
