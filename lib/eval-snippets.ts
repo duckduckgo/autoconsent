@@ -197,6 +197,11 @@ export const snippets = {
         }) || true,
     EVAL_ETSY_1: () => document.querySelector('.gdpr-overlay-view button[data-wt-overlay-close]').click() || true,
     EVAL_EZOIC_0: () => ezCMP.handleAcceptAllClick(),
+    // the sticky banner's close icon is an SVG, which has no click() method
+    EVAL_FAPHOUSE_STICKY_CLOSE: () => {
+        document.querySelector('.manage-cookie-sticky-banner .icon_close')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return !document.querySelector('.manage-cookie-sticky-banner');
+    },
     EVAL_FIDES_DETECT_POPUP: () => window.Fides?.initialized,
     // Zero while the embedding page still keeps the consent iframe collapsed.
     EVAL_IFRAME_SHOWN: () => window.innerHeight > 0,
