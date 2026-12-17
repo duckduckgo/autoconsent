@@ -1,0 +1,28 @@
+{
+    "name": "nfgab",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?nfga[bs]\\.(se|com|fi|pl|no|info)/"
+    },
+    "prehideSelectors": ["#uccelerate .cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": "#uccelerate .cookie-consent[role=dialog]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#uccelerate .cookie-consent[role=dialog]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#uccelerate .cookie-consent > button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#uccelerate .cookie-consent"
+        }
+    ]
+}

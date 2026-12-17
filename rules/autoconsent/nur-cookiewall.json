@@ -1,0 +1,31 @@
+{
+    "name": "nur-cookiewall",
+    "prehideSelectors": ["#nur_cw_cookies_popup", "#nur_cw_cookies_overlay"],
+    "detectCmp": [
+        {
+            "exists": "#nur_cw_cookies_popup"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#nur_cw_cookies_popup"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#nur_cw_cookies_popup_btn_accept",
+            "retry": 3
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#nur_cw_cookies_popup_btn_accept_necessary",
+            "retry": 3
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "nur_cw_accepted=1"
+        }
+    ]
+}

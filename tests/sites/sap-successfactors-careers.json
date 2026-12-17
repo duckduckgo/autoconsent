@@ -1,0 +1,13 @@
+{
+    "cmp": "sap-successfactors-careers",
+    "tests": [
+        {
+            "note": "Banner with a reject-all button",
+            "sites": ["https://curryscareers.co.uk/", "https://jobs.zdf.de/", "https://www.tractorsupply.careers/"]
+        },
+        {
+            "note": "Banner without a reject button: opt-out confirms the default choices in the preferences modal",
+            "sites": ["https://job.politi.dk/"]
+        }
+    ]
+}

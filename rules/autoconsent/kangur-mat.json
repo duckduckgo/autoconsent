@@ -1,0 +1,10 @@
+{
+    "name": "kangur-mat.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?kangur-mat\\.pl/" },
+    "prehideSelectors": ["#cookie_info"],
+    "detectCmp": [{ "exists": "#cookie_info a[onclick^='submit']" }],
+    "detectPopup": [{ "visible": "#cookie_info a[onclick^='submit']" }],
+    "optIn": [{ "waitForThenClick": "#cookie_info a[onclick^='submit']" }],
+    "optOut": [{ "waitForThenClick": "#cookie_info a[onclick^='submit']" }, { "waitForVisible": "#cookie_info", "check": "none" }],
+    "test": [{ "cookieContains": "COOKIE_OK=1" }]
+}
