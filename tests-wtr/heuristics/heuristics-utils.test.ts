@@ -468,6 +468,24 @@ describe('checkHeuristicPatterns with Turkish popups', () => {
         expect(checkHeuristicPatterns('Çerez tabağı hazırlarken kullanabileceğiniz tarifler').patterns).to.have.length(0);
         expect(checkHeuristicPatterns('Çerez Politikası ve Kullanım Koşulları').patterns).to.have.length(0);
     });
+
+    it('detects a Turkish "only necessary" button in a popup', () => {
+        for (const text of [
+            // mctv.live
+            'Canlı yayın, yalnızca gerekli işlevlerle.\nÇerez Politikası · Gizlilik\nYalnızca gerekli\nAyrıntıları göster',
+            'Tümünü kabul et\nSadece zorunlu çerezler',
+            'TÜMÜNÜ KABUL ET\nYALNIZCA GEREKLİ',
+        ]) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns.length, text).to.be.greaterThan(0);
+        }
+        for (const text of [
+            'Canlı yayın, yalnızca gerekli işlevlerle.',
+            'Bu belge sadece gerekli.',
+            'Yalnızca gerekli evrakları getirin',
+        ]) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
+        }
+    });
 });
 
 describe('checkHeuristicPatterns with Polish popups', () => {
@@ -1082,6 +1100,10 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reddet ve Kapat')).to.equal('reject');
         expect(classifyButtonTextRegex('Reddediyorum')).to.equal('reject');
         expect(classifyButtonTextRegex('Kabul Etmiyorum')).to.equal('reject');
+        expect(classifyButtonTextRegex('Yalnızca gerekli')).to.equal('reject');
+        expect(classifyButtonTextRegex('Sadece zorunlu çerezler')).to.equal('reject');
+        expect(classifyButtonTextRegex('YALNIZCA ZORUNLU ÇEREZLERİ KABUL ET')).to.equal('reject');
+        expect(classifyButtonTextRegex('Yalnızca gerekli bilgileri girin')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Kabul Et')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Reddetme hakkınız hakkında bilgi')).not.to.equal('reject');
     });

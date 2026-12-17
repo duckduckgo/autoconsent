@@ -296,6 +296,7 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["kullan","yararlan","faydalan"],
     ["kulland"],
     ["çerez "],
+    ["yalnızca","yalnizca","sadece"],
     ["χρησιμοποι"],
     ["τεχνολογ"],
     ["συγκατ"],

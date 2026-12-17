@@ -412,6 +412,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /kulland[ıI]ğ[ıI]m[ıI]z (?:çerez|cookie|tan[ıI]mlama b[iİ]lg[iİ])/gi,
     // e.g. "Detaylı bilgi için Çerez Politikamızı inceleyebilirsiniz", "çerez aydınlatma metninden ulaşabilirsiniz"
     /çerez (?:pol[iİ]t[iİ]ka|ayd[ıI]nlatma)[^.]{0,40}(?:[iİ]ncele|ula[şŞ]|oku)/gi,
+    // a button or "… gerekli çerezler", not "yalnızca gerekli işlevlerle"; "yalnIzca" matches capitals, as [ıI] would leave no prefilter literal
+    { pattern: /(?:yalnızca|yalnIzca|sadece) (?:gerekl[iİ]|zorunlu)(?: çerezler)?(?![ \t]*[\wçğıöşüÇĞİÖŞÜ.,])/gi, input: 'popup' },
     // Greek (EL); accented vowels are matched with and without tonos, since all-caps Greek drops it
     // e.g. "χρησιμοποιούμε cookies", "η ιστοσελίδα χρησιμοποιεί cookies", "χρησιμοποιεί αρχεία cookie"
     /χρησιμοποι\S{0,6}\s(?:\S+\s){0,3}?(?:cookies?|μπισκ[οό]τα)/gi,
@@ -706,6 +708,8 @@ const REJECT_PATTERNS_TURKISH = [
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
     'reddediyorum',
     'kabul etmiyorum',
+    // e.g. "yalnızca gerekli", "sadece zorunlu çerezler", "yalnızca zorunlu çerezleri kabul et"
+    /^(yaln[ıi]zca|sadece) (gerekli|zorunlu)( (çerezler|çerezleri kabul et))?$/,
 ];
 
 const REJECT_PATTERNS_INDONESIAN = ['tolak cookie'];
