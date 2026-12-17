@@ -16,14 +16,14 @@ describe('appendStylesheetRule', () => {
     it('appends a CSS rule to the stylesheet', () => {
         const result = appendStylesheetRule(styleEl, 'html.locked body { overflow: auto !important; }', 'scroll-unlock');
         expect(result).to.be.true;
-        expect(styleEl.innerText).to.include('overflow: auto !important');
-        expect(styleEl.innerText).to.include('/* autoconsent:scroll-unlock */');
+        expect(styleEl.textContent).to.include('overflow: auto !important');
+        expect(styleEl.textContent).to.include('/* autoconsent:scroll-unlock */');
     });
 
     it('is idempotent when called with the same marker', () => {
         appendStylesheetRule(styleEl, 'html.locked body { overflow: auto !important; }', 'scroll-unlock');
-        const lengthAfterFirst = styleEl.innerText.length;
+        const lengthAfterFirst = styleEl.textContent?.length;
         appendStylesheetRule(styleEl, 'html.locked body { overflow: auto !important; }', 'scroll-unlock');
-        expect(styleEl.innerText.length).to.equal(lengthAfterFirst);
+        expect(styleEl.textContent?.length).to.equal(lengthAfterFirst);
     });
 });

@@ -207,14 +207,14 @@ Requires `PUBLICWWW_KEY` environment variable.
 
 Some sites have autoconsent disabled via the `duckduckgo/privacy-configuration` repo. Before investigating a reported popup, check whether an **exception** already exists for the domain in:
 
-- `features/autoconsent.json`
-- `overrides/{android,ios,macos,windows,extension}-override.json` and any files under `overrides/browsers/`
+- `features/autoconsent.jsonc`
+- `overrides/<platform>/autoconsent.jsonc` for each platform (`android`, `ios`, `macos`, `windows`, `extension`), and `overrides/browsers/<browser>/autoconsent.jsonc`
 
-**Know what you are looking at.** `features/autoconsent.json` carries both site exceptions *and* `settings.compactRuleList` rule bundle — a rule appearing there is **not** an exception. An autoconsent exception is not interchangeable with other privacy-config mitigations (content blocking, `unprotectedTemporary`, and similar); stay inside the `autoconsent` feature scope.
+**Know what you are looking at.** `features/autoconsent.jsonc` carries both site exceptions *and* `settings.compactRuleList` rule bundle — a rule appearing there is **not** an exception. An autoconsent exception is not interchangeable with other privacy-config mitigations (content blocking, `unprotectedTemporary`, and similar); stay inside the `autoconsent` feature scope.
 
 **Exceptions are only for breakage**, paywalls without breakage should not be mitigated.
 
-**Do NOT rely on `gh search code` for this lookup.** GitHub's code search index has a per-file size limit and `features/autoconsent.json` is excluded — searches for the domain there silently return zero hits even when an exception exists.
+**Do NOT rely on `gh search code` for this lookup.** GitHub's code search index has a per-file size limit and `features/autoconsent.jsonc` is excluded — searches for the domain there silently return zero hits even when an exception exists.
 
 Instead, fetch the file directly and grep locally, and/or list PRs by title.
 
