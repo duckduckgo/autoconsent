@@ -283,20 +283,17 @@ export default class AutoConsent {
             ['generic', genericRules],
             ['heuristic', heuristicRules],
         ];
-        const notifyDetected = (cmp: AutoCMP) => {
-            logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
-            this.sendContentMessage({
-                type: 'cmpDetected',
-                url: location.href,
-                cmp: cmp.name,
-            }); // notify the browser
-        };
-        const runDetectCmp = async (cmp: AutoCMP, found = foundCMPs, notify = true) => {
+        const runDetectCmp = async (cmp: AutoCMP) => {
             try {
                 const result = await cmp.detectCmp();
                 if (result) {
-                    notify && notifyDetected(cmp);
-                    found.push(cmp);
+                    logsConfig.lifecycle && console.log(`Found CMP: ${cmp.name} ${window.location.href}`);
+                    this.sendContentMessage({
+                        type: 'cmpDetected',
+                        url: location.href,
+                        cmp: cmp.name,
+                    }); // notify the browser
+                    foundCMPs.push(cmp);
                 }
             } catch (e) {
                 logsConfig.errors && console.warn(`error detecting ${cmp.name}`, e);
@@ -314,30 +311,7 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            if (stageName === 'heuristic') {
-                const heuristicCMPs: AutoCMP[] = [];
-                await Promise.all(ruleGroup.map((cmp) => runDetectCmp(cmp, heuristicCMPs, false)));
-                if (heuristicCMPs.length > 0) {
-                    // a CMP can render while earlier stages run: recheck the rules so they keep precedence over the heuristic
-                    logsConfig.lifecycle &&
-                        console.log(
-                            'Heuristic matched, rechecking rules',
-                            heuristicCMPs.map((r) => r.name),
-                        );
-                    for (const [, rules] of rulesPriorityStages.slice(0, -1)) {
-                        await Promise.all(rules.map((cmp) => runDetectCmp(cmp)));
-                        if (foundCMPs.length > 0) {
-                            break;
-                        }
-                    }
-                    if (foundCMPs.length === 0) {
-                        heuristicCMPs.forEach(notifyDetected);
-                        foundCMPs.push(...heuristicCMPs);
-                    }
-                }
-            } else {
-                await Promise.all(ruleGroup.map((cmp) => runDetectCmp(cmp)));
-            }
+            await Promise.all(ruleGroup.map(runDetectCmp));
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
