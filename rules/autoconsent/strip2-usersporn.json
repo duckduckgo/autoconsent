@@ -5,6 +5,7 @@
         "#cookie_banner.cookie-banner:has(> a#cookie_banner_accept[href*=\"/accept_cookie/\"]), #page > div.busi:has(> a[href*=\"/accept_cookie/\"])"
     ],
     "detectCmp": [
+        { "any": [{ "exists": "#cookie_banner" }, { "exists": "#page" }] },
         {
             "exists": "#cookie_banner.cookie-banner > a#cookie_banner_accept[href*=\"/accept_cookie/\"], #page > div.busi > a[href*=\"/accept_cookie/\"]"
         }
