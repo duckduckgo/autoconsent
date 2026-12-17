@@ -1,21 +1,47 @@
 {
     "name": "bundesarchiv-cookiebanner",
-    "prehideSelectors": [".cookiebanner--tablist", "#cookiebanner[data-cookiebanner]"],
-    "detectCmp": [{ "exists": ".cookiebanner [data-consent=\"acceptSelection\"]" }],
-    "detectPopup": [{ "visible": ".cookiebanner [data-consent=\"acceptSelection\"]" }],
+    "prehideSelectors": [".cookiebanner--tablist", ".cookiebanner--minimal", "#cookiebanner[data-cookiebanner]"],
+    "detectCmp": [
+        {
+            "exists": ".cookiebanner [data-consent=\"acceptSelection\"], .cookiebanner .cookiebanner__buttons [data-consent=\"deny\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiebanner [data-consent=\"acceptSelection\"], .cookiebanner .cookiebanner__buttons [data-consent=\"deny\"]"
+        }
+    ],
     "optIn": [
         {
             "if": { "exists": ".cookiebanner [data-consent=\"acceptAll\"]" },
             "then": [{ "waitForThenClick": ".cookiebanner [data-consent=\"acceptAll\"]" }],
-            "else": [{ "waitForThenClick": ".cookiebanner [data-consent=\"acceptSelection\"]" }]
+            "else": [
+                {
+                    "if": { "exists": ".cookiebanner [data-consent=\"acceptTracking\"]" },
+                    "then": [{ "waitForThenClick": ".cookiebanner [data-consent=\"acceptTracking\"]" }],
+                    "else": [{ "waitForThenClick": ".cookiebanner [data-consent=\"acceptSelection\"]" }]
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "if": { "exists": ".cookiebanner input[type=\"checkbox\"]:checked:not(:disabled)" },
-            "then": [{ "click": ".cookiebanner input[type=\"checkbox\"]:checked:not(:disabled) + label", "all": true }]
-        },
-        { "waitForThenClick": ".cookiebanner [data-consent=\"acceptSelection\"]" }
+            "if": { "exists": ".cookiebanner .cookiebanner__buttons [data-consent=\"deny\"]" },
+            "then": [{ "waitForThenClick": ".cookiebanner .cookiebanner__buttons [data-consent=\"deny\"]" }],
+            "else": [
+                {
+                    "if": { "exists": ".cookiebanner input[type=\"checkbox\"]:checked:not(:disabled)" },
+                    "then": [{ "click": ".cookiebanner input[type=\"checkbox\"]:checked:not(:disabled) + label", "all": true }]
+                },
+                { "waitForThenClick": ".cookiebanner [data-consent=\"acceptSelection\"]" }
+            ]
+        }
     ],
-    "test": [{ "waitForVisible": ".cookiebanner [data-consent=\"acceptSelection\"]", "timeout": 2000, "check": "none" }]
+    "test": [
+        {
+            "waitForVisible": ".cookiebanner [data-consent=\"acceptSelection\"], .cookiebanner .cookiebanner__buttons [data-consent=\"deny\"]",
+            "timeout": 2000,
+            "check": "none"
+        }
+    ]
 }
