@@ -401,7 +401,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
 
     // Norwegian (NO)
     // e.g. "vi bruker informasjonskapsler", "kan vi bruke valgfrie informasjonskapsler", "nettstedet bruker cookies", Nynorsk "vi brukar informasjonskapslar"
-    /\b(?:vi|nettstedet|nettsiden|siden|nettstaden|nettsida)\s+bruk(?:er?|ar?)\s.{0,60}?(?:informasjonskapsl[ea]r|cookies)/gi,
+    /\b(?:vi|nettstedet|nettsiden|siden|nettstaden|nettsida)\s+bruk(?:er?|ar?)\s.{0,60}?(?:informasjonskapsler|informasjonskapslar|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsl[ea]r)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsl[ea]r)\b/gi,
 
