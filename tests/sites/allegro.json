@@ -1,0 +1,14 @@
+{
+    "cmp": "allegro",
+    "note": "Allegro's in-house consent sheet, shared by its marketplace and shop sites",
+    "tests": [
+        {
+            "sites": ["https://www.czc.cz/", "https://charytatywni.allegro.pl/"]
+        },
+        {
+            "note": "desktop browsers get a bot wall on this site, mobile ones get the consent sheet",
+            "sites": ["https://allegro.hu/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

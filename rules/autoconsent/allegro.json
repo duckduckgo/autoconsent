@@ -1,0 +1,35 @@
+{
+    "name": "allegro",
+    "vendorUrl": "https://allegro.pl/",
+    "prehideSelectors": ["#opbox-gdpr-consents-modal"],
+    "detectCmp": [
+        {
+            "exists": "#opbox-gdpr-consents-modal"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#opbox-gdpr-consents-modal [role=alertdialog]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#opbox-gdpr-consents-modal [data-role=accept-consent]",
+            "retry": 30,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#opbox-gdpr-consents-modal [data-role=reject-rodo]",
+            "retry": 30,
+            "retryInterval": 500,
+            "comment": "the button can render a few seconds before its click handler is attached"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "gdpr_permission_given=0"
+        }
+    ]
+}
