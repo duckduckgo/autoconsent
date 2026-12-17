@@ -1,0 +1,24 @@
+{
+    "name": "pinterest",
+    "vendorUrl": "https://www.pinterest.com/",
+    "runContext": { "main": true, "frame": false, "urlPattern": "^https?://(\\w+\\.)?pinterest\\.[a-z.]+/" },
+    "prehideSelectors": ["[role=alertdialog]:has([data-test-id=\"cookie-consent-banner\"])"],
+    "detectCmp": [{ "exists": "[role=alertdialog] [data-test-id=\"cookie-consent-banner\"]" }],
+    "detectPopup": [{ "visible": "[role=alertdialog]:has([data-test-id=\"cookie-consent-banner\"])" }],
+    "optIn": [
+        {
+            "waitForThenClick": "div:has(> [data-test-id=\"cookie-consent-banner\"]) + div div:nth-child(1) > button",
+            "retry": 10,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div:has(> [data-test-id=\"cookie-consent-banner\"]) + div div:nth-child(2) > button",
+            "retry": 10,
+            "retryInterval": 500
+        },
+        { "waitForVisible": "[role=alertdialog]:has([data-test-id=\"cookie-consent-banner\"])", "check": "none" }
+    ],
+    "test": [{ "wait": 1000 }, { "eval": "EVAL_PINTEREST_TEST" }]
+}

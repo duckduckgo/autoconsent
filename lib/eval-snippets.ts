@@ -252,6 +252,8 @@ export const snippets = {
                     .split('=')[1],
             ),
         ).status === 'deny',
+    EVAL_PINTEREST_TEST: () =>
+        Object.values(JSON.parse(localStorage.getItem('unauthCookiePreferences'))).every((p) => !p.allow_marketing_cookies),
     EVAL_PORSCHE_USERCENTRICS_TEST: () => JSON.parse(localStorage.getItem('uc_settings')).services.some((s) => !s.status),
     EVAL_POVR_GOBACK: () => window.history.back() || true,
     EVAL_PUBTECH_0: () =>

@@ -1,0 +1,20 @@
+{
+    "cmp": "pinterest",
+    "note": "the server-rendered banner can ignore clicks until hydration, hence the click retries",
+    "tests": [
+        {
+            "note": "pinterest.de redirects to de.pinterest.com, which shows the banner in every region",
+            "sites": ["http://pinterest.de/"]
+        },
+        {
+            "note": "www.pinterest.com shows the banner only to UK and EEA visitors",
+            "sites": ["https://www.pinterest.com/"],
+            "options": { "skipRegions": ["US", "CA", "AU", "JP", "CH"] }
+        },
+        {
+            "note": "mobile web layout",
+            "sites": ["http://pinterest.de/"],
+            "options": { "mobile": true }
+        }
+    ]
+}
