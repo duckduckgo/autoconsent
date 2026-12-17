@@ -1,0 +1,17 @@
+{
+    "name": "bb.com.br",
+    "vendorUrl": "https://www.bb.com.br/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?bb\\.com\\.br/"
+    },
+    "prehideSelectors": ["bb-cookies-wc .bb-cookies"],
+    "detectCmp": [{ "exists": "bb-cookies-wc" }],
+    "detectPopup": [{ "visible": "bb-cookies-wc .bb-cookies" }],
+    "optIn": [{ "waitForThenClick": "bb-cookies-wc .bb-cookies .buttons > button:last-of-type" }],
+    "optOut": [
+        { "waitForThenClick": "bb-cookies-wc .bb-cookies .buttons > button:first-of-type" },
+        { "waitForThenClick": "bb-cookies-modal .option > .itens:last-of-type" },
+        { "waitForThenClick": "bb-cookies-modal .action button[data-bb-rotulo='OK']" }
+    ],
+    "test": [{ "cookieContains": "level=2" }]
+}

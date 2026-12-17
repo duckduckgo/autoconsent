@@ -1,3 +1,38 @@
+# v19.3.0 (Thu Dec 17 2026)
+
+#### Rules
+
+- Rule update: bundesarchiv-cookiebanner [#3900](https://github.com/duckduckgo/autoconsent/pull/3900) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: CPM crawl #3493: renater.fr [#3899](https://github.com/duckduckgo/autoconsent/pull/3899) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: dinelpris [#3883](https://github.com/duckduckgo/autoconsent/pull/3883) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: christianiateaterscene [#3858](https://github.com/duckduckgo/autoconsent/pull/3858) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: rentersrente.no [#3823](https://github.com/duckduckgo/autoconsent/pull/3823) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: tirto-id [#3614](https://github.com/duckduckgo/autoconsent/pull/3614) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: bb.com.br [#3613](https://github.com/duckduckgo/autoconsent/pull/3613) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: visma-gat [#3885](https://github.com/duckduckgo/autoconsent/pull/3885) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: tripla [#3875](https://github.com/duckduckgo/autoconsent/pull/3875) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: nst-gdpr-consent [#3850](https://github.com/duckduckgo/autoconsent/pull/3850) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: viagogo [#3746](https://github.com/duckduckgo/autoconsent/pull/3746) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: dhgate [#3706](https://github.com/duckduckgo/autoconsent/pull/3706) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: burpee.com, plumrocket-cookie-consent [#3645](https://github.com/duckduckgo/autoconsent/pull/3645) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: CPM crawl #13828: jobfh.live [#3898](https://github.com/duckduckgo/autoconsent/pull/3898) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: CPM feedback: bobswatches.com [#3809](https://github.com/duckduckgo/autoconsent/pull/3809) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: CPM crawl #6866: ilmatieteenlaitos.fi [#3897](https://github.com/duckduckgo/autoconsent/pull/3897) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: erlenbach-ch [#3894](https://github.com/duckduckgo/autoconsent/pull/3894) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: meplayable [#3893](https://github.com/duckduckgo/autoconsent/pull/3893) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: bip-cookies-info [#3821](https://github.com/duckduckgo/autoconsent/pull/3821) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+
+#### Other
+
+- Revert "Rule update: CPM feedback: blabbermouth.net" [#3896](https://github.com/duckduckgo/autoconsent/pull/3896) ([@mgurgel](https://github.com/mgurgel))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Marcos Gurgel ([@mgurgel](https://github.com/mgurgel))
+
+---
+
 # v19.2.0 (Wed Dec 16 2026)
 
 #### Rules

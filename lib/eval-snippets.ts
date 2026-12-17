@@ -106,6 +106,14 @@ export const snippets = {
         return true;
     },
     EVAL_BIGCOMMERCE_CONSENT_MANAGER_DETECT: () => !!(window.consentManager && window.consentManager.version),
+    EVAL_BOBSWATCHES_DENY: () => {
+        if (!window.BWConsent) return false;
+        // same path as the dialog's Escape key handler
+        window.BWConsent.deny('banner_dismissed');
+        return true;
+    },
+    // Rocket Loader re-fires DOMContentLoaded, which re-opens the dialog; wait until it has finished
+    EVAL_BOBSWATCHES_READY: () => document.readyState === 'complete' && (!window.__cfQR || !!window.__cfRLUnblockHandlers),
     EVAL_BORLABS_0: () =>
         !JSON.parse(
             decodeURIComponent(
@@ -189,6 +197,11 @@ export const snippets = {
         }) || true,
     EVAL_ETSY_1: () => document.querySelector('.gdpr-overlay-view button[data-wt-overlay-close]').click() || true,
     EVAL_EZOIC_0: () => ezCMP.handleAcceptAllClick(),
+    // the sticky banner's close icon is an SVG, which has no click() method
+    EVAL_FAPHOUSE_STICKY_CLOSE: () => {
+        document.querySelector('.manage-cookie-sticky-banner .icon_close')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return !document.querySelector('.manage-cookie-sticky-banner');
+    },
     EVAL_FIDES_DETECT_POPUP: () => window.Fides?.initialized,
     // Zero while the embedding page still keeps the consent iframe collapsed.
     EVAL_IFRAME_SHOWN: () => window.innerHeight > 0,

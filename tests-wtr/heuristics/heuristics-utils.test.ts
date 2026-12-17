@@ -192,6 +192,9 @@ describe('checkHeuristicPatterns with French popups', () => {
             // change.org
             'Vos paramètres de confidentialité. Nous utilisons nos propres cookies et ceux de tiers. Accepter les cookies Rejeter les cookies non essentiels Gérer les cookies',
             'Nous utilisons nos propres cookies et ceux de tiers',
+            // renater.fr
+            'Cookies et confidentialité. Ce site utilise les cookies nécessaires à son fonctionnement. Avec votre accord, il peut aussi mesurer sa fréquentation de façon anonyme pour améliorer ses contenus. Accepter Refuser',
+            'Notre site web utilise des cookies',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -206,6 +209,8 @@ describe('checkHeuristicPatterns with French popups', () => {
             'Vous pouvez refuser les cookies dans les paramètres de votre navigateur.',
             // "cookies" more than two words after "nous utilisons"
             'Nous utilisons nos propres recettes pour préparer les cookies.',
+            // "ce site utilise" not followed by "cookies"
+            'Ce site utilise les recettes de grand-mère pour ses cookies.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
@@ -504,6 +509,23 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
 
     it('does not detect unrelated Norwegian text', () => {
         expect(checkHeuristicPatterns('Vi bruker skattemeldingen til å beregne skatten din').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Finnish popups', () => {
+    it('detects Finnish cookie notices', () => {
+        const texts = [
+            'Jotta verkkopalvelumme käyttö olisi mahdollisimman sujuvaa ja helppoa, hyödynnämme sivustolla evästeitä.',
+            'Käytämme evästeitä parantaaksemme käyttökokemustasi.',
+            'Tämä sivusto käyttää evästeitä.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Finnish text', () => {
+        expect(checkHeuristicPatterns('Käytämme vain kotimaisia raaka-aineita ja leivomme omat keksit').patterns).to.have.length(0);
     });
 });
 
@@ -1110,6 +1132,18 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Bare nødvendige informasjonskapsler')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Les mer om hvordan vi bruker informasjonskapsler')).not.to.equal('reject');
+    });
+
+    it('matches Finnish buttons', () => {
+        expect(classifyButtonTextRegex('Salli vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hyväksy vain välttämättömät evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää kaikki')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää')).to.equal('reject');
+        expect(classifyButtonTextRegex('Salli kaikki evästeet')).to.equal('accept');
+        expect(classifyButtonTextRegex('Hyväksy kaikki')).to.equal('accept');
+        expect(classifyButtonTextRegex('Hyväksy')).to.equal('accept');
+        expect(classifyButtonTextRegex('Evästeasetukset')).not.to.equal('reject');
     });
 
     it('matches Greek buttons, with and without tonos', () => {

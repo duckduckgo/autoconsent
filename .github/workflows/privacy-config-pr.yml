@@ -54,8 +54,7 @@ jobs:
               with:
                   path: privacy-configuration/
                   add-paths: |
-                      overrides/*
-                      features/autoconsent.json
+                      features/autoconsent.jsonc
                   commit-message: Update autoconsent to ${{ env.TAG }}
                   branch: update-autoconsent
                   title: Update autoconsent to ${{ env.TAG }}
