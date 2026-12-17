@@ -29,6 +29,20 @@ describe('generic stage blocking measure', () => {
         expect(perf.findCmpBlockingGeneric[0]).to.be.at.least(0);
     });
 
+    it('counts steps that run after an await in the same task', async () => {
+        const cmp = autoconsent.rules.find((r) => r.name === 'test')!;
+        cmp.detectCmp = async () => {
+            await Promise.resolve(); // like a rule's second step, or an `any`'s second branch
+            const start = performance.now();
+            while (performance.now() - start < 30) {
+                // block the main thread
+            }
+            return false;
+        };
+        await autoconsent.findCmp(0);
+        expect(autoconsent.measurePerformance().findCmpBlockingGeneric[0]).to.be.at.least(30);
+    });
+
     it('records the blocking time with batching disabled', async () => {
         autoconsent.config.detectionBatchSize = 0;
         await autoconsent.findCmp(0);

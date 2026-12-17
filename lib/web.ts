@@ -29,21 +29,23 @@ export function filterCMPs(rules: AutoCMP[], config: Config) {
 }
 
 /**
- * How long the task that started `checks` at `start` ran, in ms: until the last of them settled within it. Checks that wait
- * on a timer or an eval settle in later tasks and don't count, so a task scheduled now closes the window.
+ * How long a batch of detectCmp checks, started at `start`, blocked the page, in ms.
+ * Calling a check runs its first step right away, but its later steps (such as an `any`'s other branches) run as microtasks
+ * in the same task, so timing the call alone would miss them. The batch blocks the page until the last check that settles
+ * before the next task starts. Checks still waiting on a timer or an eval by then don't count.
  */
-function timeTask(checks: Promise<void>[], start: number): Promise<number> {
-    let end = performance.now();
-    let taskOver = false;
-    checks.forEach((check) =>
+async function timeBatch(cmpDetections: Promise<void>[], start: number): Promise<number> {
+    let end = performance.now(); // the first step in every CMP detection is already done synchronously by now
+    for (const check of cmpDetections) {
         check.then(() => {
-            if (!taskOver) end = performance.now();
-        }),
-    );
-    return yieldToMain().then(() => {
-        taskOver = true;
-        return end - start;
-    });
+            // after every CMP, update the end mark
+            // these will trigger in the same macrotask unless the steps contain evals or timers, see below
+            end = performance.now();
+        });
+    }
+    await yieldToMain(); // this will queue a new macrotask, but microtasks including the checks above will finish before the other scripts kick in
+    // after the await, we're now in the next macrotask: there might still be checks pending evals or waits, but we won't count them towards this batch
+    return end - start;
 }
 
 export default class AutoConsent {
@@ -388,7 +390,7 @@ export default class AutoConsent {
             const batchStart = performance.now();
             const batch = ruleGroup.slice(i, i + batchSize).map(runDetectCmp);
             checks.push(...batch);
-            this.config.performanceLoggingEnabled && batchTimes.push(timeTask(batch, batchStart));
+            this.config.performanceLoggingEnabled && batchTimes.push(timeBatch(batch, batchStart));
         }
         await Promise.all(checks);
         if (this.config.performanceLoggingEnabled) {
