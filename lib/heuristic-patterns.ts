@@ -915,6 +915,7 @@ export const SETTINGS_PATTERNS = [
     'cookiestatement instellingen',
     /^details (tonen|weergeven)$/,
     'instellingen',
+    'instellen',
     'meer opties',
     'zelf instellen',
 
