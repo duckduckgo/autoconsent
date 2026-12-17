@@ -1,0 +1,9 @@
+{
+    "cmp": "cookies-msg-close",
+    "note": "notice-only bar from a shared Polish site template; the only control is an icon-only close (X) link, which dismisses the notice",
+    "tests": [
+        {
+            "sites": ["https://studiobuffo.com.pl/", "https://finansowachata.pl/", "https://ppo.pl/"]
+        }
+    ]
+}
