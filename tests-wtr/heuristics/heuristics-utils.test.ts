@@ -657,6 +657,7 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Välj nedan vilka cookies du tillåter oss att använda. Acceptera alla Endast nödvändiga',
             'momondo och dess partners vill använda cookies eller liknande teknik för att lagra och/eller komma åt information på och om din enhet',
             'Lagra och/eller få åtkomst till information på en enhet',
+            'Vi skulle vilja använda statistikkakor i syfte att löpande förbättra webbplatsen.',
         ]);
     });
 
@@ -665,6 +666,7 @@ describe('checkHeuristicPatterns with more Swedish wording', () => {
             'Vi använder förnybar energi och endast nödvändiga resurser',
             'Vi använder bara ekologiska råvaror i våra bakverk',
             'Recept på kakor och bullar till fikat',
+            'Du kan använda pannkakor eller sockerkakor i receptet',
             'Sök och jämför billiga flyg online. Vart vill du resa?',
             'Välkommen till ett roligare sparande i aktier och fonder',
         ]);
@@ -1259,10 +1261,13 @@ describe('classifyButtonTextRegex with more button labels', () => {
             'Du kan sige nej tak til statistik',
             'Avslå',
             'Avvis alle cookies',
+            'Nej, jag godkänner inte statistikkakor',
+            'Tillåt inte cookies',
+            'Acceptera inte',
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('reject');
         }
-        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak']) {
+        for (const text of ['Ja, ik accepteer optimale cookies', 'Avslått', 'Tak', 'Ja, jag godkänner statistikkakor']) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('reject');
         }
     });
@@ -1459,6 +1464,12 @@ describe('isDialogLikeElement', () => {
     it('returns true for element with role="dialog"', () => {
         const div = document.createElement('div');
         div.setAttribute('role', 'dialog');
+        expect(isDialogLikeElement(div)).to.be.true;
+    });
+
+    it('returns true for element with role="alertdialog"', () => {
+        const div = document.createElement('div');
+        div.setAttribute('role', 'alertdialog');
         expect(isDialogLikeElement(div)).to.be.true;
     });
 

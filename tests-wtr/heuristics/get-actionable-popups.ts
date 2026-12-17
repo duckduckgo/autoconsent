@@ -207,6 +207,14 @@ describe('getActionablePopups', () => {
             expect(popups.length).to.equal(1);
         });
 
+        it('finds static popup with role="alertdialog" without hit-testing', () => {
+            showPopup('popup-role-alertdialog');
+
+            const popups = getActionablePopups();
+
+            expect(popups.map((p) => p.element.id)).to.deep.equal(['popup-role-alertdialog']);
+        });
+
         it('finds popup with aria-modal="true"', () => {
             showPopup('popup-aria-modal');
 

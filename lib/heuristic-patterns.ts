@@ -372,8 +372,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // e.g. "vi använder cookies", "vi använder spårningstekniker såsom cookies", "webbplatsen använder kakor"
     /(?:vi|webbplatsen|webbplats|sajten|sidan)\s+använder.{0,60}(?:cookies|kakor)/gi,
     // any subject and inverted order: "Svenska kraftnät använder kakor", "använder vi också cookies", "vill använda cookies",
-    // "vi sätter inga egna cookies"
-    /\b(?:använd(?:er|a)|sätter|nyttjar) (?:vi |sig av |oss av )?(?:\S+ ){0,3}(?:cookies|kakor)\b/gi,
+    // "vi sätter inga egna cookies", compounds: "vill använda statistikkakor"
+    /\b(?:använd(?:er|a)|sätter|nyttjar) (?:vi |sig av |oss av )?(?:\S+ ){0,3}(?:statistik|analys|marknadsförings|spårnings|tredjeparts)?(?:cookies|kakor)\b/gi,
     // passive: "på webbplatsen används kakor", "kakor används för att …"
     /\banvänds (?:\S+ ){0,2}(?:cookies|kakor)\b|\b(?:cookies|kakor)\b.{0,60}\banvänds\b/gi,
     ANVANDNING_AV_COOKIES,
@@ -606,7 +606,9 @@ const REJECT_PATTERNS_SWEDISH = [
 
     /strikt nödvändig/is,
 
-    'tillåt inte cookies',
+    // "nej, jag godkänner inte statistikkakor", "acceptera inte"
+    /^(nej,?\s+)?(jag\s+)?(godkänn\w*|accepter\w*|tillåt\w*)\s+inte\b/is,
+
     'jag accepterar endast grundläggande kakor',
 ];
 

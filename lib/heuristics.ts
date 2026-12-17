@@ -398,7 +398,8 @@ export function isDialogLikeElement(node: HTMLElement): boolean {
     if (node.tagName === 'DIALOG' && node.hasAttribute('open')) {
         return true;
     }
-    if (node.getAttribute('role') === 'dialog' || node.getAttribute('aria-modal') === 'true') {
+    const role = node.getAttribute('role');
+    if (role === 'dialog' || role === 'alertdialog' || node.getAttribute('aria-modal') === 'true') {
         return true;
     }
     return false;
