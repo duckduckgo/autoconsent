@@ -1,0 +1,15 @@
+{
+    "name": "nazwa.pl",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?nazwa\\.pl/" },
+    "prehideSelectors": [".new-policy-box"],
+    "detectCmp": [{ "exists": ".new-policy-box .agreement .modal-box__buttons--settings" }],
+    "detectPopup": [{ "visible": ".new-policy-box .agreement" }],
+    "optIn": [{ "waitForThenClick": ".new-policy-box .agreement .modal-box__buttons--save-all" }],
+    "optOut": [
+        { "waitForThenClick": ".new-policy-box .agreement .modal-box__buttons--settings" },
+        { "waitForVisible": ".new-policy-box .settings" },
+        { "waitForThenClick": ".new-policy-box .settings .modal-box__buttons--save" },
+        { "waitForVisible": ".new-policy-box", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cm_policy=" }, { "cookieContains": "analytics_storage%3Dfalse" }]
+}

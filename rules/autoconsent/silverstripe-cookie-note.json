@@ -1,0 +1,43 @@
+{
+    "name": "silverstripe-cookie-note",
+    "prehideSelectors": ["#cookie-note-id:has(#analytics-on-off-id)"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-note-id #analytics-on-off-id"
+        },
+        {
+            "exists": "#cookie-note-id #cookie-button-div"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-note-id"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-note-id #analytics-on-button-div"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookie-note-id #analytics-on-off-id:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookie-note-id #analytics-on-off-id"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookie-note-id #cookie-button-div"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookie-note-id",
+            "check": "none"
+        }
+    ]
+}

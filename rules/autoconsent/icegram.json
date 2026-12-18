@@ -4,6 +4,9 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
+            "exists": "div.ig_container"
+        },
+        {
             "exists": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' ig_container ')][not(.//input[@type='email'])][.//div[contains(@class, 'ig_message')][contains(translate(., 'COKIE', 'cokie'), 'cookie')]]"
         }
     ],

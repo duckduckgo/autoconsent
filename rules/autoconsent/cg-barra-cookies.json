@@ -1,0 +1,9 @@
+{
+    "name": "cg-barra-cookies",
+    "prehideSelectors": ["#cg-barra-cookies"],
+    "detectCmp": [{ "exists": "#cg-barra-cookies .cg-cookies-ok" }],
+    "detectPopup": [{ "visible": "#cg-barra-cookies .cg-cookies-ok" }],
+    "optIn": [{ "waitForThenClick": "#cg-barra-cookies .cg-cookies-ok" }],
+    "optOut": [{ "waitForThenClick": "#cg-barra-cookies .cg-cookies-ok" }],
+    "test": [{ "visible": "#cg-barra-cookies", "check": "none" }]
+}

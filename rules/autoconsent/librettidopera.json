@@ -1,0 +1,34 @@
+{
+    "name": "librettidopera.it",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?librettidopera\\.it/"
+    },
+    "prehideSelectors": ["#ppcookies"],
+    "detectCmp": [{ "exists": "#ppcookies" }],
+    "detectPopup": [{ "any": [{ "visible": "#ppcookies" }, { "visible": ".fc-consent-root .fc-dialog-container" }] }],
+    "optIn": [
+        { "click": "#cookies.attivo", "optional": true },
+        { "waitForThenClick": ".fc-consent-root .fc-cta-consent", "timeout": 6000, "optional": true }
+    ],
+    "optOut": [
+        {
+            "comment": "notice-only banner, closed by its flag toggle",
+            "if": { "visible": "#ppcookies" },
+            "then": [{ "click": "#cookies.attivo" }, { "waitForVisible": "#ppcookies", "check": "none", "timeout": 3000 }]
+        },
+        {
+            "comment": "this rule takes priority over funding-choices, whose EU dialog often loads after the notice",
+            "waitForVisible": ".fc-consent-root .fc-dialog-container",
+            "timeout": 6000,
+            "optional": true
+        },
+        {
+            "if": { "visible": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                { "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
+    ]
+}

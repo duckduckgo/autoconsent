@@ -12,8 +12,13 @@
             "then": [{ "click": ["#cmp-app-container iframe", ".cmp__notice-buttons .is-secondary"] }]
         },
         {
-            "waitForThenClick": ["#cmp-app-container iframe", ".cmp__dialog-footer-buttons .is-secondary"],
-            "timeout": 5000
+            "any": [
+                {
+                    "waitForThenClick": ["#cmp-app-container iframe", ".cmp__dialog-footer-buttons .is-secondary"],
+                    "timeout": 5000
+                },
+                { "hide": "#cmp-app-container" }
+            ]
         }
     ],
     "test": [{ "waitForVisible": "#cmp-app-container iframe", "check": "none", "timeout": 3000 }]

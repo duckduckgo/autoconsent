@@ -1,0 +1,29 @@
+{
+    "name": "tirto-id",
+    "vendorUrl": "https://tirto.id/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(tirto|diajeng)\\.id/"
+    },
+    "prehideSelectors": ["#cookie-banner.cookie"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner.cookie #accept-all"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner.cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner.cookie #accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-banner.cookie"
+        }
+    ]
+}

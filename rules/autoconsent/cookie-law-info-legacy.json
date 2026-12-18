@@ -1,0 +1,18 @@
+{
+    "name": "cookie-law-info-legacy",
+    "vendorUrl": "https://wordpress.org/plugins/cookie-law-info/",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie-law-info-bar"],
+    "detectCmp": [
+        { "exists": "#cookie-law-info-bar" },
+        {
+            "exists": "#cookie-law-info-bar [id^='cookie_action_close_header_']",
+            "negated": true,
+            "comment": "1.5.x has no reject button; leave bars with an added one (a suffixed copy of the accept button) to the heuristic"
+        },
+        { "eval": "EVAL_COOKIE_LAW_INFO_LEGACY_DETECT" }
+    ],
+    "detectPopup": [{ "visible": "#cookie-law-info-bar" }],
+    "optIn": [{ "waitForThenClick": "#cookie-law-info-bar #cookie_action_close_header" }],
+    "optOut": [{ "hide": "#cookie-law-info-bar" }]
+}

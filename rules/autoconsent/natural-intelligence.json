@@ -2,7 +2,14 @@
     "name": "natural-intelligence",
     "vendorUrl": "https://www.naturalint.com/",
     "prehideSelectors": ["#cookiesDashboard,#cookieConsent.tc-privacy-override"],
-    "detectCmp": [{ "exists": "#cookiesDashboard #preferences_consent_top_modal,#cookieConsent #cookie_top_setting_btn" }],
+    "detectCmp": [
+        {
+            "any": [
+                { "exists": "#cookiesDashboard #preferences_consent_top_modal" },
+                { "exists": "#cookieConsent #cookie_top_setting_btn" }
+            ]
+        }
+    ],
     "detectPopup": [{ "visible": "#cookiesDashboard,#cookieConsent", "check": "any" }],
     "optIn": [{ "waitForThenClick": "#cookiesDashboard #submit_consent_top_modal,#cookieConsent #cookie_top_accept_btn" }],
     "optOut": [

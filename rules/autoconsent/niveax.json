@@ -1,0 +1,19 @@
+{
+    "name": "niveax",
+    "vendorUrl": "https://www.beiersdorf.com/",
+    "cosmetic": false,
+    "prehideSelectors": [".nx-cookie-policy-popup"],
+    "detectCmp": [{ "exists": ".nx-cookie-policy-popup .bdf-cookie-policy-change" }],
+    "detectPopup": [{ "visible": ".nx-cookie-policy-popup--show .bdf-cookie-policy-change" }],
+    "optIn": [{ "waitForThenClick": ".nx-cookie-policy-popup .bdf-cookie-policy-accept" }],
+    "optOut": [
+        { "waitForThenClick": ".nx-cookie-policy-popup .bdf-cookie-policy-change" },
+        { "waitFor": "[data-module=\"CookieSettings\"][data-module-initialized=\"true\"] .bdf-cookie-policy-toggle", "timeout": 10000 },
+        {
+            "if": { "exists": ".bdf-cookie-policy-toggle:checked" },
+            "then": [{ "click": ".bdf-cookie-policy-toggle:checked", "all": true }]
+        },
+        { "waitForThenClick": ".nx-cookie-settings-btn", "optional": true }
+    ],
+    "test": [{ "cookieContains": "PerformanceCookiesDisabled=1" }, { "cookieContains": "MarketingCookiesDisabled=1" }]
+}

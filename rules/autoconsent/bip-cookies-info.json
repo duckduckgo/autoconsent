@@ -1,0 +1,25 @@
+{
+    "name": "bip-cookies-info",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookies-info:has(> button.close-cookies-info)"],
+    "detectCmp": [
+        {
+            "exists": "#cookies-info > button.close-cookies-info"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookies-info > button.close-cookies-info"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookies-info > button.close-cookies-info"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookies-info"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "cmp": "shopify-warehouse-cookie-bar",
+    "note": "Shopify Warehouse theme (older versions) cookie bar with a single Accept button and no reject or dismiss control, so the rule hides it. Newer versions with a Decline button are not matched.",
+    "tests": [
+        {
+            "note": "Shown in all regions",
+            "sites": [
+                "https://shutterbugcph.dk/",
+                "https://penningtonquilts.com/",
+                "https://internetdiesel.com/",
+                "https://www.atlantia.ca/"
+            ]
+        }
+    ]
+}
