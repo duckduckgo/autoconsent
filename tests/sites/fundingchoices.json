@@ -2,9 +2,10 @@
     "cmp": "funding-choices",
     "tests": [
         {
+            "note": "no Funding Choices dialog from the NL proxy",
             "sites": ["https://radiostationusa.fm/", "https://hbr.org/", "https://www.dinarguru.com/"],
             "options": {
-                "skipRegions": ["US", "GB"]
+                "skipRegions": ["US", "GB", "NL"]
             }
         },
         {
