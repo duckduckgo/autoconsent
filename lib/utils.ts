@@ -111,6 +111,7 @@ export function normalizeConfig(providedConfig: any): Config {
         heuristicPopupSearchTimeout: 100,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
+        detectMultipleCmps: true, // on unless the remote config turns it off
     };
     const updatedConfig: Config = copyObject(defaultConfig);
     // filter out any unknown entries
