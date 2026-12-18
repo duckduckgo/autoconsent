@@ -2,14 +2,25 @@
     "cmp": "funding-choices",
     "tests": [
         {
-            "sites": [
-                "https://www.tokyo-sports.co.jp/",
-                "https://radiostationusa.fm/",
-                "https://hbr.org/",
-                "https://www.dinarguru.com/",
-                "http://biketrailspfannenstiel.ch/"
-            ],
-            "options": { "skipRegions": ["US", "GB"] }
+            "note": "no Funding Choices dialog from the NL proxy",
+            "sites": ["https://radiostationusa.fm/", "https://hbr.org/", "https://www.dinarguru.com/"],
+            "options": {
+                "skipRegions": ["US", "GB", "NL"]
+            }
+        },
+        {
+            "note": "no Funding Choices dialog from the NL proxy",
+            "sites": ["https://www.tokyo-sports.co.jp/"],
+            "options": {
+                "skipRegions": ["GB", "NL", "US"]
+            }
+        },
+        {
+            "note": "no Funding Choices dialog from the NL proxy on some builds",
+            "sites": ["http://biketrailspfannenstiel.ch/"],
+            "options": {
+                "skipRegions": ["GB", "NL", "US"]
+            }
         }
     ]
 }
