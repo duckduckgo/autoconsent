@@ -6,7 +6,7 @@
     "detectCmp": [
         {
             "comment": "the library always renders #cc_div; custom clones of its markup without it are left to the heuristic",
-            "exists": "#cc--main #cc_div, #cc_div #s-cnt"
+            "any": [{ "exists": "#cc--main #cc_div" }, { "exists": "#cc_div #s-cnt" }]
         },
         {
             "comment": "notice-only configs without settings or optional categories are left to the heuristic",

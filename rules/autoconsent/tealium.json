@@ -1,7 +1,11 @@
 {
     "name": "Tealium",
     "prehideSelectors": ["#__tealiumGDPRecModal,#__tealiumGDPRcpPrefs,#__tealiumImplicitmodal,#consent-layer"],
-    "detectCmp": [{ "exists": "#__tealiumGDPRecModal *,#__tealiumGDPRcpPrefs *,#__tealiumImplicitmodal *" }, { "eval": "EVAL_TEALIUM_0" }],
+    "detectCmp": [
+        { "any": [{ "exists": "#__tealiumGDPRecModal" }, { "exists": "#__tealiumGDPRcpPrefs" }, { "exists": "#__tealiumImplicitmodal" }] },
+        { "exists": "#__tealiumGDPRecModal *,#__tealiumGDPRcpPrefs *,#__tealiumImplicitmodal *" },
+        { "eval": "EVAL_TEALIUM_0" }
+    ],
     "detectPopup": [
         { "visible": "#__tealiumGDPRecModal *,#__tealiumGDPRcpPrefs *,#__tealiumImplicitmodal *", "check": "any" },
         { "eval": "EVAL_TEALIUM_NO_DECISION" }

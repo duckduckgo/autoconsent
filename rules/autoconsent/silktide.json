@@ -2,7 +2,7 @@
     "name": "silktide",
     "vendorUrl": "https://silktide.com/consent-manager/",
     "prehideSelectors": ["#silktide-banner", "#silktide-backdrop", "#stcm-banner"],
-    "detectCmp": [{ "exists": "#silktide-banner, #stcm-banner" }],
+    "detectCmp": [{ "any": [{ "exists": "#silktide-banner" }, { "exists": "#stcm-banner" }] }],
     "detectPopup": [{ "visible": "#silktide-banner, #stcm-banner", "check": "any" }],
     "optIn": [{ "waitForThenClick": "#silktide-banner .accept-all, #stcm-banner .stcm-accept-all" }],
     "optOut": [
