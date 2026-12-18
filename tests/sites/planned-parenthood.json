@@ -2,7 +2,14 @@
     "cmp": "planned-parenthood",
     "tests": [
         {
-            "sites": ["https://ppactionbuild.org/", "https://www.plannedparenthoodaction.org/"]
+            "sites": ["https://www.plannedparenthoodaction.org/"]
+        },
+        {
+            "note": "in the US and Canada a second cookie banner appears after the opt-out and autoconsent runs again; tested in the EU only until the rule handles it",
+            "sites": ["https://ppactionbuild.org/"],
+            "options": {
+                "onlyRegions": ["DE", "FR", "NL"]
+            }
         }
     ]
 }

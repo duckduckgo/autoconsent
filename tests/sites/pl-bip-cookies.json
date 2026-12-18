@@ -7,7 +7,10 @@
         },
         {
             "sites": ["https://bip.um.wroc.pl/"],
-            "note": "#cookies-info bar with an Akceptuj button"
+            "note": "#cookies-info bar with an Akceptuj button; slow to load outside Europe",
+            "options": {
+                "timeout": 60000
+            }
         }
     ]
 }
