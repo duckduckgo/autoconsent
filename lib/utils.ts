@@ -84,6 +84,12 @@ export function copyObject(data: any) {
     return JSON.parse(JSON.stringify(data));
 }
 
+// Config keys that the remote config's settings may set, each with a check of its value
+const remoteSettingChecks: Partial<Record<keyof Config, (value: unknown) => boolean>> = {
+    heuristicPopupSearchTimeout: (value) => Number.isInteger(value) && (value as number) > 0,
+    detectMultipleCmps: (value) => typeof value === 'boolean',
+};
+
 export function normalizeConfig(providedConfig: any): Config {
     const defaultConfig: Config = {
         enabled: true,
@@ -115,6 +121,16 @@ export function normalizeConfig(providedConfig: any): Config {
         detectMultipleCmps: false,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
+    // remote settings override the defaults, but not the config the app sets explicitly
+    const remoteSettings = providedConfig.remoteSettings;
+    if (remoteSettings && typeof remoteSettings === 'object') {
+        for (const [key, isValid] of Object.entries(remoteSettingChecks)) {
+            if (isValid(remoteSettings[key])) {
+                // @ts-expect-error - the check above validated the value for this key
+                updatedConfig[key] = remoteSettings[key];
+            }
+        }
+    }
     // filter out any unknown entries
     for (const key of Object.keys(defaultConfig)) {
         if (typeof providedConfig[key] !== 'undefined') {

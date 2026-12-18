@@ -1,4 +1,4 @@
-import { MessageSender, AutoCMP, RuleBundle, Config, ConsentState } from './types';
+import { MessageSender, AutoCMP, RuleBundle, Config, ConsentState, ProvidedConfig } from './types';
 import { AutoConsentCMPRule, SUPPORTED_RULE_STEP_VERSION } from './rules';
 import { BackgroundMessage, InitMessage } from './messages';
 import { evalState, resolveEval } from './eval-handler';
@@ -14,7 +14,7 @@ import { decodeRules } from './encoding';
 export { snippets as evalSnippets } from './eval-snippets';
 export { filterCompactRules, encodeRules, decodeRules } from './encoding';
 export type { CompactRuleStep, CompactCMPRuleStep, CompactCMPRule, CompactCMPRuleset, IndexedCMPRuleset } from './encoding';
-export type { ConsentState, Config, RuleBundle } from './types';
+export type { ConsentState, Config, ProvidedConfig, RuleBundle } from './types';
 export type * from './rules';
 export type * from './messages';
 
@@ -71,7 +71,7 @@ export default class AutoConsent {
     protected focusedElement?: HTMLElement;
     fundingChoicesCheck?: Promise<void>; // the background check started after the first successful opt-out
 
-    constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
+    constructor(sendContentMessage: MessageSender, config: ProvidedConfig | null = null, declarativeRules: RuleBundle | null = null) {
         evalState.sendContentMessage = sendContentMessage;
         this.sendContentMessage = sendContentMessage;
         this.rules = [];
@@ -102,7 +102,7 @@ export default class AutoConsent {
         return this.#config;
     }
 
-    initialize(config: Partial<Config>, declarativeRules: RuleBundle | null) {
+    initialize(config: ProvidedConfig, declarativeRules: RuleBundle | null) {
         const normalizedConfig = normalizeConfig(config);
         normalizedConfig.logs.lifecycle && console.log('autoconsent init', window.location.href);
         this.#config = normalizedConfig;

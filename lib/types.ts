@@ -86,6 +86,14 @@ export type Config = {
     detectMultipleCmps: boolean; // after a successful opt-out, also opt out of a Funding Choices dialog shown on top of it
 };
 
+/**
+ * The config an app passes in. `remoteSettings` is the `settings` object of the autoconsent feature in the remote config,
+ * passed as is: the engine reads the keys it supports, so a new setting needs no app changes.
+ */
+export type ProvidedConfig = Partial<Config> & {
+    remoteSettings?: Record<string, unknown>;
+};
+
 export type LifecycleState =
     | 'loading'
     | 'initialized'

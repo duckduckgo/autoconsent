@@ -1,5 +1,5 @@
 import { snippets } from './eval-snippets';
-import { Config, ConsentState, RuleBundle } from './types';
+import { Config, ConsentState, ProvidedConfig, RuleBundle } from './types';
 
 export type BackgroundMessage =
     InitResponseMessage | EvalResponseMessage | OptOutMessage | OptInMessage | SelfTestMessage | MeasurePerformanceMessage;
@@ -90,7 +90,7 @@ export type ErrorMessage = {
 export type InitResponseMessage = {
     type: 'initResp';
     rules: RuleBundle;
-    config: Config;
+    config: Config & Pick<ProvidedConfig, 'remoteSettings'>;
 };
 
 export type EvalResponseMessage = {
