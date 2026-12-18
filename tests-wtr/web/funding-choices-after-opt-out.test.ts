@@ -18,6 +18,7 @@ function createTestConfig(overrides: Partial<Config> = {}): Config {
         enableHeuristicDetection: false,
         enablePopupMutationObserver: false,
         heuristicMode: 'off',
+        detectMultipleCmps: true,
         visualTest: false,
         logs: {
             lifecycle: false,
@@ -47,7 +48,6 @@ function createMockCMP(overrides: Partial<AutoCMP> = {}): AutoCMP {
         detectPopup: async () => true,
         optOut: async () => true,
         optIn: async () => true,
-        openCmp: async () => true,
         test: async () => true,
         ...overrides,
     };
@@ -266,6 +266,17 @@ describe('AutoConsent: Funding Choices after an opt-out', () => {
             const result = await autoconsent.doOptOut();
 
             expect(result).to.be.true;
+            expect(autoconsent.fundingChoicesCheck).to.be.undefined;
+            expect(fcDetect.called).to.be.false;
+        });
+
+        it('when detectMultipleCmps is not set', async () => {
+            setUp({ detectMultipleCmps: undefined });
+            const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
+
+            await autoconsent.doOptOut();
+
+            expect(autoconsent.config.detectMultipleCmps).to.be.false;
             expect(autoconsent.fundingChoicesCheck).to.be.undefined;
             expect(fcDetect.called).to.be.false;
         });

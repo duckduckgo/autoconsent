@@ -179,6 +179,7 @@ export async function injectAutoconsent(page, options, provider, extension = {})
         enableGeneratedRules: true,
         enableHeuristicDetection: true,
         heuristicMode: options.heuristicMode ?? 'tier2',
+        detectMultipleCmps: true,
         // The engine runs in the isolated world; eval snippets are forwarded to the main world.
         isMainWorld: false,
         logs: { lifecycle: true, rulesteps: true, detectionsteps: false, evals: false, errors: true, messages: false, waits: false },
