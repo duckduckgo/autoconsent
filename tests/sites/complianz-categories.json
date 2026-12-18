@@ -3,11 +3,16 @@
     "tests": [
         {
             "sites": ["https://massalaves.es/"],
-            "options": { "skipRegions": ["GB"] }
+            "options": {
+                "skipRegions": ["GB"]
+            }
         },
         {
+            "note": "no popup from the CH proxy",
             "sites": ["https://hypotheses.org/"],
-            "options": { "skipRegions": ["US", "GB"] }
+            "options": {
+                "skipRegions": ["CH", "GB", "US"]
+            }
         }
     ]
 }
