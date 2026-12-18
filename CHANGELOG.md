@@ -1,3 +1,38 @@
+# v19.4.0 (Fri Dec 18 2026)
+
+#### Rules
+
+- Rule sweep: remove 1, fix 2, update specs of 3 rules [#3908](https://github.com/duckduckgo/autoconsent/pull/3908) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: CPM crawl #17075: irasutoya.com [#3907](https://github.com/duckduckgo/autoconsent/pull/3907) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule sweep: remove 2, replace 1, fix 1, add 1, update specs of 3 rules [#3905](https://github.com/duckduckgo/autoconsent/pull/3905) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule sweep: remove 1, fix 1, update specs of 1 rules [#3909](https://github.com/duckduckgo/autoconsent/pull/3909) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: funding-choices-us [#3910](https://github.com/duckduckgo/autoconsent/pull/3910) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: tamiyausa.com [#3903](https://github.com/duckduckgo/autoconsent/pull/3903) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 7, fix 1, update specs of 4 rules [#3811](https://github.com/duckduckgo/autoconsent/pull/3811) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth) [@muodov](https://github.com/muodov))
+
+#### Enhancements
+
+- Opt out of a late Funding Choices dialog after another CMP's opt-out [#3457](https://github.com/duckduckgo/autoconsent/pull/3457) ([@muodov](https://github.com/muodov))
+
+#### Performance
+
+- Make generic detectCmp checks cheaper: gate XPaths, split #id lists [#3902](https://github.com/duckduckgo/autoconsent/pull/3902) ([@muodov](https://github.com/muodov))
+- Check generic-stage CMP rules in batches [#3754](https://github.com/duckduckgo/autoconsent/pull/3754) ([@muodov](https://github.com/muodov))
+
+#### CI / Release Automation
+
+- Write rules to features/autoconsent.jsonc in privacy-configuration [#3901](https://github.com/duckduckgo/autoconsent/pull/3901) ([@jonathanKingston](https://github.com/jonathanKingston))
+
+#### Authors: 5
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Jonathan Kingston ([@jonathanKingston](https://github.com/jonathanKingston))
+- Marcos Gurgel ([@mgurgel](https://github.com/mgurgel))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v19.3.0 (Thu Dec 17 2026)
 
 #### Rules
