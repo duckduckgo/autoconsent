@@ -7,6 +7,11 @@
             "options": { "skipRegions": ["US"] }
         },
         {
+            "note": "Dialog always in the site's language (Spanish, Hungarian), whatever the browser language",
+            "sites": ["https://forocoches.com/", "https://www.dalszoveg.hu/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
             "note": "Only \"Accept all\" plus a \"set detailed preferences\" text link; reject in the purposes view. No popup in the US",
             "sites": ["https://lecrabeinfo.net/"],
             "options": { "skipRegions": ["US"] }
