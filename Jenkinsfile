@@ -175,9 +175,9 @@ pipeline {
                         }
                     }
 
-                    // Apply the status to the PR head commit. Jenkins merges the target branch into the PR head, so HEAD^1 is the PR head
-                    // when that made a merge commit. When the PR is already up to date with the target branch, there is no merge and HEAD is the PR head.
-                    def prCommitSha = sh(script: "if git rev-parse -q --verify HEAD^2 >/dev/null; then git rev-parse HEAD^1; else git rev-parse HEAD; fi", returnStdout: true).trim()
+                    // Apply the status to the PR head commit. The checkout's ref for the PR (origin/PR-<n>) is the PR head even when HEAD is a merge,
+                    // whether Jenkins made that merge or the PR head is itself a merge commit, so HEAD^1 can't stand in for it.
+                    def prCommitSha = sh(script: "git rev-parse -q --verify refs/remotes/origin/${env.BRANCH_NAME} || git rev-parse HEAD", returnStdout: true).trim()
                     githubNotify(
                         account: 'duckduckgo',
                         repo: 'autoconsent',
