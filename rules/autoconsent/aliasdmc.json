@@ -36,6 +36,18 @@
         {
             "waitForVisible": "#cookieBarRGPDPop",
             "check": "none"
+        },
+        {
+            "if": {
+                "exists": ".fc-consent-root"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".fc-dialog-container .fc-cta-do-not-consent",
+                    "timeout": 3000,
+                    "optional": true
+                }
+            ]
         }
     ],
     "test": [
