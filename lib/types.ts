@@ -83,6 +83,7 @@ export type Config = {
     detectionBatchSize: number; // generic detection rules to check before yielding to the event loop; 0 checks them all in one task
     enableHeuristicHitTest: boolean; // hit-test the viewport before the DOM walk, to find popups the walk misses (e.g. not fixed, sticky or dialog-like)
     heuristicMode: HeuristicLevel; // controls the behavior of the heuristic popup detection.
+    detectMultipleCmps: boolean; // after a successful opt-out, also opt out of a Funding Choices dialog shown on top of it
 };
 
 export type LifecycleState =

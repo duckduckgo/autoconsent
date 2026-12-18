@@ -112,6 +112,7 @@ export function normalizeConfig(providedConfig: any): Config {
         detectionBatchSize: 25,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
+        detectMultipleCmps: false,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
     // filter out any unknown entries
