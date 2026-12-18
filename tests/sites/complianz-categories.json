@@ -2,12 +2,17 @@
     "cmp": "Complianz categories",
     "tests": [
         {
-            "sites": ["https://carnavaldecadiztv.com/"],
-            "options": { "skipRegions": ["GB"] }
+            "sites": ["https://massalaves.es/"],
+            "options": {
+                "skipRegions": ["GB"]
+            }
         },
         {
+            "note": "no popup from the CH proxy",
             "sites": ["https://hypotheses.org/"],
-            "options": { "skipRegions": ["US", "GB"] }
+            "options": {
+                "skipRegions": ["CH", "GB", "US"]
+            }
         }
     ]
 }
