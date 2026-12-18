@@ -2,19 +2,19 @@
     "name": "linkedin.com",
     "prehideSelectors": [".artdeco-global-alert[type=COOKIE_CONSENT]"],
     "detectCmp": [{ "exists": ".artdeco-global-alert[type=COOKIE_CONSENT]" }],
-    "detectPopup": [{ "visible": ".artdeco-global-alert[type=COOKIE_CONSENT]" }],
+    "detectPopup": [{ "visible": ".artdeco-global-alert[type=COOKIE_CONSENT]:not([aria-hidden=true])" }],
     "optIn": [
-        { "waitForVisible": ".artdeco-global-alert[type=COOKIE_CONSENT] button[action-type=ACCEPT]" },
+        { "waitForVisible": ".artdeco-global-alert[type=COOKIE_CONSENT]:not([aria-hidden=true]) button[action-type=ACCEPT]" },
         {
-            "waitForThenClick": ".artdeco-global-alert[type=COOKIE_CONSENT] button[action-type=ACCEPT]",
+            "waitForThenClick": ".artdeco-global-alert[type=COOKIE_CONSENT]:not([aria-hidden=true]) button[action-type=ACCEPT]",
             "retry": 3,
             "retryInterval": 1000
         }
     ],
     "optOut": [
-        { "waitForVisible": ".artdeco-global-alert[type=COOKIE_CONSENT] button[action-type=DENY]" },
+        { "waitForVisible": ".artdeco-global-alert[type=COOKIE_CONSENT]:not([aria-hidden=true]) button[action-type=DENY]" },
         {
-            "waitForThenClick": ".artdeco-global-alert[type=COOKIE_CONSENT] button[action-type=DENY]",
+            "waitForThenClick": ".artdeco-global-alert[type=COOKIE_CONSENT]:not([aria-hidden=true]) button[action-type=DENY]",
             "retry": 3,
             "retryInterval": 1000
         }
