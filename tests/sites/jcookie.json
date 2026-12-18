@@ -5,9 +5,9 @@
             "sites": ["https://javhd.com/en/"]
         },
         {
-            "note": "sister sites only show the banner outside the US, and block UK visitors",
+            "note": "sister sites only show the banner outside the US, and block UK visitors; no banner from the AU proxy",
             "sites": ["https://av69.tv/en", "https://avtits.com/en", "https://heymilf.com/en"],
-            "options": { "skipRegions": ["US", "GB"] }
+            "options": { "skipRegions": ["US", "GB", "AU"] }
         }
     ]
 }
