@@ -1,26 +1,25 @@
 {
     "name": "pl-bip-cookies",
     "cosmetic": true,
-    "prehideSelectors": ["#cookies:has(> button.close > span.visuallyhidden)", "#cookies-info:has(> button.close-cookies-info)"],
+    "prehideSelectors": ["#cookies:has(> button.close > span.visuallyhidden)"],
     "detectCmp": [
         {
-            "exists": "#cookies > button.close > span.visuallyhidden, #cookies-info > button.close-cookies-info"
+            "exists": "#cookies > button.close > span.visuallyhidden"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#cookies:has(> button.close > span.visuallyhidden), #cookies-info:has(> button.close-cookies-info)",
-            "check": "any"
+            "visible": "#cookies"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#cookies > button.close, #cookies-info > button.close-cookies-info"
+            "waitForThenClick": "#cookies > button.close"
         }
     ],
     "optOut": [
         {
-            "hide": "#cookies:has(> button.close > span.visuallyhidden), #cookies-info:has(> button.close-cookies-info)"
+            "hide": "#cookies"
         }
     ]
 }
