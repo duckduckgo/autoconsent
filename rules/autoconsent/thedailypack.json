@@ -1,0 +1,44 @@
+{
+    "name": "thedailypack",
+    "_metadata": {
+        "vendorUrl": "https://thedailypack.net/"
+    },
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?thedailypack\\.net/"
+    },
+    "prehideSelectors": ["#cookie-banner[data-controller~=\"cookie-banner\"]"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner[data-controller~=\"cookie-banner\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "comment": "the banner's children are position: fixed, so check the non-fixed wrapper the controller unhides",
+            "visible": "#cookie-banner[data-controller~=\"cookie-banner\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner button[data-action=\"cookie-banner#accept\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-banner button[data-action=\"cookie-banner#choose\"]"
+        },
+        {
+            "waitForThenClick": "#cookie-banner button[data-action=\"cookie-banner#reject\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookie-banner[data-controller~=\"cookie-banner\"]",
+            "check": "none",
+            "timeout": 5000
+        },
+        {
+            "cookieContains": "%22ana%22%3Afalse%2C%22mkt%22%3Afalse"
+        }
+    ]
+}

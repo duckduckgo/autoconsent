@@ -4,7 +4,17 @@
     "prehideSelectors": ["cmm-cookie-banner"],
     "detectCmp": [
         {
-            "exists": ["cmm-cookie-banner", ".cmm-cookie-banner__wrapper"]
+            "exists": "cmm-cookie-banner"
+        },
+        {
+            "any": [
+                {
+                    "exists": ["cmm-cookie-banner", ".cmm-cookie-banner__wrapper"]
+                },
+                {
+                    "exists": "body > [data-previous-aria-hidden]"
+                }
+            ]
         }
     ],
     "detectPopup": [

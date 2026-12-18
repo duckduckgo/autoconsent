@@ -1,0 +1,20 @@
+{
+    "name": "christianiateaterscene",
+    "vendorUrl": "https://christianiateaterscene.no/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?christianiateaterscene\\.no/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".cts-cookie-banner" }],
+    "detectPopup": [{ "visible": ".cts-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": ".cts-cookie-banner .cts-cookie-button-accept" }],
+    "optOut": [
+        { "waitForThenClick": ".cts-cookie-banner .cts-cookie-button:not(.cts-cookie-button-accept)" },
+        { "waitForThenClick": "#cookie-innstillinger .cts-cookie-actions button[type=button]:first-child" },
+        { "waitForVisible": ".cts-cookie-banner", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "%22marketing%22%3Afalse" }]
+}

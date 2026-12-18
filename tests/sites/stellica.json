@@ -1,0 +1,15 @@
+{
+    "cmp": "stellica",
+    "tests": [
+        {
+            "note": "full banner with a reject button (shown outside Japan)",
+            "sites": ["https://www.stellica.jp/"],
+            "options": { "skipRegions": ["JP"] }
+        },
+        {
+            "note": "notice with analytics on by default; opt-out turns off the switches in the settings dialog",
+            "sites": ["https://www.stellica.jp/"],
+            "options": { "onlyRegions": ["JP"] }
+        }
+    ]
+}

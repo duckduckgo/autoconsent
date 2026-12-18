@@ -20,6 +20,10 @@
             "note": "no accept-all button in the first layer",
             "sites": ["https://www.subaru.jp/"],
             "options": { "onlyRegions": ["JP"], "testOptIn": false }
+        },
+        {
+            "note": "the settings link in the first layer is a button without an id, inside the banner description",
+            "sites": ["https://housefoods.jp/", "https://www.megahouse.co.jp/"]
         }
     ]
 }

@@ -1,0 +1,14 @@
+{
+    "cmp": "zetland",
+    "note": "Consent popup of the Zetland publishing platform, shared by its partner publications; settings are stored in localStorage, so there is no self-test",
+    "tests": [
+        {
+            "note": "two footer buttons (allow selected / allow all): the rule unchecks the optional categories and allows the selection",
+            "sites": ["https://www.zetland.dk/", "https://www.jetzt.at/", "https://www.uusijuttu.fi/", "https://www.foresightmedia.com/"]
+        },
+        {
+            "note": "three footer buttons with an explicit reject button first",
+            "sites": ["https://demodemo.no/"]
+        }
+    ]
+}

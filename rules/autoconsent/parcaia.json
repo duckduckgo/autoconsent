@@ -1,0 +1,22 @@
+{
+    "name": "parcaia.ch",
+    "vendorUrl": "https://www.parcaia.ch/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?parcaia\\.ch/"
+    },
+    "prehideSelectors": [".consent:has(> .consent__card)"],
+    "detectCmp": [{ "exists": ".consent .consent__actions .consent__btn--primary" }],
+    "detectPopup": [{ "visible": ".consent .consent__card" }],
+    "optIn": [{ "waitForThenClick": ".consent:not(.consent--modal) .consent__actions .consent__btn--primary" }],
+    "optOut": [
+        { "waitForThenClick": ".consent:not(.consent--modal) .consent__actions .consent__btn:not(.consent__btn--primary)" },
+        { "waitForVisible": ".consent--modal .consent__rows" },
+        {
+            "click": ".consent--modal .consent__row:not(.consent__row--fixed) input[type=checkbox]:checked",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".consent--modal .consent__actions .consent__btn--primary" }
+    ],
+    "test": [{ "waitForVisible": ".consent .consent__card", "timeout": 1000, "check": "none" }]
+}

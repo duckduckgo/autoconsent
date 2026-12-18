@@ -1,0 +1,10 @@
+{
+    "cmp": "meplayable",
+    "tests": [
+        {
+            "sites": ["https://meplayable.com/"],
+            "note": "Informational notice with a single acknowledge (OK) button, shown in every region and locale; dismissal is stored in localStorage only, so there is no self-test",
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

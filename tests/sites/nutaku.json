@@ -1,0 +1,11 @@
+{
+    "cmp": "nutaku",
+    "note": "the always-present, invisible settings modal also matches the heuristic, which caused a reload loop; the rule detects on the modal so the heuristic does not run",
+    "tests": [
+        {
+            "note": "choosing a cookie option reloads the page",
+            "sites": ["https://www.nutaku.net/", "https://www.nutaku.com/"],
+            "options": { "testSelfTest": false, "expectedRuns": 2 }
+        }
+    ]
+}

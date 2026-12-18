@@ -63,6 +63,8 @@ For the complete rule syntax reference (all step types, element selectors, condi
 ### Rule test files
 Each rule's E2E test sites live in `tests/sites/<name>.json` (`tests/sites/generated/<name>.json` for generated rules): the rule name, groups of sites, and per-group test options such as `onlyRegions`, `skipRegions`, `mobile` or `testSelfTest: false`. Explain each non-obvious group or option in its `note` field, since JSON has no comments. Do not write new `tests/*.spec.ts` files. The format, the options and how CI picks the files to run are in [docs/rule-tests.md](docs/rule-tests.md).
 
+When a PR's site tests (`Tests / Changed files`) fail, read the failure reasons and screenshots before changing anything. Many failures come from the site or the proxy, not the rule: see [Reading a failure](docs/rule-tests.md#reading-a-failure). Don't add `skipRegions` or remove a site to hide a rule that doesn't work.
+
 ### Regional Differences
 
 CMPs behave differently by region:
@@ -120,6 +122,9 @@ shadow root or same-origin iframe.
 - **Paywalls do not need to be handled, and should not be mitigated.** If the site presents a choice to pay or agree to cookies, do not write a rule, do not click through, and do not add a site exception (unless autoconsent is causing breakage).
 - **Never click TIER2 buttons in the `optOut` rule.** TIER2 is the heuristic classification for a popup whose only actionable button is a single Accept (`classifyPopup` in `lib/heuristic-classify.ts`). Clicking that button from a JSON rule is an opt-in disguised as a fix. If the popup has no reject, dismiss, or acknowledge control, do not "handle" it by accepting.
 - `detectCmp` and `detectPopup` must be fast. Do NOT use waiting steps — the engine retries automatically.
+- **A generic rule's `detectCmp` runs on every page and usually finds nothing, so a miss must be cheap.** Steps stop at the first false one: start with a cheap check such as an `#id`.
+  - Put XPath only after such a check: a missing XPath scans the whole page.
+  - Do not list `#id`s in one selector (`"#a, #b"`): a list loses the engines' id lookup and scans the whole page. Use `{ "any": [{ "exists": "#a" }, { "exists": "#b" }] }`, or separate `elementExists` calls in code rules.
 - Keep regexes in `urlPattern` as simple as possible to avoid unnecessary performance overhead. In most cases, a simple "^https?://(\w+\.)?domain\.com/" is sufficient. Always end the pattern at the hostname boundary with a trailing `/`.
 - **`prehideSelectors` do not affect autoconsent visibility checks.** Prehide selectors are injected early to prevent flicker, and are intentionally implemented using opacity, which hides elements from the user, but not from built-in steps such as `waitForVisible` and `visible`. That said, _prehide selectors should be narrow_: overly broad selectors (e.g. `body`) could hide the entire page.
 - If you cover a new CMP or a new flavor of the existing CMP, ALWAYS try to look for more examples of that case, and add them to the rule's test file.
@@ -202,14 +207,14 @@ Requires `PUBLICWWW_KEY` environment variable.
 
 Some sites have autoconsent disabled via the `duckduckgo/privacy-configuration` repo. Before investigating a reported popup, check whether an **exception** already exists for the domain in:
 
-- `features/autoconsent.json`
-- `overrides/{android,ios,macos,windows,extension}-override.json` and any files under `overrides/browsers/`
+- `features/autoconsent.jsonc`
+- `overrides/<platform>/autoconsent.jsonc` for each platform (`android`, `ios`, `macos`, `windows`, `extension`), and `overrides/browsers/<browser>/autoconsent.jsonc`
 
-**Know what you are looking at.** `features/autoconsent.json` carries both site exceptions *and* `settings.compactRuleList` rule bundle — a rule appearing there is **not** an exception. An autoconsent exception is not interchangeable with other privacy-config mitigations (content blocking, `unprotectedTemporary`, and similar); stay inside the `autoconsent` feature scope.
+**Know what you are looking at.** `features/autoconsent.jsonc` carries both site exceptions *and* `settings.compactRuleList` rule bundle — a rule appearing there is **not** an exception. An autoconsent exception is not interchangeable with other privacy-config mitigations (content blocking, `unprotectedTemporary`, and similar); stay inside the `autoconsent` feature scope.
 
 **Exceptions are only for breakage**, paywalls without breakage should not be mitigated.
 
-**Do NOT rely on `gh search code` for this lookup.** GitHub's code search index has a per-file size limit and `features/autoconsent.json` is excluded — searches for the domain there silently return zero hits even when an exception exists.
+**Do NOT rely on `gh search code` for this lookup.** GitHub's code search index has a per-file size limit and `features/autoconsent.jsonc` is excluded — searches for the domain there silently return zero hits even when an exception exists.
 
 Instead, fetch the file directly and grep locally, and/or list PRs by title.
 

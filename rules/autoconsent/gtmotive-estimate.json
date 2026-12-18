@@ -1,0 +1,28 @@
+{
+    "name": "gtmotive-estimate",
+    "vendorUrl": "https://estimate.mygtmotive.com/",
+    "cosmetic": true,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?mygtmotive\\.com/"
+    },
+    "prehideSelectors": ["#cookieBanner"],
+    "detectCmp": [
+        {
+            "exists": "#cookieBanner a[href*='cookies-policy']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieBanner"
+        }
+    ],
+    "optIn": [],
+    "optOut": [
+        {
+            "hide": "#cookieBanner",
+            "comment": "Implied-consent notice without any buttons"
+        }
+    ]
+}

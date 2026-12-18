@@ -23,9 +23,21 @@
             "sites": ["https://www.skolengo.com/", "https://www.kosmos-education.com/", "https://www.ens-rennes.fr/"]
         },
         {
+            "note": "modal-only variant: v3 'Alle ablehnen' saves and closes the modal, v2 (frautulpe) needs the save button",
+            "sites": ["https://www.landkreis-muenchen.de/", "https://schulamt.landkreis-muenchen.de/", "https://frautulpe.de/"]
+        },
+        {
             "note": "page reloads after the choice is saved, so the self-test cannot run",
             "sites": ["https://www.naval-group.com/"],
-            "options": { "testSelfTest": false }
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "sites": ["https://www.lesprosdelapetiteenfance.fr/"],
+            "options": {
+                "onlyRegions": ["FR"]
+            }
         }
     ]
 }

@@ -1,0 +1,10 @@
+{
+    "name": "we-love-cookies",
+    "vendorUrl": "https://www.npmjs.com/package/@festland-ag/we-love-cookies",
+    "prehideSelectors": [".we-love-cookies"],
+    "detectCmp": [{ "exists": ".we-love-cookies" }],
+    "detectPopup": [{ "visible": ".we-love-cookies:not(.we-love-cookies--closed)" }],
+    "optIn": [{ "waitForThenClick": ".we-love-cookies__close, .we-love-cookies .close-cookie" }],
+    "optOut": [{ "waitForThenClick": ".we-love-cookies__close, .we-love-cookies .close-cookie" }],
+    "test": [{ "visible": ".we-love-cookies:not(.we-love-cookies--closed)", "check": "none" }]
+}

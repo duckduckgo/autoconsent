@@ -1,0 +1,13 @@
+{
+    "name": "muw-pl",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(malopolska\\.uw\\.gov\\.pl|muw\\.pl)/"
+    },
+    "cosmetic": false,
+    "prehideSelectors": ["#euro_cookie_content"],
+    "detectCmp": [{ "exists": "#euro_cookie_content" }],
+    "detectPopup": [{ "visible": "#euro_cookie_content" }],
+    "optIn": [{ "waitForThenClick": "#euro_cookie_content a[onclick*='eurocookie().Confirm']" }],
+    "optOut": [{ "waitForThenClick": "#euro_cookie_content a[onclick*='eurocookie().Confirm']" }],
+    "test": [{ "cookieContains": "EUCookie=1" }]
+}

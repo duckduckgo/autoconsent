@@ -1,0 +1,13 @@
+{
+    "cmp": "cookiebanner-schliessen",
+    "tests": [
+        {
+            "sites": ["https://www.kleinanzeigen-suedtirol.com/"]
+        },
+        {
+            "sites": ["https://www.studenteninserate.at/", "https://www.meininserat.at/"],
+            "note": "in Europe these sites also show Google Funding Choices, which takes precedence over the notice banner",
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

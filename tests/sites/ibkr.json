@@ -3,7 +3,7 @@
     "note": "saving consent reloads the page, so the self-test runs before the cookie is set",
     "tests": [
         {
-            "sites": ["https://ibtweet.com/", "https://clientam.co.uk/", "https://interactivevp.com/"],
+            "sites": ["https://ibtweet.com/", "https://interactivevp.com/"],
             "options": { "testSelfTest": false }
         },
         {

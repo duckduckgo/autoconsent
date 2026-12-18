@@ -1,0 +1,14 @@
+{
+    "cmp": "xenforo-cookie-notice",
+    "tests": [
+        {
+            "note": "XenForo's built-in simple cookie notice only offers Accept, so the rule hides it",
+            "sites": ["https://www.talkphotography.co.uk/", "https://www.amibay.com/"]
+        },
+        {
+            "note": "Same notice; the site answers 403 to the test browser unless the GPC signal is sent",
+            "sites": ["https://forum.norbrygg.no/"],
+            "options": { "gpc": true }
+        }
+    ]
+}

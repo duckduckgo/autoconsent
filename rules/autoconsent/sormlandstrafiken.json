@@ -1,0 +1,43 @@
+{
+    "name": "sormlandstrafiken.se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?sormlandstrafiken\\.se/"
+    },
+    "prehideSelectors": [".st-cookie-banner__dialog"],
+    "detectCmp": [
+        {
+            "exists": ".st-cookie-banner__dialog"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".st-cookie-banner__dialog"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".st-cookie-banner__button-group:not(.st-cookie-banner__button-group--large) button.st-button--primary"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".st-cookie-banner__button-group:not(.st-cookie-banner__button-group--large) button.st-button--secondary"
+        },
+        {
+            "waitForVisible": ".st-cookie-banner__button-group--large"
+        },
+        {
+            "click": ".st-cookie-banner__dialog input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".st-cookie-banner__button-group--large button.st-button--primary"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "ST_Cookie_Accepted=%7B%22statistics%22%3Afalse"
+        }
+    ]
+}

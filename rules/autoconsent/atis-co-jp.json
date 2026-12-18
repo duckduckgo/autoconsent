@@ -1,0 +1,10 @@
+{
+    "name": "atis.co.jp",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?atis\\.co\\.jp/" },
+    "prehideSelectors": [".cookie-block"],
+    "detectCmp": [{ "exists": ".cookie-block.active .cookie-close" }],
+    "detectPopup": [{ "visible": ".cookie-block.active .cookie-close" }],
+    "optIn": [{ "waitForThenClick": ".cookie-block .cookie-btn-agree" }],
+    "optOut": [{ "waitForThenClick": ".cookie-block .cookie-close" }, { "waitForVisible": ".cookie-block", "check": "none" }],
+    "test": [{ "cookieContains": "atis_privacy=" }]
+}

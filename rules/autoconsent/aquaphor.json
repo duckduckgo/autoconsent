@@ -1,0 +1,14 @@
+{
+    "name": "aquaphor",
+    "runContext": { "urlPattern": "^https?://(www\\.)?aquaphor(pro)?\\.com/" },
+    "prehideSelectors": [".cookies-widget.js-cookies"],
+    "detectCmp": [{ "exists": ".cookies-widget.js-cookies .cookies__dont_accept" }],
+    "detectPopup": [{ "visible": ".cookies-widget.js-cookies" }],
+    "optOut": [
+        { "waitFor": "#ccc-icon", "timeout": 10000 },
+        { "waitForThenClick": ".cookies-widget.js-cookies .cookies__dont_accept" },
+        { "hide": ".cookies-widget.js-cookies, .cookies-inner.js-cookies" }
+    ],
+    "optIn": [{ "waitFor": "#ccc-icon", "timeout": 10000 }, { "waitForThenClick": ".cookies-widget.js-cookies .cookies__accept__all" }],
+    "test": [{ "cookieContains": "\"marketing\":\"revoked\"" }]
+}

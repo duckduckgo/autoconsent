@@ -19,6 +19,16 @@
             "note": "preference center with a hidden \"Decline All\" button",
             "sites": ["https://www.magpul.com/"],
             "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US", "CA"] }
+        },
+        {
+            "note": "preference center with \"Decline All\" links marked only by data-button-key; US gets the TrustArc-top banner",
+            "sites": ["https://redis.io/"],
+            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US"] }
+        },
+        {
+            "note": "preference center whose only visible button is \"Save settings\" (hidden \"Decline All\"); other regions get the TrustArc-top banner or nothing",
+            "sites": ["https://www.shop.starbucks.com/collections/gifts"],
+            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "onlyRegions": ["DE", "NL", "CH"] }
         }
     ]
 }

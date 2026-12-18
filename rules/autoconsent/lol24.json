@@ -1,0 +1,13 @@
+{
+    "name": "lol24",
+    "vendorUrl": "https://lol24.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?lol24\\.com/"
+    },
+    "prehideSelectors": [".cookiesInfo"],
+    "detectCmp": [{ "exists": ".cookiesInfo button.close" }],
+    "detectPopup": [{ "visible": ".cookiesInfo button.close" }],
+    "optIn": [{ "waitForThenClick": ".cookiesInfo button.accept" }],
+    "optOut": [{ "waitForThenClick": ".cookiesInfo button.close" }],
+    "test": [{ "waitForVisible": ".cookiesInfo", "check": "none", "timeout": 2000 }]
+}

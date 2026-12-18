@@ -1,0 +1,51 @@
+{
+    "name": "x13eucookies",
+    "_metadata": {
+        "vendorUrl": "https://x13.pl/"
+    },
+    "prehideSelectors": ["#x13eucookies"],
+    "detectCmp": [
+        {
+            "exists": "#x13eucookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#x13eucookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#x13eucookies .x13eucookies__btn[data-action='accept-all']"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#x13eucookies .x13eucookies__btn[data-action='deny']"
+            },
+            "then": [
+                {
+                    "click": "#x13eucookies .x13eucookies__btn[data-action='deny']"
+                }
+            ],
+            "else": [
+                {
+                    "click": "#x13eucookies .x13eucookies__toggle:not(.required) input[id^='x13eucookies-consent-']:checked",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": "#x13eucookies .x13eucookies__btn[data-action='accept-selected']"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#x13eucookies",
+            "timeout": 2000,
+            "check": "none"
+        }
+    ]
+}

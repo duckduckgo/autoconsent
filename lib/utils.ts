@@ -26,7 +26,7 @@ export function hideElements(styleEl: HTMLStyleElement, selector: string, method
     const rule = `${selector} { ${getHidingStyle(method)} } `;
 
     if (styleEl instanceof HTMLStyleElement) {
-        styleEl.innerText += rule;
+        styleEl.textContent += rule;
         return selector.length > 0;
     }
     return false;
@@ -38,13 +38,13 @@ export function appendStylesheetRule(styleEl: HTMLStyleElement, cssRule: string,
         return false;
     }
     const markerComment = marker ? `/* autoconsent:${marker} */` : '';
-    if (markerComment && styleEl.innerText.includes(markerComment)) {
+    if (markerComment && styleEl.textContent?.includes(markerComment)) {
         return true;
     }
-    if (!markerComment && styleEl.innerText.includes(cssRule.trim())) {
+    if (!markerComment && styleEl.textContent?.includes(cssRule.trim())) {
         return true;
     }
-    styleEl.innerText += `${markerComment}${markerComment ? ' ' : ''}${cssRule} `;
+    styleEl.textContent += `${markerComment}${markerComment ? ' ' : ''}${cssRule} `;
     return true;
 }
 
@@ -109,6 +109,7 @@ export function normalizeConfig(providedConfig: any): Config {
         },
         performanceLoggingEnabled: false,
         heuristicPopupSearchTimeout: 100,
+        detectionBatchSize: 25,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
         detectMultipleCmps: true, // on unless the remote config turns it off
@@ -122,6 +123,20 @@ export function normalizeConfig(providedConfig: any): Config {
         }
     }
     return updatedConfig;
+}
+
+/**
+ * Yield to the event loop, so the page can handle input and render, and continue in a new task.
+ * Uses a user-visible scheduler task where available: detection starts in an idle callback (scheduleWhenIdle), and
+ * scheduler.yield() would inherit its background priority, leaving detection behind every other task on a busy page.
+ */
+export function yieldToMain(): Promise<void> {
+    const scheduler = (globalThis as { scheduler?: { postTask?: (cb: () => void, options: { priority: string }) => Promise<void> } })
+        .scheduler;
+    if (scheduler?.postTask) {
+        return scheduler.postTask(() => {}, { priority: 'user-visible' });
+    }
+    return new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 export function scheduleWhenIdle(callback: () => void, timeout = 500) {

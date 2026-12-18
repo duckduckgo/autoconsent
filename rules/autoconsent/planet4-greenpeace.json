@@ -1,0 +1,21 @@
+{
+    "name": "planet4-greenpeace",
+    "vendorUrl": "https://github.com/greenpeace/planet4-master-theme",
+    "prehideSelectors": ["dialog#set-cookie.cookie-notice"],
+    "detectCmp": [{ "exists": "dialog#set-cookie.cookie-notice #save-cookies-settings" }],
+    "detectPopup": [{ "visible": "dialog#set-cookie.cookie-notice" }],
+    "optIn": [{ "waitForThenClick": "#set-cookie .cookies-intro .allow-all-cookies" }],
+    "optOut": [
+        {
+            "if": { "exists": "#set-cookie .reject-all-cookies" },
+            "then": [{ "waitForThenClick": "#set-cookie .reject-all-cookies" }],
+            "else": [
+                { "click": "#set-cookie #show-cookies-settings", "optional": true },
+                { "click": "#set-cookie .cookies-settings input[type=checkbox]:checked", "all": true, "optional": true },
+                { "waitForThenClick": "#set-cookie #save-cookies-settings" }
+            ]
+        },
+        { "waitForVisible": "#set-cookie", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "cookieContains": "no_track=1" }]
+}

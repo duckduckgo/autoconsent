@@ -1,0 +1,17 @@
+{
+    "cmp": "planet4-greenpeace",
+    "tests": [
+        {
+            "note": "Settings and accept-all buttons only; opt-out saves the settings panel with all optional categories off",
+            "sites": ["https://www.greenpeace.ch/de/", "https://www.greenpeace.org/international/", "https://www.greenpeace.org/italy/"]
+        },
+        {
+            "note": "Variant with a reject-all button",
+            "sites": ["https://www.greenpeace.org/belgium/fr/"]
+        },
+        {
+            "note": "Variant with the settings button hidden; opt-out saves the hidden settings panel with all optional categories off",
+            "sites": ["https://www.greenpeace.org/africa/en/"]
+        }
+    ]
+}

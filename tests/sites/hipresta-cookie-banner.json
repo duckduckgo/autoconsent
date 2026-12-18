@@ -1,0 +1,24 @@
+{
+    "cmp": "hipresta-cookie-banner",
+    "tests": [
+        {
+            "note": "template 1: bottom-corner card with reject, customize and accept buttons",
+            "sites": ["https://nutrixeal.fr/", "https://sportsraquettes.fr/", "https://nutri-shop.be/"]
+        },
+        {
+            "note": "template 2: centered or corner dialog with accept and reject buttons only",
+            "sites": ["https://mygruau.com/"]
+        },
+        {
+            "note": "template 2: centered or corner dialog with accept and reject buttons only; no popup from the NO proxy",
+            "sites": ["https://secmed.at/"],
+            "options": {
+                "skipRegions": ["NO"]
+            }
+        },
+        {
+            "note": "template 4: bottom bar",
+            "sites": ["https://nuts4all.com/"]
+        }
+    ]
+}

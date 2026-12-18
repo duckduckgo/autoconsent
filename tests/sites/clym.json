@@ -1,0 +1,21 @@
+{
+    "cmp": "clym",
+    "note": "Clym's main-page notice is shown in the UK and EEA; the US gets only the privacy widget launcher. Some sites show the TCF notice in an iframe in the EEA instead (clym-tcf-frame)",
+    "tests": [
+        {
+            "note": "Notice with Reject all and Accept all",
+            "sites": ["https://theheatpumpstore.com/"],
+            "options": { "onlyRegions": ["GB", "DE"] }
+        },
+        {
+            "note": "Notice with Reject all and Accept all, shown in the EEA only",
+            "sites": ["https://www.gameworks.com/"],
+            "options": { "onlyRegions": ["DE"] }
+        },
+        {
+            "note": "Notice with Reject - do not share/sell and Accept all; these sites show clym-tcf-frame in the EEA",
+            "sites": ["https://www.spydialer.com/", "https://www.peoplefinders.com/"],
+            "options": { "onlyRegions": ["GB"] }
+        }
+    ]
+}

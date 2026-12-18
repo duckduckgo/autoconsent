@@ -1,0 +1,10 @@
+{
+    "name": "tirabol",
+    "vendorUrl": "https://tirabol.cat/",
+    "prehideSelectors": ["#cookies-alerta"],
+    "detectCmp": [{ "exists": "#cookies-alerta #cookies-tanca" }],
+    "detectPopup": [{ "visible": "#cookies-alerta" }],
+    "optIn": [{ "waitForThenClick": "#cookies-tanca" }],
+    "optOut": [{ "waitForThenClick": "#cookies-tanca" }],
+    "test": [{ "waitForVisible": "#cookies-alerta", "check": "none", "timeout": 1000 }]
+}

@@ -3,31 +3,70 @@
     "runContext": {
         "urlPattern": "^https?://(\\w+\\.)?venngage\\.com/"
     },
-    "prehideSelectors": [".gdpr_container", ".gdpr_modal_container"],
+    "prehideSelectors": [".gdpr_container", ".gdpr_modal_container", "[class*='GDPR_main__']"],
     "detectCmp": [
         {
-            "exists": ".gdpr .gdpr_manage_cookies_button"
-        },
-        {
-            "visible": ".gdpr .gdpr_container"
+            "any": [
+                {
+                    "visible": ".gdpr .gdpr_container"
+                },
+                {
+                    "exists": "[class*='GDPR_main__'] button[class*='GDPR_secondary__']"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": ".gdpr .gdpr_container"
+            "any": [
+                {
+                    "visible": ".gdpr .gdpr_container"
+                },
+                {
+                    "visible": "[class*='GDPR_main__']"
+                }
+            ]
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": ".gdpr .gdpr_accept_cookies_button"
+            "if": {
+                "exists": ".gdpr .gdpr_container"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".gdpr .gdpr_accept_cookies_button"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "[class*='GDPR_main__'] button[class*='GDPR_primary__']"
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": ".gdpr .gdpr_manage_cookies_button"
-        },
-        {
-            "waitForThenClick": ".gdpr_modal .gdpr_modal_button_reject"
+            "if": {
+                "exists": ".gdpr .gdpr_container"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".gdpr .gdpr_manage_cookies_button"
+                },
+                {
+                    "waitForThenClick": ".gdpr_modal .gdpr_modal_button_reject"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "[class*='GDPR_main__'] button[class*='GDPR_secondary__']"
+                },
+                {
+                    "comment": "Reject All, after Accept All",
+                    "waitForThenClick": "[class*='GDPR_modal__'] [class*='GDPR_buttonGroup__'] > button:last-child"
+                }
+            ]
         }
     ],
     "test": [

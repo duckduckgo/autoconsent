@@ -2,7 +2,12 @@
     "cmp": "pfron-gov-pl",
     "tests": [
         {
-            "sites": ["https://www.pfron.gov.pl/", "https://www.pfron.gov.pl/osoby-niepelnosprawne/"]
+            "note": "#cookies-info notice on the main site and its subdomains",
+            "sites": ["https://www.pfron.gov.pl/", "https://www.pfron.gov.pl/osoby-niepelnosprawne/", "https://bip.pfron.gov.pl/"]
+        },
+        {
+            "note": "Angular .cookie-law-wrapper notice in the e-PFRON2 app",
+            "sites": ["https://pracodawca.pfron.gov.pl/"]
         }
     ]
 }
