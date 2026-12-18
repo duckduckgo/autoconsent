@@ -5,7 +5,6 @@
     "detectPopup": [{ "visible": "#cookie-notice #cookie-notice-accept.cookie-notice__accept--custom" }],
     "optIn": [{ "waitForThenClick": "#cookie-notice #cookie-notice-accept-all" }],
     "optOut": [
-        { "waitFor": "#cookie-notice[role] #cookie-notice-accept[aria-controls]", "timeout": 5000, "optional": true },
         {
             "if": { "exists": "#cookie-notice #cookie-notice-reject" },
             "then": [{ "waitForThenClick": "#cookie-notice #cookie-notice-reject", "retry": 3, "retryInterval": 500 }],
