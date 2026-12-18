@@ -1,29 +1,28 @@
 {
     "name": "leafly",
     "vendorUrl": "https://www.leafly.com/",
-    "cosmetic": true,
     "runContext": {
         "urlPattern": "^https://(www\\.)?leafly\\.com/"
     },
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "div:has(> div > a[href*='/privacy-policy'])"
+            "exists": "div:has(> div > a[href*='/privacy-policy']) > button"
         }
     ],
     "detectPopup": [
         {
-            "visible": "div:has(> div > a[href*='/privacy-policy'])"
+            "visible": "div:has(> div > a[href*='/privacy-policy']):has(> button)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) button"
+            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) > button"
         }
     ],
     "optOut": [
         {
-            "hide": "div:has(> div > a[href*='/privacy-policy'])"
+            "waitForThenClick": "div:has(> div > a[href*='/privacy-policy']) > button"
         }
     ]
 }
