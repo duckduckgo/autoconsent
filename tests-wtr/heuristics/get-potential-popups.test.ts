@@ -273,6 +273,63 @@ describe('getPotentialPopups', () => {
             expect(ids).not.to.include('page');
         });
 
+        it('does not expand into a viewport-sized app root that holds a whole popup', () => {
+            // the page scrolls inside the app, so the app root is no taller than the viewport
+            container.innerHTML = `
+                <div id="app" style="height: 100vh; overflow: hidden;">
+                    <nav id="nav" style="position: fixed; top: 0;"><a href="#">Home</a><a href="#">Guides</a></nav>
+                    <div id="banner" style="position: fixed; bottom: 0;">
+                        <p>This site uses cookies from Google to deliver its services and to analyze traffic.</p>
+                        <a href="#">More details</a>
+                        <button>Okay, got it</button>
+                    </div>
+                    <main style="height: 100%; overflow: auto;"><a href="#">X</a><a href="#">Theming your components</a></main>
+                </div>
+            `;
+            const ids = popupIds();
+            expect(ids).to.include('banner');
+            expect(ids).not.to.include('app');
+            const actionable = inContainer(getActionablePopups('tier1', 1000));
+            expect(actionable.map((p) => [p.element.id, p.regexClassification])).to.deep.equal([['banner', 'tier1']]);
+        });
+
+        it('expands a reject bar into a wrapper that also holds an accept-only notice', () => {
+            container.innerHTML = `
+                <div id="wrapper">
+                    <div id="notice" style="position: fixed; top: 0;">
+                        <p>We use cookies to improve your experience.</p>
+                        <button>Accept all</button>
+                    </div>
+                    <div id="bar" style="position: fixed; bottom: 0;"><button>Reject all</button></div>
+                </div>
+            `;
+            const ids = inContainer(getPotentialPopups(1000)).map((p) => p.element.id);
+            expect(ids).to.deep.equal(['wrapper']);
+            for (const mode of ['reject', 'tier2'] as const) {
+                const actionable = inContainer(getActionablePopups(mode, 1000));
+                expect(actionable.map((p) => [p.element.id, p.regexClassification])).to.deep.equal([['wrapper', 'reject']]);
+            }
+        });
+
+        it('expands a sticky reject footer into a dialog that also holds a sticky accept-only notice', () => {
+            container.innerHTML = `
+                <div id="dialog" role="dialog" style="position: absolute; top: 0; height: 300px; overflow: auto;">
+                    <div id="notice" style="position: sticky; top: 0;">
+                        <p>We use cookies to improve your experience.</p>
+                        <button>Accept all</button>
+                    </div>
+                    <p>Our partners store and access information on your device.</p>
+                    <div id="footer" style="position: sticky; bottom: 0;"><button>Reject all</button></div>
+                </div>
+            `;
+            const ids = inContainer(getPotentialPopups(1000)).map((p) => p.element.id);
+            expect(ids).to.deep.equal(['dialog']);
+            for (const mode of ['reject', 'tier2'] as const) {
+                const actionable = inContainer(getActionablePopups(mode, 1000));
+                expect(actionable.map((p) => [p.element.id, p.regexClassification])).to.deep.equal([['dialog', 'reject']]);
+            }
+        });
+
         it('expands a fragment inside a shadow root', () => {
             shadowHost(
                 '',

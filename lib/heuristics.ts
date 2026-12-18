@@ -116,15 +116,13 @@ function getFramePopups(): PopupData[] {
 // fixed, sticky and dialog-like popups found by walking the DOM, with fragments expanded to their popup root
 function collectPositionedPopups(deadline: number): PopupData[] {
     const { elements, shadowHosts } = getPopupLikeElements(deadline);
+    const candidates = elements.map((el) => toPopupData(el, shadowHosts)).filter((p): p is PopupData => p !== null);
+    const wholePopups = candidates.filter(isPopupRootData);
     const potentialPopups: PopupData[] = [];
     const expanded: HTMLElement[] = [];
-    for (const el of elements) {
-        const popup = toPopupData(el, shadowHosts);
-        if (!popup) {
-            continue;
-        }
+    for (const popup of candidates) {
         // past the deadline, keep the candidates found so far as they are
-        const root = performance.now() > deadline ? popup : expandPopupFragment(popup, shadowHosts);
+        const root = performance.now() > deadline ? popup : expandPopupFragment(popup, shadowHosts, wholePopups);
         if (potentialPopups.some((p) => p.element === root.element)) {
             continue;
         }
@@ -297,13 +295,28 @@ function climbToPopup(
  * A positioned candidate is often only part of a popup, such as a sticky button bar or heading.
  * If it does not look like a consent popup on its own, use the nearest ancestor that does.
  */
-function expandPopupFragment(popup: PopupData, shadowHosts?: HTMLElement[]): PopupData {
-    // the same acceptance check as toPopupRoot, on the buttons already collected
-    if (hasFragmentPatterns(popup.text) && hasPopupButtons(popup.text, popup.buttons)) {
+function expandPopupFragment(popup: PopupData, shadowHosts?: HTMLElement[], wholePopups: PopupData[] = []): PopupData {
+    if (isPopupRootData(popup)) {
         return popup;
     }
     const parent = getComposedParent(popup.element);
-    return climbToPopup(parent, MAX_FRAGMENT_EXPANSION_DEPTH, (el) => toPopupRoot(el, shadowHosts)) ?? popup;
+    const root = climbToPopup(parent, MAX_FRAGMENT_EXPANSION_DEPTH, (el) => toPopupRoot(el, shadowHosts));
+    return root && outranksWholePopupsInside(root, wholePopups) ? root : popup;
+}
+
+/**
+ * An ancestor that holds whole popups is only a better popup than they are if it ranks above all of them, such as a
+ * dialog with an accept-only notice and a separate reject bar. Otherwise its consent text belongs to those popups,
+ * such as an app root around a fixed navbar and a banner.
+ */
+function outranksWholePopupsInside(root: PopupData, wholePopups: PopupData[]): boolean {
+    const rank = (p: PopupData) => (classificationRank(p) < 0 ? Infinity : classificationRank(p));
+    return wholePopups.every((p) => !composedContains(root.element, p.element) || rank(root) < rank(p));
+}
+
+// the same acceptance check as toPopupRoot, on the buttons already collected
+function isPopupRootData(popup: PopupData): boolean {
+    return hasFragmentPatterns(popup.text) && hasPopupButtons(popup.text, popup.buttons);
 }
 
 function getComposedParent(el: HTMLElement): HTMLElement | null {
