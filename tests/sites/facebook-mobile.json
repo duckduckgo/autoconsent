@@ -2,7 +2,8 @@
     "cmp": "facebook-mobile",
     "tests": [
         {
-            "sites": ["https://m.facebook.com/"],
+            "note": "on mobile, facebook.com redirects to the m.facebook.com layout",
+            "sites": ["https://m.facebook.com/", "https://facebook.com/"],
             "options": { "mobile": true, "skipRegions": ["US"] }
         }
     ]
