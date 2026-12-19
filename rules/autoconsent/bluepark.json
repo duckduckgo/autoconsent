@@ -18,7 +18,9 @@
     ],
     "optOut": [
         {
-            "waitForThenClick": "#cookie_banner #cookie_essential"
+            "waitForThenClick": "#cookie_banner #cookie_essential",
+            "retry": 3,
+            "retryInterval": 1000
         }
     ],
     "test": [
