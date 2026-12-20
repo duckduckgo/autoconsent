@@ -46,6 +46,15 @@
                 "https://www.sorel.com/"
             ],
             "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false }
+        },
+        {
+            "note": "Banner with only Agree: opt-out opens the preference center from the footer \"Your Privacy Rights\" link (.ot-sdk-show-settings), and the rule restores the scroll position after OneTrust refocuses that link. Self-test fails on these sites although the opt-out is saved.",
+            "sites": [
+                "https://www.finishdishwashing.com/products/detergents/ultimatequantum/",
+                "https://www.schiffvitamins.com/",
+                "https://www.biofreeze.com/"
+            ],
+            "options": { "onlyRegions": ["US"], "testSelfTest": false }
         }
     ]
 }

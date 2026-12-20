@@ -78,12 +78,15 @@ export default class Onetrust extends AutoConsentCMPBase {
             }
         }
 
+        const settingsLink = '.ot-sdk-show-settings,button.js-cookie-settings';
+        let scrollPosition: [number, number] | null = null;
         if (this.elementExists('#onetrust-pc-btn-handler')) {
             // "show purposes" button inside a popup
             await this.click('#onetrust-pc-btn-handler');
         } else {
             // otherwise look for a generic "show settings" button
-            await this.click('.ot-sdk-show-settings,button.js-cookie-settings');
+            scrollPosition = [window.scrollX, window.scrollY];
+            await this.click(settingsLink);
         }
 
         await this.waitForElement('#onetrust-consent-sdk', 2000);
@@ -96,6 +99,16 @@ export default class Onetrust extends AutoConsentCMPBase {
 
         // popup doesn't disappear immediately
         await this.waitForVisible('#onetrust-banner-sdk', 5000, 'none');
+        if (scrollPosition) {
+            // closing the preference center focuses the settings link, which can scroll it (e.g. a footer link) into view
+            await this.waitForVisible('#onetrust-pc-sdk', 2000, 'none');
+            if (
+                document.activeElement?.matches(settingsLink) &&
+                (window.scrollX !== scrollPosition[0] || window.scrollY !== scrollPosition[1])
+            ) {
+                window.scrollTo(scrollPosition[0], scrollPosition[1]);
+            }
+        }
         return true;
     }
 
