@@ -1,0 +1,12 @@
+{
+    "name": "playtimescheduler",
+    "vendorUrl": "https://playtimescheduler.com/",
+    "runContext": {
+        "urlPattern": "^https://(www\\.)?playtimescheduler\\.com/"
+    },
+    "prehideSelectors": ["#googleAdNotice"],
+    "detectCmp": [{ "exists": "#googleAdNotice" }],
+    "detectPopup": [{ "visible": "#googleAdNotice" }],
+    "optIn": [{ "waitForThenClick": "#googleAdNotice [data-google-ad-choice=\"personalized\"]" }],
+    "optOut": [{ "waitForThenClick": "#googleAdNotice [data-google-ad-choice=\"non-personalized\"]" }]
+}
