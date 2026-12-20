@@ -23,7 +23,7 @@
     ],
     "optOut": [
         {
-            "waitForThenClick": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=reject-all]"]
+            "waitForThenClick": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=do-not-consent]"]
         }
     ],
     "test": [
