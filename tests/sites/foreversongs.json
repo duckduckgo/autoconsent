@@ -1,0 +1,10 @@
+{
+    "cmp": "foreversongs",
+    "tests": [
+        {
+            "sites": ["https://foreversongs.com/"],
+            "note": "the banner is only shown in the UK, the EEA, Switzerland and Quebec; elsewhere consent is granted without a popup. In the UK the reject button of the card is labelled \"Manage cookies ›\" in one A/B arm, and the card variants put reject second while the bar variant puts it first",
+            "options": { "onlyRegions": ["GB", "DE", "FR", "NL"] }
+        }
+    ]
+}

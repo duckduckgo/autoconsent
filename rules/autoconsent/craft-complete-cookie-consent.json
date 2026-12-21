@@ -1,0 +1,24 @@
+{
+    "name": "craft-complete-cookie-consent",
+    "vendorUrl": "https://plugins.craftcms.com/complete-cookie-consent",
+    "prehideSelectors": ["#ccc .ccc-banner"],
+    "detectCmp": [{ "exists": "#ccc .ccc-banner .ccc-banner__form" }],
+    "detectPopup": [{ "visible": "#ccc .ccc-banner" }],
+    "optIn": [
+        {
+            "click": "#ccc .ccc-banner__form input.ccc-form__input[type=checkbox]:not(:checked):not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#ccc .ccc-banner__form .ccc-banner__button--primary" }
+    ],
+    "optOut": [
+        {
+            "click": "#ccc .ccc-banner__form input.ccc-form__input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#ccc .ccc-banner__form .ccc-banner__button--primary" }
+    ],
+    "test": [{ "visible": "#ccc .ccc-banner", "check": "none" }]
+}

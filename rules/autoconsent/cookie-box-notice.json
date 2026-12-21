@@ -2,6 +2,9 @@
     "name": "cookie-box-notice",
     "detectCmp": [
         {
+            "exists": "div[class*=cookie-box__in]"
+        },
+        {
             "exists": "xpath///div[contains(@class,'cookie-box__in')]//*[contains(concat(' ',normalize-space(@class),' '),' cookie-box__btn ')][normalize-space()='OK' or normalize-space()='ＯＫ' or normalize-space()='確認しました' or normalize-space()='閉じる']"
         }
     ],

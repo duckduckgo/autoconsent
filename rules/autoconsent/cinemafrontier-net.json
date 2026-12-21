@@ -1,0 +1,28 @@
+{
+    "name": "cinemafrontier-net",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?cinemafrontier\\.net/"
+    },
+    "prehideSelectors": [".ck-banner"],
+    "detectCmp": [
+        {
+            "exists": ".ck-banner .ck-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".ck-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".ck-banner .ck-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".ck-banner"
+        }
+    ]
+}

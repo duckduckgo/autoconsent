@@ -5,6 +5,9 @@
     "prehideSelectors": ["#elGuestTerms[data-role=\"guestTermsBar\"]"],
     "detectCmp": [
         {
+            "exists": "div#elGuestTerms"
+        },
+        {
             "exists": "xpath///div[@id='elGuestTerms'][@data-role='guestTermsBar'][.//a[@data-action='dismissTerms']][not(.//form)][count(.//a[contains(@class,'ipsButton')] | .//button) <= 1][contains(translate(., 'COKIE', 'cokie'), 'cookie')]"
         }
     ],

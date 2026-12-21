@@ -1,0 +1,65 @@
+{
+    "name": "siwa-cookiebar",
+    "prehideSelectors": ["#siwa-cookiebar", "#siwa-cookiebar-banner"],
+    "detectCmp": [{ "exists": "#siwa-cookiebar, #siwa-cookiebar-banner" }],
+    "detectPopup": [{ "visible": "#siwa-cookiebar .modal-content, #siwa-cookiebar-banner", "check": "any" }],
+    "optIn": [
+        {
+            "if": { "visible": "#siwa-cookiebar-banner [onclick*='banner.allowAll']" },
+            "then": [{ "waitForThenClick": "#siwa-cookiebar-banner [onclick*='banner.allowAll']" }],
+            "else": [
+                {
+                    "if": { "exists": "#siwa-cookiebar .allowAll" },
+                    "then": [{ "waitForThenClick": "#siwa-cookiebar .allowAll", "retry": 3, "retryInterval": 500 }],
+                    "else": [
+                        { "click": "#siwa-cookiebar input.cookie-group:not(:checked):not(:disabled)", "all": true, "optional": true },
+                        { "waitForThenClick": "#siwa-cookiebar .modal-footer button.btn-primary", "retry": 3, "retryInterval": 500 }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": "#siwa-cookiebar-banner [onclick*='banner.denyAll']" },
+            "then": [{ "waitForThenClick": "#siwa-cookiebar-banner [onclick*='banner.denyAll']" }],
+            "else": [
+                {
+                    "if": { "visible": "#siwa-cookiebar-banner [onclick*='modal.show']" },
+                    "then": [
+                        { "click": "#siwa-cookiebar-banner [onclick*='modal.show']" },
+                        { "waitForVisible": "#siwa-cookiebar .modal-content" }
+                    ]
+                },
+                {
+                    "if": { "exists": "#siwa-cookiebar .denyAll" },
+                    "then": [{ "waitForThenClick": "#siwa-cookiebar .denyAll", "retry": 3, "retryInterval": 500 }],
+                    "else": [
+                        {
+                            "if": { "exists": "#siwa-cookiebar a.individual" },
+                            "then": [
+                                { "click": "#siwa-cookiebar a.individual" },
+                                { "waitForVisible": "#siwa-cookiebar .script .deny" },
+                                { "click": "#siwa-cookiebar .script .deny", "all": true },
+                                { "waitForThenClick": "#siwa-cookiebar .save", "retry": 3, "retryInterval": 500 }
+                            ],
+                            "else": [
+                                {
+                                    "click": "#siwa-cookiebar input.cookie-group:checked:not(:disabled)",
+                                    "all": true,
+                                    "optional": true
+                                },
+                                {
+                                    "waitForThenClick": "#siwa-cookiebar .modal-footer button.btn-primary",
+                                    "retry": 3,
+                                    "retryInterval": 500
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": "#siwa-cookiebar .modal-content, #siwa-cookiebar-banner", "check": "none" }]
+}

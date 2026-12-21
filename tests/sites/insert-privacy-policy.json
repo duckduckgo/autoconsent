@@ -1,0 +1,13 @@
+{
+    "cmp": "insert-privacy-policy",
+    "tests": [
+        {
+            "note": "InsERT standalone variant: settings panel and the save button are hidden until the settings link is clicked",
+            "sites": ["https://subiekt123.pl/", "https://www.insert.com.pl/", "https://zarezerwuj.pl/", "https://pasaz24.pl/"]
+        },
+        {
+            "note": "Shop variant: knockout-based bootstrap modal, the save button is rendered only after the settings button is clicked",
+            "sites": ["https://vendero.pl/", "https://polpit.pl/", "https://hernox.pl/"]
+        }
+    ]
+}

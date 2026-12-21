@@ -2,12 +2,18 @@
     "cmp": "jcookie",
     "tests": [
         {
-            "sites": ["https://javhd.com/en/"]
+            "note": "the AU proxy fails to connect to the site",
+            "sites": ["https://javhd.com/en/"],
+            "options": {
+                "skipRegions": ["AU"]
+            }
         },
         {
-            "note": "sister sites only show the banner outside the US",
+            "note": "sister sites only show the banner outside the US, and block UK visitors; no banner from the AU proxy",
             "sites": ["https://av69.tv/en", "https://avtits.com/en", "https://heymilf.com/en"],
-            "options": { "skipRegions": ["US"] }
+            "options": {
+                "skipRegions": ["US", "GB", "AU"]
+            }
         }
     ]
 }

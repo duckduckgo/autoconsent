@@ -1,0 +1,10 @@
+{
+    "cmp": "mbclub-co-uk",
+    "tests": [
+        {
+            "note": "XenForo cookie notice shown together with a Funding Choices dialog; saving the XenForo choice reloads the page, so the in-page self-test cannot complete",
+            "sites": ["https://forums.mbclub.co.uk/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "lomography",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)?lomography\\.[a-z.]+/"
+    },
+    "prehideSelectors": ["#cookie_consent"],
+    "detectCmp": [
+        {
+            "exists": "#cookie_consent"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie_consent"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie_consent a[onclick]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie_consent"
+        }
+    ]
+}

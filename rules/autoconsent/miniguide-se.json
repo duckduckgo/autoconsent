@@ -1,0 +1,36 @@
+{
+    "name": "miniguide.se",
+    "vendorUrl": "https://miniguide.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?miniguide\\.se/"
+    },
+    "prehideSelectors": ["aside.kakor[data-kakor-rad]"],
+    "detectCmp": [
+        {
+            "exists": "aside.kakor[data-kakor-rad] [data-kakor=\"declined\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "aside.kakor[data-kakor-rad]",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "aside.kakor[data-kakor-rad] [data-kakor=\"accepted\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "aside.kakor[data-kakor-rad] [data-kakor=\"declined\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "aside.kakor[data-kakor-rad]",
+            "check": "none",
+            "timeout": 1000
+        }
+    ]
+}

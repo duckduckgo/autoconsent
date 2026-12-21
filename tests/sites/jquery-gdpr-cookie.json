@@ -12,6 +12,13 @@
         {
             "note": "forked plugin with a dismiss control and a Reject button",
             "sites": ["https://www.giant-bicycles.com/de", "https://www.liv-cycling.com/de"]
+        },
+        {
+            "note": "customized layout where the second button rejects directly instead of opening the settings; optIn would click that reject button, so it is not tested",
+            "sites": ["https://www.caixaguissona.com/"],
+            "options": {
+                "testOptIn": false
+            }
         }
     ]
 }

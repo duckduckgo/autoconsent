@@ -1,0 +1,15 @@
+{
+    "name": "schibsted-gdpr-banner",
+    "vendorUrl": "https://schibsted.com/",
+    "prehideSelectors": ["#gdpr-banner-step-1", "#gdpr-banner-step-2"],
+    "detectCmp": [{ "exists": "#gdpr-banner-step-1 #gdpr-banner-go-to-step-2" }],
+    "detectPopup": [{ "visible": "#gdpr-banner-step-1" }],
+    "optIn": [{ "waitForThenClick": "#gdpr-banner-full-consent" }],
+    "optOut": [
+        { "waitForThenClick": "#gdpr-banner-go-to-step-2" },
+        { "waitForVisible": "#gdpr-banner-step-2" },
+        { "click": "#gdpr-banner-step-2 input.gdpr-switch--input:checked", "all": true, "optional": true },
+        { "waitForThenClick": "#gdpr-banner-save" },
+        { "waitForVisible": "#gdpr-banner-step-1, #gdpr-banner-step-2", "check": "none" }
+    ]
+}

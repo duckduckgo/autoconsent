@@ -1,0 +1,13 @@
+{
+    "cmp": "cookiesconsentjs",
+    "tests": [
+        {
+            "note": "no reject button: opt-out goes through the settings modal",
+            "sites": ["https://www.curiosite.es/", "https://cerge-ei.cz/", "https://www.sos-raid-recovery.com/"]
+        },
+        {
+            "note": "reject button in the banner",
+            "sites": ["https://academia.cat/", "https://www.green-master.eu/", "https://tessituragibici.it/"]
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "name": "omolink",
+    "vendorUrl": "https://www.omolink.com/",
+    "prehideSelectors": ["app-cookie-banner .cookie-banner"],
+    "detectCmp": [{ "exists": "app-cookie-banner .cookie-banner .fa-cookie-bite" }],
+    "detectPopup": [{ "visible": "app-cookie-banner .cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "app-cookie-banner .cookie-banner .d-flex.gap-2 > button.btn-primary" }],
+    "optOut": [
+        {
+            "waitForThenClick": "app-cookie-banner .cookie-banner .d-flex.gap-2 > button.btn-outline-body",
+            "retry": 5,
+            "retryInterval": 500
+        },
+        { "waitForVisible": "app-cookie-banner .cookie-banner", "check": "none", "timeout": 3000 }
+    ],
+    "test": [{ "waitForVisible": "app-cookie-banner .cookie-banner", "check": "none", "timeout": 1000 }]
+}

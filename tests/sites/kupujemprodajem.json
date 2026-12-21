@@ -2,7 +2,14 @@
     "cmp": "kupujemprodajem",
     "tests": [
         {
-            "sites": ["https://kupujemprodajem.com/"]
+            "sites": ["https://www.kupujemprodajem.com/"],
+            "note": "Desktop layout: banner bar at the bottom of the page.",
+            "options": { "mobile": false }
+        },
+        {
+            "sites": ["https://www.kupujemprodajem.com/"],
+            "note": "Mobile layout: bottom sheet with a different DOM structure.",
+            "options": { "mobile": true }
         }
     ]
 }

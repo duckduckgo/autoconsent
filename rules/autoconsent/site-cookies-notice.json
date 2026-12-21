@@ -1,0 +1,59 @@
+{
+    "name": "site-cookies-notice",
+    "prehideSelectors": ["#site-cookies-notice.cookies-notice"],
+    "detectCmp": [{ "exists": "#site-cookies-notice.cookies-notice :is(.js-cookies-reject-all, button[name=consent_action])" }],
+    "detectPopup": [{ "visible": "#site-cookies-notice:not([aria-hidden=true]) .cookies-notice__banner" }],
+    "optIn": [
+        {
+            "if": { "exists": "#site-cookies-notice .js-cookies-consent-all" },
+            "then": [{ "waitForThenClick": "#site-cookies-notice .js-cookies-consent-all" }],
+            "else": [{ "waitForThenClick": "#site-cookies-notice button[name=consent_action][value=accept]" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": "#site-cookies-notice .js-cookies-reject-all", "check": "any" },
+            "then": [{ "click": "#site-cookies-notice .js-cookies-reject-all" }],
+            "else": [
+                {
+                    "if": { "exists": "#site-cookies-notice .js-cookies-reject-all" },
+                    "then": [
+                        { "click": "#site-cookies-notice .cookies-preferences__consent-groups-toggler" },
+                        {
+                            "waitForVisible": "#site-cookies-notice :is(.js-cookies-reject-all, .js-cookies-consent-selected)",
+                            "check": "any"
+                        },
+                        {
+                            "if": { "visible": "#site-cookies-notice .js-cookies-reject-all", "check": "any" },
+                            "then": [{ "click": "#site-cookies-notice .js-cookies-reject-all" }],
+                            "else": [
+                                {
+                                    "click": "#site-cookies-notice .cookies-preferences__consent-groups input[type=checkbox]:checked:not([readonly], :disabled)",
+                                    "all": true,
+                                    "optional": true
+                                },
+                                { "click": "#site-cookies-notice .js-cookies-consent-selected" }
+                            ]
+                        }
+                    ],
+                    "else": [
+                        { "waitForThenClick": "#site-cookies-notice .js-cookies-manage" },
+                        { "waitForVisible": "#site-cookies-notice .cookies-preferences__save-consent" },
+                        {
+                            "click": "#site-cookies-notice .cookies-preferences__checkbox:checked:not([readonly], :disabled)",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": "#site-cookies-notice .cookies-preferences__save-consent" },
+                        { "waitForThenClick": "#site-cookies-notice .js-cookies-close", "optional": true }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [
+        { "cookieContains": "preferences-saved=" },
+        { "cookieContains": "\"name\":\"analytics_storage\",\"value\":\"granted\"", "negated": true },
+        { "cookieContains": "\"name\":\"ad_storage\",\"value\":\"granted\"", "negated": true }
+    ]
+}

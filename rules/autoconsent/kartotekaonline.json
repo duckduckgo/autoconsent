@@ -1,0 +1,17 @@
+{
+    "name": "kartotekaonline.pl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?kartotekaonline\\.pl/" },
+    "detectCmp": [{ "exists": "xpath///div[contains(@class, 'ui-pnotify ')][.//h4[contains(., 'plikach cookies')]]" }],
+    "detectPopup": [{ "visible": "xpath///div[contains(@class, 'ui-pnotify ')][.//h4[contains(., 'plikach cookies')]]" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'ui-pnotify ')][.//h4[contains(., 'plikach cookies')]]//div[contains(@class, 'ui-pnotify-closer')]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[contains(@class, 'ui-pnotify ')][.//h4[contains(., 'plikach cookies')]]//div[contains(@class, 'ui-pnotify-closer')]"
+        },
+        { "waitForVisible": "xpath///div[contains(@class, 'ui-pnotify ')][.//h4[contains(., 'plikach cookies')]]", "check": "none" }
+    ]
+}

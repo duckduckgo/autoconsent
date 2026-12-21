@@ -1,0 +1,22 @@
+{
+    "cmp": "cookie-privacy-level",
+    "tests": [
+        {
+            "sites": [
+                "https://www.sein.nl/",
+                "https://www.excap.nl/",
+                "https://www.excap.be/",
+                "https://excapinternational.com/",
+                "https://mijn.universiteitleiden.nl/"
+            ],
+            "note": "Variant with a data-cookie-level section, a hidden attribute on the bar and a .settings-accept save button."
+        },
+        {
+            "sites": ["https://www.augeo.nl/", "https://veiligthuisacademie.augeo.nl/"],
+            "note": "Variant with an .active class on the bar, a data-cookie-settings toggle and a .cookie-accept save button. The site reloads after saving, so the self-test cannot run.",
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

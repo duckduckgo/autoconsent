@@ -1,0 +1,9 @@
+{
+    "name": "cookienotice-agree-close-jp",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookieNotice:has(#cookieNoticeClose[aria-label=\"同意して閉じる\"])"],
+    "detectCmp": [{ "exists": "#cookieNotice #cookieNoticeClose[aria-label=\"同意して閉じる\"]" }],
+    "detectPopup": [{ "visible": "#cookieNotice" }],
+    "optIn": [{ "waitForThenClick": "#cookieNotice #cookieNoticeClose" }],
+    "optOut": [{ "hide": "#cookieNotice" }]
+}

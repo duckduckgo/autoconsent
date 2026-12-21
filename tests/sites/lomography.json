@@ -1,0 +1,12 @@
+{
+    "cmp": "lomography",
+    "tests": [
+        {
+            "sites": ["https://www.lomography.com/", "https://www.lomography.de/"],
+            "note": "Notice-only banner whose single control is \"I agree.\", so opt-out hides it; no popup from the CH and NO proxies",
+            "options": {
+                "skipRegions": ["CH", "NO"]
+            }
+        }
+    ]
+}
