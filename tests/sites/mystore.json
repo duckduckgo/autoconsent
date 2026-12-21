@@ -1,0 +1,13 @@
+{
+    "cmp": "mystore",
+    "tests": [
+        {
+            "note": "Alpine.js consent modal or bottom banner with button.consent-deny-all",
+            "sites": ["https://www.norskenettbutikker.no/", "https://symaskiner.no/", "https://kost1.no/", "https://bilkomponenter.no/"]
+        },
+        {
+            "note": "older template: #consent-parent-container with button.consent_needed_only",
+            "sites": ["https://llu.no/", "https://novasolo.no/"]
+        }
+    ]
+}

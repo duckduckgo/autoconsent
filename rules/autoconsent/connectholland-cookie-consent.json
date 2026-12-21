@@ -1,0 +1,56 @@
+{
+    "name": "connectholland-cookie-consent",
+    "_metadata": {
+        "vendorUrl": "https://github.com/ConnectHolland/cookie-consent-bundle"
+    },
+    "prehideSelectors": [".ch-cookie-consent"],
+    "detectCmp": [{ "exists": ".ch-cookie-consent .ch-cookie-consent__form" }],
+    "detectPopup": [
+        {
+            "visible": ".ch-cookie-consent .ch-cookie-consent__btn",
+            "check": "any",
+            "comment": "the banner itself is position:fixed, so it counts as visible even inside a hidden wrapper"
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": ".ch-cookie-consent [data-cookies-all]" },
+            "then": [{ "waitForThenClick": ".ch-cookie-consent [data-cookies-all]" }],
+            "else": [
+                {
+                    "if": { "exists": ".ch-cookie-consent #cookie_consent_use_all_cookies" },
+                    "then": [{ "waitForThenClick": ".ch-cookie-consent #cookie_consent_use_all_cookies" }],
+                    "else": [
+                        {
+                            "click": ".ch-cookie-consent__category-toggle input[type=radio][value=true]:not(:checked):not(:disabled)",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": ".ch-cookie-consent__form button[name='cookie_consent[save]']" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".ch-cookie-consent [data-cookies-btn-required]" },
+            "then": [{ "waitForThenClick": ".ch-cookie-consent [data-cookies-btn-required]", "comment": "custom 'only necessary' button" }],
+            "else": [
+                {
+                    "if": { "exists": ".ch-cookie-consent #cookie_consent_use_only_functional_cookies" },
+                    "then": [{ "waitForThenClick": ".ch-cookie-consent #cookie_consent_use_only_functional_cookies" }],
+                    "else": [
+                        {
+                            "click": ".ch-cookie-consent__category-toggle input[type=radio][value=false]:not(:checked):not(:disabled)",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "click": ".ch-cookie-consent__form button[name='cookie_consent[save]']" }
+                    ]
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": ".ch-cookie-consent .ch-cookie-consent__btn", "timeout": 5000, "check": "none" }]
+}

@@ -1,0 +1,9 @@
+{
+    "cmp": "nokportalen.se",
+    "tests": [
+        {
+            "note": "accept-only dialog with no reject or dismiss control, so the rule hides it",
+            "sites": ["https://nokportalen.se/"]
+        }
+    ]
+}

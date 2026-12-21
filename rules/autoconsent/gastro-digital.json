@@ -1,0 +1,18 @@
+{
+    "name": "gastro-digital",
+    "vendorUrl": "https://www.gastro.digital/",
+    "prehideSelectors": ["#app-cookie-bar"],
+    "detectCmp": [{ "exists": "#app-cookie-bar .cookie-section .ion-toggle" }],
+    "detectPopup": [{ "visible": "#app-cookie-bar" }],
+    "optIn": [{ "waitForThenClick": "#app-cookie-bar .toast-modal button[onclick*='saveCookieSettings']" }],
+    "optOut": [
+        { "waitForThenClick": "#app-cookie-bar .toast-modal button[onclick*='page-modal']" },
+        { "waitForVisible": "#app-cookie-bar .page-modal" },
+        {
+            "if": { "exists": "#app-cookie-bar .cookie-section .ion-toggle.on:not(.disabled)" },
+            "then": [{ "click": "#app-cookie-bar .cookie-section .ion-toggle.on:not(.disabled)", "all": true }]
+        },
+        { "waitForThenClick": "#app-cookie-bar .page-modal button[onclick='saveCookieSettings()']" }
+    ],
+    "test": [{ "visible": "#app-cookie-bar", "check": "none" }]
+}

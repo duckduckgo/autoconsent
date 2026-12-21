@@ -3,11 +3,7 @@
     "vendorUrl": "https://www.econda.de/",
     "cosmetic": false,
     "prehideSelectors": ["#econda-pp2-banner", "#econda-pp2-banner-modal"],
-    "detectCmp": [
-        {
-            "exists": "#econda-pp2-banner, #econda-pp2-banner-modal"
-        }
-    ],
+    "detectCmp": [{ "any": [{ "exists": "#econda-pp2-banner" }, { "exists": "#econda-pp2-banner-modal" }] }],
     "detectPopup": [
         {
             "comment": "the banner can be a top-layer dialog, which isElementVisible() reports as hidden",

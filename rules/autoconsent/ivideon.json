@@ -1,0 +1,9 @@
+{
+    "name": "ivideon",
+    "prehideSelectors": [".iv-my-persistent-notification:has(a[href*='/go/privacy/'])"],
+    "detectCmp": [{ "exists": ".iv-my-persistent-notification a[href*='/go/privacy/']" }],
+    "detectPopup": [{ "visible": ".iv-my-persistent-notification a[href*='/go/privacy/']" }],
+    "optIn": [{ "waitForThenClick": ".iv-my-persistent-notification:has(a[href*='/go/privacy/']) .iv-ui-notify-buttons a" }],
+    "optOut": [{ "waitForThenClick": ".iv-my-persistent-notification:has(a[href*='/go/privacy/']) .iv-ui-notify-buttons a" }],
+    "test": [{ "wait": 1000 }, { "cookieContains": "ivideon-cookie-compliance=1" }]
+}

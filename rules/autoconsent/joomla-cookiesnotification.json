@@ -1,0 +1,15 @@
+{
+    "name": "joomla-cookiesnotification",
+    "prehideSelectors": [".js-cookiesnotification:has(.js-cookiesnotification-close svg.icon-close)"],
+    "detectCmp": [{ "exists": ".js-cookiesnotification .js-cookiesnotification-close svg.icon-close" }],
+    "detectPopup": [{ "visible": ".js-cookiesnotification:not(.is-accepted)" }],
+    "optIn": [{ "waitForThenClick": ".js-cookiesnotification.is-visible .js-cookiesnotification-close", "timeout": 10000 }],
+    "optOut": [
+        {
+            "comment": "notice-only banner; is-visible is added only after the click handler is attached on window load",
+            "waitForThenClick": ".js-cookiesnotification.is-visible .js-cookiesnotification-close",
+            "timeout": 10000
+        }
+    ],
+    "test": [{ "cookieContains": "COOKIES_ACCEPTED=1" }]
+}

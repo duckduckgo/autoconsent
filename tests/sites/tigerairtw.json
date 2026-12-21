@@ -1,0 +1,14 @@
+{
+    "cmp": "tigerairtw",
+    "note": "notice-only cookie bar with a single Accept button and no reject or close option",
+    "tests": [
+        {
+            "sites": ["https://www.tigerairtw.com/"]
+        },
+        {
+            "note": "mobile layout drops the cookie icon from the bar",
+            "sites": ["https://www.tigerairtw.com/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

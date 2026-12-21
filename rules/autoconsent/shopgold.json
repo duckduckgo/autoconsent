@@ -2,9 +2,7 @@
     "name": "shopgold",
     "prehideSelectors": ["#InfoCookieTlo", "#CookieOknoUstawien"],
     "detectCmp": [
-        {
-            "exists": "#InfoCookie.DolnaInformacjaCookie, #InfoCookieIntegracje.DolnaInformacjaCookie"
-        }
+        { "any": [{ "exists": "#InfoCookie.DolnaInformacjaCookie" }, { "exists": "#InfoCookieIntegracje.DolnaInformacjaCookie" }] }
     ],
     "detectPopup": [
         {

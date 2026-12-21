@@ -1,0 +1,19 @@
+{
+    "name": "mijnhva",
+    "_metadata": {
+        "vendorUrl": "https://student.mijnhva.nl/"
+    },
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?mijnhva\\.nl/"
+    },
+    "prehideSelectors": ["#dialog:has(app-cookies-modal)"],
+    "detectCmp": [{ "exists": "app-cookies-modal app-cookie" }],
+    "detectPopup": [{ "visible": "app-cookies-modal app-cookie" }],
+    "optIn": [{ "waitForThenClick": "app-cookie button.bg-hva-0" }],
+    "optOut": [
+        { "waitForThenClick": "app-cookie button.bg-hva-white" },
+        { "waitForVisible": "app-cookies-selection button" },
+        { "click": "app-cookies-selection input[name='cookie-toggle']:not([disabled])[style*='right']", "all": true, "optional": true },
+        { "waitForThenClick": "app-cookies-selection button" }
+    ]
+}

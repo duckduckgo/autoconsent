@@ -1,0 +1,17 @@
+{
+    "name": "librettidopera.it",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?librettidopera\\.it/"
+    },
+    "prehideSelectors": ["#ppcookies"],
+    "detectCmp": [{ "exists": "#ppcookies" }],
+    "detectPopup": [{ "visible": "#ppcookies" }],
+    "optIn": [
+        { "click": "#cookies.attivo", "optional": true },
+        { "waitForThenClick": ".fc-consent-root .fc-cta-consent", "timeout": 6000, "optional": true }
+    ],
+    "optOut": [
+        { "click": "#cookies.attivo", "comment": "notice-only banner, closed by its flag toggle" },
+        { "waitForVisible": "#ppcookies", "check": "none", "timeout": 3000 }
+    ]
+}

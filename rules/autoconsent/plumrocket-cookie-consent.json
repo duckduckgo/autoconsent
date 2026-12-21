@@ -2,21 +2,63 @@
     "name": "plumrocket-cookie-consent",
     "vendorUrl": "https://plumrocket.com/magento-cookie-consent",
     "prehideSelectors": [],
-    "detectCmp": [{ "exists": "#pr-cookie-notice #btn-cookie-allow" }],
-    "detectPopup": [
-        { "visible": "#pr-cookie-notice #btn-cookie-allow" },
-        { "exists": ".pr-cookie-modal:not(._show) #pr-cookie-notice", "negated": true }
+    "detectCmp": [
+        {
+            "any": [{ "exists": "#pr-cookie-notice #btn-cookie-allow" }, { "exists": ".pr-cookie-notice-wrap #btn-cookie-allow" }]
+        }
     ],
-    "optIn": [{ "waitForThenClick": "#pr-cookie-notice #btn-cookie-allow" }],
+    "detectPopup": [
+        {
+            "if": { "exists": "#pr-cookie-notice" },
+            "then": [
+                { "visible": "#pr-cookie-notice #btn-cookie-allow" },
+                { "exists": ".pr-cookie-modal:not(._show):not(.show-without-overlay) #pr-cookie-notice", "negated": true }
+            ],
+            "else": [{ "visible": ".pr-cookie-notice-wrap #btn-cookie-allow" }]
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "#pr-cookie-notice #btn-cookie-allow, .pr-cookie-notice-wrap #btn-cookie-allow" }],
     "optOut": [
         {
-            "if": { "exists": "#pr-cookie-notice #btn-cookie-decline" },
-            "then": [{ "waitForThenClick": "#pr-cookie-notice #btn-cookie-decline" }],
+            "if": { "exists": "#pr-cookie-notice" },
+            "then": [
+                {
+                    "if": { "exists": "#pr-cookie-notice #btn-cookie-decline" },
+                    "then": [{ "waitForThenClick": "#pr-cookie-notice #btn-cookie-decline" }],
+                    "else": [
+                        { "waitForThenClick": "#pr-cookie-notice .pr-cookie-setting-btn" },
+                        { "waitForVisible": "#pr-cookie-setting-bar .pr-actions-buttons" },
+                        {
+                            "if": { "exists": "#pr-cookie-setting-bar .pr-actions-buttons button.decline" },
+                            "then": [{ "click": "#pr-cookie-setting-bar .pr-actions-buttons button.decline" }],
+                            "else": [
+                                { "click": "#pr-cookie-setting-bar input[type=\"checkbox\"]:checked", "all": true, "optional": true },
+                                { "waitForThenClick": "#pr-cookie-setting-bar button.confirm" }
+                            ]
+                        }
+                    ]
+                }
+            ],
             "else": [
-                { "waitForThenClick": "#pr-cookie-notice .pr-cookie-setting-btn" },
-                { "waitForThenClick": "#pr-cookie-setting-bar .pr-actions-buttons button.decline" }
+                {
+                    "if": { "exists": ".pr-cookie-notice-wrap #btn-cookie-decline" },
+                    "then": [{ "waitForThenClick": ".pr-cookie-notice-wrap #btn-cookie-decline" }],
+                    "else": [
+                        { "waitForThenClick": ".pr-cookie-notice-wrap button[x-on\\:click*=\"Setting\"]" },
+                        { "waitForThenClick": "#pr-cookie-setting-bar .pr-actions-buttons button[x-text*=\"declineButtonConfig\"]" }
+                    ]
+                }
             ]
         }
     ],
-    "test": [{ "cookieContains": "pr-cookie-consent=%5B%5D" }]
+    "test": [
+        {
+            "any": [
+                { "cookieContains": "pr-cookie-consent=%5B%5D" },
+                { "cookieContains": "pr-cookie-consent=%5B%22necessary%22%5D" },
+                { "cookieContains": "pr-cookie-consent=[%22necessary%22]" },
+                { "cookieContains": "pr-cookie-consent=[]" }
+            ]
+        }
+    ]
 }

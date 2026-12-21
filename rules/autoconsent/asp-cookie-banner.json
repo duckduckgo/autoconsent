@@ -1,0 +1,9 @@
+{
+    "name": "asp-cookie-banner",
+    "cosmetic": true,
+    "prehideSelectors": [".asp-cookie-banner"],
+    "detectCmp": [{ "exists": ".asp-cookie-banner .asp-cookie-banner__accept" }],
+    "detectPopup": [{ "visible": ".asp-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": ".asp-cookie-banner .asp-cookie-banner__accept" }],
+    "optOut": [{ "hide": ".asp-cookie-banner" }]
+}

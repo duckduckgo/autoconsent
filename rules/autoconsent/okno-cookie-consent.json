@@ -1,0 +1,23 @@
+{
+    "name": "okno-cookie-consent",
+    "prehideSelectors": ["#cookie-consent:has(#okno-cookie)"],
+    "detectCmp": [{ "exists": "#cookie-consent #okno-cookie" }],
+    "detectPopup": [{ "visible": "#cookie-consent:has(#okno-cookie)" }],
+    "optIn": [{ "waitForThenClick": "#okno-cookie #submit-btn1" }],
+    "optOut": [
+        {
+            "if": { "exists": "#okno-cookie [data-cookie-reject]" },
+            "then": [{ "click": "#okno-cookie [data-cookie-reject]" }],
+            "else": [
+                { "click": "#okno-cookie .btn-pusty-d" },
+                { "waitForVisible": "#cookie-consent [name=\"save-preferences\"]" },
+                {
+                    "if": { "exists": "#cookie-consent input.toggleSwitch:checked" },
+                    "then": [{ "click": "#cookie-consent input.toggleSwitch:checked", "all": true }]
+                },
+                { "click": "#cookie-consent [name=\"save-preferences\"]" }
+            ]
+        }
+    ],
+    "test": [{ "visible": "#cookie-consent:has(#okno-cookie)", "check": "none" }]
+}

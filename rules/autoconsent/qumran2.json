@@ -1,0 +1,13 @@
+{
+    "name": "qumran2",
+    "vendorUrl": "https://www.qumran2.net/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?qumran2\\.net/"
+    },
+    "prehideSelectors": [".informativa_cookie"],
+    "detectCmp": [{ "exists": ".informativa_cookie a.nascondi_informativa_cookie" }],
+    "detectPopup": [{ "visible": ".informativa_cookie" }],
+    "optIn": [{ "waitForThenClick": ".informativa_cookie a.nascondi_informativa_cookie" }],
+    "optOut": [{ "waitForThenClick": ".informativa_cookie a.nascondi_informativa_cookie" }],
+    "test": [{ "waitForVisible": ".informativa_cookie", "check": "none", "timeout": 2000 }]
+}

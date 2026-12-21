@@ -1,0 +1,34 @@
+{
+    "name": "llbean.com",
+    "vendorUrl": "https://www.llbean.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?llbean\\.com/"
+    },
+    "prehideSelectors": [".consent-tracking"],
+    "detectCmp": [{ "exists": ".consent-tracking .close-tracking, .NotificationBanner_banner-close[aria-label*=\"Privacy\"]" }],
+    "detectPopup": [{ "visible": ".consent-tracking .close-tracking, .NotificationBanner_banner-close[aria-label*=\"Privacy\"]" }],
+    "optIn": [
+        {
+            "if": { "exists": ".consent-tracking .accept" },
+            "then": [{ "waitForThenClick": ".consent-tracking .accept" }],
+            "else": [{ "click": ".NotificationBanner_banner-close[aria-label*=\"Privacy\"]" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".consent-tracking .close-tracking" },
+            "then": [{ "waitForThenClick": ".consent-tracking .close-tracking" }],
+            "else": [
+                { "click": ".NotificationBanner_banner-close[aria-label*=\"Privacy\"]", "optional": true },
+                { "hide": ".NotificationBanner_container[aria-labelledby=\"privacyText\"]" }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".consent-tracking .close-tracking, .NotificationBanner_banner-close[aria-label*=\"Privacy\"]",
+            "timeout": 1000,
+            "check": "none"
+        }
+    ]
+}

@@ -1,0 +1,25 @@
+{
+    "cmp": "ihavecookies",
+    "tests": [
+        {
+            "sites": [
+                "https://www.boligcenter.dk/",
+                "https://bleiche.de/",
+                "https://www.cop.es/",
+                "https://utools.gr/",
+                "https://www.asturias.es/"
+            ]
+        },
+        {
+            "note": "Variant with a direct reject button (#gdpr-cookie-discard) and a Bootstrap modal instead of #gdpr-cookie-types",
+            "sites": ["https://www.numeroverde.com/"]
+        },
+        {
+            "note": "Variant with a direct reject button (#gdpr-cookie-discard) and a Bootstrap modal instead of #gdpr-cookie-types; the NL proxy fails to connect",
+            "sites": ["https://www.companyreports.it/"],
+            "options": {
+                "skipRegions": ["NL"]
+            }
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "name": "favi",
+    "vendorUrl": "https://favi.it/",
+    "prehideSelectors": ["#cookie-wall"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-wall .partial-consent .accept-essential"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-wall .partial-consent .accept-essential"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-wall .full-consent .accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-wall .partial-consent .accept-essential"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookie-wall",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

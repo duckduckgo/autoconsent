@@ -1,0 +1,13 @@
+{
+    "cmp": "cookielegit",
+    "tests": [
+        {
+            "sites": ["https://shawntheseogeek.com/"],
+            "note": "Banner with a Deny button"
+        },
+        {
+            "sites": ["https://dynamischbureau.nl/", "https://factoringvergleichen.de/"],
+            "note": "Banner without a Deny button: opt-out goes through the preferences panel (Dutch and German)"
+        }
+    ]
+}

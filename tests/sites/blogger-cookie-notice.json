@@ -1,0 +1,18 @@
+{
+    "cmp": "blogger-cookie-notice",
+    "tests": [
+        {
+            "sites": ["http://petrusko.blogspot.com/", "http://bullsnews.blogspot.com/", "https://forgetfulbc.blogspot.com/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "FR", "SE"]
+            }
+        },
+        {
+            "note": "in DE the site shows Funding Choices or no banner on some loads",
+            "sites": ["https://www.irasutoya.com/"],
+            "options": {
+                "onlyRegions": ["GB", "FR", "SE"]
+            }
+        }
+    ]
+}

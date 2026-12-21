@@ -1,0 +1,13 @@
+{
+    "cmp": "oawa-cookie-consent",
+    "tests": [
+        {
+            "note": "Reject button is only shown after opening the settings view",
+            "sites": ["https://oawa.se/", "https://www.bostadslaget.com/", "https://www.matdagboken.se/"]
+        },
+        {
+            "note": "Reject button is shown on the first layer",
+            "sites": ["https://ourgreencar.se/", "https://alertsenior.se/"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "creative.com",
+    "tests": [
+        {
+            "note": "Non-US stores: More Info opens the category toggles, Done saves them unchecked",
+            "sites": ["https://jp.creative.com/", "https://uk.creative.com/", "https://de.creative.com/"]
+        },
+        {
+            "note": "US store: Do not sell or share, then Save My Preferences",
+            "sites": ["https://us.creative.com/"]
+        }
+    ]
+}

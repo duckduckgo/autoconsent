@@ -1,0 +1,10 @@
+{
+    "cmp": "saaq.gouv.qc.ca",
+    "tests": [
+        {
+            "note": "The site returns an Access Denied (403) page in some countries, including GB",
+            "sites": ["https://saaqclic.saaq.gouv.qc.ca/"],
+            "options": { "onlyRegions": ["US", "DE", "FR", "CA"] }
+        }
+    ]
+}

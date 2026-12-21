@@ -6,7 +6,12 @@
     ],
     "detectCmp": [
         {
-            "exists": "#js-legal-disclaimer.g-alert-cookie, #js-legal-disclaimer.cookie-consent-banner, #info-shell-legal-disclaimer, #oh-shell-legal-disclaimer"
+            "any": [
+                { "exists": "#js-legal-disclaimer.g-alert-cookie" },
+                { "exists": "#js-legal-disclaimer.cookie-consent-banner" },
+                { "exists": "#info-shell-legal-disclaimer" },
+                { "exists": "#oh-shell-legal-disclaimer" }
+            ]
         }
     ],
     "detectPopup": [

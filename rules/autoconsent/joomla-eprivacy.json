@@ -1,0 +1,26 @@
+{
+    "name": "joomla-eprivacy",
+    "vendorUrl": "https://extensions.joomla.org/",
+    "cosmetic": true,
+    "prehideSelectors": ["#system-message:has(button[onclick*=\"eprivacy=1\"])"],
+    "detectCmp": [
+        {
+            "exists": "#system-message button[onclick*=\"eprivacy=1\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#system-message button[onclick*=\"eprivacy=1\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#system-message button[onclick*=\"eprivacy=1\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#system-message:has(button[onclick*=\"eprivacy=1\"])"
+        }
+    ]
+}

@@ -1,0 +1,8 @@
+{
+    "name": "selecttech-cmp",
+    "detectCmp": [{ "exists": "#cmp.modal #selectTech" }, { "exists": "#cmp.modal #selectAll" }],
+    "detectPopup": [{ "visible": "#cmp.modal #selectTech" }],
+    "optIn": [{ "waitForThenClick": "#cmp.modal #selectAll" }],
+    "optOut": [{ "waitForThenClick": "#cmp.modal #selectTech" }],
+    "test": [{ "waitForVisible": "#cmp.modal", "timeout": 2000, "check": "none" }]
+}

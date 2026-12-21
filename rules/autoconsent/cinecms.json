@@ -1,0 +1,25 @@
+{
+    "name": "cinecms",
+    "prehideSelectors": ["#root [data-testid=\"cookie-banner\"][role=\"dialog\"]"],
+    "detectCmp": [{ "exists": "[data-testid=\"cookie-banner\"]" }, { "exists": "[data-testid=\"footer-cookie-settings\"]" }],
+    "detectPopup": [{ "visible": "[data-testid=\"cookie-banner\"]" }],
+    "optIn": [
+        { "click": "[data-testid=\"footer-cookie-settings\"]" },
+        { "waitForThenClick": "[data-testid=\"cookie-preferences\"] button.bg-primary" }
+    ],
+    "optOut": [
+        { "click": "[data-testid=\"footer-cookie-settings\"]" },
+        { "waitForVisible": "[data-testid=\"cookie-preferences\"] [data-testid=\"cookie-category-necessary\"]" },
+        {
+            "if": { "exists": "[data-testid=\"cookie-preferences\"] button[role=\"switch\"][aria-checked=\"true\"]:not([disabled])" },
+            "then": [
+                {
+                    "click": "[data-testid=\"cookie-preferences\"] button[role=\"switch\"][aria-checked=\"true\"]:not([disabled])",
+                    "all": true
+                }
+            ]
+        },
+        { "click": "[data-testid=\"cookie-preferences\"] button.bg-muted" }
+    ],
+    "test": [{ "cookieContains": "cms_consent=" }, { "cookieContains": "%22c%22%3A%22000%22" }]
+}

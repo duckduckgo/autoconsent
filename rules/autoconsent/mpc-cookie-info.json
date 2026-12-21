@@ -1,0 +1,23 @@
+{
+    "name": "mpc-cookie-info",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#mpc_cookie_intro"],
+    "detectCmp": [
+        { "exists": "#mpc_cookie_intro #mpc_cookie_intro_content" },
+        {
+            "exists": "#onetrust-consent-sdk, script[src*='cookielaw.org'], #CybotCookiebotDialog, script[src*='cookiebot.com']",
+            "negated": true
+        }
+    ],
+    "detectPopup": [{ "visible": "#mpc_cookie_intro_content" }],
+    "optIn": [{ "waitForThenClick": "#mpc_cookie_intro_content a.mpc_continue" }],
+    "optOut": [
+        { "waitForThenClick": "#mpc_cookie_intro_content > img[onclick*=mpcCookieHide]" },
+        { "waitForVisible": "#mpc_cookie_intro_content", "check": "none" }
+    ],
+    "test": [{ "visible": "#mpc_cookie_intro_content", "check": "none" }]
+}

@@ -12,6 +12,9 @@
     "detectPopup": [
         {
             "visible": "#transcend-consent-manager"
+        },
+        {
+            "eval": "EVAL_TRANSCEND_POPUP_OPEN"
         }
     ],
     "optIn": [
@@ -21,8 +24,15 @@
     ],
     "optOut": [
         {
-            "setStyle": "display: none !important; z-index: -1 !important; pointer-events: none !important;",
-            "selector": "#transcend-consent-manager"
+            "any": [
+                {
+                    "eval": "EVAL_TRANSCEND_HIDE"
+                },
+                {
+                    "setStyle": "display: none !important; z-index: -1 !important; pointer-events: none !important;",
+                    "selector": "#transcend-consent-manager"
+                }
+            ]
         }
     ]
 }
