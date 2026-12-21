@@ -1,0 +1,11 @@
+{
+    "name": "cna-com-tw",
+    "vendorUrl": "https://www.cna.com.tw/",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?cna\\.com\\.tw/" },
+    "cosmetic": true,
+    "prehideSelectors": [".privacy-bar:has(.close-privacy)"],
+    "detectCmp": [{ "exists": ".privacy-bar .close-privacy" }],
+    "detectPopup": [{ "visible": ".privacy-bar.need" }],
+    "optIn": [{ "waitForThenClick": ".privacy-bar .close-privacy" }],
+    "optOut": [{ "hide": ".privacy-bar" }]
+}
