@@ -31,6 +31,25 @@
         },
         {
             "click": ".ne-piwik-modal__btn-check-choosen"
+        },
+        {
+            "comment": "a late second fetch of the banner text can show the banner again after the choice is saved",
+            "waitForVisible": ".js-ne-piwik-cookies .ne-piwik-cookies",
+            "timeout": 1000,
+            "optional": true
+        },
+        {
+            "if": { "visible": ".js-ne-piwik-cookies .ne-piwik-cookies" },
+            "then": [
+                { "click": ".ne-piwik-cookies__btn-manage" },
+                { "waitForVisible": ".ne-piwik-modal__btn-check-choosen" },
+                {
+                    "click": ".ne-piwik-modal input.ne-piwik-modal__checkbox-input:checked:not(:disabled)",
+                    "all": true,
+                    "optional": true
+                },
+                { "click": ".ne-piwik-modal__btn-check-choosen" }
+            ]
         }
     ],
     "test": [

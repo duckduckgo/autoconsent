@@ -3,6 +3,9 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
+            "exists": ".cookie_consent"
+        },
+        {
             "exists": "xpath///*[contains(concat(' ', @class, ' '), ' cookie_consent ')]//*[contains(concat(' ', @class, ' '), ' cookie_reject ') or (contains(concat(' ', @class, ' '), ' cookie_agree ') and normalize-space()='閉じる')]"
         }
     ],

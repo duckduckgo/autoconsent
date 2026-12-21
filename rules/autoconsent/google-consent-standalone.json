@@ -4,18 +4,18 @@
     "detectCmp": [
         { "exists": "a[href^=\"https://policies.google.com/technologies/cookies\"" },
         {
-            "exists": "form[action^=\"https://consent.google.\"][action$=\"/save\"],form[action^=\"https://consent.youtube.\"][action$=\"/save\"]"
+            "exists": "form[action^=\"https://consent.google.\"][action$=\"/save\"],form[action^=\"https://consent.youtube.\"][action$=\"/save\"],div[jslog^=\"176554;\"][jslog*=\"LFs0MSxbW251bGwsMCwyXV1dXQ\"] button"
         }
     ],
     "detectPopup": [{ "visible": "a[href^=\"https://policies.google.com/technologies/cookies\"" }],
     "optIn": [
         {
-            "waitForThenClick": "form[action^=\"https://consent.google.\"][action$=\"/save\"]:has(input[name=set_eom][value=false]) button,form[action^=\"https://consent.youtube.\"][action$=\"/save\"]:has(input[name=set_eom][value=false]) button"
+            "waitForThenClick": "form[action^=\"https://consent.google.\"][action$=\"/save\"]:has(input[name=set_eom][value=false]) button,form[action^=\"https://consent.youtube.\"][action$=\"/save\"]:has(input[name=set_eom][value=false]) button,div[jslog^=\"176554;\"][jslog*=\"LFs0MSxbW251bGwsMCwxXV1dXQ\"] button"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "form[action^=\"https://consent.google.\"][action$=\"/save\"]:has(input[name=set_eom][value=true]) button,form[action^=\"https://consent.youtube.\"][action$=\"/save\"]:has(input[name=set_eom][value=true]) button"
+            "waitForThenClick": "form[action^=\"https://consent.google.\"][action$=\"/save\"]:has(input[name=set_eom][value=true]) button,form[action^=\"https://consent.youtube.\"][action$=\"/save\"]:has(input[name=set_eom][value=true]) button,div[jslog^=\"176554;\"][jslog*=\"LFs0MSxbW251bGwsMCwyXV1dXQ\"] button"
         }
     ]
 }

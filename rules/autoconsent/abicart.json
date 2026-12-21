@@ -1,0 +1,20 @@
+{
+    "name": "abicart",
+    "prehideSelectors": ["tws-accept-cookies", ".tws-accept-cookies--modal"],
+    "detectCmp": [{ "exists": "tws-accept-cookies #consentAllButton" }],
+    "detectPopup": [{ "visible": "tws-accept-cookies #consentAllButton" }],
+    "optIn": [{ "waitForThenClick": "tws-accept-cookies #consentAllButton" }],
+    "optOut": [
+        {
+            "if": { "visible": "tws-accept-cookies #consentNecessaryButton" },
+            "then": [{ "click": "tws-accept-cookies #consentNecessaryButton" }],
+            "else": [
+                { "click": "tws-accept-cookies #cookieSettingsButton" },
+                { "waitForVisible": "tws-accept-cookies #consentAdvancedButton" },
+                { "click": "tws-accept-cookies input.tws-accept-cookies--switch:checked", "all": true, "optional": true },
+                { "click": "tws-accept-cookies #consentAdvancedButton" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "cookie_accepted=" }, { "cookieContains": "\"marketing\":true", "negated": true }]
+}

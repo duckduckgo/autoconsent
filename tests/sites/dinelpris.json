@@ -2,7 +2,8 @@
     "cmp": "dinelpris",
     "tests": [
         {
-            "sites": ["https://dinelpris.dk/"]
+            "note": "Custom consent dialog shared by sibling sites from the same operator",
+            "sites": ["https://dinelpris.dk/", "https://billigtbredbaand.dk/"]
         }
     ]
 }

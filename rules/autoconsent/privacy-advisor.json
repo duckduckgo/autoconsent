@@ -1,0 +1,9 @@
+{
+    "name": "privacy-advisor",
+    "cosmetic": true,
+    "prehideSelectors": ["#privacy_advisor"],
+    "detectCmp": [{ "exists": "#privacy_advisor a.information_accept[href*=\"privacy_accept\"]" }],
+    "detectPopup": [{ "visible": "#privacy_advisor" }],
+    "optIn": [{ "waitForThenClick": "#privacy_advisor a.information_accept[href*=\"privacy_accept\"]" }],
+    "optOut": [{ "hide": "#privacy_advisor" }]
+}

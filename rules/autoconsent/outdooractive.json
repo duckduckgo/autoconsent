@@ -26,30 +26,6 @@
             "retry": 10,
             "retryInterval": 500,
             "comment": "the modal fades in before its buttons work"
-        },
-        {
-            "waitFor": "script[src*='/tag/js/gpt.js']",
-            "timeout": 2000,
-            "optional": true,
-            "comment": "Google ads load even after rejecting and trigger a Funding Choices dialog"
-        },
-        {
-            "if": { "exists": "script[src*='/tag/js/gpt.js']" },
-            "then": [
-                { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 10000, "optional": true },
-                {
-                    "if": { "visible": ".fc-consent-root .fc-dialog-container" },
-                    "then": [
-                        { "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
-                        {
-                            "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
-                            "all": true,
-                            "optional": true
-                        },
-                        { "waitForThenClick": ".fc-confirm-choices", "timeout": 2000, "optional": true }
-                    ]
-                }
-            ]
         }
     ],
     "test": [

@@ -22,42 +22,6 @@
     "optOut": [
         {
             "waitForThenClick": "aside[data-cookie-notice] button[data-cookie-notice-dismiss]"
-        },
-        {
-            "waitFor": ".fc-consent-root .fc-dialog-container",
-            "timeout": 15000,
-            "optional": true
-        },
-        {
-            "if": {
-                "exists": ".fc-consent-root .fc-dialog-container"
-            },
-            "then": [
-                {
-                    "if": {
-                        "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options"
-                    },
-                    "then": [
-                        {
-                            "click": ".fc-cta-do-not-consent,.fc-cta-manage-options"
-                        }
-                    ],
-                    "else": [
-                        {
-                            "exists": ".fc-li-only-placeholder"
-                        }
-                    ]
-                },
-                {
-                    "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
-                    "all": true,
-                    "optional": true
-                },
-                {
-                    "click": ".fc-confirm-choices",
-                    "optional": true
-                }
-            ]
         }
     ],
     "optIn": [

@@ -3,6 +3,9 @@
     "cosmetic": true,
     "detectCmp": [
         {
+            "exists": "div[class*=cookie-box__in]"
+        },
+        {
             "exists": "xpath///div[contains(@class,'cookie-box__in')]//*[contains(concat(' ',normalize-space(@class),' '),' cookie-box__btn ')][normalize-space()='同意' or normalize-space()='同意する']"
         }
     ],

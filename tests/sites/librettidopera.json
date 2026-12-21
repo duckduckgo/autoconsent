@@ -1,0 +1,10 @@
+{
+    "cmp": "librettidopera.it",
+    "tests": [
+        {
+            "note": "notice-only banner stores no consent state, so there is no self-test",
+            "sites": ["http://librettidopera.it/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

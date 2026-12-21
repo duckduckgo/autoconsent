@@ -9,18 +9,15 @@ export default class Admiral extends AutoConsentCMPBase {
 
     private getVrmNotice() {
         return Array.from(document.querySelectorAll<HTMLElement>('body > div')).find((element) => {
+            // Check the computed position first: it needs no layout. innerText and getBoundingClientRect force a layout,
+            // and innerText of a page-wide wrapper div walks the whole page, so only read them for fixed elements.
+            if (getComputedStyle(element).position !== 'fixed') {
+                return false;
+            }
             const text = element.innerText || '';
             const rect = element.getBoundingClientRect();
-            const style = getComputedStyle(element);
 
-            return (
-                style.position === 'fixed' &&
-                rect.width > 0 &&
-                rect.height > 0 &&
-                text.includes('Your Privacy') &&
-                text.includes('VRM') &&
-                text.includes('Admiral')
-            );
+            return rect.width > 0 && rect.height > 0 && text.includes('Your Privacy') && text.includes('VRM') && text.includes('Admiral');
         });
     }
 

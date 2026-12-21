@@ -147,6 +147,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\baccepter (?:&|et) fermer\b/gi,
     // up to two qualifiers, as in English: "nous utilisons nos propres cookies", "nous utilisons des cookies tiers"
     /\b(?:on utilise|nous utilisons)(?: \S+){0,2} cookies\b/gi,
+    // "ce site utilise les cookies nécessaires à son fonctionnement"
+    /\b(?:ce|notre) site (?:web |internet )?utilise (?:les |des )?cookies\b/gi,
     /\ben (?:naviguant|poursuivant)\b.{0,100}cookies/gi,
     /(?:en continuant.{0,100}cookie)|(?:cookie.{0,100}en continuant)/gi,
     /\ben (?:naviguant|poursuivant|continuant)\b.{0,100}confidentialité/gi,
@@ -294,7 +296,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /strona.{0,50} używa (ciasteczek|cookie)/gi,
     /ta strona korzysta z ciasteczek/gi,
     /uzyskujemy dostęp i przechowujemy informacje na urządzeniu/gi,
-    /używa(?:ją)? plik[ió]w? cookie/gi,
+    // "używa skryptów (np. plików cookie)" (uses scripts (e.g. cookies))
+    /używa(?:ją)? (?:\S+ ){0,2}plik[ió]w? cookie/gi,
     /używamy plików.{0,20}cookie/gi,
     /(użyci[ea]|używani[ea]|wykorzystywani[ea]|stosowani[ea]) (ciasteczek|plików cookie)/gi,
     /wykorzystują .{0,100}cookie/gi,
@@ -404,6 +407,10 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /\b(?:vi|nettstedet|nettsiden|siden)\s+bruker?\s.{0,60}?(?:informasjonskapsler|cookies)/gi,
     /\bvi benytter(?: \S+)? (?:cookies|informasjonskapsler)\b/gi,
     /\bbruk av (?:cookies|informasjonskapsler)\b/gi,
+
+    // Finnish (FI)
+    // e.g. "käytämme evästeitä", "hyödynnämme sivustolla evästeitä", "sivusto käyttää evästeitä"; no \b next to "ä"
+    /(?:käytämme|hyödynnämme|käyttää|hyödyntää|käytetään) (?:\S+ ){0,3}evästeit/gi,
 
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
     // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
@@ -633,6 +640,14 @@ const REJECT_PATTERNS_NORWEGIAN = [
     /^nei(,?\s+takk)?$/is,
 ];
 
+const REJECT_PATTERNS_FINNISH = [
+    // "hylkää" / "hylkää kaikki (evästeet)" / "kiellä kaikki" (reject (all) (cookies))
+    /^(hylkää|kiellä)(\s+kaikki)?(\s+(valinnaiset\s+)?evästeet)?$/is,
+
+    // "(salli/hyväksy/käytä) vain välttämättömät (evästeet)" ((allow/accept/use) only necessary (cookies))
+    /^((salli|hyväksy|käytä)\s+)?vain\s+(välttämättömät|välttämättömiä|pakolliset|tarpeelliset)(\s+(evästeet|evästeitä))?$/is,
+];
+
 const REJECT_PATTERNS_GREEK = [
     // απόρριψη / απορρίπτω / απόρριψε (reject); not "απόρρητο" (privacy)
     /(^|\s)απ[οό]ρρ[ιί](ψ|πτ)/is,
@@ -743,6 +758,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_SWEDISH,
     ...REJECT_PATTERNS_DANISH,
     ...REJECT_PATTERNS_NORWEGIAN,
+    ...REJECT_PATTERNS_FINNISH,
     ...REJECT_PATTERNS_GREEK,
     ...REJECT_PATTERNS_CATALAN,
     ...REJECT_PATTERNS_GALICIAN,
@@ -1136,6 +1152,8 @@ export const ACCEPT_PATTERNS = [
     'accetta',
     'accetta tutti i cookie',
     'accetto tutti i cookie',
+    // Finnish (FI), e.g. "hyväksy", "hyväksy kaikki", "salli kaikki evästeet"
+    /^(hyväksy|salli)(\s+kaikki)?(\s+evästeet)?$/is,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [

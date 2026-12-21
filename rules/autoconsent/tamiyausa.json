@@ -1,0 +1,49 @@
+{
+    "name": "tamiyausa.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?tamiyausa\\.com/" },
+    "prehideSelectors": ["[data-privacy-notice]"],
+    "detectCmp": [
+        {
+            "exists": "[data-privacy-notice] [data-privacy-notice-dismiss]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "comment": "the site adds this class on window load, so earlier clicks get undone",
+            "visible": "html.privacy-notice--active [data-privacy-notice]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-privacy-notice] [data-privacy-notice-dismiss]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-privacy-notice] [data-privacy-notice-dismiss]"
+        },
+        {
+            "comment": "the toggle is only rendered without GPC, which the site already honours as an opt-out",
+            "if": { "exists": "[data-privacy-choices-toggle]" },
+            "then": [
+                {
+                    "if": { "exists": "[data-privacy-choices-toggle]:not(:checked)" },
+                    "then": [{ "click": "[data-privacy-choices-toggle]" }]
+                },
+                {
+                    "comment": "saving reloads the page",
+                    "click": "[data-privacy-choices-save]"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "privacy_notice_dismissed=1"
+        },
+        {
+            "visible": "html.privacy-notice--active [data-privacy-notice]",
+            "check": "none"
+        }
+    ]
+}

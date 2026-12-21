@@ -1,6 +1,6 @@
 {
     "name": "usercentrics-api",
-    "detectCmp": [{ "exists": "#usercentrics-root,#usercentrics-cmp-ui" }],
+    "detectCmp": [{ "any": [{ "exists": "#usercentrics-root" }, { "exists": "#usercentrics-cmp-ui" }] }],
     "detectPopup": [
         {
             "eval": "EVAL_USERCENTRICS_API_0"

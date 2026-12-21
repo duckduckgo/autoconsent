@@ -11,6 +11,10 @@
             "negated": true
         },
         {
+            "exists": ".pr-cookie-notice-wrap",
+            "negated": true
+        },
+        {
             "any": [
                 {
                     "visible": "#notice-cookie-block"

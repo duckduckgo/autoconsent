@@ -1,0 +1,13 @@
+{
+    "name": "vandkunsten.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?vandkunsten\\.com/" },
+    "prehideSelectors": [".cookie-disclaimer"],
+    "detectCmp": [{ "exists": ".cookie-disclaimer .cookie-disclaimer__accept" }],
+    "detectPopup": [{ "visible": ".cookie-disclaimer--open .cookie-disclaimer__accept" }],
+    "optIn": [{ "waitForThenClick": ".cookie-disclaimer--open .cookie-disclaimer__accept" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-disclaimer--open .cookie-disclaimer__accept" },
+        { "waitForVisible": ".cookie-disclaimer--open", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "cookieContains": "acceptCookies=" }]
+}

@@ -1,0 +1,29 @@
+{
+    "name": "fdcp-co-jp",
+    "vendorUrl": "https://www.fdcp.co.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?fdcp\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#layer_board_area:has(.cookieInfo)"],
+    "detectCmp": [
+        {
+            "exists": "#layer_board_area .cookieInfo"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#layer_board_area .cookieInfo"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#layer_board_area .cookieInfo .mdl_btn_close"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#layer_board_area"
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "name": "shangri-la",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?shangri-la\\.com/" },
+    "prehideSelectors": ["#js-cookie-modal.sl-cookie-modal", "#js-cookie-manage.sl-cookie-modal"],
+    "detectCmp": [{ "exists": "#js-cookie-modal.sl-cookie-modal" }],
+    "detectPopup": [{ "visible": "#js-cookie-modal.sl-cookie-modal" }],
+    "optIn": [{ "waitForThenClick": "#js-cookie-manage-accept-all" }],
+    "optOut": [
+        { "waitForThenClick": "#js-cookie-manage-open" },
+        { "waitForVisible": "#js-cookie-manage" },
+        { "click": "#js-cookie-manage input[type=checkbox]:checked:not([disabled])", "all": true, "optional": true },
+        { "waitForThenClick": "#js-cookie-manage-submit" }
+    ],
+    "test": [{ "cookieContains": "\"adobe\":[\"necessary\"]" }]
+}
