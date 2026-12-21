@@ -1,0 +1,12 @@
+{
+    "name": "frigg-cookiewarning",
+    "prehideSelectors": [".frigg-cookiewarning-container"],
+    "detectCmp": [{ "exists": ".frigg-cookiewarning-container .frigg-cookiewarning-btn-close" }],
+    "detectPopup": [{ "visible": ".frigg-cookiewarning-container" }],
+    "optIn": [{ "waitForThenClick": ".frigg-cookiewarning-container .frigg-cookiewarning-btn-close" }],
+    "optOut": [
+        { "waitForThenClick": ".frigg-cookiewarning-container .frigg-cookiewarning-btn-close", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".frigg-cookiewarning-container", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "THISSITEUSESCOOKIE=" }]
+}

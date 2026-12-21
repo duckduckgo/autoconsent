@@ -1,0 +1,10 @@
+{
+    "cmp": "roblox",
+    "tests": [
+        {
+            "note": "no banner shown in the US",
+            "sites": ["https://www.roblox.com/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

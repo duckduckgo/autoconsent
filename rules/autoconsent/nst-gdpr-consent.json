@@ -1,0 +1,25 @@
+{
+    "name": "nst-gdpr-consent",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie-consent.cookie-banner:has(#btn-accept-all.cookie-banner__button)"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-consent.cookie-banner .cookie-banner__cta > a.cookie-banner__settings[href*=\"#cookie\"] ~ #btn-accept-all.cookie-banner__button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-consent.cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-consent #btn-accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-consent.cookie-banner"
+        }
+    ]
+}

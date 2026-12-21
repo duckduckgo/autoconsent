@@ -1,0 +1,15 @@
+{
+    "cmp": "funding-choices-us",
+    "tests": [
+        {
+            "note": "Classic variant: the Do Not Sell link is rendered in .fc-ccpa-root.",
+            "sites": ["https://www.ynet.co.il/", "https://www.theday.com/"],
+            "options": { "onlyRegions": ["US"], "testSelfTest": false }
+        },
+        {
+            "note": "Floating toolbar variant: the Do Not Sell link is in the shadow root of the privacy toolbar that follows .fc-ccpa-root.",
+            "sites": ["https://8003.quizwinz.com/", "https://8001.quizwinz.com/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

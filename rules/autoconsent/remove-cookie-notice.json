@@ -3,6 +3,9 @@
     "prehideSelectors": ["#cookie:has(a.remove_cookie[onclick*=\"/cookie/close\"])"],
     "detectCmp": [
         {
+            "exists": "div#cookie"
+        },
+        {
             "exists": "xpath///div[@id='cookie']//a[contains(@class,'remove_cookie') and contains(@onclick,'/cookie/close') and (normalize-space(.)='OK' or normalize-space(.)='x' or normalize-space(.)='×')]"
         }
     ],

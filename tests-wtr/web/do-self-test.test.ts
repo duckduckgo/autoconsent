@@ -52,7 +52,6 @@ function createMockCMP(overrides: Partial<AutoCMP> = {}): AutoCMP {
         detectPopup: async () => true,
         optOut: async () => true,
         optIn: async () => true,
-        openCmp: async () => true,
         test: async () => true,
         ...overrides,
     };

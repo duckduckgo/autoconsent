@@ -1,0 +1,13 @@
+{
+    "cmp": "cookie-agree-banner",
+    "tests": [
+        {
+            "note": "Text and agree button directly inside .cookie-consent",
+            "sites": ["https://shimojima.jp/shop/default.aspx", "https://www.dadway.com/", "https://jel-robot.co.jp/"]
+        },
+        {
+            "note": "Text and agree button inside an inner wrapper div (.inner, .cookie-inner, .cookie-consent-inner)",
+            "sites": ["http://shuchi.php.co.jp/", "https://linuc.org/", "https://www.nskre.co.jp/"]
+        }
+    ]
+}

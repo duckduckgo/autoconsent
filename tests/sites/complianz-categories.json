@@ -1,0 +1,18 @@
+{
+    "cmp": "Complianz categories",
+    "tests": [
+        {
+            "sites": ["https://massalaves.es/"],
+            "options": {
+                "skipRegions": ["GB"]
+            }
+        },
+        {
+            "note": "no popup from the CH proxy",
+            "sites": ["https://hypotheses.org/"],
+            "options": {
+                "skipRegions": ["CH", "GB", "US"]
+            }
+        }
+    ]
+}

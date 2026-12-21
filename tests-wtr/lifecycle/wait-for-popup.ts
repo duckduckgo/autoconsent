@@ -24,7 +24,6 @@ function createMockCmp(detectPopupFn: () => Promise<boolean>): AutoCMP {
         detectPopup: detectPopupFn,
         optOut: () => Promise.resolve(true),
         optIn: () => Promise.resolve(true),
-        openCmp: () => Promise.resolve(true),
         test: () => Promise.resolve(true),
     };
 }

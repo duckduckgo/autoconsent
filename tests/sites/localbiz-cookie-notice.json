@@ -1,0 +1,15 @@
+{
+    "cmp": "localbiz-cookie-notice",
+    "tests": [
+        {
+            "sites": ["https://jennyshaarstudio.de/", "https://rosarium-park.nl/", "https://camdenconnected.co.uk/"]
+        },
+        {
+            "note": "the page loads without styles or banner from the AU and GB proxies",
+            "sites": ["https://appartementhotel-bs.de/"],
+            "options": {
+                "skipRegions": ["AU", "GB"]
+            }
+        }
+    ]
+}

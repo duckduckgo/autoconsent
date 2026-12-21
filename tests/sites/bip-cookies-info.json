@@ -1,0 +1,23 @@
+{
+    "cmp": "bip-cookies-info",
+    "note": "Implied-consent notice on Polish BIP (public information bulletin) sites whose only button accepts (or closes, which also stores consent), so the rule hides it",
+    "tests": [
+        {
+            "sites": [
+                "https://bip.um.wroc.pl/",
+                "https://bip.um.lubin.pl/",
+                "https://bip.pan.pl/",
+                "https://warszawapraga-pln.sr.gov.pl/",
+                "https://bip.umk.pl/"
+            ]
+        },
+        {
+            "note": "variant whose button reads \"Zamknij\" (close)",
+            "sites": ["https://cop.radom.pl/"]
+        },
+        {
+            "note": "flex banner variant",
+            "sites": ["https://bip.jastrzebie.pl/", "https://bip.kowary.pl/"]
+        }
+    ]
+}

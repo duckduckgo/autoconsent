@@ -1,0 +1,9 @@
+{
+    "cmp": "avia.ch",
+    "tests": [
+        {
+            "note": "Moove banner whose settings button is broken (the cached plugin script cannot mount the settings dialog) and that has no reject button, so the banner is hidden.",
+            "sites": ["https://avia.ch/"]
+        }
+    ]
+}

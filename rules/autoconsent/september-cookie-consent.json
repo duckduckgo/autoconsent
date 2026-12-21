@@ -1,0 +1,48 @@
+{
+    "name": "september-cookie-consent",
+    "vendorUrl": "https://september.digital/",
+    "prehideSelectors": ["[data-role=\"september-cookie-consent\"]"],
+    "detectCmp": [
+        {
+            "exists": "[data-role=\"september-cookie-consent\"] form [data-accept]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-role=\"september-cookie-consent\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-role=\"september-cookie-consent\"] [data-accept-all]"
+        }
+    ],
+    "optOut": [
+        {
+            "click": "[data-role=\"september-cookie-consent\"] input[name=\"cookie-consent\"]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "[data-role=\"september-cookie-consent\"] [data-accept]"
+        },
+        {
+            "waitForVisible": "[data-role=\"september-cookie-consent\"]",
+            "check": "none",
+            "timeout": 2000
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "september-cookie="
+        },
+        {
+            "cookieContains": "\"id\":\"analytics\",\"accepted\":true",
+            "negated": true
+        },
+        {
+            "cookieContains": "\"id\":\"marketing\",\"accepted\":true",
+            "negated": true
+        }
+    ]
+}

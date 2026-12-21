@@ -1,0 +1,28 @@
+{
+    "name": "airasia",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?airasia\\.com/" },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///div[@data-testid='TextView'][.//span[@data-testid='undefined-text-1']]/../../following-sibling::div[@tabindex='0']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[@data-testid='TextView'][.//span[@data-testid='undefined-text-1']]/../../following-sibling::div[@tabindex='0']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@data-testid='TextView'][.//span[@data-testid='undefined-text-1']]/../../following-sibling::div[@tabindex='0']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[@data-testid='TextView'][.//span[@data-testid='undefined-text-1']]/../../following-sibling::div[@tabindex='0']",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "test": [{ "cookieContains": "gdpr-cookie-notification=closed" }]
+}

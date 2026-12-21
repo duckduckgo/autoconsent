@@ -4,8 +4,11 @@
     "cosmetic": true,
     "prehideSelectors": [],
     "detectCmp": [
-        { "exists": "#sliding-popup .popup-content.info:not(.eu-cookie-compliance-content) #popup-buttons .agree-button" },
-        { "exists": "#sliding-popup .decline-button", "negated": true },
+        { "exists": "#sliding-popup .popup-content.info #popup-buttons .agree-button" },
+        {
+            "exists": "#sliding-popup .decline-button, #sliding-popup .accept-necessary, #sliding-popup .eu-cookie-compliance-save-preferences-button",
+            "negated": true
+        },
         { "exists": "body.eu-cookie-compliance-popup-open", "negated": true }
     ],
     "detectPopup": [{ "visible": "#sliding-popup .popup-content.info" }],

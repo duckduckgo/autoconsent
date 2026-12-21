@@ -1,0 +1,47 @@
+{
+    "name": "arbeiderpartiet",
+    "vendorUrl": "https://www.arbeiderpartiet.no/",
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)?arbeiderpartiet\\.no/"
+    },
+    "prehideSelectors": ["a-cookie-consent #id-acc-modal.acc-modal--open"],
+    "detectCmp": [
+        {
+            "exists": "a-cookie-consent #id-acc-modal"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "a-cookie-consent #id-acc-modal.acc-modal--open #id-button-save-settings"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "a-cookie-consent #id-button-accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "a-cookie-consent #id-acc-modal input[type=checkbox]:checked"
+            },
+            "then": [
+                {
+                    "click": "a-cookie-consent #id-acc-modal input[type=checkbox]:checked",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "a-cookie-consent #id-button-save-settings"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "a-cookie-consent="
+        },
+        {
+            "cookieContains": "\"marketing\":false"
+        }
+    ]
+}

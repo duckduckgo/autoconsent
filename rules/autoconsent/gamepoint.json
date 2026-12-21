@@ -1,0 +1,11 @@
+{
+    "name": "gamepoint",
+    "vendorUrl": "https://www.gamepoint.com/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?gamepoint\\.com/" },
+    "prehideSelectors": ["#cookieControl"],
+    "detectCmp": [{ "exists": "#cookieControl a[onclick*='cookieControl.accept']" }],
+    "detectPopup": [{ "visible": "#cookieControl" }],
+    "optIn": [{ "waitForThenClick": "#cookieControl a[onclick*='cookieControl.accept']" }],
+    "optOut": [{ "waitForThenClick": "#cookieControl a[onclick*='cookieControl.accept']" }],
+    "test": [{ "cookieContains": "GamePointAgreeTerms=true" }]
+}

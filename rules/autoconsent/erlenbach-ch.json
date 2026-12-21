@@ -1,0 +1,33 @@
+{
+    "name": "erlenbach-ch",
+    "vendorUrl": "https://www.erlenbach.ch/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?erlenbach\\.ch/"
+    },
+    "prehideSelectors": ["#cookie-info"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-info .use-of-cookie--no"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-info"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-info .use-of-cookie--yes"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-info .use-of-cookie--no"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "gtag-consent-analytics_storage=false"
+        }
+    ]
+}

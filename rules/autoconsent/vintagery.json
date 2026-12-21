@@ -1,0 +1,10 @@
+{
+    "name": "vintagery",
+    "vendorUrl": "https://vintagery.it/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?vintagery\\.it/" },
+    "prehideSelectors": ["#banner-consenso"],
+    "detectCmp": [{ "exists": "#banner-consenso" }],
+    "detectPopup": [{ "visible": "#banner-consenso" }],
+    "optIn": [{ "waitForThenClick": "#banner-consenso button.bg-gold", "retry": 5, "retryInterval": 500 }],
+    "optOut": [{ "waitForThenClick": "#banner-consenso button.border", "retry": 5, "retryInterval": 500 }]
+}

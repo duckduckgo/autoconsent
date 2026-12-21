@@ -1,0 +1,17 @@
+{
+    "name": "ibase-cookie-settings",
+    "vendorUrl": "https://www.damsoftware.co.uk/",
+    "prehideSelectors": [],
+    "detectCmp": [
+        { "exists": "link[href*=\"CookieSettingsUI.css\"]" },
+        { "exists": ".modalPanel .modal .bannerOptions button.component.prefs" }
+    ],
+    "detectPopup": [{ "visible": ".modalPanel .modal .bannerOptions button.component.prefs" }],
+    "optIn": [{ "waitForThenClick": ".modalPanel .modal .bannerOptions button.component.accept" }],
+    "optOut": [
+        { "waitForThenClick": ".modalPanel .modal .bannerOptions button.component.prefs" },
+        { "waitForVisible": ".modalPanel .saveOptions button.component.save" },
+        { "click": ".modalPanel form.types .cookiePref input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": ".modalPanel .saveOptions button.component.save" }
+    ]
+}

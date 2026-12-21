@@ -1,0 +1,16 @@
+{
+    "name": "arenagruppen",
+    "vendorUrl": "https://arenagruppen.se/",
+    "prehideSelectors": ["#cb.cb"],
+    "detectCmp": [{ "exists": "#cb #cb-btns" }],
+    "detectPopup": [{ "visible": "#cb .cb__box" }],
+    "optIn": [{ "waitForThenClick": "#cb-btns .cb__btn[onclick*='all']" }],
+    "optOut": [
+        { "waitForThenClick": "#cb-btns .cb__btn[onclick*='settings']" },
+        { "waitForVisible": "#cb-opt" },
+        { "if": { "exists": "#cb-opt-a:checked" }, "then": [{ "click": "#cb-opt-a" }] },
+        { "if": { "exists": "#cb-opt-m:checked" }, "then": [{ "click": "#cb-opt-m" }] },
+        { "click": "#cb-opt .cb__btn[onclick*='save']" }
+    ],
+    "test": [{ "cookieContains": "%22analytics%22%3Afalse%2C%22marketing%22%3Afalse" }]
+}

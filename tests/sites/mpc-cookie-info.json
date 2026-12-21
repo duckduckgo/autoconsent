@@ -1,0 +1,9 @@
+{
+    "cmp": "mpc-cookie-info",
+    "note": "notice with only an Accept button; the close icon dismisses it without storing consent, so the banner returns on every load. Sites that also load OneTrust or Cookiebot (e.g. newconnect.pl) are left to those rules",
+    "tests": [
+        {
+            "sites": ["https://tge.pl/", "https://www.bondspot.pl/", "https://gpwwats.pl/", "https://gpwglobalconnect.pl/"]
+        }
+    ]
+}

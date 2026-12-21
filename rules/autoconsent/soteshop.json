@@ -2,7 +2,7 @@
     "name": "soteshop",
     "vendorUrl": "https://www.soteshop.com/",
     "prehideSelectors": ["#cookies_message", "#cookies-message-modal"],
-    "detectCmp": [{ "exists": "#cookies-close-deny, #cookies_frame > #cookies_close" }],
+    "detectCmp": [{ "any": [{ "exists": "#cookies-close-deny" }, { "exists": "#cookies_frame > #cookies_close" }] }],
     "detectPopup": [{ "visible": "#cookies-close-deny, #cookies_frame > #cookies_close", "check": "any" }],
     "optIn": [
         {

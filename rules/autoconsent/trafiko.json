@@ -1,0 +1,51 @@
+{
+    "name": "trafiko",
+    "vendorUrl": "https://trafiko.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?trafiko\\.se/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "div.fixed.mb-safe-bottom div.bg-content:has(a[href*=\"integritetspolicy\"]) button.bg-trafiko"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.fixed.mb-safe-bottom div.bg-content:has(a[href*=\"integritetspolicy\"])",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.fixed.mb-safe-bottom div.bg-content:has(a[href*=\"integritetspolicy\"]) button.bg-trafiko",
+            "all": true
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div.fixed.mb-safe-bottom div.bg-content:has(a[href*=\"integritetspolicy\"]) > .flex-col > div:last-child > div:first-child > button",
+            "all": true
+        },
+        {
+            "waitFor": "div.fixed.mb-safe-bottom div.bg-content button[role=\"switch\"]",
+            "timeout": 2000
+        },
+        {
+            "click": "div.fixed.mb-safe-bottom div.bg-content button[role=\"switch\"][aria-checked=\"true\"]:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "div.fixed.mb-safe-bottom div.bg-content:has(button[role=\"switch\"]) > .flex-col > div:last-child > div:first-child > button",
+            "all": true
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "div.fixed.mb-safe-bottom div.bg-content:has(a[href*=\"integritetspolicy\"])",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

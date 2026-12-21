@@ -1,0 +1,10 @@
+{
+    "name": "hipresta-cookie-banner",
+    "vendorUrl": "https://hipresta.com/",
+    "prehideSelectors": [".hi-cookie-banner"],
+    "detectCmp": [{ "exists": ".hi-cookie-banner .hi-cookie-btn-accept-necessary" }],
+    "detectPopup": [{ "visible": ".hi-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": ".hi-cookie-banner .hi-cookie-btn-accept-all, .hi-cookie-banner .hi-cookie-accept-all" }],
+    "optOut": [{ "waitForThenClick": ".hi-cookie-banner .hi-cookie-btn-accept-necessary" }],
+    "test": [{ "waitForVisible": ".hi-cookie-banner", "check": "none", "timeout": 2000 }]
+}

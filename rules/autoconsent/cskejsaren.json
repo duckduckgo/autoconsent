@@ -1,0 +1,37 @@
+{
+    "name": "cskejsaren.se",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?cskejsaren\\.se/"
+    },
+    "prehideSelectors": ["div[role='region'][aria-label='Cookiesamtycke']"],
+    "detectCmp": [
+        {
+            "exists": "body.cske-cookie-consent-open div[role='region'][aria-label='Cookiesamtycke']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "body.cske-cookie-consent-open div[role='region'][aria-label='Cookiesamtycke']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div[role='region'][aria-label='Cookiesamtycke'] button.btn-primary"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div[role='region'][aria-label='Cookiesamtycke'] button.btn-ghost"
+        },
+        {
+            "waitForThenClick": "div[role='region'][aria-label='Cookiesamtycke'] button[class*='_reject']"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "body.cske-cookie-consent-open",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

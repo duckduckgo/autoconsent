@@ -1,0 +1,35 @@
+{
+    "name": "rskdatabasen-se",
+    "vendorUrl": "https://www.rskdatabasen.se/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?rskdatabasen\\.se/"
+    },
+    "prehideSelectors": ["div.cookie_message"],
+    "detectCmp": [
+        {
+            "exists": "div.cookie_message .cookie_btn button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.cookie_message"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.cookie_message .cookie_btn button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.cookie_message"
+        }
+    ],
+    "test": [
+        {
+            "visible": "div.cookie_message",
+            "check": "none"
+        }
+    ]
+}

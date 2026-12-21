@@ -1,0 +1,31 @@
+{
+    "name": "foundry-modal-strip",
+    "vendorUrl": "https://themeforest.net/item/foundry-multipurpose-html-variant-page-builder/11562108",
+    "detectCmp": [
+        {
+            "exists": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' modal-strip ') and @data-cookie and .//i[contains(@class, 'close-modal')] and (contains(translate(., 'COKIE', 'cokie'), 'cookie') or contains(., 'Google Analytics'))]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "exists": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' modal-strip ') and contains(concat(' ', normalize-space(@class), ' '), ' reveal-modal ') and @data-cookie and .//i[contains(@class, 'close-modal')] and (contains(translate(., 'COKIE', 'cokie'), 'cookie') or contains(., 'Google Analytics'))]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' modal-strip ') and contains(concat(' ', normalize-space(@class), ' '), ' reveal-modal ') and @data-cookie]//i[contains(@class, 'close-modal')]"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "notice-only strip: the close icon is the only control, and closing it stores the data-cookie name as a cookie",
+            "waitForThenClick": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' modal-strip ') and contains(concat(' ', normalize-space(@class), ' '), ' reveal-modal ') and @data-cookie]//i[contains(@class, 'close-modal')]"
+        }
+    ],
+    "test": [
+        {
+            "waitFor": "xpath///div[contains(concat(' ', normalize-space(@class), ' '), ' modal-strip ') and @data-cookie and not(contains(concat(' ', normalize-space(@class), ' '), ' reveal-modal '))]",
+            "timeout": 2000
+        }
+    ]
+}

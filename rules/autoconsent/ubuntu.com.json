@@ -8,7 +8,7 @@
                     "exists": "dialog.cookie-policy header"
                 },
                 {
-                    "exists": "xpath///*[@id=\"modal\"]/div/header"
+                    "exists": "#modal > div > header"
                 }
             ]
         }

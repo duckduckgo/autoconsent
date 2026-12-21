@@ -1,0 +1,17 @@
+{
+    "name": "japanpost.jp",
+    "runContext": { "urlPattern": "^https?://(www\\.)?japanpost\\.jp/" },
+    "prehideSelectors": ["div[role=dialog][class*=\"CookieWindow_\"]"],
+    "detectCmp": [{ "exists": "div[role=dialog][class*=\"CookieWindow_\"]" }],
+    "detectPopup": [{ "visible": "div[role=dialog][class*=\"CookieWindow_\"]" }],
+    "optIn": [{ "waitForThenClick": "div[role=dialog][class*=\"CookieWindow_\"] [class*=\"cookieWindowButton\"] button" }],
+    "optOut": [
+        {
+            "waitForThenClick": "div[role=dialog][class*=\"CookieWindow_\"] button[class*=\"cookieWindowClose\"]",
+            "retry": 5,
+            "retryInterval": 500
+        },
+        { "waitForVisible": "div[role=dialog][class*=\"CookieWindow_\"]", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookieHide24h=true" }]
+}

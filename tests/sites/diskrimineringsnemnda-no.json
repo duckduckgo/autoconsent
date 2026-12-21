@@ -1,0 +1,15 @@
+{
+    "cmp": "diskrimineringsnemnda.no",
+    "tests": [
+        {
+            "note": "The page loads slowly (embedded video and challenge scripts), so the default test timeout is too short",
+            "sites": ["https://www.diskrimineringsnemnda.no/"],
+            "options": { "timeout": 60000 }
+        },
+        {
+            "note": "Without www the banner's content API calls fail CORS, so its buttons cannot save consent and the rule hides the banner",
+            "sites": ["https://diskrimineringsnemnda.no/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

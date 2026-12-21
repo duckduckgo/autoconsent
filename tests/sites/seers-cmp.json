@@ -1,0 +1,13 @@
+{
+    "cmp": "seers-cmp",
+    "tests": [
+        {
+            "sites": ["https://irelandwestairport.com/", "https://www.burgerfi.com/"]
+        },
+        {
+            "note": "shows the banner only in the US",
+            "sites": ["https://www.emagine-entertainment.com/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

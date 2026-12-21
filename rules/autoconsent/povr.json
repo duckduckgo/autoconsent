@@ -40,6 +40,10 @@
                     "waitForThenClick": "form.js-cookies button[type=submit]"
                 },
                 {
+                    "click": ".alert:has(.accept-cookies) .alert__close",
+                    "optional": true
+                },
+                {
                     "eval": "EVAL_POVR_GOBACK"
                 }
             ],

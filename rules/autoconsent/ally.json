@@ -1,29 +1,18 @@
 {
     "name": "ally",
-    "vendorUrl": "https://www.ally.com/",
-    "cosmetic": true,
     "runContext": {
-        "urlPattern": "^https://(www\\.)?ally\\.com/"
+        "urlPattern": "^https?://(\\w+\\.)?ally\\.com/"
     },
-    "prehideSelectors": ["div:has(> div > button[allytmln=ally-cookie-consent])"],
-    "detectCmp": [
-        {
-            "exists": "button[allytmln=ally-cookie-consent]"
-        }
-    ],
-    "detectPopup": [
-        {
-            "visible": "button[allytmln=ally-cookie-consent]"
-        }
-    ],
-    "optIn": [
-        {
-            "waitForThenClick": "button[allytmln=ally-cookie-consent]"
-        }
-    ],
+    "prehideSelectors": ["#cx_banner_container"],
+    "detectCmp": [{ "exists": "#cx_banner_container" }],
+    "detectPopup": [{ "visible": "#cx_banner_container" }],
+    "optIn": [{ "waitForThenClick": "#cx_banner_container button[aria-label='Accept Cookies']" }],
     "optOut": [
         {
-            "hide": "div:has(> div > button[allytmln=ally-cookie-consent])"
+            "if": { "exists": "#cx_banner_container .userConsent__btn_close" },
+            "then": [{ "click": "#cx_banner_container .userConsent__btn_close" }],
+            "else": [{ "waitForThenClick": "#cx_banner_container button[aria-label='Decline Cookies']" }]
         }
-    ]
+    ],
+    "test": [{ "cookieContains": "CPRA=N" }]
 }

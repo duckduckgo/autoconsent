@@ -1,0 +1,14 @@
+{
+    "cmp": "justwatch.com",
+    "tests": [
+        {
+            "note": "the home page shows the site's own bar only in the US; elsewhere it redirects to a local page with another CMP",
+            "sites": ["https://www.justwatch.com/"],
+            "options": { "onlyRegions": ["US"] }
+        },
+        {
+            "note": "US pages show the site's own bar everywhere; outside the US a Funding Choices dialog follows it",
+            "sites": ["https://www.justwatch.com/us/movie/a-knights-tale"]
+        }
+    ]
+}

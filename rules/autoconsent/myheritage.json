@@ -1,0 +1,54 @@
+{
+    "name": "myheritage",
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)*myheritage\\.[a-z.]+/"
+    },
+    "prehideSelectors": ["#cookie_preferences_banner_root"],
+    "detectCmp": [
+        {
+            "exists": "#cookie_preferences_banner_root [data-automations='cookie_preferences_banner']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie_preferences_banner_root [data-automations='cookie_preferences_banner']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie_preferences_banner_root [data-automations='accept_all_button']",
+            "retry": 5,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookie_preferences_banner_root [data-automations='accept_only_mandatory_button']"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#cookie_preferences_banner_root [data-automations='accept_only_mandatory_button']",
+                    "retry": 5,
+                    "retryInterval": 500
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#cookie_preferences_banner_root .cta_container:has(> button:only-child) [data-automations='accept_all_button']",
+                    "retry": 5,
+                    "retryInterval": 500
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookiePreferences="
+        },
+        {
+            "visible": "#cookie_preferences_banner_root [data-automations='cookie_preferences_banner']",
+            "check": "none"
+        }
+    ]
+}

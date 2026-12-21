@@ -1,0 +1,31 @@
+{
+    "name": "seiko-clock",
+    "vendorUrl": "https://www.seiko-clock.co.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?seiko-clock\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#footer-cookie-wrap"],
+    "detectCmp": [
+        {
+            "exists": "#footer-cookie-wrap .js-cookieAllowed-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#footer-cookie-wrap.is-active"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#footer-cookie-wrap .js-cookieAllowed-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#footer-cookie-wrap"
+        }
+    ]
+}
