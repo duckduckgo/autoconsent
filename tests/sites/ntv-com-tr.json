@@ -1,0 +1,10 @@
+{
+    "cmp": "ntv.com.tr",
+    "tests": [
+        {
+            "note": "the rule waits until the site's Sirdata or Funding Choices CMP has stored a choice; with GPC in the US Sirdata stores an opt-out on the first load, elsewhere the CMP dialog is handled first and the bar on the next load",
+            "sites": ["https://www.ntv.com.tr/"],
+            "options": { "onlyRegions": ["US"], "gpc": true }
+        }
+    ]
+}
