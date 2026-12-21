@@ -135,6 +135,17 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
 });
 
 describe('checkHeuristicPatterns with German popups', () => {
+    it('detects German notices with inverted word order', () => {
+        const texts = [
+            'Zur Verbesserung der Funktion unserer Seite verwenden wir Cookies.',
+            'Auf unserer Website nutzen wir Cookies, um die Seite zu verbessern.',
+            'Für den Betrieb dieser Seite setzen wir technisch notwendige Cookies ein.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
     it('detects German continued-use cookie notices', () => {
         const texts = [
             'Durch die Nutzung unserer Webseite erklären Sie sich damit einverstanden, dass wir diese Cookies setzen.',

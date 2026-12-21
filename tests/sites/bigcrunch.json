@@ -7,9 +7,14 @@
                 "https://www.mlbtraderumors.com/",
                 "https://www.alternet.org/",
                 "https://www.hoopsrumors.com/",
-                "https://crooksandliars.com/"
+                "https://crooksandliars.com/",
+                "https://www.arcamax.com/",
+                "https://www.snopes.com/"
             ],
-            "options": { "skipRegions": ["US"] }
+            "note": "BigCrunch shows no consent banner in the US or CH",
+            "options": {
+                "skipRegions": ["US", "CH"]
+            }
         }
     ]
 }

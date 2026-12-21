@@ -1,0 +1,33 @@
+{
+    "name": "nv.ua",
+    "vendorUrl": "https://nv.ua/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?nv\\.ua/"
+    },
+    "prehideSelectors": [".cookie-label"],
+    "detectCmp": [
+        {
+            "visible": ".cookie-label .close-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-label .close-btn"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-label .js-cookies-hide"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-label .close-btn"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookieApprove=true"
+        }
+    ]
+}
