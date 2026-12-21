@@ -1,0 +1,18 @@
+{
+    "cmp": "lab5-cookiecommander",
+    "tests": [
+        {
+            "note": "Bar with a decline button",
+            "sites": ["https://copy-stop.ch/"]
+        },
+        {
+            "note": "Bar without decline: rejects every category in the settings modal (Bootstrap modal and popup-layer variants); submitting the form reloads the page",
+            "sites": ["https://lkbzh.ch/", "https://chorschule.com/", "https://chirurg.hontschik.de/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Bar with only Accept and a link to the policy page: hidden",
+            "sites": ["https://grosserrat.bs.ch/", "https://niemz.ch/"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "cookies-eu-banner",
+    "tests": [
+        {
+            "note": "notice with only an accept (close) control, hidden",
+            "sites": ["https://kkh.se/", "https://www.gaya.fr/"]
+        },
+        {
+            "note": "banner with a reject button",
+            "sites": ["https://www.morbark.com/", "https://www.kross.travel/"]
+        }
+    ]
+}

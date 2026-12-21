@@ -1,0 +1,29 @@
+{
+    "name": "roundshot",
+    "vendorUrl": "https://www.roundshot.com/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": true,
+        "urlPattern": "^https?://([\\w-]+\\.)*roundshot\\.com/"
+    },
+    "prehideSelectors": ["app-data-consent-edge .data-consent-edge"],
+    "detectCmp": [{ "exists": "app-data-consent-edge .data-consent-edge, app-data-consent .data-consent-container" }],
+    "detectPopup": [{ "visible": "app-data-consent-edge .data-consent-edge, app-data-consent .data-consent-container" }],
+    "optIn": [
+        {
+            "if": { "exists": "app-data-consent-edge .data-consent-edge-button__accept" },
+            "then": [{ "click": "app-data-consent-edge .data-consent-edge-button__accept" }],
+            "else": [{ "waitForThenClick": "app-data-consent .data-consent-button-accept_all" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "app-data-consent-edge .data-consent-edge-button__more" },
+            "then": [{ "click": "app-data-consent-edge .data-consent-edge-button__more" }]
+        },
+        { "waitForThenClick": "app-data-consent .data-consent-button-save_setting" },
+        { "waitForVisible": "app-data-consent .data-consent-container", "timeout": 2000, "check": "none" }
+    ],
+    "test": [{ "cookieContains": "rs-ga-stats=disabled" }]
+}

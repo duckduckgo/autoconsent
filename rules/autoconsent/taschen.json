@@ -1,0 +1,41 @@
+{
+    "name": "taschen",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?taschen\\.com/" },
+    "prehideSelectors": ["#cookie-wrapper"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner .cookie-banner_button--secondary"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner .cookie-banner_button--primary"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookie-banner .cookie-banner__selection--option:not(:first-child) input:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookie-banner .cookie-banner__selection--option:not(:first-child) input:checked",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookie-banner .cookie-banner_button--secondary"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "%22marketing%22%3Afalse"
+        }
+    ]
+}

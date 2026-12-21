@@ -1,0 +1,35 @@
+{
+    "name": "pileouface-cosmetic",
+    "vendorUrl": "https://pileouface.net/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?pileouface\\.net/"
+    },
+    "prehideSelectors": ["div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline)"],
+    "detectCmp": [
+        {
+            "exists": "div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline) > div.container > button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline) > div.container > button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline)"
+        }
+    ],
+    "test": [
+        {
+            "visible": "div.fixed.bottom-0.left-0.right-0.z-50:has(> div.container > p > a.underline)",
+            "check": "none"
+        }
+    ]
+}

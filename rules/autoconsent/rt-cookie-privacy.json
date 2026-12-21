@@ -1,0 +1,25 @@
+{
+    "name": "rt-cookie-privacy",
+    "cosmetic": true,
+    "prehideSelectors": ["#banner-overlay-top-page:has(#close-banner-overlay-top)"],
+    "detectCmp": [
+        {
+            "exists": "#banner-overlay-top-page #close-banner-overlay-top"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#banner-overlay-top-page:has(#close-banner-overlay-top)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#banner-overlay-top-page #close-banner-overlay-top"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#banner-overlay-top-page:has(#close-banner-overlay-top)"
+        }
+    ]
+}

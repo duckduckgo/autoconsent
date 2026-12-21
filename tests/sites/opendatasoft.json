@@ -1,0 +1,15 @@
+{
+    "cmp": "opendatasoft",
+    "tests": [
+        {
+            "sites": ["https://opendata.bruxelles.be/", "https://dati.arpae.it/", "https://data.namur.be/"]
+        },
+        {
+            "note": "The test times out in AU after the opt-out finishes",
+            "sites": ["https://data.ratp.fr/"],
+            "options": {
+                "timeout": 60000
+            }
+        }
+    ]
+}

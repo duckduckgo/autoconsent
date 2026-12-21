@@ -1,0 +1,12 @@
+{
+    "name": "elleair-jp",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?elleair\\.jp/"
+    },
+    "prehideSelectors": [".tf-cookiePolicyModal"],
+    "detectCmp": [{ "exists": ".tf-cookiePolicyModal .tf-cookiePolicyModal__close" }],
+    "detectPopup": [{ "visible": ".tf-cookiePolicyModal" }],
+    "optIn": [{ "waitForThenClick": ".tf-cookiePolicyModal__button a" }],
+    "optOut": [{ "waitForThenClick": ".tf-cookiePolicyModal .tf-cookiePolicyModal__close" }],
+    "test": [{ "visible": ".tf-cookiePolicyModal", "check": "none" }]
+}

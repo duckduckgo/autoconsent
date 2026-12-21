@@ -15,6 +15,9 @@ export function extensionDefaultConfig(storedConfig: Partial<Config> = {}): Conf
     if (storedConfig.heuristicMode === undefined) {
         storedConfig.heuristicMode = 'tier1';
     }
+    if (storedConfig.detectMultipleCmps === undefined) {
+        storedConfig.detectMultipleCmps = true;
+    }
     if (!storedConfig.logs) {
         storedConfig.logs = {
             lifecycle: true,

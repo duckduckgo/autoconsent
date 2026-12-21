@@ -1,0 +1,18 @@
+{
+    "cmp": "sap-spartacus",
+    "tests": [
+        {
+            "note": "dialog with 'Clear all' / 'Select all' action links",
+            "sites": ["https://shop.itu.int/", "https://www.reico-vital.com/", "https://monogramlatam.com/", "https://ro-botica.com/"]
+        },
+        {
+            "note": "customized dialog with only 'Accept' and a close button; closing it leaves consent ungiven",
+            "sites": ["https://hisense.com.au/"]
+        },
+        {
+            "note": "the mobile layout renders a placeholder banner before the app hydrates",
+            "sites": ["https://hisense.com.au/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

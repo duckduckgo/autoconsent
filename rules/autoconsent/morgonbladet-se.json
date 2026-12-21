@@ -1,0 +1,35 @@
+{
+    "name": "morgonbladet-se",
+    "vendorUrl": "https://morgonbladet.se/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?morgonbladet\\.se/"
+    },
+    "prehideSelectors": ["#cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner #cookie-accept"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner #cookie-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie-banner"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#cookie-banner",
+            "check": "none"
+        }
+    ]
+}

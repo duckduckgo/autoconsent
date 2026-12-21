@@ -1,7 +1,9 @@
 {
     "name": "swisscom-ecare",
     "prehideSelectors": [".js-consent-modal"],
-    "detectCmp": [{ "exists": ".js-consent-modal #validate_cookie_btn, .js-consent-modal #validate_cookie_foreign_btn" }],
+    "detectCmp": [
+        { "any": [{ "exists": ".js-consent-modal #validate_cookie_btn" }, { "exists": ".js-consent-modal #validate_cookie_foreign_btn" }] }
+    ],
     "detectPopup": [{ "visible": ".js-consent-modal .modal-content" }],
     "optIn": [
         {

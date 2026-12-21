@@ -1,0 +1,13 @@
+{
+    "cmp": "cs2gdpr",
+    "tests": [
+        {
+            "note": "Notice-only variant: a single 'Hinweis schliessen' button and no cookie categories.",
+            "sites": ["https://www.pkbs.ch/"]
+        },
+        {
+            "note": "Full banner variant with an 'Erforderliche Cookies akzeptieren' (required only) button.",
+            "sites": ["https://www.girsberger.com/", "https://www.saez.ch/", "https://www.cs2.ch/"]
+        }
+    ]
+}

@@ -1,0 +1,22 @@
+{
+    "cmp": "google-cookiechoices",
+    "note": "standalone cookiechoices.js notice (bar or dialog); the only button is a site-configured dismiss link, which is sometimes worded as an accept, so the rule hides it. Variants with a learn-more link, a deny/reject control, a dismiss icon or the italybtn banner are left to other rules",
+    "tests": [
+        {
+            "note": "stock in-flow bar (position: relative), which the heuristic does not detect",
+            "sites": ["http://etimo.it/"]
+        },
+        {
+            "note": "bar restyled as a fixed banner",
+            "sites": ["https://www.internetclub.it/", "https://www.hardware.fr/", "https://real-debrid.com/"]
+        },
+        {
+            "note": "Dialog variant (showCookieConsentDialog) whose only button is an Accept",
+            "sites": ["https://www.engheben.it/", "https://www.ecnp-eu.org/", "https://sebart.it/", "https://www.graphic-jobs.com/"]
+        },
+        {
+            "note": "Bar variant whose only button is an Accept",
+            "sites": ["https://www.sicurezzapostale.it/", "https://www.infowebmaster.fr/"]
+        }
+    ]
+}

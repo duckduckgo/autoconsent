@@ -1,0 +1,31 @@
+{
+    "name": "vm-gdpr",
+    "prehideSelectors": [".js-gdpr-content .vm-gdpr"],
+    "detectCmp": [
+        {
+            "exists": ".js-gdpr-content .vm-gdpr .js-decline-cookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-gdpr-content .vm-gdpr .js-decline-cookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".js-gdpr-content .vm-gdpr .js-accept-cookies"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".js-gdpr-content .vm-gdpr .js-decline-cookies"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".js-gdpr-content .vm-gdpr",
+            "check": "none",
+            "timeout": 1000
+        }
+    ]
+}

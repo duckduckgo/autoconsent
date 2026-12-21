@@ -1,0 +1,20 @@
+{
+    "name": "modeal.se",
+    "runContext": { "urlPattern": "^https?://(www\\.)?modeal\\.se/" },
+    "detectCmp": [{ "exists": "xpath///div[@role='dialog'][.//h2[normalize-space()='Vi använder cookies']]" }],
+    "detectPopup": [{ "visible": "xpath///div[@role='dialog'][.//h2[normalize-space()='Vi använder cookies']]" }],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@role='dialog'][.//h2[normalize-space()='Vi använder cookies']]//button[normalize-space()='Acceptera alla']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[@role='dialog'][.//h2[normalize-space()='Vi använder cookies']]//button[normalize-space()='Inställningar']"
+        },
+        {
+            "waitForThenClick": "xpath///div[@role='dialog'][.//h2[normalize-space()='Inställningscenter för integritet']]//button[normalize-space()='Avvisa alla']"
+        },
+        { "waitForVisible": "xpath///div[@role='dialog'][.//h2[normalize-space()='Inställningscenter för integritet']]", "check": "none" }
+    ]
+}

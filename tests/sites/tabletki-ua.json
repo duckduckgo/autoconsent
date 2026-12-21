@@ -1,0 +1,9 @@
+{
+    "cmp": "tabletki.ua",
+    "tests": [
+        {
+            "sites": ["https://tabletki.ua/"],
+            "note": "Banner is shown to visitors outside Ukraine; consent is stored in an HttpOnly cookie, so the self-test checks that the banner is gone"
+        }
+    ]
+}

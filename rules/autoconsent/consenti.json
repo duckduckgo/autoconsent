@@ -1,0 +1,42 @@
+{
+    "name": "consenti",
+    "prehideSelectors": ["#consenti-banner", "#consenti-root .consenti-overlay"],
+    "detectCmp": [{ "exists": "#consenti-root #consenti-banner" }],
+    "detectPopup": [{ "visible": "#consenti-root #consenti-banner" }],
+    "optIn": [{ "waitForThenClick": "#consenti-banner :is(#accept-all, #agree-all, #consent-all)" }],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#consenti-banner :is(#reject-optional, #necessary-only, #deny-all, #disagree-all, #reject-non-necessary, #opt-out-all, #withdraw-all, #do-not-sell-share, #opt-out-sale-sharing-sensitive, #confirm-opt-out)"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "#consenti-banner :is(#reject-optional, #necessary-only, #deny-all, #disagree-all, #reject-non-necessary, #opt-out-all, #withdraw-all, #do-not-sell-share, #opt-out-sale-sharing-sensitive, #confirm-opt-out)"
+                }
+            ],
+            "else": [
+                { "waitForThenClick": "#consenti-banner :is(#manage-preferences, #review-choices, #manage)" },
+                { "waitForVisible": "#consenti-modal .consenti-modal__container" },
+                {
+                    "if": {
+                        "exists": "#consenti-modal :is(#reject-optional, #necessary-only, #deny-all, #disagree-all, #reject-non-necessary, #opt-out-all, #withdraw-all)"
+                    },
+                    "then": [
+                        {
+                            "click": "#consenti-modal :is(#reject-optional, #necessary-only, #deny-all, #disagree-all, #reject-non-necessary, #opt-out-all, #withdraw-all)"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "click": "#consenti-modal .consenti-category__toggle[aria-checked=\"true\"]:not([disabled])",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "waitForThenClick": "#consenti-modal :is(#save-preferences, #save-choices, #confirm-settings)" }
+                    ]
+                }
+            ]
+        },
+        { "waitForVisible": "#consenti-root #consenti-banner", "check": "none" }
+    ]
+}

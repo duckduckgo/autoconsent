@@ -1,0 +1,18 @@
+{
+    "cmp": "enzuzo",
+    "tests": [
+        {
+            "sites": ["https://www.veluwe.nl/", "https://florea.cz/", "https://www.miltek.fr/"]
+        },
+        {
+            "note": "the popup is dismissed, but the self-test does not see the consent cookies on this site",
+            "sites": ["https://ar.nl/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "no banner shown in the US",
+            "sites": ["https://www.prageru.com/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

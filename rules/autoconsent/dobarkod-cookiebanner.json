@@ -1,0 +1,29 @@
+{
+    "name": "dobarkod-cookiebanner",
+    "vendorUrl": "https://github.com/dobarkod/cookie-banner",
+    "prehideSelectors": [".cookiebanner:has(> .cookiebanner-close)"],
+    "detectCmp": [{ "exists": ".cookiebanner > .cookiebanner-close" }],
+    "detectPopup": [
+        {
+            "any": [
+                { "visible": ".cookiebanner > .cookiebanner-close" },
+                { "visible": ".cookiebanner:has(> .cookiebanner-close) .js-cookiebanner-close" }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": ".cookiebanner:has(> .cookiebanner-close) .js-cookiebanner-close" },
+            "then": [{ "waitForThenClick": ".cookiebanner:has(> .cookiebanner-close) .js-cookiebanner-close" }],
+            "else": [{ "waitForThenClick": ".cookiebanner > .cookiebanner-close" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".cookiebanner:has(> .cookiebanner-close) .js-cookiebanner-close" },
+            "then": [{ "waitForThenClick": ".cookiebanner:has(> .cookiebanner-close) .js-cookiebanner-close" }],
+            "else": [{ "waitForThenClick": ".cookiebanner > .cookiebanner-close" }]
+        }
+    ],
+    "test": [{ "waitForVisible": ".cookiebanner:has(> .cookiebanner-close)", "check": "none", "timeout": 1000 }]
+}

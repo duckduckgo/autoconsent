@@ -1,7 +1,7 @@
 {
     "name": "escorteintime",
     "runContext": {
-        "urlPattern": "^https?://(www\\.)?escorteintime\\.com/"
+        "urlPattern": "^https?://(www\\.)?(escorteintime|northbabes)\\.com/"
     },
     "prehideSelectors": ["[data-cy=\"cookies-dialog\"]"],
     "detectCmp": [{ "exists": "[data-cy=\"cookies-dialog\"]" }],

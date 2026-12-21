@@ -1,0 +1,42 @@
+{
+    "name": "metodolog.pl",
+    "_metadata": {
+        "vendorUrl": "https://www.metodolog.pl/"
+    },
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?metodolog\\.pl/"
+    },
+    "prehideSelectors": ["section.mc-banner"],
+    "detectCmp": [
+        {
+            "exists": "section.mc-banner [data-mc=settings]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "section.mc-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "section.mc-banner [data-mc=accept]"
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "reject is only shown after opening the preferences",
+            "waitForThenClick": "section.mc-banner [data-mc=settings]"
+        },
+        {
+            "waitForThenClick": "section.mc-banner [data-mc=reject]"
+        }
+    ],
+    "test": [
+        {
+            "visible": "section.mc-banner",
+            "check": "none"
+        }
+    ]
+}

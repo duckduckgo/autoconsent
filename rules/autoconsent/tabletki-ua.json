@@ -1,0 +1,22 @@
+{
+    "name": "tabletki.ua",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?tabletki\\.ua/"
+    },
+    "prehideSelectors": [".user-agreement-backdrop"],
+    "detectCmp": [{ "exists": "#userAgreementBanner #closeUserAgreemen" }],
+    "detectPopup": [{ "visible": "#userAgreementBanner.active" }],
+    "optIn": [{ "waitForThenClick": "#userAgreementBanner #closeUserAgreemen" }],
+    "optOut": [
+        { "waitForThenClick": "#userAgreementBanner .btn-reject" },
+        { "waitForVisible": "#userAgreementBannerSettings.active" },
+        {
+            "click": "#userAgreementBannerSettings input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#closeUserAgreemenSettings" },
+        { "waitForVisible": "#userAgreementBannerSettings.active", "check": "none" }
+    ],
+    "test": [{ "visible": "#userAgreementBanner.active, #userAgreementBannerSettings.active", "check": "none" }]
+}

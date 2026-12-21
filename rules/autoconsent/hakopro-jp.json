@@ -1,0 +1,13 @@
+{
+    "name": "hakopro-jp",
+    "vendorUrl": "https://hakopro.jp/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?hakopro\\.jp/"
+    },
+    "prehideSelectors": ["#hk-cookie-banner"],
+    "detectCmp": [{ "exists": "#hk-cookie-banner #hk-cookie-accept" }],
+    "detectPopup": [{ "visible": "#hk-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#hk-cookie-banner #hk-cookie-accept" }],
+    "optOut": [{ "hide": "#hk-cookie-banner" }]
+}

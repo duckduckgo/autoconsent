@@ -1,0 +1,12 @@
+{
+    "name": "seers-cmp",
+    "vendorUrl": "https://seersco.com/",
+    "prehideSelectors": ["#seers-cmp-cookie-data-hol #SeersCMPBannerMainBar"],
+    "detectCmp": [{ "exists": "#seers-cmp-cookie-data-hol #SeersCMPBannerMainBar .seers-cmp-disagree-button" }],
+    "detectPopup": [{ "visible": "#seers-cmp-cookie-data-hol #SeersCMPBannerMainBar .seers-cmp-disagree-button" }],
+    "optIn": [{ "waitForThenClick": "#SeersCMPBannerMainBar .seers-cmp-agree-button" }],
+    "optOut": [
+        { "waitForThenClick": "#SeersCMPBannerMainBar .seers-cmp-disagree-button" },
+        { "waitForVisible": "#SeersCMPBannerMainBar", "check": "none" }
+    ]
+}

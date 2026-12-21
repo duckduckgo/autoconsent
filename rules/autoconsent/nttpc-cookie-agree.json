@@ -1,0 +1,13 @@
+{
+    "name": "nttpc-cookie-agree",
+    "vendorUrl": "https://www.nttpc.co.jp/",
+    "prehideSelectors": [".l_cookieAgree"],
+    "detectCmp": [{ "exists": ".l_cookieAgree .l_cookieAgree__close" }],
+    "detectPopup": [{ "visible": ".l_cookieAgree" }],
+    "optIn": [{ "waitForThenClick": ".l_cookieAgree .l_cookieAgree__btn" }],
+    "optOut": [
+        { "waitForThenClick": ".l_cookieAgree .l_cookieAgree__close", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".l_cookieAgree", "check": "none" }
+    ],
+    "test": [{ "visible": ".l_cookieAgree", "check": "none" }]
+}

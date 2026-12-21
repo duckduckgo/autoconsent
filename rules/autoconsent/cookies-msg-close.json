@@ -1,0 +1,9 @@
+{
+    "name": "cookies-msg-close",
+    "prehideSelectors": [".cookies-msg"],
+    "detectCmp": [{ "exists": ".cookies-msg a[cookies-close] > span" }],
+    "detectPopup": [{ "visible": ".cookies-msg" }],
+    "optIn": [{ "waitForThenClick": ".cookies-msg a[cookies-close]" }],
+    "optOut": [{ "waitForThenClick": ".cookies-msg a[cookies-close]" }],
+    "test": [{ "waitForVisible": ".cookies-msg", "timeout": 2000, "check": "none" }]
+}

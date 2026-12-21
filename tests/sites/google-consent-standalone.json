@@ -1,0 +1,16 @@
+{
+    "cmp": "google-consent-standalone",
+    "tests": [
+        {
+            "note": "Google serves either the form-based consent page (/m) or a form-less A/B variant (/c/o) whose buttons are told apart by jslog metadata",
+            "sites": [
+                "https://business.google.com/",
+                "https://translate.google.com/",
+                "https://translate.google.it/",
+                "https://translate.google.co.in/",
+                "https://www.youtube.com/@veritasium"
+            ],
+            "options": { "skipRegions": ["US", "CA", "AU"] }
+        }
+    ]
+}

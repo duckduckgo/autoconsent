@@ -4,25 +4,41 @@
     "prehideSelectors": ["#hu.hu-wrapper"],
     "detectCmp": [
         {
-            "exists": "#hu.hu-visible"
+            "exists": "#hu.hu-wrapper :is(.hu-levels, #hu-cookies-notice-consent-choices)"
         }
     ],
     "detectPopup": [
         {
-            "visible": "#hu.hu-visible"
+            "visible": "#hu.hu-wrapper :is(.hu-panel, #hu-cookies-notice)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "[data-hu-action=cookies-notice-consent-choices-3]"
-        },
-        {
-            "waitForThenClick": "#hu-cookies-save"
+            "if": { "exists": "#hu .hu-levels" },
+            "then": [{ "waitForThenClick": "#hu .hu-levels label.hu-level-3" }],
+            "else": [
+                { "waitForThenClick": "#hu label.hu-cookies-notice-consent-choices-3" },
+                { "waitForThenClick": "#hu #hu-cookies-save" }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#hu-cookies-save"
+            "if": { "exists": "#hu .hu-levels" },
+            "then": [{ "waitForThenClick": "#hu .hu-levels label.hu-level-1" }],
+            "else": [
+                { "waitForThenClick": "#hu label.hu-cookies-notice-consent-choices-1" },
+                { "waitForThenClick": "#hu #hu-cookies-save" }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitFor": "body.hu-level-1",
+            "timeout": 2000
+        },
+        {
+            "cookieContains": "\"consentLevel\":1,"
         }
     ]
 }

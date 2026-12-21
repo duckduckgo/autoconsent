@@ -1,0 +1,9 @@
+{
+    "name": "concrete-gdpr-cookie-notice",
+    "cosmetic": true,
+    "prehideSelectors": [".gdpr_cookie_notice"],
+    "detectCmp": [{ "exists": ".gdpr_cookie_notice .gdpr_cookie_notice-close" }],
+    "detectPopup": [{ "visible": ".gdpr_cookie_notice .gdpr_cookie_notice-close" }],
+    "optIn": [{ "waitForThenClick": ".gdpr_cookie_notice .gdpr_cookie_notice-close" }],
+    "optOut": [{ "hide": ".gdpr_cookie_notice" }]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "funding-choices-amp",
+    "vendorUrl": "https://developers.google.com/funding-choices",
+    "runContext": {
+        "main": false,
+        "frame": true,
+        "urlPattern": "^https://fundingchoicesmessages\\.google\\.com/amp/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".fc-consent-root" }],
+    "detectPopup": [{ "visible": ".fc-consent-root .fc-dialog-container" }],
+    "optOut": [
+        {
+            "if": { "exists": ".fc-cta-do-not-consent" },
+            "then": [{ "waitForThenClick": ".fc-cta-do-not-consent", "comment": "AMP removes the iframe right after this click" }],
+            "else": [
+                {
+                    "if": { "exists": ".fc-cta-manage-options" },
+                    "then": [{ "click": ".fc-cta-manage-options" }],
+                    "else": [{ "exists": ".fc-li-only-placeholder" }]
+                },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": ".fc-cta-consent" },
+            "then": [{ "waitForThenClick": ".fc-cta-consent" }],
+            "else": [{ "exists": ".fc-li-only-placeholder" }, { "click": ".fc-confirm-choices" }]
+        }
+    ]
+}

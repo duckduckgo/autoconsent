@@ -1,0 +1,12 @@
+{
+    "name": "kajodata",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?kajodata\\.com/"
+    },
+    "prehideSelectors": ["aside[data-consent-panel]"],
+    "detectCmp": [{ "exists": "aside[data-consent-panel] button[data-consent-reject]" }],
+    "detectPopup": [{ "visible": "aside[data-consent-panel]" }],
+    "optIn": [{ "waitForThenClick": "aside[data-consent-panel] button[data-consent-accept]" }],
+    "optOut": [{ "waitForThenClick": "aside[data-consent-panel] button[data-consent-reject]" }],
+    "test": [{ "waitForVisible": "aside[data-consent-panel]", "check": "none", "timeout": 2000 }]
+}
