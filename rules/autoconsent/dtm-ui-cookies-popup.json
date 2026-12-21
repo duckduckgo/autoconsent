@@ -1,0 +1,11 @@
+{
+    "name": "dtm-ui-cookies-popup",
+    "prehideSelectors": ["dtm-ui-cookies-popup"],
+    "detectCmp": [{ "exists": "dtm-ui-cookies-popup button.button-icon" }],
+    "detectPopup": [{ "visible": "dtm-ui-cookies-popup button.button-icon" }],
+    "optIn": [{ "waitForThenClick": "dtm-ui-cookies-popup button.button-icon" }],
+    "optOut": [
+        { "waitForThenClick": "dtm-ui-cookies-popup button.button-icon" },
+        { "waitForVisible": "dtm-ui-cookies-popup", "check": "none" }
+    ]
+}

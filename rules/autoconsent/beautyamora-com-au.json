@@ -1,0 +1,29 @@
+{
+    "name": "beautyamora-com-au",
+    "vendorUrl": "https://www.beautyamora.com.au/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?beautyamora\\.com\\.au/"
+    },
+    "prehideSelectors": [".cookie-policy-notification"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-policy-notification #cookienotify-close-btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-policy-notification"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-policy-notification #cookienotify-close-btn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-policy-notification"
+        }
+    ]
+}

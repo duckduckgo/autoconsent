@@ -8,10 +8,6 @@
     "detectCmp": [
         {
             "exists": ".popuppanel4 a[href*=\"/info/cookie/\"]"
-        },
-        {
-            "exists": ".fc-consent-root",
-            "negated": true
         }
     ],
     "detectPopup": [

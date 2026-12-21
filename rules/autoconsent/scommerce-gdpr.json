@@ -5,6 +5,7 @@
     },
     "prehideSelectors": ["#js-cookienotice.scommerce-gdpr-cookienotice"],
     "detectCmp": [
+        { "exists": "#js-cookienotice" },
         {
             "exists": "#js-cookienotice.scommerce-gdpr-cookienotice button#js-gdpr-decline, #js-cookienotice.scommerce-gdpr-cookienotice .js-cookie-settings"
         }

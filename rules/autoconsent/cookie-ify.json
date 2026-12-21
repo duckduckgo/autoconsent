@@ -1,0 +1,9 @@
+{
+    "name": "cookie-ify",
+    "cosmetic": true,
+    "prehideSelectors": ["[id$=\"cookie-ify\"]"],
+    "detectCmp": [{ "exists": "[id$=\"cookie-ify\"] [id$=\"cookie-ify-accept\"]" }],
+    "detectPopup": [{ "visible": "[id$=\"cookie-ify\"]" }],
+    "optIn": [{ "waitForThenClick": "[id$=\"cookie-ify\"] [id$=\"cookie-ify-accept\"]" }],
+    "optOut": [{ "hide": "[id$=\"cookie-ify\"]" }]
+}

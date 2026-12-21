@@ -1,0 +1,25 @@
+{
+    "name": "phenom-people",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "[data-func-widget-id^=\"ph-cookie-popup-v2\"] button[click\\.delegate=\"declineAndClose()\"], [data-ph-at-id=\"cookie-popup-area\"] button[data-ph-at-id=\"cookie-close-link\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-func-widget-id^=\"ph-cookie-popup-v2\"] button[click\\.delegate=\"declineAndClose()\"], [data-ph-at-id=\"cookie-popup-area\"] button[data-ph-at-id=\"cookie-close-link\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-func-widget-id^=\"ph-cookie-popup-v2\"] button[click\\.delegate=\"acceptAndClose()\"], [data-ph-at-id=\"cookie-popup-area\"] button[data-ph-at-id=\"cookie-allow-link\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-func-widget-id^=\"ph-cookie-popup-v2\"] button[click\\.delegate=\"declineAndClose()\"], [data-ph-at-id=\"cookie-popup-area\"] button[data-ph-at-id=\"cookie-close-link\"]"
+        }
+    ],
+    "test": [{ "cookieContains": "PHPPPE_GCC=d" }]
+}

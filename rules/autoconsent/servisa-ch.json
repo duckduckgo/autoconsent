@@ -1,0 +1,10 @@
+{
+    "name": "servisa.ch",
+    "runContext": { "urlPattern": "^https?://(www\\.)?servisa\\.ch/" },
+    "prehideSelectors": ["#modal.container-cookie"],
+    "detectCmp": [{ "exists": "#modal.container-cookie .close" }],
+    "detectPopup": [{ "visible": "#modal.container-cookie" }],
+    "optIn": [{ "waitForThenClick": "#modal.container-cookie .close" }],
+    "optOut": [{ "waitForThenClick": "#modal.container-cookie .close" }, { "waitForVisible": "#modal.container-cookie", "check": "none" }],
+    "test": [{ "cookieContains": "servisa-datenschutz=1" }]
+}

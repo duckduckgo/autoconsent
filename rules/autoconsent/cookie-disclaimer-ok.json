@@ -2,6 +2,9 @@
     "name": "cookie-disclaimer-ok",
     "detectCmp": [
         {
+            "exists": "div#cookie_disclaimer"
+        },
+        {
             "exists": "xpath///div[@id='cookie_disclaimer']//*[@id='cookie_stop'][translate(normalize-space(.), 'ok!', 'OK') = 'OK']"
         }
     ],

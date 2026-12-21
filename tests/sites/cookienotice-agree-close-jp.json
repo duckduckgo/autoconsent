@@ -1,0 +1,14 @@
+{
+    "cmp": "cookienotice-agree-close-jp",
+    "note": "implied-consent notice whose only button is \"agree and close\" (同意して閉じる), so opt-out hides it",
+    "tests": [
+        {
+            "note": "l-cookie-notice layout with a text button",
+            "sites": ["https://www.yurindo.co.jp/"]
+        },
+        {
+            "note": "l-cookie layout with an icon button",
+            "sites": ["https://www.nbc-hd.com/", "https://www.wakeno.jp/", "https://www.nichidai.jp/"]
+        }
+    ]
+}

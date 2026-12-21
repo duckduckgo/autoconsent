@@ -1,0 +1,12 @@
+<html>
+    <body>
+        <script type="module">
+            import { runTests } from '@web/test-runner-mocha';
+
+            runTests(async () => {
+                await import('./rule-stage-blocking');
+            });
+        </script>
+        <p id="test-cmp">This is a fake consent popup</p>
+    </body>
+</html>

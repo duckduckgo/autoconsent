@@ -1,0 +1,13 @@
+{
+    "cmp": "cookies-popup-x-icon",
+    "note": "notice-only banner whose only control is a close (X) icon",
+    "tests": [
+        {
+            "sites": ["https://www.zipro.pl/", "https://marthamulawa.pl/"]
+        },
+        {
+            "sites": ["https://www.zipro.pl/"],
+            "options": { "mobile": true }
+        }
+    ]
+}

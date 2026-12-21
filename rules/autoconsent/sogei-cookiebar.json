@@ -2,11 +2,7 @@
     "name": "sogei-cookiebar",
     "cosmetic": false,
     "prehideSelectors": ["#cookiebar-tra"],
-    "detectCmp": [
-        {
-            "exists": "#cookiebar-tra #cb-RejectAll, #cookiebar #cb-RejectAll"
-        }
-    ],
+    "detectCmp": [{ "any": [{ "exists": "#cookiebar-tra #cb-RejectAll" }, { "exists": "#cookiebar #cb-RejectAll" }] }],
     "detectPopup": [
         {
             "visible": "#cookiebar-tra #cb-RejectAll, #cookiebar #cb-RejectAll"

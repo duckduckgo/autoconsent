@@ -49,7 +49,8 @@ export default class TrustArcTop extends AutoConsentCMPBase {
     }
 
     async detectCmp() {
-        const result = this.elementExists(`${cookieSettingsButton},${bannerContainer}`);
+        // separate queries: a selector list loses the engines' id lookup and scans the whole page
+        const result = this.elementExists(cookieSettingsButton) || this.elementExists(bannerContainer);
         if (result) {
             // additionally detect the opt-out button
             this._shortcutButton = document.querySelector(shortcutOptOut);
