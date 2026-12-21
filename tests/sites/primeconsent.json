@@ -8,9 +8,18 @@
                 "https://www.experiencepoint.com/",
                 "https://www.valenciaautocenter.com/",
                 "https://www.upl-ltd.com/",
-                "https://www.cornhuskernissan.com/",
                 "https://privacypillar.com/"
             ]
+        },
+        {
+            "note": "The site blocks visitors from the EU.",
+            "sites": ["https://www.cornhuskernissan.com/"],
+            "options": { "onlyRegions": ["US", "GB", "CA"] }
+        },
+        {
+            "note": "With GPC, US visitors get a notice that confirms the opt-out, with only Continue and a close button.",
+            "sites": ["https://www.jclewislincoln.com/", "https://www.cornhuskernissan.com/new-vehicles/"],
+            "options": { "gpc": true, "testOptIn": false, "onlyRegions": ["US"] }
         }
     ]
 }

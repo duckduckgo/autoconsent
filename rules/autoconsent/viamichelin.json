@@ -1,0 +1,14 @@
+{
+    "name": "viamichelin",
+    "comment": "Didomi plus a Gimii prompt that the site loads late, so Gimii can open up to ~10s after Didomi is refused, longer than the generic didomi rule waits.",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?viamichelin\\.[a-z.]+/" },
+    "prehideSelectors": ["#didomi-popup,.didomi-popup-container,.didomi-popup-notice,#didomi-notice,.didomi-popup-backdrop"],
+    "detectCmp": [{ "exists": "#didomi-host" }],
+    "detectPopup": [{ "visible": "#didomi-popup, #didomi-notice, .didomi-popup-notice", "check": "any" }],
+    "optIn": [{ "waitForThenClick": "#didomi-notice-agree-button" }],
+    "optOut": [
+        { "waitForThenClick": "#didomi-notice-disagree-button,.didomi-continue-without-agreeing" },
+        { "waitForThenClick": "#gimii-root button[class*=\"gimii_secondary\"]", "timeout": 15000, "optional": true }
+    ],
+    "test": [{ "eval": "EVAL_DIDOMI_TEST" }]
+}

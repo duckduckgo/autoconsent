@@ -106,6 +106,14 @@ export const snippets = {
         return true;
     },
     EVAL_BIGCOMMERCE_CONSENT_MANAGER_DETECT: () => !!(window.consentManager && window.consentManager.version),
+    EVAL_BOBSWATCHES_DENY: () => {
+        if (!window.BWConsent) return false;
+        // same path as the dialog's Escape key handler
+        window.BWConsent.deny('banner_dismissed');
+        return true;
+    },
+    // Rocket Loader re-fires DOMContentLoaded, which re-opens the dialog; wait until it has finished
+    EVAL_BOBSWATCHES_READY: () => document.readyState === 'complete' && (!window.__cfQR || !!window.__cfRLUnblockHandlers),
     EVAL_BORLABS_0: () =>
         !JSON.parse(
             decodeURIComponent(
@@ -139,6 +147,9 @@ export const snippets = {
         return true;
     },
     EVAL_COOKIE_LAW_INFO_DETECT: () => !!window.CLI,
+    // plugin 1.5.x has no window.CLI; the script check covers pages where it failed to load
+    EVAL_COOKIE_LAW_INFO_LEGACY_DETECT: () =>
+        !window.CLI && (typeof window.cli_show_cookiebar === 'function' || !!document.querySelector('script[src*="cookielawinfo"]')),
     EVAL_COOKIEFIRST_0: () =>
         ((o) => o.performance === false && o.functional === false && o.advertising === false)(
             JSON.parse(
@@ -186,6 +197,11 @@ export const snippets = {
         }) || true,
     EVAL_ETSY_1: () => document.querySelector('.gdpr-overlay-view button[data-wt-overlay-close]').click() || true,
     EVAL_EZOIC_0: () => ezCMP.handleAcceptAllClick(),
+    // the sticky banner's close icon is an SVG, which has no click() method
+    EVAL_FAPHOUSE_STICKY_CLOSE: () => {
+        document.querySelector('.manage-cookie-sticky-banner .icon_close')?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        return !document.querySelector('.manage-cookie-sticky-banner');
+    },
     EVAL_FIDES_DETECT_POPUP: () => window.Fides?.initialized,
     // Zero while the embedding page still keeps the consent iframe collapsed.
     EVAL_IFRAME_SHOWN: () => window.innerHeight > 0,
@@ -198,6 +214,8 @@ export const snippets = {
         const consent = window.Shopify.customerPrivacy.currentVisitorConsent();
         return consent.marketing === 'no' && consent.analytics === 'no';
     },
+    EVAL_KOODOMOBILE_TEST: () =>
+        decodeURIComponent(atob(document.cookie.match(/cookieAcknowledge2=([^;]+)/)[1])).includes('"analytics_storage":"denied"'),
     EVAL_KROWN_COOKIE_BANNER_TEST: () => localStorage.getItem('krown-cookie-banner') === 'true',
     // the decline handler listens for mouseup/touchend, which element.click() does not dispatch
     EVAL_LETHPOLYTECH_DECLINE: () =>

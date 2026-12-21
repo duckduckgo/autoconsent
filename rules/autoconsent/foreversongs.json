@@ -1,0 +1,24 @@
+{
+    "name": "foreversongs",
+    "vendorUrl": "https://foreversongs.com/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?foreversongs\\.com/" },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "div[role=dialog] a[href$='/privacy']" }],
+    "detectPopup": [{ "visible": "div[role=dialog] a[href$='/privacy']" }],
+    "optIn": [
+        {
+            "if": { "exists": "div[role=dialog][aria-modal=true] a[href$='/privacy']" },
+            "then": [{ "waitForThenClick": "div[role=dialog][aria-modal=true] button[type=button]:nth-of-type(1)" }],
+            "else": [{ "waitForThenClick": "div[role=dialog]:not([aria-modal]) button[type=button]:nth-of-type(2)" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "div[role=dialog][aria-modal=true] a[href$='/privacy']" },
+            "then": [{ "waitForThenClick": "div[role=dialog][aria-modal=true] button[type=button]:nth-of-type(2)" }],
+            "else": [{ "waitForThenClick": "div[role=dialog]:not([aria-modal]) button[type=button]:nth-of-type(1)" }]
+        }
+    ],
+    "test": [{ "cookieContains": "fs_cookie_choice=denied" }]
+}

@@ -8,6 +8,7 @@
     },
     "prehideSelectors": ["#RodoCookiesInfoFirst", "#RodoCookiesInit"],
     "detectCmp": [
+        { "any": [{ "exists": "#RodoCookiesInfoFirst" }, { "exists": "#RodoCookiesInit" }, { "exists": "#RodoCookiesInfo" }] },
         {
             "exists": "#RodoCookiesInfoFirst [data-type=\"disable-cookies-button\"], #RodoCookiesInit [data-type=\"disable-cookies-button\"], #RodoCookiesInfo [data-type=\"disable-cookies-button\"]"
         }

@@ -1,0 +1,10 @@
+{
+    "cmp": "tello",
+    "tests": [
+        {
+            "sites": ["https://tello.com/"],
+            "options": { "onlyRegions": ["US", "DE", "FR", "NL"] },
+            "note": "Banner shows in the US and EU, not in GB/AU/CA/JP. The site hides it itself when GPC is on, so no gpc option"
+        }
+    ]
+}

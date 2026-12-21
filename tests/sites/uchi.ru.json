@@ -1,0 +1,10 @@
+{
+    "cmp": "uchi.ru",
+    "tests": [
+        {
+            "note": "notice-only banner with a single OK; it is shown 1s after the window load event, which can take 20s on slow connections",
+            "sites": ["https://uchi.ru/"],
+            "options": { "timeout": 60000 }
+        }
+    ]
+}

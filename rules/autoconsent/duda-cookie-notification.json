@@ -30,38 +30,6 @@
             "waitForThenClick": ".showing-message--shown > #d-notification-bar:not([data-rule]) .notification-dismiss",
             "retry": 3,
             "retryInterval": 500
-        },
-        {
-            "comment": "some sites also load Google Funding Choices, whose dialog would stay open after this rule handles the page",
-            "if": {
-                "exists": "script[src*=\"fundingchoicesmessages.google.com\"]"
-            },
-            "then": [
-                {
-                    "waitFor": ".fc-dialog-container .fc-cta-do-not-consent,.fc-dialog-container .fc-cta-manage-options",
-                    "timeout": 3000,
-                    "optional": true
-                },
-                {
-                    "if": {
-                        "exists": ".fc-dialog-container .fc-cta-do-not-consent,.fc-dialog-container .fc-cta-manage-options"
-                    },
-                    "then": [
-                        {
-                            "click": ".fc-dialog-container .fc-cta-do-not-consent,.fc-dialog-container .fc-cta-manage-options"
-                        },
-                        {
-                            "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
-                            "all": true,
-                            "optional": true
-                        },
-                        {
-                            "click": ".fc-dialog-container .fc-confirm-choices",
-                            "optional": true
-                        }
-                    ]
-                }
-            ]
         }
     ],
     "test": [

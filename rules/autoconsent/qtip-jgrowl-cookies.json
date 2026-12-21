@@ -3,6 +3,9 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
+            "exists": "div#qtip-growl-container"
+        },
+        {
             "exists": "xpath///div[@id='qtip-growl-container']/div[contains(@class,'qtip-jgrowl')][.//div[contains(@class,'qtip-title')][contains(., 'ookie')]]"
         }
     ],

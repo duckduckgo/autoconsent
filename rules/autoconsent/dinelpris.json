@@ -3,7 +3,7 @@
     "vendorUrl": "https://dinelpris.dk/",
     "cosmetic": false,
     "runContext": {
-        "urlPattern": "^https?://(www\\.)?dinelpris\\.dk/"
+        "urlPattern": "^https?://(www\\.)?(dinelpris|billigtbredbaand)\\.dk/"
     },
     "prehideSelectors": ["[role=\"dialog\"]:has(#consent-tab-samtykke)"],
     "detectCmp": [

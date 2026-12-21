@@ -1,0 +1,10 @@
+{
+    "name": "digitalrepublic-ch",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?digitalrepublic\\.ch/" },
+    "prehideSelectors": ["#dr-chn"],
+    "detectCmp": [{ "exists": "#dr-chn" }],
+    "detectPopup": [{ "visible": "#dr-chn" }],
+    "optIn": [{ "waitForThenClick": "#dr-chn .dr-cn__ok" }],
+    "optOut": [{ "waitForThenClick": "#dr-chn .dr-cn__link" }, { "waitForThenClick": ["#usercentrics-cmp-ui", "[data-action-type=deny]"] }],
+    "test": [{ "eval": "EVAL_USERCENTRICS_API_6" }]
+}

@@ -1,0 +1,23 @@
+{
+    "name": "tecnomedia",
+    "_metadata": {
+        "vendorUrl": "https://cookie-banner.medialabtc.it/"
+    },
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false
+    },
+    "prehideSelectors": ["#cookie-banner.cookie-banner:has(> #close, > button.deny-all-btn)"],
+    "detectCmp": [{ "exists": "#cookie-banner.cookie-banner > :is(#close, button.deny-all-btn)" }],
+    "detectPopup": [{ "visible": "#cookie-banner.cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#cookie-banner.cookie-banner > button.btn-default:not(.deny-all-btn)" }],
+    "optOut": [
+        {
+            "if": { "exists": "#cookie-banner.cookie-banner > button.deny-all-btn" },
+            "then": [{ "click": "#cookie-banner.cookie-banner > button.deny-all-btn" }],
+            "else": [{ "click": "#cookie-banner.cookie-banner > #close" }]
+        }
+    ],
+    "test": [{ "cookieContains": "cookie_required=1" }]
+}

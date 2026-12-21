@@ -1,0 +1,20 @@
+{
+    "name": "walla.co.il",
+    "vendorUrl": "https://www.walla.co.il/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?walla\\.co\\.il/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "[class*=\"styles_consentText\"] ~ [class*=\"styles_buttonContainer\"] button" }],
+    "detectPopup": [{ "visible": "[class*=\"styles_consentText\"] ~ [class*=\"styles_buttonContainer\"] button" }],
+    "optIn": [
+        { "waitForThenClick": "[class*=\"styles_consentText\"] ~ [class*=\"styles_buttonContainer\"] button" },
+        { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 6000, "optional": true },
+        {
+            "if": { "visible": ".fc-consent-root .fc-cta-consent" },
+            "then": [{ "click": ".fc-consent-root .fc-cta-consent" }]
+        }
+    ],
+    "optOut": [{ "waitForThenClick": "[class*=\"styles_consentText\"] ~ [class*=\"styles_buttonContainer\"] button" }],
+    "test": [{ "cookieContains": "cookies_consent=1" }]
+}

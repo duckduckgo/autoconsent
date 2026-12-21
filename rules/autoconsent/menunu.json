@@ -1,0 +1,15 @@
+{
+    "name": "menunu.nl",
+    "runContext": { "urlPattern": "^https?://(www\\.)?menunu\\.nl/" },
+    "prehideSelectors": ["div[role='region'][aria-label='Cookiekeuze']"],
+    "detectCmp": [{ "exists": "div[role='region'][aria-label='Cookiekeuze']" }],
+    "detectPopup": [{ "visible": "div[role='region'][aria-label='Cookiekeuze']" }],
+    "optIn": [{ "waitForThenClick": "xpath///div[@role='region' and @aria-label='Cookiekeuze']//button[normalize-space()='Prima']" }],
+    "optOut": [
+        {
+            "waitForThenClick": "xpath///div[@role='region' and @aria-label='Cookiekeuze']//button[normalize-space()='Liever niet']"
+        },
+        { "waitForVisible": "div[role='region'][aria-label='Cookiekeuze']", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "menunu_keuze=nee" }]
+}

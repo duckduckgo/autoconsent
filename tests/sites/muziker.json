@@ -1,0 +1,13 @@
+{
+    "cmp": "muziker",
+    "tests": [
+        {
+            "note": "Muziker music shops (in-house consent modal): variant with only Accept and a settings link, opted out by saving the settings with the toggles off",
+            "sites": ["https://www.muziker.se/", "https://www.muziker.co.uk/"]
+        },
+        {
+            "note": "Variant with a 'reject non-essential' button on the first layer",
+            "sites": ["https://www.muziker.de/", "https://www.muziker.cz/"]
+        }
+    ]
+}

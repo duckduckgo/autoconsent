@@ -1,0 +1,23 @@
+{
+    "cmp": "dhgate",
+    "note": "US visitors get no banner: the site stores __dh_gdpr__=1 itself there.",
+    "tests": [
+        {
+            "note": "desktop layout (.gdpr-context-wrap). On a first visit the site redirects itself to a ?f= URL, drops __dh_gdpr__ and shows the banner again, so two runs are expected.; no popup from the CA and NO proxies",
+            "sites": ["https://www.dhgate.com/"],
+            "options": {
+                "skipRegions": ["CA", "NO", "US"],
+                "expectedRuns": 2
+            }
+        },
+        {
+            "note": "mobile layout (.j-one-cookie); no popup from the CA and NO proxies; the mobile test times out in every region",
+            "sites": ["https://www.dhgate.com/"],
+            "options": {
+                "skipRegions": ["CA", "NO", "US"],
+                "mobile": true,
+                "timeout": 60000
+            }
+        }
+    ]
+}

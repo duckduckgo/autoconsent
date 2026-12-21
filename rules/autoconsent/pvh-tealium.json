@@ -2,6 +2,7 @@
     "name": "pvh-tealium",
     "prehideSelectors": ["#__tealiumModalParent:has(.consent_doNotSell)", "#__tealiumGDPRcpPrefs:has(.pvhOverlayBG_prompt)"],
     "detectCmp": [
+        { "any": [{ "exists": "#__tealiumModalParent" }, { "exists": "#__tealiumGDPRcpPrefs" }] },
         { "exists": "#__tealiumModalParent .consent_doNotSell #consent_manager_button1,#__tealiumGDPRcpPrefs .pvhOverlayBG_prompt" },
         { "eval": "EVAL_TEALIUM_0" }
     ],

@@ -1,0 +1,16 @@
+{
+    "cmp": "tamiyausa.com",
+    "note": "CCPA notice shown to US visitors only; the site serves a bot wall to some non-US proxies",
+    "tests": [
+        {
+            "sites": ["https://www.tamiyausa.com/shop/whats-new/terrain-use-on-road/"],
+            "note": "with GPC the site opts out server-side and the rule only dismisses the notice",
+            "options": { "onlyRegions": ["US"], "gpc": true }
+        },
+        {
+            "sites": ["https://www.tamiyausa.com/"],
+            "note": "without GPC the rule also saves the opt-out toggle, which reloads the page",
+            "options": { "onlyRegions": ["US"], "testSelfTest": false }
+        }
+    ]
+}

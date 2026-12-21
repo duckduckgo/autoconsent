@@ -1,0 +1,45 @@
+{
+    "name": "ambition",
+    "vendorUrl": "https://ambition.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?(ambition\\.pl|ambitionhome\\.com)/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "div.fixed.bottom-0.z-30.bg-gray-100 div.text-body_l > button + button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "div.fixed.bottom-0.z-30.bg-gray-100 div.text-body_l > button + button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "div.fixed.bottom-0.z-30.bg-gray-100 div.text-body_l > button:last-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "div.fixed.bottom-0.z-30.bg-gray-100 div + div.text-body_l > button:first-child",
+            "retry": 10,
+            "retryInterval": 500
+        },
+        {
+            "waitForVisible": "div.fixed.bottom-0.z-30.bg-gray-100 button.rounded-full"
+        },
+        {
+            "waitForThenClick": "div.fixed.bottom-0.z-30.bg-gray-100 div.text-body_l:only-child > button:first-child"
+        }
+    ],
+    "test": [
+        {
+            "wait": 1000,
+            "comment": "consent cookie is written asynchronously after the popup closes"
+        },
+        {
+            "cookieContains": "cookie-consent=necessary"
+        }
+    ]
+}

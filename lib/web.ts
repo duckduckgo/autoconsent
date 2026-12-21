@@ -6,7 +6,7 @@ import { getRandomID } from './random';
 import { dynamicCMPs } from './cmps/all';
 import { AutoConsentCMP, AutoConsentHeuristicCMP } from './cmps/base';
 import { DomActions } from './dom-actions';
-import { isTopFrame, normalizeConfig, scheduleWhenIdle } from './utils';
+import { isTopFrame, normalizeConfig, scheduleWhenIdle, yieldToMain } from './utils';
 import { checkHeuristicPatterns } from './heuristic-classify';
 import { decodeRules } from './encoding';
 
@@ -26,6 +26,26 @@ export function filterCMPs(rules: AutoCMP[], config: Config) {
             (config.enableGeneratedRules || !cmp.name.startsWith('auto_')) // CMP is not generated or generated rules are enabled
         );
     });
+}
+
+/**
+ * How long a batch of detectCmp checks, started at `start`, blocked the page, in ms.
+ * Calling a check runs its first step right away, but its later steps (such as an `any`'s other branches) run as microtasks
+ * in the same task, so timing the call alone would miss them. The batch blocks the page until the last check that settles
+ * before the next task starts. Checks still waiting on a timer or an eval by then don't count.
+ */
+async function timeBatch(cmpDetections: Promise<void>[], start: number): Promise<number> {
+    let end = performance.now(); // the first step in every CMP detection is already done synchronously by now
+    for (const check of cmpDetections) {
+        check.then(() => {
+            // after every CMP, update the end mark
+            // these will trigger in the same macrotask unless the steps contain evals or timers, see below
+            end = performance.now();
+        });
+    }
+    await yieldToMain(); // this will queue a new macrotask, but microtasks including the checks above will finish before the other scripts kick in
+    // after the await, we're now in the next macrotask: there might still be checks pending evals or waits, but we won't count them towards this batch
+    return end - start;
 }
 
 export default class AutoConsent {
@@ -49,6 +69,7 @@ export default class AutoConsent {
     domActions: DomActions;
     sendContentMessage: MessageSender;
     protected focusedElement?: HTMLElement;
+    fundingChoicesCheck?: Promise<void>; // the background check started after the first successful opt-out
 
     constructor(sendContentMessage: MessageSender, config: Partial<Config> | null = null, declarativeRules: RuleBundle | null = null) {
         evalState.sendContentMessage = sendContentMessage;
@@ -311,7 +332,12 @@ export default class AutoConsent {
                     ruleGroup.map((r) => r.name),
                 );
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStage_${stageName}`);
-            await Promise.all(ruleGroup.map(runDetectCmp));
+            if (stageName === 'generic') {
+                await this.runGenericStage(stageName, ruleGroup, runDetectCmp);
+            } else {
+                // site-specific rules are few, and the heuristic CMP keeps its own time budget
+                await Promise.all(ruleGroup.map(runDetectCmp));
+            }
             this.config.performanceLoggingEnabled && performance.mark(`findCmpStageEnd_${stageName}`);
             this.config.performanceLoggingEnabled &&
                 performance.measure(`findCmp_${stageName}`, `findCmpStage_${stageName}`, `findCmpStageEnd_${stageName}`);
@@ -345,6 +371,33 @@ export default class AutoConsent {
         }
 
         return foundCMPs;
+    }
+
+    /**
+     * Run the generic stage's detectCmp checks in batches of config.detectionBatchSize rules, yielding to the event loop
+     * between batches, so a large ruleset doesn't block the page in one long task. Checks in a batch start together and are
+     * not awaited, so a check that waits on a timer or an eval doesn't hold up later batches. In a hidden document, where
+     * timers are throttled, there is no pause. With detectionBatchSize 0, every check starts at once, in one task.
+     */
+    async runGenericStage(stageName: string, ruleGroup: AutoCMP[], runDetectCmp: (cmp: AutoCMP) => Promise<void>) {
+        const batchSize = this.config.detectionBatchSize > 0 ? this.config.detectionBatchSize : ruleGroup.length;
+        const stageStart = performance.now();
+        const checks: Promise<void>[] = [];
+        const batchTimes: Promise<number>[] = [];
+        for (let i = 0; i < ruleGroup.length; i += batchSize) {
+            if (i > 0 && document.visibilityState !== 'hidden') {
+                await yieldToMain();
+            }
+            const batchStart = performance.now();
+            const batch = ruleGroup.slice(i, i + batchSize).map(runDetectCmp);
+            checks.push(...batch);
+            this.config.performanceLoggingEnabled && batchTimes.push(timeBatch(batch, batchStart));
+        }
+        await Promise.all(checks);
+        if (this.config.performanceLoggingEnabled) {
+            const longestBatch = Math.max(0, ...(await Promise.all(batchTimes)));
+            performance.measure(`findCmpBlocking_${stageName}`, { start: stageStart, duration: longestBatch });
+        }
     }
 
     detectHeuristics() {
@@ -474,8 +527,56 @@ export default class AutoConsent {
             this.updateState({ lifecycle: optOutResult ? 'optOutSucceeded' : 'optOutFailed' });
         }
 
+        if (
+            optOutResult &&
+            this.config.detectMultipleCmps &&
+            this.foundCmp &&
+            this.foundCmp.name !== 'funding-choices' &&
+            isTopFrame() &&
+            !this.fundingChoicesCheck
+        ) {
+            // not awaited, so it delays neither the result nor the focus restore
+            this.fundingChoicesCheck = this.optOutFundingChoices(this.foundCmp);
+        }
+
         this.restoreFocus();
         return optOutResult;
+    }
+
+    /**
+     * Opt out of a Funding Choices dialog left on screen after another CMP's opt-out.
+     * It sends no messages, and its result does not change the first CMP's result.
+     */
+    async optOutFundingChoices(handledCmp: AutoCMP): Promise<void> {
+        // Google Funding Choices can show its dialog on top of another CMP's popup, so it is checked after that CMP's opt-out
+        const ruleName = 'funding-choices';
+        // the dialog can arrive a few seconds after the first opt-out, so poll for 5 s
+        const waitAttempts = 11;
+        const waitInterval = 500;
+
+        const logsConfig = this.config.logs;
+        const fundingChoices = this.rules.find((cmp) => cmp.name === ruleName);
+        if (!fundingChoices) {
+            return;
+        }
+        try {
+            let isOpen = false;
+            for (let attempt = 0; attempt < waitAttempts && !isOpen; attempt++) {
+                if (attempt > 0) {
+                    await this.domActions.wait(waitInterval);
+                }
+                isOpen = (await fundingChoices.detectCmp()) && (await fundingChoices.detectPopup());
+            }
+            if (!isOpen) {
+                logsConfig.lifecycle && console.log(`no ${ruleName} popup after ${handledCmp.name} opt-out`);
+                return;
+            }
+            logsConfig.lifecycle && console.log(`CMP ${ruleName}: opt out after ${handledCmp.name} on ${window.location.href}`);
+            const result = await fundingChoices.optOut();
+            logsConfig.lifecycle && console.log(`${ruleName}: opt out result ${result}`);
+        } catch (e) {
+            logsConfig.errors && console.warn(`error opting out of ${ruleName}`, e);
+        }
     }
 
     async doOptIn(): Promise<boolean> {
@@ -652,6 +753,7 @@ export default class AutoConsent {
             findCmpSiteSpecific: getRoundedPerformanceEntries('findCmp_site-specific'),
             findCmpGeneric: getRoundedPerformanceEntries('findCmp_generic'),
             findCmpHeuristic: getRoundedPerformanceEntries('findCmp_heuristic'),
+            findCmpBlockingGeneric: getRoundedPerformanceEntries('findCmpBlocking_generic'),
             parseDeclarativeRules: getRoundedPerformanceEntries('parseDeclarativeRules'),
         };
     }

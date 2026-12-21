@@ -1,0 +1,15 @@
+{
+    "name": "tiktok-embed",
+    "vendorUrl": "https://www.tiktok.com/",
+    "runContext": {
+        "main": false,
+        "frame": true,
+        "urlPattern": "^https://www\\.tiktok\\.com/(player|embed)/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "tiktok-cookie-banner" }],
+    "detectPopup": [{ "visible": ["tiktok-cookie-banner", ".tiktok-cookie-banner"] }],
+    "optIn": [{ "waitForThenClick": ["tiktok-cookie-banner", ".tiktok-cookie-banner .button-wrapper button:last-child"] }],
+    "optOut": [{ "waitForThenClick": ["tiktok-cookie-banner", ".tiktok-cookie-banner .button-wrapper button:first-child"] }],
+    "test": [{ "cookieContains": "cookie-consent={%22optional%22:false" }]
+}

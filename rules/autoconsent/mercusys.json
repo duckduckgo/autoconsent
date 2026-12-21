@@ -1,0 +1,38 @@
+{
+    "name": "mercusys",
+    "vendorUrl": "https://www.mercusys.com",
+    "cosmetic": false,
+    "prehideSelectors": ["#mercusys-cookie"],
+    "detectCmp": [
+        {
+            "exists": "#mercusys-cookie .mercusys-cookie-choose"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#mercusys-cookie .mercusys-cookie-choose"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#mercusys-cookie .mercusys-cookie-accept-all"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#mercusys-cookie .mercusys-cookie-choose"
+        },
+        {
+            "waitForThenClick": ".mercusys-dialog.cookie-dialog .mercusys-cookie-reject-all"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "mercusys_privacy_base=1"
+        },
+        {
+            "negated": true,
+            "cookieContains": "mercusys_privacy_marketing=1"
+        }
+    ]
+}

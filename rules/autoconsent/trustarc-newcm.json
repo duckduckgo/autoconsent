@@ -14,7 +14,7 @@
         {
             "visible": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit, button.submit[data-button-key=\"submit\"]"
             ],
             "check": "any"
         }

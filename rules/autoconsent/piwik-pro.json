@@ -4,7 +4,11 @@
     "prehideSelectors": ["#PiwikPROConsentForm-container", ".PiwikPROConsentForm-overlay", "#ppms_cm_popup_overlay"],
     "detectCmp": [
         {
-            "exists": "#PiwikPROConsentForm-container, #ppms_cm_popup_overlay #ppms_cm_reject-all, #ppms_cm_popup_overlay #ppms_cm_disagree"
+            "any": [
+                { "exists": "#PiwikPROConsentForm-container" },
+                { "exists": "#ppms_cm_popup_overlay #ppms_cm_reject-all" },
+                { "exists": "#ppms_cm_popup_overlay #ppms_cm_disagree" }
+            ]
         }
     ],
     "detectPopup": [

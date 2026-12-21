@@ -2,7 +2,7 @@
     "name": "marriott-notice",
     "vendorUrl": "https://www.marriott.com/",
     "prehideSelectors": ["#notice-popup"],
-    "detectCmp": [{ "exists": "#notice-popup #close-btn-notice, #notice-popup #close-btn-universal" }],
+    "detectCmp": [{ "any": [{ "exists": "#notice-popup #close-btn-notice" }, { "exists": "#notice-popup #close-btn-universal" }] }],
     "detectPopup": [{ "visible": "#notice-popup .notice.show", "check": "any" }],
     "optIn": [
         {
