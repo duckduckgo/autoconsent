@@ -11,8 +11,9 @@
                 "https://www.arcamax.com/",
                 "https://www.snopes.com/"
             ],
+            "note": "BigCrunch shows no consent banner in the US or CH",
             "options": {
-                "skipRegions": ["US"]
+                "skipRegions": ["US", "CH"]
             }
         }
     ]
