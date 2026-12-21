@@ -1,0 +1,52 @@
+{
+    "name": "mbclub-co-uk",
+    "vendorUrl": "https://forums.mbclub.co.uk/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?mbclub\\.co\\.uk/"
+    },
+    "prehideSelectors": [".notice--cookieAdvanced"],
+    "detectCmp": [
+        {
+            "exists": ".js-notice.notice--cookieAdvanced #cookieConsentConfig"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-notice.notice--cookieAdvanced"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".notice--cookieAdvanced a[href*=\"accept=1\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForVisible": ".fc-consent-root .fc-dialog-container",
+            "timeout": 3000,
+            "optional": true
+        },
+        {
+            "if": { "visible": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                { "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
+                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
+                { "click": ".fc-confirm-choices", "optional": true },
+                { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 2000, "check": "none", "optional": true }
+            ]
+        },
+        {
+            "waitForThenClick": ".notice--cookieAdvanced a[href*=\"reject=1\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".notice--cookieAdvanced",
+            "timeout": 2000,
+            "check": "none"
+        },
+        {
+            "cookieContains": "_consent=%5B%5D"
+        }
+    ]
+}

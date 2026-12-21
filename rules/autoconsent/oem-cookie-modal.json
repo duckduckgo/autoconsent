@@ -1,0 +1,21 @@
+{
+    "name": "oem-cookie-modal",
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".cookieModalComponent-modal .cookieModalComponent-viewSettings" }],
+    "detectPopup": [{ "visible": ".cookieModalComponent-modal.tw-modal-open .cookieModalComponent-modalContainer" }],
+    "optIn": [{ "waitForThenClick": ".cookieModalComponent-modal .cookieModalComponent-infoButtons .cookieModalComponent-acceptAll" }],
+    "optOut": [
+        { "waitForThenClick": ".cookieModalComponent-modal .cookieModalComponent-viewSettings", "retry": 30, "retryInterval": 1000 },
+        { "waitForVisible": ".cookieModalComponent-modal .cookieModalComponent-modalSettings" },
+        {
+            "if": { "exists": ".cookieModalComponent-modal .cookieModalComponent-analyticsSwitch:checked" },
+            "then": [{ "click": ".cookieModalComponent-modal .cookieModalComponent-analyticsSwitch" }]
+        },
+        {
+            "if": { "exists": ".cookieModalComponent-modal .cookieModalComponent-marketingSwitch:checked" },
+            "then": [{ "click": ".cookieModalComponent-modal .cookieModalComponent-marketingSwitch" }]
+        },
+        { "waitForThenClick": ".cookieModalComponent-modal .cookieModalComponent-accept" }
+    ],
+    "test": [{ "cookieContains": "analytics=0&marketing=0" }]
+}

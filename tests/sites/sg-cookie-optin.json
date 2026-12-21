@@ -1,0 +1,17 @@
+{
+    "cmp": "sg-cookie-optin",
+    "tests": [
+        {
+            "sites": ["https://www.sva-bl.ch/de/", "https://www.uni-bremen.de/"],
+            "note": "box or banner with an \"accept essential\" button"
+        },
+        {
+            "sites": ["https://www.kstw.de/", "https://www.prefa.at/"],
+            "note": "box without an \"accept essential\" button: optional categories are left unchecked and the selection is saved"
+        },
+        {
+            "sites": ["https://www.munixfinestbicycles.de/"],
+            "note": "banner with only accept and settings buttons: the settings box is opened and the selection is saved"
+        }
+    ]
+}

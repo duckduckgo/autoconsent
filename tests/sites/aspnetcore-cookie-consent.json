@@ -1,0 +1,14 @@
+{
+    "cmp": "aspnetcore-cookie-consent",
+    "tests": [
+        {
+            "note": "stock ASP.NET Core consent partial (#cookieConsent with a single data-cookie-string accept button), inline or fixed; no reject control, so it is hidden. Banners with more than one button (e.g. a data-cookie-string reject button) are left to other rules or the heuristic",
+            "sites": [
+                "https://jasperscryptogrammensite.nl/",
+                "https://miktex.org/",
+                "https://talentify.me/",
+                "https://www.webdavsystem.com/"
+            ]
+        }
+    ]
+}

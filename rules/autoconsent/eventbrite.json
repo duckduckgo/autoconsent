@@ -1,0 +1,69 @@
+{
+    "name": "eventbrite",
+    "_metadata": {
+        "vendorUrl": "https://www.eventbrite.com/"
+    },
+    "cosmetic": true,
+    "comment": "The site A/B tests the Transcend banner against its own dialog and banner, which also save consent through Transcend airgap; airgap ignores untrusted clicks, so every variant is hidden.",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?eventbrite\\.[a-z.]+/"
+    },
+    "prehideSelectors": ["#transcend-consent-manager", ".consent-scrim", ".consent-banner"],
+    "detectCmp": [
+        {
+            "exists": "#transcend-consent-manager, .consent-scrim, .consent-banner"
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [
+                {
+                    "visible": ".consent-scrim, .consent-banner",
+                    "check": "any"
+                },
+                {
+                    "visible": ["#transcend-consent-manager", "#consentManagerMainDialog"]
+                }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": ".consent-dialog, .consent-banner"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".consent-dialog__footer > .consent-dialog__action--all:first-child > button, .consent-banner__actions > .consent-banner__action--all:first-child > button"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ["#transcend-consent-manager", "#consentManagerMainDialog .accept-or-reject-all-button-row button"]
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".consent-scrim, .consent-banner"
+        },
+        {
+            "if": {
+                "visible": ["#transcend-consent-manager", "#consentManagerMainDialog"]
+            },
+            "then": [
+                {
+                    "any": [
+                        {
+                            "eval": "EVAL_TRANSCEND_HIDE"
+                        },
+                        {
+                            "hide": "#transcend-consent-manager"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

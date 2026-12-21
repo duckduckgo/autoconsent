@@ -1,0 +1,15 @@
+{
+    "cmp": "cookie-box-notice-accept",
+    "note": "Accept-only variant of the cookie-box-notice template (button \"同意\" or \"同意する\"), hidden cosmetically",
+    "tests": [
+        {
+            "sites": [
+                "https://horipro-stage.jp/",
+                "https://atsu-maru.co.jp/",
+                "https://anou-group.co.jp/",
+                "https://eo-clinic.com/",
+                "https://miyazaki-recycle.com/"
+            ]
+        }
+    ]
+}

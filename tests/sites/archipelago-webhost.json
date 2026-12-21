@@ -1,0 +1,9 @@
+{
+    "cmp": "archipelago-webhost",
+    "note": "informational notice of the Archipelago WebHost; its only control is a close \"X\", which stores the dismissal in localStorage",
+    "tests": [
+        {
+            "sites": ["https://archipelago.gg/", "https://gregipelago.com/", "https://archipelago.today/"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "welcia-group",
+    "note": "notice-only banner shared by Welcia group drugstore sites; the only control is \"OK\", which acknowledges the notice",
+    "tests": [
+        {
+            "sites": ["https://www.kokumin.co.jp/", "https://www.welpark.jp/", "https://www.yodoyadrug.co.jp/"]
+        },
+        {
+            "note": "the site shows an Akamai \"Access Denied\" page to some proxies",
+            "sites": ["https://www.welcia-yakkyoku.co.jp/"]
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "cmp": "nttpc-cookie-agree",
+    "tests": [
+        {
+            "note": "Outside Japan the homepage reaches DOMContentLoaded too late for the runner's detection window",
+            "sites": ["https://www.nttpc.co.jp/"],
+            "options": { "onlyRegions": ["JP"] }
+        },
+        {
+            "note": "Sibling NTTPC sites (WebARENA, nadukete) share the same banner",
+            "sites": ["https://web.arena.ne.jp/", "https://www.nadukete.net/"]
+        }
+    ]
+}

@@ -1,0 +1,43 @@
+{
+    "name": "faphouse",
+    "runContext": {
+        "urlPattern": "^https://(\\w+\\.)?faphouse\\d*\\.com/"
+    },
+    "prehideSelectors": ["#cookie-wall-short"],
+    "detectCmp": [{ "exists": "#cw-controls #cwc-accept, .manage-cookie-sticky-banner .icon_close" }],
+    "detectPopup": [{ "visible": "#cw-controls #cwc-accept, .manage-cookie-sticky-banner" }],
+    "optIn": [
+        { "if": { "exists": "#cw-controls #cwc-accept" }, "then": [{ "waitForThenClick": "#cw-controls #cwc-accept" }] },
+        {
+            "if": { "visible": ".manage-cookie-sticky-banner" },
+            "then": [
+                {
+                    "waitForThenClick": "html:not(.no-js) .manage-cookie-sticky-banner [data-el=AcceptCookies]",
+                    "timeout": 10000,
+                    "optional": true
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#cw-controls #cwc-accept" },
+            "then": [
+                {
+                    "if": { "exists": "#cw-controls #cwc-reject" },
+                    "then": [{ "waitForThenClick": "#cw-controls #cwc-reject" }],
+                    "else": [{ "waitForThenClick": "#cookie-wall-short #cwc-accept" }]
+                }
+            ]
+        },
+        {
+            "comment": "after a reject, a sticky banner nags to accept all; html loses no-js once its close handler is attached",
+            "if": { "exists": ".manage-cookie-sticky-banner .icon_close" },
+            "then": [
+                { "waitFor": "html:not(.no-js) .manage-cookie-sticky-banner .icon_close", "timeout": 10000 },
+                { "eval": "EVAL_FAPHOUSE_STICKY_CLOSE" }
+            ]
+        }
+    ],
+    "test": [{ "visible": "#cw-controls, .manage-cookie-sticky-banner", "check": "none" }]
+}

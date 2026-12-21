@@ -1,0 +1,16 @@
+{
+    "cmp": "dobarkod-cookiebanner",
+    "tests": [
+        {
+            "sites": ["https://quizoftheday.co.uk/", "https://protobuf.dev/", "https://winterbe.com/", "https://www.cagi.org/"]
+        },
+        {
+            "note": "Modified 1.3.0 build: the ✖ close is hidden and only the .js-cookiebanner-close button in the message dismisses the banner.",
+            "sites": [
+                "https://www.spital-limmattal.ch/",
+                "https://www.adipositaszentrum-limmattal.ch/",
+                "https://www.brustzentrum-zuerich-plus.ch/"
+            ]
+        }
+    ]
+}

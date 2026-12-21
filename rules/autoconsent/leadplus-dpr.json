@@ -1,0 +1,13 @@
+{
+    "name": "leadplus-dpr",
+    "vendorUrl": "https://leadplus.com.au/",
+    "prehideSelectors": ["#da-float-cookie"],
+    "detectCmp": [{ "exists": "#da-float-cookie #da-cookie-close" }],
+    "detectPopup": [{ "visible": "#da-float-cookie.da-show" }],
+    "optIn": [{ "waitForThenClick": "#da-float-cookie #da-cookie-close", "retry": 2 }],
+    "optOut": [
+        { "waitForThenClick": "#da-float-cookie #da-cookie-close", "retry": 2 },
+        { "waitForVisible": "#da-float-cookie", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "cookieContains": "_da_accept_cookie=1" }]
+}

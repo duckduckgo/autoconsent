@@ -1,0 +1,9 @@
+{
+    "cmp": "cookie-bar-eu-v1",
+    "tests": [
+        {
+            "note": "v1 script (cdn.jsdelivr.net/cookie-bar/1/): declining opens a window.confirm() dialog, so the banner is only hidden",
+            "sites": ["https://gottfried.dk/", "https://www.utoday.nl/", "https://www.parc-pyrenees-ariegeoises.fr/"]
+        }
+    ]
+}

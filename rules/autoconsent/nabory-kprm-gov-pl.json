@@ -1,0 +1,35 @@
+{
+    "name": "nabory-kprm-gov-pl",
+    "vendorUrl": "https://nabory.kprm.gov.pl/",
+    "runContext": {
+        "urlPattern": "^https?://nabory\\.kprm\\.gov\\.pl/"
+    },
+    "prehideSelectors": ["#cookies-agree"],
+    "detectCmp": [
+        {
+            "exists": "#cookies-agree #cookies-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookies-agree #cookies-close"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookies-agree #cookies-close"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookies-agree #cookies-close"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookies-agree",
+            "timeout": 2000,
+            "check": "none"
+        }
+    ]
+}

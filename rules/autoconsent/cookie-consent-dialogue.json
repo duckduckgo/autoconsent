@@ -1,0 +1,71 @@
+{
+    "name": "cookie-consent-dialogue",
+    "prehideSelectors": [".cookie-consent-dialogue dialog.cookie-consent-form"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-consent-dialogue dialog.cookie-consent-form"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-consent-dialogue dialog.cookie-consent-form"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "visible": ".cookie-consent-form__extended-hint-permit-all-button"
+            },
+            "then": [
+                {
+                    "click": ".cookie-consent-form__extended-hint-permit-all-button"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": ".cookie-consent-form__permit-button"
+                },
+                {
+                    "waitForThenClick": ".cookie-consent-form__save-button"
+                }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "visible": ".cookie-consent-form__extended-hint-reject-all-button"
+            },
+            "then": [
+                {
+                    "click": ".cookie-consent-form__extended-hint-reject-all-button"
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "visible": ".cookie-consent-form__extended-hint-manage-cookies-button"
+                    },
+                    "then": [
+                        {
+                            "click": ".cookie-consent-form__extended-hint-manage-cookies-button"
+                        }
+                    ]
+                },
+                {
+                    "waitForThenClick": ".cookie-consent-form__reject-button"
+                },
+                {
+                    "waitForThenClick": ".cookie-consent-form__save-button"
+                }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".cookie-consent-dialogue dialog.cookie-consent-form",
+            "check": "none",
+            "timeout": 3000
+        }
+    ]
+}

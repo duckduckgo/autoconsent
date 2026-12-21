@@ -1,0 +1,33 @@
+{
+    "name": "jafmate-jp",
+    "vendorUrl": "https://jafmate.jp/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?jafmate\\.jp/"
+    },
+    "prehideSelectors": [".un_homeCookieFixed"],
+    "detectCmp": [
+        {
+            "exists": ".un_homeCookieFixed .un_homeCookieFixed_close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".un_homeCookieFixed"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".un_homeCookieFixed .un_homeCookieFixed_close"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".un_homeCookieFixed .un_homeCookieFixed_close"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "JAFMateCookieAgree=true"
+        }
+    ]
+}

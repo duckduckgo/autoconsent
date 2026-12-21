@@ -1,0 +1,37 @@
+{
+    "name": "dhgate",
+    "comment": "Desktop (.gdpr-context-wrap) and mobile (.j-one-cookie) banners both confirm the essential-only choice in a second dialog.",
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(\\w+\\.)?dhgate\\.com/"
+    },
+    "prehideSelectors": [".gdpr-context-wrap", ".j-one-cookie"],
+    "detectCmp": [{ "exists": ".gdpr-context-wrap .gdpr-wrapper-operate-disable, .j-one-cookie .j-oneCookieDisable" }],
+    "detectPopup": [{ "visible": ".gdpr-context-wrap .gdpr-bg, .j-one-cookie", "check": "any" }],
+    "optIn": [
+        {
+            "if": { "exists": ".gdpr-wrapper-operate-accept" },
+            "then": [{ "click": ".gdpr-wrapper-operate-accept" }],
+            "else": [{ "click": ".j-oneAcceptAll" }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": ".gdpr-wrapper-operate-disable" },
+            "then": [{ "click": ".gdpr-wrapper-operate-disable" }, { "waitForThenClick": ".disableall-content-operate-cancel" }],
+            "else": [
+                { "click": ".j-oneCookieDisable" },
+                { "waitForVisible": ".j-two-cookie .j-twoCookieDisable" },
+                { "click": ".j-two-cookie .j-twoCookieDisable" },
+                {
+                    "waitForVisible": ".cookie-toast",
+                    "timeout": 1000,
+                    "optional": true,
+                    "comment": "the choice is stored when the toast shows"
+                }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "__dh_gdpr__=2" }]
+}

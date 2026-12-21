@@ -1,0 +1,10 @@
+{
+    "name": "atruvia-consent-layer",
+    "vendorUrl": "https://www.atruvia.de/",
+    "prehideSelectors": [".cdk-overlay-container.cookie-notice-container"],
+    "detectCmp": [{ "exists": "cl-consent-actions [data-automation-id=\"consent-layer-accept-required\"]" }],
+    "detectPopup": [{ "visible": "[data-automation-id=\"consent-layer-show\"] cl-consent-actions" }],
+    "optIn": [{ "waitForThenClick": "cl-consent-actions [data-automation-id=\"consent-layer-accept-all\"]" }],
+    "optOut": [{ "waitForThenClick": "cl-consent-actions [data-automation-id=\"consent-layer-accept-required\"]" }],
+    "test": [{ "cookieContains": "%22komfort%22%2C%22value%22%3A%22off%22" }]
+}

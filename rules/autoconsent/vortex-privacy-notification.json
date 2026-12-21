@@ -1,0 +1,32 @@
+{
+    "name": "vortex-privacy-notification",
+    "prehideSelectors": ["#privacy-notification"],
+    "detectCmp": [
+        {
+            "exists": "script#consent-script[src*='/vrtx/']"
+        },
+        {
+            "exists": "#privacy-notification > div > button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#privacy-notification > div > button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#privacy-notification > div > button"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#privacy-notification > div > button"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "SITE_COOKIES_OPT_IN=yes"
+        }
+    ]
+}

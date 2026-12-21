@@ -1,0 +1,50 @@
+{
+    "name": "connectsites",
+    "vendorUrl": "https://www.connectsites.net/",
+    "prehideSelectors": ["[data-cookie-notice][data-url=\"/tracking_settings.json\"]"],
+    "detectCmp": [
+        {
+            "exists": "[data-cookie-notice][data-url=\"/tracking_settings.json\"] [data-cookie-open]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-cookie-notice][data-url=\"/tracking_settings.json\"] [data-cookie-view=\"notice\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-cookie-notice] [data-cookie-accept]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[data-cookie-notice] [data-cookie-open]"
+        },
+        {
+            "waitForVisible": "[data-cookie-notice] [data-cookie-view=\"preferences\"]"
+        },
+        {
+            "click": "[data-cookie-notice] [data-cookie-view=\"preferences\"] .cookie-notice-switch:checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "[data-cookie-notice] [data-cookie-view=\"preferences\"] button[type=\"submit\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[data-cookie-notice]",
+            "check": "none",
+            "timeout": 3000
+        },
+        {
+            "cookieContains": "cookie_consent="
+        },
+        {
+            "cookieContains": "cookie_consent=counting",
+            "negated": true
+        }
+    ]
+}

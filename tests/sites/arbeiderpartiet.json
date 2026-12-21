@@ -1,0 +1,9 @@
+{
+    "cmp": "arbeiderpartiet",
+    "tests": [
+        {
+            "note": "the a-cookie-consent component on the local chapter subdomains; www.arbeiderpartiet.no uses Cookie Information instead",
+            "sites": ["https://oslo.arbeiderpartiet.no/", "https://telemark.arbeiderpartiet.no/", "https://akershus.arbeiderpartiet.no/"]
+        }
+    ]
+}

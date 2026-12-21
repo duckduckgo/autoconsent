@@ -1,0 +1,12 @@
+{
+    "name": "ntvspor.net",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ntvspor\\.net/"
+    },
+    "prehideSelectors": [".bar-inner"],
+    "detectCmp": [{ "visible": ".bar-inner > button" }],
+    "detectPopup": [{ "visible": ".bar-inner > button" }],
+    "optIn": [{ "waitForThenClick": ".bar-inner > button" }],
+    "optOut": [{ "waitForThenClick": ".bar-inner > button" }],
+    "test": [{ "cookieContains": "isPolicyCookieForAllPage=1" }]
+}

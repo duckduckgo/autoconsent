@@ -1,0 +1,44 @@
+{
+    "name": "wiberger",
+    "vendorUrl": "https://www.wiberger.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?wiberger\\.(se|no)/"
+    },
+    "prehideSelectors": ["[class*=\"window-module__\"][class*=\"__shim\"]:has([class*=\"cookies-module__\"][class*=\"__root\"])"],
+    "detectCmp": [
+        {
+            "exists": "[class*=\"cookies-module__\"][class*=\"__root\"] [class*=\"__buttons\"] button[class*=\"blackButton\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class*=\"cookies-module__\"][class*=\"__root\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[class*=\"cookies-module__\"][class*=\"__root\"] [class*=\"__buttons\"] button[class*=\"bigButton\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[class*=\"cookies-module__\"][class*=\"__root\"] [class*=\"__buttons\"] button[class*=\"blackButton\"]"
+        },
+        {
+            "waitFor": "[class*=\"cookies-module__\"][class*=\"__root\"] input[value=\"optional\"]"
+        },
+        {
+            "waitForThenClick": "[class*=\"cookies-module__\"][class*=\"__root\"] [class*=\"__buttons\"] button[class*=\"blackButton\"]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[class*=\"cookies-module__\"][class*=\"__root\"]",
+            "check": "none",
+            "timeout": 2000
+        },
+        {
+            "cookieContains": "wcc=0"
+        }
+    ]
+}

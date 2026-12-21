@@ -1,0 +1,29 @@
+{
+    "name": "tigerairtw",
+    "vendorUrl": "https://www.tigerairtw.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?tigerairtw\\.com/"
+    },
+    "prehideSelectors": [".q-dialog--seamless.bottom-sheet-dialog:has(.bottom-sheet .text-caption a + a)"],
+    "detectCmp": [
+        {
+            "exists": ".q-dialog--seamless.bottom-sheet-dialog .bottom-sheet .text-caption a + a"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".q-dialog--seamless.bottom-sheet-dialog .bottom-sheet:has(.text-caption a + a)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".q-dialog--seamless.bottom-sheet-dialog .bottom-sheet:has(.text-caption a + a) button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".q-dialog--seamless.bottom-sheet-dialog:has(.bottom-sheet .text-caption a + a)"
+        }
+    ]
+}

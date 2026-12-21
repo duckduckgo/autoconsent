@@ -1,0 +1,20 @@
+{
+    "name": "argus-consent",
+    "prehideSelectors": ["div[data-argus-consent]"],
+    "detectCmp": [{ "exists": "div[data-argus-consent]" }],
+    "detectPopup": [{ "visible": ["div[data-argus-consent]", "[role=dialog]"] }],
+    "optIn": [{ "waitForThenClick": ["div[data-argus-consent]", "button[data-action=accept_all]"] }],
+    "optOut": [
+        {
+            "if": { "exists": ["div[data-argus-consent]", "button[data-action=reject_all]"] },
+            "then": [{ "click": ["div[data-argus-consent]", "button[data-action=reject_all]"] }],
+            "else": [
+                { "click": ["div[data-argus-consent]", "button[data-action=customize]"] },
+                { "waitFor": ["div[data-argus-consent]", "button[data-action=save]"] },
+                { "click": ["div[data-argus-consent]", "input[data-category]:checked:not(:disabled)"], "all": true, "optional": true },
+                { "click": ["div[data-argus-consent]", "button[data-action=save]"] }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "argus_consent=" }, { "cookieContains": "%22p%22%3A0%2C%22s%22%3A0%2C%22m%22%3A0" }]
+}

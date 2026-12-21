@@ -1,0 +1,13 @@
+{
+    "cmp": "Moove",
+    "tests": [
+        {
+            "sites": ["https://impact.parkinson.org/"]
+        },
+        {
+            "note": "These sites reload the page after the reject click, so the self-test cannot run.",
+            "sites": ["https://kulturnews.de/", "https://teika.es/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "name": "microbit-shared-assets",
+    "vendorUrl": "https://microbit.org/",
+    "prehideSelectors": [".shared-assets-modal.shared-assets-cookies"],
+    "detectCmp": [{ "exists": ".shared-assets-modal.shared-assets-cookies" }],
+    "detectPopup": [{ "visible": ".shared-assets-modal.shared-assets-cookies" }],
+    "optIn": [{ "waitForThenClick": ".shared-assets-cookies .shared-assets-button-row button.primary" }],
+    "optOut": [
+        { "waitForThenClick": ".shared-assets-cookies .shared-assets-button-row button:not(.primary)" },
+        { "waitForVisible": ".shared-assets-manage-cookies .shared-assets-form" },
+        {
+            "click": ".shared-assets-manage-cookies .shared-assets-form input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".shared-assets-manage-cookies .shared-assets-button-row button.primary" }
+    ],
+    "test": [{ "cookieContains": "%22functional%22%3Afalse" }, { "cookieContains": "%22analytics%22%3Afalse" }]
+}

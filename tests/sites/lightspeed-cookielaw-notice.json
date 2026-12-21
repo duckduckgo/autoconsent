@@ -1,0 +1,18 @@
+{
+    "cmp": "lightspeed-cookielaw-notice",
+    "tests": [
+        {
+            "note": "notice-only bar: consent cookies are preset and the only button hides the message, navigating to /cookielaw/optIn/ and reloading the page, so the self-test result is lost",
+            "sites": [
+                "https://www.aquastorexl.nl/",
+                "https://www.ohsohip.nl/",
+                "https://www.vloerenvisie.nl/",
+                "https://www.bentgate.com/",
+                "https://www.teance.com/"
+            ],
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

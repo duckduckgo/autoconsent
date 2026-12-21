@@ -1,0 +1,13 @@
+{
+    "name": "hicbc",
+    "vendorUrl": "https://hicbc.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?hicbc\\.com/"
+    },
+    "prehideSelectors": ["#optInfo"],
+    "detectCmp": [{ "exists": "#optInfo #btnOptInfo" }],
+    "detectPopup": [{ "visible": "#optInfo" }],
+    "optIn": [{ "waitForThenClick": "#btnOptInfo" }],
+    "optOut": [{ "hide": "#optInfo" }]
+}

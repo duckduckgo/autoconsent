@@ -1,0 +1,30 @@
+{
+    "name": "welcia-group",
+    "vendorUrl": "https://www.welcia-yakkyoku.co.jp/",
+    "prehideSelectors": [".cookieConsentSection"],
+    "detectCmp": [
+        {
+            "exists": ".cookieConsentSection #cookieConsentBtn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookieConsentSection #cookieConsentBtn"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookieConsentSection #cookieConsentBtn"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookieConsentSection #cookieConsentBtn"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookieConsent="
+        }
+    ]
+}

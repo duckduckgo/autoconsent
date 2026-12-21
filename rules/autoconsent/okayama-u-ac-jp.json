@@ -1,0 +1,28 @@
+{
+    "name": "okayama-u-ac-jp",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?okayama-u\\.ac\\.jp/"
+    },
+    "prehideSelectors": [".ohp-cookie-optin"],
+    "detectCmp": [
+        {
+            "exists": ".ohp-cookie-optin .arrow-button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".ohp-cookie-optin:not(.close)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".ohp-cookie-optin .arrow-button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".ohp-cookie-optin"
+        }
+    ]
+}
