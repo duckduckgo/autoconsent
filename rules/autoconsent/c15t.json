@@ -51,6 +51,10 @@
     ],
     "test": [
         {
+            "wait": 500,
+            "comment": "consent cookie is written asynchronously after the banner closes"
+        },
+        {
             "any": [
                 {
                     "cookieContains": "c.necessary:1"

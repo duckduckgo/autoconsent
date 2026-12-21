@@ -1,0 +1,9 @@
+{
+    "cmp": "zleca.pl",
+    "tests": [
+        {
+            "note": "Notice-only banner without a reject option; the rule dismisses it with the X button, re-clicking until the site's async script attaches its handler.",
+            "sites": ["https://zleca.pl/"]
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "name": "leprogramme.ch",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?leprogramme\\.ch/"
+    },
+    "prehideSelectors": ["#cookie-banner.lp-cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-banner [data-consent-choice=refuse]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-banner [data-consent-choice=refuse]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-banner [data-consent-choice=accept]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-banner [data-consent-choice=refuse]"
+        }
+    ]
+}

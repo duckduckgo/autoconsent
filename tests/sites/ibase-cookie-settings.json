@@ -1,0 +1,10 @@
+{
+    "cmp": "ibase-cookie-settings",
+    "tests": [
+        {
+            "note": "consent is stored in localStorage under a site-specific key, so the rule has no self-test",
+            "sites": ["https://www.londonpicturearchive.org.uk/", "https://www.viewdumfriesandgalloway.co.uk/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

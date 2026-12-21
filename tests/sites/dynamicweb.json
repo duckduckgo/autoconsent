@@ -1,0 +1,37 @@
+{
+    "cmp": "dynamicweb",
+    "tests": [
+        {
+            "note": "custom #cookieWarningContainer / #cookieWarningForm templates with category checkboxes and \"allow selected\" / \"allow all\" buttons",
+            "sites": [
+                "https://www.silkeborgforsyning.dk/",
+                "https://favrskovforsyning.dk/",
+                "https://uniplus.dk/",
+                "https://odense-idraetspark.dk/",
+                "https://samn.dk/",
+                "https://hhsimonsen.com/"
+            ]
+        },
+        {
+            "note": "Swift template: #dwCookieBanner bottom bar and #dwCookieModal dialog; the page reloads after the choice. globalknive.dk and kaffebrenneriet.no decline with setOptInCookie(0)",
+            "sites": [
+                "https://mmt.com.au/",
+                "https://qosmedix.com/",
+                "https://silkeborgbad.dk/",
+                "https://troelstrup.com/",
+                "https://www.dynamicweb.com/",
+                "https://www.gamko.com/",
+                "https://www.globalknive.dk/",
+                "https://www.hustedvin.dk/",
+                "https://kaffebrenneriet.no/"
+            ],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "older templates with link/label buttons for each opt-in level (#cookieWarningDiv, #CookieForm)",
+            "sites": ["https://kraemer.no/", "https://spaldings.co.uk/"]
+        }
+    ]
+}

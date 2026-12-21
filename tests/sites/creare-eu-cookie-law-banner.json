@@ -1,0 +1,13 @@
+{
+    "cmp": "creare-eu-cookie-law-banner",
+    "tests": [
+        {
+            "note": "Notice-only banner whose only control is an icon-only Close link; it fades out by itself 5s after page load",
+            "sites": ["https://pixees.fr/", "https://www.hostweb.de/", "https://www.branca.co.uk/", "https://www.demenager-pratique.com/"]
+        },
+        {
+            "note": "Themed variant with a text Close link (\"Rozumiem\")",
+            "sites": ["https://michalpasterski.pl/"]
+        }
+    ]
+}

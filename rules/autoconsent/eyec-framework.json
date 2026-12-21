@@ -1,0 +1,16 @@
+{
+    "name": "eyec-framework",
+    "prehideSelectors": ["#eyec-cookie-banner"],
+    "detectCmp": [{ "exists": "#eyec-cookie-banner" }],
+    "detectPopup": [{ "visible": "#eyec-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#eyec-cookie-banner button.accept-all" }],
+    "optOut": [
+        {
+            "click": "#eyec-cookie-banner .switches input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": "#eyec-cookie-banner button.accept" }
+    ],
+    "test": [{ "visible": "#eyec-cookie-banner", "check": "none" }]
+}

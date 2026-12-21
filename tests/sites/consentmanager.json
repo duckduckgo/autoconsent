@@ -1,0 +1,24 @@
+{
+    "cmp": "consentmanager.net",
+    "tests": [
+        {
+            "sites": [
+                "https://www.dastelefonbuch.de/",
+                "https://www.history.de/",
+                "https://www.consentmanager.net/",
+                "https://www.thermador.com/us/",
+                "https://loteriasdominicanas.com/"
+            ],
+            "options": {
+                "skipRegions": ["US", "GB"]
+            }
+        },
+        {
+            "note": "Raptive's white-labelled CMP: #cmpbox inside a shadow root on #cmpwrapper; shown only in GDPR regions",
+            "sites": ["https://www.loveandlemons.com/", "https://pinchofyum.com/"],
+            "options": {
+                "onlyRegions": ["GB", "DE", "FR", "NL", "CH", "NO"]
+            }
+        }
+    ]
+}

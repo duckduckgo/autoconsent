@@ -1,0 +1,50 @@
+{
+    "name": "qwencloud",
+    "comment": "custom banner drawn over a hidden cookieconsent3 #cc-main, which would otherwise block the heuristic; rendered either in the page or in a footer-default shadow root",
+    "runContext": {
+        "urlPattern": "^https?://([a-z0-9-]+\\.)?qwencloud\\.com/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "comment": "#cc-main is matched too, so that cookieconsent3 does not win the race before the banner renders",
+            "any": [
+                { "exists": "#cc-main" },
+                { "exists": "[class$=_cookieConsent] [role=dialog]" },
+                { "exists": ["footer-default", "[class$=_cookieConsent] [role=dialog]"] }
+            ]
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [
+                { "visible": "[class$=_cookieConsent] [role=dialog]" },
+                { "visible": ["footer-default", "[class$=_cookieConsent] [role=dialog]"] }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": "[class$=_cookieConsent] [role=dialog]" },
+            "then": [{ "waitForThenClick": "[class$=_cookieConsent] [role=dialog] [class$=_buttons] > button:last-of-type" }],
+            "else": [
+                { "waitForThenClick": ["footer-default", "[class$=_cookieConsent] [role=dialog] [class$=_buttons] > button:last-of-type"] }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "the first button is Reject All, the last one Accept All",
+            "if": { "exists": "[class$=_cookieConsent] [role=dialog]" },
+            "then": [{ "waitForThenClick": "[class$=_cookieConsent] [role=dialog] [class$=_buttons] > button:first-of-type" }],
+            "else": [
+                { "waitForThenClick": ["footer-default", "[class$=_cookieConsent] [role=dialog] [class$=_buttons] > button:first-of-type"] }
+            ]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookie_consent=necessary"
+        }
+    ]
+}

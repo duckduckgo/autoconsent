@@ -2,7 +2,7 @@
     "vendorUrl": "https://www.civicuk.com/cookie-control/",
     "name": "civic-cookie-control",
     "prehideSelectors": ["#ccc-module,#ccc-overlay,#ccc"],
-    "detectCmp": [{ "exists": "#ccc-module,#ccc-notify" }],
+    "detectCmp": [{ "any": [{ "exists": "#ccc-module" }, { "exists": "#ccc-notify" }] }],
     "detectPopup": [{ "visible": "#ccc" }, { "visible": "#ccc-module,#ccc-notify" }],
     "optOut": [
         {

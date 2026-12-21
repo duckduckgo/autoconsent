@@ -1,0 +1,28 @@
+{
+    "name": "edo-tokyo-museum",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?edo-tokyo-museum\\.or\\.jp/"
+    },
+    "prehideSelectors": ["#gdpr"],
+    "detectCmp": [
+        {
+            "exists": "#gdpr > div > button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#gdpr"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#gdpr > div > button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#gdpr"
+        }
+    ]
+}

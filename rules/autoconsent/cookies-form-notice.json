@@ -1,0 +1,53 @@
+{
+    "name": "cookies-form-notice",
+    "prehideSelectors": ["#cookiesForm"],
+    "detectCmp": [
+        {
+            "exists": "form#cookiesForm input[type=checkbox][name=groups]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "form#cookiesForm"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "#cookiesForm input[type=checkbox][name=groups]:not(:checked):not([disabled])"
+            },
+            "then": [
+                {
+                    "click": "#cookiesForm input[type=checkbox][name=groups]:not(:checked):not([disabled])",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookiesForm button[type=submit]"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#cookiesForm input[type=checkbox][name=groups]:checked:not([required]):not([disabled])"
+            },
+            "then": [
+                {
+                    "click": "#cookiesForm input[type=checkbox][name=groups]:checked:not([required]):not([disabled])",
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookiesForm button[type=submit]"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookiesForm",
+            "check": "none",
+            "timeout": 5000
+        }
+    ]
+}

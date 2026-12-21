@@ -1,0 +1,10 @@
+{
+    "name": "orion.ch",
+    "runContext": { "urlPattern": "^https?://(www\\.)?orion\\.ch/" },
+    "prehideSelectors": ["#cookiesAlert"],
+    "detectCmp": [{ "exists": "#cookiesAlert #acceptCookies" }],
+    "detectPopup": [{ "visible": "#cookiesAlert" }],
+    "optIn": [{ "waitForThenClick": "#cookiesAlert #acceptCookies" }],
+    "optOut": [{ "waitForThenClick": "#cookiesAlert #acceptCookies" }, { "waitForVisible": "#cookiesAlert", "check": "none" }],
+    "test": [{ "cookieContains": "cookies_accepted=true" }]
+}

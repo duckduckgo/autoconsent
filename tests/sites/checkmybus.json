@@ -1,0 +1,9 @@
+{
+    "cmp": "checkmybus",
+    "note": "Site-built banner shared by the CheckMyBus ccTLD sites; Preferences opens the Truendo panel, where Deselect all saves a reject",
+    "tests": [
+        {
+            "sites": ["https://www.checkmybus.it/", "https://www.checkmybus.de/", "https://www.checkmybus.fr/"]
+        }
+    ]
+}

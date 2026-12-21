@@ -1,0 +1,13 @@
+{
+    "name": "quixa.it",
+    "vendorUrl": "https://www.quixa.it/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?quixa\\.it/"
+    },
+    "prehideSelectors": [".cookieContainer"],
+    "detectCmp": [{ "exists": ".cookieContainer #closeBarBtn" }],
+    "detectPopup": [{ "visible": ".cookieContainer #closeBarBtn" }],
+    "optIn": [{ "waitForThenClick": ".cookieContainer #acceptAllCookieBtn", "retry": 10, "retryInterval": 500 }],
+    "optOut": [{ "waitForThenClick": ".cookieContainer #closeBarBtn", "retry": 10, "retryInterval": 500 }],
+    "test": [{ "cookieContains": "qxGoogle_accept=false" }]
+}

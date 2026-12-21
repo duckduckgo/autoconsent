@@ -1,0 +1,29 @@
+{
+    "name": "creative.com",
+    "vendorUrl": "https://creative.com/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?creative\\.com/" },
+    "prehideSelectors": [".ck-notiz"],
+    "detectCmp": [{ "exists": ".ck-notiz .cookie-action.accept" }],
+    "detectPopup": [{ "visible": ".ck-notiz.open" }],
+    "optIn": [{ "waitForThenClick": ".ck-notiz.open .cookie-action.accept" }],
+    "optOut": [
+        {
+            "if": { "visible": ".ck-notiz.open .doNotSell-btn" },
+            "then": [
+                { "click": ".ck-notiz.open .doNotSell-btn" },
+                { "waitForVisible": ".ck-notiz .doNotSell-info .save-prefs" },
+                { "if": { "exists": "#cookies_doNotSell:not(:checked)" }, "then": [{ "click": "#cookies_doNotSell" }] },
+                { "click": ".ck-notiz .doNotSell-info .save-prefs" }
+            ],
+            "else": [
+                { "waitForThenClick": ".ck-notiz.open .btn-container .learnmore-btn" },
+                { "waitForVisible": ".ck-notiz.open .done-btn" },
+                { "if": { "exists": "#cookies_analytics:checked" }, "then": [{ "click": "#cookies_analytics" }] },
+                { "if": { "exists": "#cookies_thirdParty:checked" }, "then": [{ "click": "#cookies_thirdParty" }] },
+                { "click": ".ck-notiz.open .done-btn" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "%22analytics%22%3Afalse%2C%22thirdParty%22%3Afalse" }]
+}

@@ -1,0 +1,14 @@
+{
+    "cmp": "cb-cookie-banner",
+    "tests": [
+        {
+            "note": "notice with a single button; banners that also offer a reject or settings button are left to the heuristic",
+            "sites": ["https://childinthecity.org/", "https://www.psicothema.com/", "https://paydollar.com/"]
+        },
+        {
+            "note": "Polish court site, only tested from PL",
+            "sites": ["https://nsa.gov.pl/"],
+            "options": { "onlyRegions": ["PL"] }
+        }
+    ]
+}

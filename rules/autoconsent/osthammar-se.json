@@ -1,0 +1,35 @@
+{
+    "name": "osthammar.se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?osthammar\\.se/"
+    },
+    "prehideSelectors": ["#pre.cookie-banner"],
+    "detectCmp": [
+        {
+            "exists": "#pre.cookie-banner button[onclick^=acceptNecessaryCookies]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#pre.cookie-banner"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#pre.cookie-banner button[onclick^=acceptAllCookies]"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#pre.cookie-banner button[onclick^=acceptNecessaryCookies]"
+        }
+    ],
+    "test": [
+        {
+            "wait": 1000
+        },
+        {
+            "cookieContains": "AllowCookies=Yes"
+        }
+    ]
+}

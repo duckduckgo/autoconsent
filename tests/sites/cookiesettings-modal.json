@@ -1,0 +1,10 @@
+{
+    "cmp": "cookiesettings-modal",
+    "tests": [
+        {
+            "note": "saving the settings reloads the page, so the self-test cannot run",
+            "sites": ["https://www.skolinspektionen.se/", "https://www.overklagandenamnden.se/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

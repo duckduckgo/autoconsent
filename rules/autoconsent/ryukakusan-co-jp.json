@@ -1,0 +1,32 @@
+{
+    "name": "ryukakusan.co.jp",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ryukakusan\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#accept_box.js-cookie-container"],
+    "detectCmp": [
+        {
+            "exists": "#accept_box.js-cookie-container .js-cookie-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#accept_box.js-cookie-container:not(.js-close)"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#accept_box .js-cookie-close"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#accept_box .js-cookie-close"
+        }
+    ],
+    "test": [
+        {
+            "exists": "#accept_box.js-close"
+        }
+    ]
+}

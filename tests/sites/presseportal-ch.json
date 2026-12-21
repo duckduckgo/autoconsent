@@ -1,0 +1,10 @@
+{
+    "cmp": "presseportal.ch",
+    "tests": [
+        {
+            "note": "Custom news aktuell banner; the self-test is skipped because the cookie values (1 = necessary only, 15 = all) cannot be told apart with a substring check",
+            "sites": ["https://www.presseportal.ch/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

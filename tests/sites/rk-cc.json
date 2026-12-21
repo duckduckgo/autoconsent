@@ -1,0 +1,13 @@
+{
+    "cmp": "rk-cc",
+    "tests": [
+        {
+            "note": "\"Reject all\" button in the \"Manage preferences\" layer",
+            "sites": ["https://www.cuckooland.com/", "https://www.flairbeds.co.uk/", "https://rugkingdom.co.uk/"]
+        },
+        {
+            "note": "no \"Reject all\" button: \"Save choices\" with the toggles off",
+            "sites": ["https://www.kinkybeds.com/"]
+        }
+    ]
+}

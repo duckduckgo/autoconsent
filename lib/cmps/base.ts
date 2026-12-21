@@ -115,10 +115,6 @@ export default class AutoConsentCMPBase implements AutoCMP, DomActionsProvider {
         throw new Error('Not Implemented');
     }
 
-    openCmp(): Promise<boolean> {
-        throw new Error('Not Implemented');
-    }
-
     async test(): Promise<boolean> {
         // try IAB by default
         return Promise.resolve(true);
@@ -282,28 +278,21 @@ export class AutoConsentCMP extends AutoConsentCMPBase {
     }
 
     async optOut() {
-        const logsConfig = this.autoconsent.config.logs;
-        if (this.rule.optOut) {
-            logsConfig.lifecycle && console.log('Initiated optOut()', this.rule.optOut);
-            return this._runRulesSequentially(this.rule.optOut, this.autoconsent.config.logs.rulesteps);
+        if (!this.rule.optOut?.length) {
+            return false;
         }
-        return false;
+        const logsConfig = this.autoconsent.config.logs;
+        logsConfig.lifecycle && console.log('Initiated optOut()', this.rule.optOut);
+        return this._runRulesSequentially(this.rule.optOut, logsConfig.rulesteps);
     }
 
     async optIn() {
+        if (!this.rule.optIn?.length) {
+            return false;
+        }
         const logsConfig = this.autoconsent.config.logs;
-        if (this.rule.optIn) {
-            logsConfig.lifecycle && console.log('Initiated optIn()', this.rule.optIn);
-            return this._runRulesSequentially(this.rule.optIn, this.autoconsent.config.logs.rulesteps);
-        }
-        return false;
-    }
-
-    async openCmp() {
-        if (this.rule.openCmp) {
-            return this._runRulesSequentially(this.rule.openCmp, this.autoconsent.config.logs.rulesteps);
-        }
-        return false;
+        logsConfig.lifecycle && console.log('Initiated optIn()', this.rule.optIn);
+        return this._runRulesSequentially(this.rule.optIn, logsConfig.rulesteps);
     }
 
     async test() {
@@ -498,10 +487,6 @@ export class AutoConsentHeuristicCMP extends AutoConsentCMPBase {
     }
 
     optIn(): Promise<boolean> {
-        throw new Error('Not Implemented');
-    }
-
-    openCmp(): Promise<boolean> {
         throw new Error('Not Implemented');
     }
 

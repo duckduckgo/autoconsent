@@ -1,0 +1,14 @@
+{
+    "name": "tutlo",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?tutlo\\.com(\\.pl)?/" },
+    "prehideSelectors": ["#tutlo-cookie-banner"],
+    "detectCmp": [{ "exists": "#tutlo-cookie-banner" }],
+    "detectPopup": [{ "visible": "#tutlo-cookie-banner" }],
+    "optIn": [{ "waitForThenClick": "#tcb-init-accept" }],
+    "optOut": [
+        { "waitForThenClick": "#tcb-init-customize" },
+        { "waitForThenClick": "#tcb-adv-reject" },
+        { "waitForVisible": "#tutlo-cookie-banner", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "tutlo_cookie_consent=" }, { "cookieContains": "\"marketing\":false" }]
+}

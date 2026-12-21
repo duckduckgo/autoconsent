@@ -1,0 +1,48 @@
+{
+    "name": "sap-successfactors-careers",
+    "vendorUrl": "https://www.sap.com/products/hcm/recruiting-software.html",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": ".cookiePolicy.cookiemanager .cookiemanageracceptall"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiePolicy.cookiemanager"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiePolicy.cookiemanager .cookiemanageracceptall"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": ".cookiePolicy.cookiemanager .cookiemanagerrejectall"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".cookiePolicy.cookiemanager .cookiemanagerrejectall"
+                }
+            ],
+            "else": [
+                {
+                    "click": ".cookiePolicy.cookiemanager #cookie-bannershow"
+                },
+                {
+                    "waitForVisible": "#cookieManagerModal #cookiemanageracceptselected"
+                },
+                {
+                    "click": "#cookieManagerModal :is(#fun-cookies-switch-1, #perf-cookies-switch-1, #adv-cookies-switch-1):checked",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "click": "#cookieManagerModal #cookiemanageracceptselected"
+                }
+            ]
+        }
+    ]
+}

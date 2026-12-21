@@ -1,0 +1,10 @@
+{
+    "name": "rodo-popup",
+    "cosmetic": true,
+    "prehideSelectors": ["#rodo-popup.cmp-popup"],
+    "detectCmp": [{ "exists": "#rodo-popup.cmp-popup .cmp-intro_acceptAll" }],
+    "detectPopup": [{ "visible": "#rodo-popup.cmp-popup" }],
+    "optIn": [{ "waitForThenClick": "#rodo-popup .cmp-intro_options .cmp-intro_acceptAll" }],
+    "optOut": [{ "hide": "#rodo-popup.cmp-popup" }],
+    "test": [{ "visible": "#rodo-popup.cmp-popup", "check": "none" }]
+}

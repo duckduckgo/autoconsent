@@ -1,0 +1,10 @@
+{
+    "name": "wwdjapan.com",
+    "runContext": { "urlPattern": "^https?://(www\\.)?wwdjapan\\.com/" },
+    "prehideSelectors": ["#wwdj-cookie-accept__area"],
+    "detectCmp": [{ "exists": "#wwdj-cookie-accept__area" }],
+    "detectPopup": [{ "visible": "#wwdj-cookie-accept__area" }],
+    "optIn": [{ "waitForThenClick": "#wwdj-cookie-accept__btn" }],
+    "optOut": [{ "waitForThenClick": "#wwdj-cookie-accept__btn" }, { "waitForVisible": "#wwdj-cookie-accept__area", "check": "none" }],
+    "test": [{ "visible": "#wwdj-cookie-accept__area", "check": "none" }]
+}

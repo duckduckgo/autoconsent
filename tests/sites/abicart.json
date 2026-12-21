@@ -1,0 +1,13 @@
+{
+    "cmp": "abicart",
+    "tests": [
+        {
+            "note": "Modal variant: only Accept and Settings on the first layer; opt-out saves settings with all switches off.",
+            "sites": ["https://www.ekokul.se/"]
+        },
+        {
+            "note": "Bottom banner variant with a visible 'necessary cookies only' button.",
+            "sites": ["https://britasweden.se/", "https://www.grillhouse.se/", "https://brygforretningen.dk/"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "similarsites",
+    "vendorUrl": "https://www.similarsites.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?similarsites\\.com/"
+    },
+    "prehideSelectors": ["[class*='PrivacyNotification__PrivacyNotificationWrapper']"],
+    "detectCmp": [{ "exists": "[data-testid='privacy-notification-button']" }],
+    "detectPopup": [{ "visible": "[data-testid='privacy-notification-button']" }],
+    "optIn": [{ "waitForThenClick": "[data-testid='privacy-notification-button']" }],
+    "optOut": [{ "waitForThenClick": "[data-testid='privacy-notification-button']" }]
+}

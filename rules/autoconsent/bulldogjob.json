@@ -1,0 +1,16 @@
+{
+    "name": "bulldogjob",
+    "runContext": { "urlPattern": "^https?://(www\\.)?bulldogjob\\.(pl|com)/" },
+    "prehideSelectors": [".cookie-bar"],
+    "detectCmp": [{ "exists": ".cookie-bar" }],
+    "detectPopup": [{ "visible": ".cookie-bar" }],
+    "optIn": [{ "waitForThenClick": ".cookie-bar button.bg-primary" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-bar button:not(.bg-primary)" },
+        { "waitFor": ".cookie-bar input[type=checkbox]" },
+        { "click": ".cookie-bar input[type=checkbox]:checked", "all": true, "optional": true },
+        { "waitForThenClick": ".cookie-bar button:not(.bg-primary)" },
+        { "waitForVisible": ".cookie-bar", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "consents=0%2C0" }]
+}
