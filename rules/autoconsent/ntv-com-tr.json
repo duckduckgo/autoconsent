@@ -1,82 +1,29 @@
 {
     "name": "ntv.com.tr",
-    "runContext": {
-        "urlPattern": "^https?://(\\w+\\.)?ntv\\.com\\.tr/"
-    },
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?ntv\\.com\\.tr/" },
     "prehideSelectors": [".bar-inner"],
     "detectCmp": [
+        { "exists": ".bar-inner" },
         {
             "any": [
-                { "visible": ".bar-inner > button" },
-                { "exists": ".fc-consent-root" },
-                { "exists": "#sd-cmp" },
-                { "exists": "efilli-layout-dynamic" }
+                { "cookieContains": "isPolicyCookieForAllPage", "negated": true },
+                { "visible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any" }
             ]
         }
     ],
-    "detectPopup": [
-        {
-            "visible": ".bar-inner > button, .fc-dialog-container, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button",
-            "check": "any"
-        }
-    ],
+    "detectPopup": [{ "visible": ".bar-inner > button, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any" }],
     "optIn": [
-        {
-            "if": { "visible": ".bar-inner > button" },
-            "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }]
-        },
-        {
-            "waitForVisible": ".fc-dialog-container, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button",
-            "check": "any",
-            "timeout": 15000,
-            "optional": true
-        },
-        {
-            "if": { "exists": ".fc-dialog-container" },
-            "then": [
-                {
-                    "if": { "exists": ".fc-cta-consent" },
-                    "then": [{ "click": ".fc-cta-consent" }],
-                    "else": [{ "exists": ".fc-li-only-placeholder" }, { "click": ".fc-confirm-choices" }]
-                }
-            ]
-        },
+        { "if": { "visible": ".bar-inner > button" }, "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }] },
+        { "waitForVisible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any", "timeout": 15000, "optional": true },
         {
             "if": { "visible": "#sd-cmp [role='dialog']" },
             "then": [{ "click": "#sd-cmp button:last-child > [data-sd-override='choiceButtons']" }]
         },
-        {
-            "if": { "visible": "#sd-cmp [role='status'] button" },
-            "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }]
-        },
-        {
-            "if": { "visible": ".bar-inner > button" },
-            "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }]
-        }
+        { "if": { "visible": "#sd-cmp [role='status'] button" }, "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }] }
     ],
     "optOut": [
-        {
-            "if": { "visible": ".bar-inner > button" },
-            "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }]
-        },
-        {
-            "waitForVisible": ".fc-dialog-container, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button",
-            "check": "any",
-            "timeout": 15000,
-            "optional": true
-        },
-        {
-            "if": { "exists": ".fc-dialog-container" },
-            "then": [
-                {
-                    "if": { "exists": ".fc-cta-do-not-consent,.fc-cta-manage-options" },
-                    "then": [{ "click": ".fc-cta-do-not-consent,.fc-cta-manage-options" }],
-                    "else": [{ "exists": ".fc-li-only-placeholder" }]
-                },
-                { "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked", "all": true, "optional": true },
-                { "click": ".fc-confirm-choices", "optional": true }
-            ]
-        },
+        { "if": { "visible": ".bar-inner > button" }, "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }] },
+        { "waitForVisible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any", "timeout": 15000, "optional": true },
         {
             "if": { "visible": "#sd-cmp [role='dialog']" },
             "then": [
@@ -84,19 +31,7 @@
                 { "waitForThenClick": "#sd-cmp button:first-child > [data-sd-override='choiceButtons']" }
             ]
         },
-        {
-            "if": { "visible": "#sd-cmp [role='status'] button" },
-            "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }]
-        },
-        {
-            "if": { "visible": ".bar-inner > button" },
-            "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }]
-        }
+        { "if": { "visible": "#sd-cmp [role='status'] button" }, "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }] }
     ],
-    "test": [
-        {
-            "visible": ".bar-inner > button, .fc-dialog-container, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button",
-            "check": "none"
-        }
-    ]
+    "test": [{ "visible": ".bar-inner > button, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "none" }]
 }
