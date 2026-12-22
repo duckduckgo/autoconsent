@@ -1,0 +1,36 @@
+{
+    "name": "abt.com",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?abt\\.com/"
+    },
+    "prehideSelectors": ["#privacy-act-overlay"],
+    "detectCmp": [
+        {
+            "exists": "#privacy-act-overlay"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#privacy-act-overlay"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#privacy-act-overlay .cpp-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#abt-privacy-act-close",
+            "retry": 10,
+            "retryInterval": 500,
+            "comment": "notice has no reject; close it without accepting. The click handler is attached late, after page load"
+        }
+    ],
+    "test": [
+        {
+            "visible": "#privacy-act-overlay",
+            "check": "none"
+        }
+    ]
+}
