@@ -46,6 +46,7 @@ const COOKIE_CHOICE = [
     '\\b(?:tout )?refuser\\b',
     '\\brechazar(?: todas?)?\\b',
     '\\brifiuta(?: tutti)?\\b',
+    '(?:拒[绝絕]|管理)(?:所有|全部)?\\s?cookies?|cookies?\\s?(?:偏好|[设設][定置])',
     // purposes and vendors as a button or heading line: some consent dialogs ask "under 18?"
     '^[^\\n]{0,40}\\b(?:purposes|finalités|propósitos|zwecke|doeleinden|finalità|vendors|fournisseurs|proveedores|leveranciers|fornitori)(?!\\w)[^\\n]{0,10}$',
     '\\b(?:legitimate (?:business )?interest|intérêt légitime|interés legítimo|berechtigtes interesse|gerechtvaardigd belang|legittimo interesse)\\b',
@@ -85,6 +86,8 @@ const AGE_WORDING = new RegExp(
         '\\b(?:mayor(?:es)? de edad|menores de edad|para adultos|verificación de edad)\\b',
         '\\b(?:18|21) anni\\b',
         '\\b(?:maggiorenne|minorenni|per adulti)\\b|\\bverifica dell.età(?!\\w)',
+        // not a bare "未成年人" (minors): cookie banners on adult sites link to parental control pages
+        '[满滿]\\s?(?:18|21|十八|二十一)\\s?[周週]?[岁歲]|(?:18|21)\\s?[岁歲]以[上下]',
     ].join('|'),
     'i',
 );

@@ -396,8 +396,18 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /(?:閲覧履歴|端末情報|利用者情報).{0,30}を外部(?:サービス|事業者|に|へ)/gi,
 
     // Chinese (ZH), traditional and simplified
-    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用 cookie", "我们利用cookies和类似的技术"
-    /(?:我們|我们|網站|网站|本站)(?:會|会)?(?:使用|利用)\s?cookies?/gi,
+    // e.g. "我們使用Cookies為您提供更好的體驗", "本网站使用必要的 Cookie", "我們與合作夥伴會使用第三方 cookies", "本網站蒐集cookies"
+    /(?:我們|我们|網站|网站|本站|本行|夥伴|伙伴)[^。！？\n]{0,15}(?:使用|利用|採用|采用|收集|蒐集|放置|儲存|存储|存儲)[^。！？\n]{0,15}cookies?/gi,
+    // e.g. "即表示您同意在您的裝置上儲存 Cookie", "代表您同意我們的 cookie 政策"
+    /(?:表示|代表)(?:您|你)已?(?:同意|接受|允許|允许)[^。\n]{0,30}cookies?/gi,
+    // e.g. "接受所有 Cookie", "拒绝全部cookies"
+    /(?:接受|同意|允許|允许|拒[绝絕])(?:所有|全部)\s?cookies?/gi,
+    // e.g. "Cookie 和類似技術", "cookies 及相類似的技術"
+    /cookies?\s?(?:和|或|及|與|与|以及)\s?(?:其他|其它|相關|相关)?相?(?:類似|类似)/gi,
+    // any subject, e.g. "Example 使用 cookie 為您提供更好的用戶體驗"
+    /使用\s?cookies?\s?[為为][您你]/gi,
+    // TCF wording, e.g. "合作伙伴会在您的设备上存储并访问信息"
+    /(?:合作夥伴|合作伙伴)[^。\n]{0,20}(?:儲存|存储|存儲).{0,5}(?:存取|访问|訪問|讀取|读取)/gi,
 
     // Danish (DA)
     // e.g. "vi bruger cookies", "hjemmesiden bruger cookies til at ...", "vi bruger nødvendige sessionscookies", "vi bruger vores egne og tredjepartscookies"
@@ -734,8 +744,12 @@ const REJECT_PATTERNS_JAPANESE = [
 ];
 
 const REJECT_PATTERNS_CHINESE = [
-    // e.g. "拒绝", "拒绝所有", "全部拒绝", "拒絕所有 cookie"
-    /^(全部|所有)?拒[绝絕](全部|所有)?\s?(cookies?)?$/,
+    // e.g. "拒绝", "拒绝所有", "全部拒绝", "拒絕所有 cookie", "拒絕非必要的 cookies", "我拒绝可选的cookies"
+    /^我?(全部|所有)?拒[绝絕](使用|接受)?(全部|所有|(可[选選]|[选選]用|[选選][择擇]性|[额額]外|非必[要需选選])的?)?\s?(cookies?|項目|项目)?$/,
+    // e.g. "仅必要", "僅接受必要", "我只接受必要的 cookies", "僅限基本 cookie"
+    /^我?(仅|僅|只)(限|有|接受|允许|允許|([继繼][续續])?使用)?(必要|必需|基本)的?\s?(cookies?)?$/,
+    // e.g. "不同意", "不接受並繼續", "继续但不接受"
+    /^不(接受|同意)([并並]?[继繼][续續])?$|^[继繼][续續]但不接受$/,
 ];
 
 const REJECT_PATTERNS_ARABIC = [
@@ -990,6 +1004,12 @@ export const SETTINGS_PATTERNS = [
     // Greek (EL), e.g. "ρυθμίσεις", "πληροφορίες και ρυθμίσεις", "διαχείριση cookies", "περισσότερες επιλογές"
     /^(πληροφορ[ιί]ε[σς]\s+και\s+)?(ρυθμ[ιί]σει[σς]|προτιμ[ηή]σει[σς]|προσαρμογ[ηή]|διαχε[ιί]ριση|επιλογ[εέ][σς]|περισσ[οό]τερε[σς]\s+επιλογ[εέ][σς])(\s+(των\s+|για\s+)?(cookies?|μπισκ[οό]των|επιλογ[ωώ]ν|προτιμ[ηή]σεων|συγκατ[αά]θεσης))?$/is,
 
+    // Chinese (ZH), e.g. "設定", "Cookie 设置", "管理偏好設定", "更改 cookie 設定", "cookie 首选项", "檢視選項"
+    /^(管理|[变變]更|更改|自[订訂]|自定[义義]|查看|檢視|[显顯]示|更多)?\s?(cookies?|[隐隱]私[权權]?)?\s?(偏好|喜好)?([设設][定置]|首[选選][项項]|[选選][项項]|偏好)$/,
+    // e.g. "管理", "管理 cookie", "自訂", "自定义 cookie", "设置cookie", "管理您的 cookie 偏好"
+    /^(管理|自[订訂]|自定[义義]|[设設][定置])([我您你]的)?\s?(cookies?(?!.*政策).{0,10}|首[选選][项項])?$/,
+    /^[显顯]示用途$/,
+
     // English (EN)
     'advanced settings',
     'consent settings',
@@ -1155,6 +1175,13 @@ export const ACCEPT_PATTERNS = [
     'accetto tutti i cookie',
     // Finnish (FI), e.g. "hyväksy", "hyväksy kaikki", "salli kaikki evästeet"
     /^(hyväksy|salli)(\s+kaikki)?(\s+evästeet)?$/is,
+
+    // Chinese (ZH), e.g. "接受", "同意", "接受所有 cookie", "我同意并接受所有cookies", "是，我接受"
+    /^(是，)?我?(同意[并並])?(同意|接受|允许|允許)(使用)?((全部|所有)的?)?\s?(cookies?)?$/,
+    // e.g. "全部接受", "全部允許"
+    /^(全部|所有)(接受|同意|允许|允許)$/,
+    // e.g. "接受並關閉", "同意及關閉", "同意并继续"
+    /^(同意|接受)[并並及]([关關][闭閉]|[继繼][续續])$/,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [
@@ -1247,6 +1274,8 @@ export const ACKNOWLEDGE_PATTERNS = [
     // not "同意して閉じる" (agree and close) or the verb "確認する" (confirm)
     /^(確認|了解)(しました)?$|^((確認|了解)して)?閉じる$/,
 
-    // Chinese (ZH), e.g. "我知道了" / "知道了" (got it), "我了解了" (understood)
-    /^(我)?(知道了|了解了?|明白了?)[!！.。]*$/,
+    // Chinese (ZH), e.g. "我知道了" / "知道了" (got it), "我了解了" (understood), "我知道了！請關閉提示" (got it, close this notice)
+    /^(我)?(知道了|[了瞭]解了?|明白了?)[!！.。]*\s?(請關閉提示|请关闭提示)?$/,
+    // e.g. "關閉" (close), "好的" / "確定" (OK), "确认" (confirm)
+    /^([关關][闭閉]|好的|[确確]定|确认)$/,
 ];
