@@ -32,7 +32,7 @@
  * @property {number} [detectionTimeout] - How long to wait for `cmpDetected` before giving up. Defaults to `completionTimeout`.
  * @property {string[]} [disabledCmps=[]] - Rule names autoconsent skips, e.g. to see what handles the page without a rule.
  * @property {HeuristicLevel} [heuristicMode='tier2'] - Heuristic level; 'tier1' leaves out popups whose only button is Accept.
- * @property {boolean} [detectMultipleCmps=true] - After a successful opt-out, also opt out of a Funding Choices dialog shown on top of it. The engine's default is `false`; apps turn it on from the remote config.
+ * @property {boolean} [detectMultipleCmps=true] - After a successful opt-out, also opt out of a Funding Choices dialog shown on top of it.
  * @property {string} [emulateDevice] - Playwright device to emulate on Chromium, e.g. 'Pixel 7'. Desktop when unset. Applied by the providers' `testUrl` when they open the page.
  * @property {boolean} [gpc=true] - Send the Global Privacy Control signal, as DuckDuckGo browsers do. `false` tests a page the way a rule test file without the `gpc` option does.
  */

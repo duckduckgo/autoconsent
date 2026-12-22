@@ -4,16 +4,16 @@ import { normalizeConfig } from '../../lib/utils';
 describe('normalizeConfig', () => {
     it('uses the built-in defaults when nothing is provided', () => {
         const config = normalizeConfig({});
-        expect(config.detectMultipleCmps).to.equal(false);
+        expect(config.detectMultipleCmps).to.equal(true);
         expect(config.heuristicPopupSearchTimeout).to.equal(100);
         expect(config.enableHeuristicDetection).to.equal(true);
     });
 
     it('applies remote defaults to any config key', () => {
         const config = normalizeConfig({
-            remoteDefaults: { detectMultipleCmps: true, heuristicPopupSearchTimeout: 250, detectRetries: 5, disabledCmps: ['a'] },
+            remoteDefaults: { detectMultipleCmps: false, heuristicPopupSearchTimeout: 250, detectRetries: 5, disabledCmps: ['a'] },
         });
-        expect(config.detectMultipleCmps).to.equal(true);
+        expect(config.detectMultipleCmps).to.equal(false);
         expect(config.heuristicPopupSearchTimeout).to.equal(250);
         expect(config.detectRetries).to.equal(5);
         expect(config.disabledCmps).to.deep.equal(['a']);
@@ -35,22 +35,22 @@ describe('normalizeConfig', () => {
     });
 
     it('uses the remote default when the provided value is undefined', () => {
-        const config = normalizeConfig({ detectMultipleCmps: undefined, remoteDefaults: { detectMultipleCmps: true } });
-        expect(config.detectMultipleCmps).to.equal(true);
+        const config = normalizeConfig({ detectMultipleCmps: undefined, remoteDefaults: { detectMultipleCmps: false } });
+        expect(config.detectMultipleCmps).to.equal(false);
     });
 
     it('ignores remote defaults of a wrong type and keeps the others', () => {
         const config = normalizeConfig({
             remoteDefaults: {
                 heuristicPopupSearchTimeout: '250',
-                detectMultipleCmps: 'true',
+                detectMultipleCmps: 'false',
                 disabledCmps: { a: 1 },
                 logs: null,
                 detectRetries: 5,
             },
         });
         expect(config.heuristicPopupSearchTimeout).to.equal(100);
-        expect(config.detectMultipleCmps).to.equal(false);
+        expect(config.detectMultipleCmps).to.equal(true);
         expect(config.disabledCmps).to.deep.equal([]);
         expect(config.logs.errors).to.equal(true);
         expect(config.detectRetries).to.equal(5);
@@ -64,7 +64,7 @@ describe('normalizeConfig', () => {
 
     it('ignores remote defaults that are not an object', () => {
         for (const remoteDefaults of [null, 'detectMultipleCmps', 1]) {
-            expect(normalizeConfig({ remoteDefaults }).detectMultipleCmps).to.equal(false);
+            expect(normalizeConfig({ remoteDefaults }).detectMultipleCmps).to.equal(true);
         }
     });
 });
