@@ -1,0 +1,33 @@
+{
+    "name": "muziker",
+    "vendorUrl": "https://www.muziker.com/",
+    "prehideSelectors": ["#consent-modal[data-muziker-consent]"],
+    "detectCmp": [{ "exists": "#consent-modal[data-muziker-consent] .consent-box" }],
+    "detectPopup": [{ "visible": "#consent-modal[data-muziker-consent] .consent-box" }],
+    "optIn": [{ "waitForThenClick": "#consent-modal .consent-box-info [data-cookies-accept-all-button]" }],
+    "optOut": [
+        {
+            "waitFor": "html.zeynep-initialized, html.turbo-confirm-ready",
+            "timeout": 5000,
+            "optional": true,
+            "comment": "the settings link navigates away if clicked before the site's JS is ready"
+        },
+        {
+            "if": { "visible": "#consent-modal .consent-box-info .cookies-decline-all" },
+            "then": [{ "click": "#consent-modal .consent-box-info .cookies-decline-all" }],
+            "else": [
+                { "waitForThenClick": "#consent-modal .cookies-settings-btn" },
+                { "waitForVisible": "#consent-settings [data-cookies-accept-current-setting-button]" },
+                {
+                    "if": { "visible": "#consent-settings .cookies-decline-all" },
+                    "then": [{ "click": "#consent-settings .cookies-decline-all" }],
+                    "else": [
+                        { "click": "#consent-settings .cookies-switch:has(input:checked) .slider", "all": true, "optional": true },
+                        { "click": "#consent-settings [data-cookies-accept-current-setting-button]" }
+                    ]
+                }
+            ]
+        },
+        { "waitForVisible": "#consent-modal .consent-box", "check": "none", "timeout": 5000, "optional": true }
+    ]
+}

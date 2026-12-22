@@ -1,0 +1,30 @@
+{
+    "name": "publidok",
+    "vendorUrl": "https://www.publidok.com/",
+    "prehideSelectors": ["#cookie-msg:has(#container-cookie .ok_btn)"],
+    "detectCmp": [
+        {
+            "exists": "#cookie-msg #container-cookie #pulse .ok_btn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie-msg #container-cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie-msg #container-cookie .ok_btn"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookie-msg #container-cookie .ok_btn"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookie_banner=1"
+        }
+    ]
+}

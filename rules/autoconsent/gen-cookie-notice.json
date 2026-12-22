@@ -1,0 +1,21 @@
+{
+    "name": "gen-cookie-notice",
+    "prehideSelectors": [".gen-cookie-notice"],
+    "detectCmp": [{ "exists": ".gen-cookie-notice .gen-cookie-notice-btn-confirm-choices" }],
+    "detectPopup": [{ "visible": ".gen-cookie-notice.opened" }],
+    "optIn": [{ "waitForThenClick": ".gen-cookie-notice.opened .gen-cookie-notice-btn-accept-all" }],
+    "optOut": [
+        {
+            "if": { "visible": ".gen-cookie-notice.opened .gen-cookie-notice-btn-settings" },
+            "then": [{ "click": ".gen-cookie-notice.opened .gen-cookie-notice-btn-settings" }]
+        },
+        { "waitForVisible": ".gen-cookie-notice.opened .gen-cookie-notice-btn-confirm-choices" },
+        {
+            "if": { "exists": ".gen-cookie-notice-setting input[name=consents]:checked:not(:disabled)" },
+            "then": [{ "click": ".gen-cookie-notice-setting input[name=consents]:checked:not(:disabled) + label", "all": true }]
+        },
+        { "click": ".gen-cookie-notice.opened .gen-cookie-notice-btn-confirm-choices" },
+        { "waitForVisible": ".gen-cookie-notice.opened", "check": "none" }
+    ],
+    "test": [{ "any": [{ "cookieContains": "\"granted\":false" }, { "cookieContains": "%22granted%22%3Afalse" }] }]
+}

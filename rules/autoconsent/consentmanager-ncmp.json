@@ -1,6 +1,10 @@
 {
     "name": "consentmanager-ncmp",
     "vendorUrl": "https://www.consentmanager.net/",
+    "runContext": {
+        "main": true,
+        "frame": true
+    },
     "prehideSelectors": ["#ncmp__tool .ncmp__banner"],
     "detectCmp": [
         {

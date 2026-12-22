@@ -1,0 +1,25 @@
+{
+    "cmp": "siwa-cookiebar",
+    "tests": [
+        {
+            "note": "Modal with an 'individual settings' link, per-service Deny buttons and Save.",
+            "sites": ["https://www.br-automation.com/"]
+        },
+        {
+            "note": "Modal with a Deny all button.",
+            "sites": ["https://www.wfl.at/"]
+        },
+        {
+            "note": "Modal with group checkboxes and a save-selection button in the footer.",
+            "sites": ["https://www.landwirtschaft-verstehen.at/", "https://www.vdbd.de/"]
+        },
+        {
+            "note": "Bottom banner (#siwa-cookiebar-banner) with a Deny all button.",
+            "sites": ["https://www.owd.at/"]
+        },
+        {
+            "note": "Bottom banner without a deny button: opt-out goes through the settings modal.",
+            "sites": ["https://www.anbf.at/"]
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+    "name": "mystore",
+    "vendorUrl": "https://www.mystore.no/",
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "button.consent-deny-all[\\@click*='acceptNeeded'], #consent-parent-container button.consent_needed_only"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "button.consent-deny-all[\\@click*='acceptNeeded'], #consent-parent-container button.consent_needed_only"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "button.consent-accept-all[\\@click*='acceptAll'], #consent-parent-container .consent_container button.consent_button_accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "button.consent-deny-all[\\@click*='acceptNeeded'], #consent-parent-container button.consent_needed_only",
+            "comment": "Godta nødvendig"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "button.consent-deny-all[\\@click*='acceptNeeded'], #consent-parent-container button.consent_needed_only",
+            "timeout": 1000,
+            "check": "none",
+            "comment": "consent cookie is HttpOnly"
+        }
+    ]
+}

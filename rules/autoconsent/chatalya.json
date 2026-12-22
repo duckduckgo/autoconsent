@@ -1,0 +1,10 @@
+{
+    "name": "chatalya",
+    "runContext": { "urlPattern": "^https?://(www\\.)?chatalya\\.com/" },
+    "prehideSelectors": [".app-consent[role=dialog]"],
+    "detectCmp": [{ "exists": ".app-consent[role=dialog]" }],
+    "detectPopup": [{ "visible": ".app-consent[role=dialog]" }],
+    "optIn": [{ "waitForThenClick": ".app-consent[role=dialog] button:last-of-type" }],
+    "optOut": [{ "waitForThenClick": ".app-consent[role=dialog] button:first-of-type" }],
+    "test": [{ "visible": ".app-consent[role=dialog]", "check": "none" }]
+}

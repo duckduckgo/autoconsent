@@ -1,0 +1,12 @@
+<html>
+    <body>
+        <script type="module">
+            import { runTests } from '@web/test-runner-mocha';
+
+            runTests(async () => {
+                await import('./rule-stage-long-tasks');
+            });
+        </script>
+        <div id="article"></div>
+    </body>
+</html>

@@ -1,0 +1,12 @@
+{
+    "name": "milanocomune.it",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?milanocomune\\.it/"
+    },
+    "prehideSelectors": ["#mc-consenso"],
+    "detectCmp": [{ "exists": "#mc-consenso button[data-scelta='no']" }],
+    "detectPopup": [{ "visible": "#mc-consenso" }],
+    "optIn": [{ "waitForThenClick": "#mc-consenso button[data-scelta='si']" }],
+    "optOut": [{ "waitForThenClick": "#mc-consenso button[data-scelta='no']" }],
+    "test": [{ "visible": "#mc-consenso", "check": "none" }]
+}

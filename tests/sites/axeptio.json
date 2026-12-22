@@ -1,0 +1,36 @@
+{
+    "cmp": "axeptio",
+    "tests": [
+        {
+            "sites": ["https://docs.mistral.ai/", "https://www.spareka.fr/", "https://www.narbonneaccessoires.fr/fr-fr/"]
+        },
+        {
+            "note": "Banner closes after the opt-out, but the self-test fails",
+            "sites": ["https://www.prestashop-project.org/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "Step-based widget: \"Close\" rejects, \"Accept all\" only advances to the next step",
+            "sites": ["https://mistral.ai/pricing", "https://mistral.ai/news/le-chat-dives-deep"],
+            "options": { "testOptIn": false }
+        },
+        {
+            "note": "Widget opens after a configured delay",
+            "sites": ["https://www.memo-de-vie.org/qui-sommes-nous", "https://www.lyoncapitale.fr/"]
+        },
+        {
+            "note": "Newer widget layout (ax-widget-relifted): \"Continuer sans accepter\" is an unlabelled header button; the self-test fails although the banner closes",
+            "sites": ["https://www.savelys.fr/"],
+            "options": { "onlyRegions": ["FR"], "testSelfTest": false }
+        },
+        {
+            "note": "ax-widget-relifted layout with the \"continue without consent\" button directly below the heading; the self-test fails because strictly necessary vendors are stored as authorized",
+            "sites": ["https://hetcoachhuis.nl/"],
+            "options": { "testSelfTest": false }
+        },
+        {
+            "note": "ax-widget-relifted layout with the \"continue without consent\" button outside the widget, as its next sibling",
+            "sites": ["https://www.mutuelledesmotards.fr/"]
+        }
+    ]
+}

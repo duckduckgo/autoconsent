@@ -1,0 +1,16 @@
+{
+    "name": "omsystembolaget",
+    "runContext": { "urlPattern": "^https?://(www\\.)?omsystembolaget\\.se/" },
+    "prehideSelectors": [".consent-handler-popup"],
+    "detectCmp": [{ "exists": ".consent-handler-modal" }],
+    "detectPopup": [{ "visible": ".consent-handler-modal" }],
+    "optIn": [{ "waitForThenClick": ".consent-handler-modal-footer button:not(.white)" }],
+    "optOut": [
+        {
+            "if": { "exists": ".consent-group-switch:not(.consent-group-switch-off)" },
+            "then": [{ "click": ".consent-group-switch:not(.consent-group-switch-off)", "all": true }]
+        },
+        { "waitForThenClick": ".consent-handler-modal-footer button.white" }
+    ],
+    "test": [{ "waitForVisible": ".consent-handler-modal", "timeout": 2000, "check": "none" }]
+}

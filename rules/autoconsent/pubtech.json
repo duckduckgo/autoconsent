@@ -40,7 +40,25 @@
             ],
             "else": [
                 {
-                    "click": "#pubtech-cmp a[href*=\"pubtech_action_reject_all\"]"
+                    "if": {
+                        "exists": "#pubtech-cmp a[href*=\"pubtech_action_reject_all\"]"
+                    },
+                    "then": [
+                        {
+                            "click": "#pubtech-cmp a[href*=\"pubtech_action_reject_all\"]"
+                        }
+                    ],
+                    "else": [
+                        {
+                            "click": "#pubtech-cmp #pt-actions #pt-more-options"
+                        },
+                        {
+                            "waitForVisible": "#pubtech-cmp #pt-back"
+                        },
+                        {
+                            "waitForThenClick": "#pubtech-cmp #pt-actions button:not(#pt-accept-all):not(#pt-more-options)"
+                        }
+                    ]
                 }
             ]
         }

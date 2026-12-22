@@ -1,0 +1,59 @@
+{
+    "name": "collaw",
+    "vendorUrl": "https://www.collaw.edu.au/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?collaw\\.edu\\.au/"
+    },
+    "prehideSelectors": [".cookiePopUp"],
+    "detectCmp": [
+        {
+            "exists": "[data-wg='CookiePopUp']:not(.d-none) .cookiePopUp-btn-cookie-update"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookiePopUp .cookiePopUp-panel--step1"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookiePopUp .cookiePopUp-btn-cookie-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookiePopUp .cookiePopUp-btn-cookie-info"
+        },
+        {
+            "waitForVisible": ".cookiePopUp .cookiePopUp-btn-cookie-update"
+        },
+        {
+            "if": {
+                "exists": ".cookiePopUp [name='cookiePopup-functional']:checked"
+            },
+            "then": [
+                {
+                    "click": ".cookiePopUp [name='cookiePopup-functional']"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": ".cookiePopUp [name='cookiePopup-advertising']:checked"
+            },
+            "then": [
+                {
+                    "click": ".cookiePopUp [name='cookiePopup-advertising']"
+                }
+            ]
+        },
+        {
+            "click": ".cookiePopUp .cookiePopUp-btn-cookie-update"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "\"advertising\":false"
+        }
+    ]
+}

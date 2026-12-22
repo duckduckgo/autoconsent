@@ -1,0 +1,23 @@
+{
+    "name": "opendatasoft",
+    "prehideSelectors": ["ods-manage-cookies-preferences-modal"],
+    "detectCmp": [{ "exists": "ods-manage-cookies-preferences-modal .ods-manage-cookies-preferences__banner" }],
+    "detectPopup": [{ "visible": "ods-manage-cookies-preferences-modal .ods-manage-cookies-preferences__banner" }],
+    "optIn": [
+        {
+            "click": ".ods-manage-cookies-preferences__banner input.ods-manage-cookies-preferences__switch-input:not(:checked)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".ods-manage-cookies-preferences__actions > button" }
+    ],
+    "optOut": [
+        {
+            "click": ".ods-manage-cookies-preferences__banner input.ods-manage-cookies-preferences__switch-input:checked",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".ods-manage-cookies-preferences__actions > button" }
+    ],
+    "test": [{ "cookieContains": "%22ga%22:false" }, { "cookieContains": "%22matomo%22:false" }]
+}

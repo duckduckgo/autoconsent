@@ -1,0 +1,12 @@
+{
+    "name": "ipsj.or.jp",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ipsj\\.or\\.jp/"
+    },
+    "prehideSelectors": ["#p-cookieConfirm"],
+    "detectCmp": [{ "exists": "#p-cookieConfirm" }],
+    "detectPopup": [{ "visible": "#p-cookieConfirm" }],
+    "optIn": [{ "waitForThenClick": "#p-cookieConfirm__agreeBtn" }],
+    "optOut": [{ "waitForThenClick": "#p-cookieConfirm__closeBtn" }],
+    "test": [{ "waitForVisible": "#p-cookieConfirm", "check": "none", "timeout": 1000 }]
+}

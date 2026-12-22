@@ -1,0 +1,16 @@
+{
+    "name": "cs.money",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?cs\\.money/"
+    },
+    "prehideSelectors": ["[data-outside-click-ignore]:has(> div > a[href$='/cookie'])"],
+    "detectCmp": [{ "exists": "[data-outside-click-ignore] > div > a[href$='/cookie']" }],
+    "detectPopup": [{ "visible": "[data-outside-click-ignore] > div > a[href$='/cookie']" }],
+    "optIn": [{ "waitForThenClick": "[data-outside-click-ignore] button[class*='Button-module_primary']" }],
+    "optOut": [
+        { "waitForThenClick": "[data-outside-click-ignore] button[class*='Button-module_secondary']" },
+        { "waitForThenClick": "[class*='ModalFooter-module_container'] button[class*='Button-module_secondary']" },
+        { "waitForVisible": "[data-outside-click-ignore] > div > a[href$='/cookie']", "check": "none", "timeout": 3000 }
+    ],
+    "test": [{ "cookieContains": "cc_service2={%22services%22:[%22necessary%22]%2C" }]
+}

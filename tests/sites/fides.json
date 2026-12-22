@@ -1,0 +1,18 @@
+{
+    "cmp": "fides",
+    "tests": [
+        {
+            "sites": ["https://www.ironman.com/"]
+        },
+        {
+            "sites": ["https://www.surveymonkey.com/"],
+            "options": { "testOptIn": false },
+            "note": "The US banner has no accept-all button (Continue and Customize only), so opt-out goes through the preferences modal."
+        },
+        {
+            "sites": ["https://www.nytimes.com/games/connections", "https://nextjs.org/", "https://arstechnica.com/"],
+            "options": { "skipRegions": ["US"] },
+            "note": "These sites show no Fides banner to US visitors."
+        }
+    ]
+}

@@ -1,0 +1,21 @@
+{
+    "cmp": "c15t",
+    "tests": [
+        {
+            "sites": [
+                "https://www.barefootandmore.nl/",
+                "https://adca.st/",
+                "https://waffles.ch/",
+                "https://geekflare.com/",
+                "https://www.matsmart.se/",
+                "https://baptist.nl/",
+                "https://catalyst-demo.site/"
+            ]
+        },
+        {
+            "note": "these sites show the banner only in GDPR regions",
+            "sites": ["https://www.mintlify.com/", "https://www.unkey.com/", "https://cakewalk.com/", "https://www.pixelcut.ai/"],
+            "options": { "skipRegions": ["US", "CA", "AU", "JP"] }
+        }
+    ]
+}

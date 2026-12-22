@@ -1,0 +1,13 @@
+{
+    "cmp": "saycookie",
+    "tests": [
+        {
+            "note": "close (X) icon button whose OK label is visually hidden, so the heuristic sees no button text",
+            "sites": ["https://isok.gov.pl/"]
+        },
+        {
+            "note": "same notice with a visible OK label next to the close icon",
+            "sites": ["https://mapymalopolski.pl/", "https://sipww.pl/"]
+        }
+    ]
+}

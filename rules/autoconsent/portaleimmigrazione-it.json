@@ -1,0 +1,39 @@
+{
+    "name": "portaleimmigrazione-it",
+    "vendorUrl": "https://www.portaleimmigrazione.it/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?portaleimmigrazione\\.it/"
+    },
+    "prehideSelectors": ["#cookies .cookiebar"],
+    "detectCmp": [
+        {
+            "exists": "#cookies .cookiebar .close-cookies .cookiebar-confirm"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookies .cookiebar"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookies .cookiebar .close-cookies .cookiebar-confirm",
+            "retry": 3
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookies .cookiebar .close-cookies .cookiebar-confirm",
+            "retry": 3
+        },
+        {
+            "waitForVisible": "#cookies .cookiebar",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "cookies_consent=true"
+        }
+    ]
+}

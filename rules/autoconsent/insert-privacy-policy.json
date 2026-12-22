@@ -1,0 +1,20 @@
+{
+    "name": "insert-privacy-policy",
+    "vendorUrl": "https://www.insert.com.pl/",
+    "prehideSelectors": [".privacyAndCookiePolicy_wrapper", ".modal:has(> .modal-dialog > #privacyAndCookiePolicy)"],
+    "detectCmp": [{ "exists": "#privacyAndCookiePolicy .more_settings" }],
+    "detectPopup": [{ "visible": "#privacyAndCookiePolicy .accept_all_settings_button" }],
+    "optIn": [{ "waitForThenClick": "#privacyAndCookiePolicy .accept_all_settings_button" }],
+    "optOut": [
+        {
+            "if": { "visible": "#privacyAndCookiePolicy .accept_settings_button", "check": "none" },
+            "then": [
+                { "waitForThenClick": "#privacyAndCookiePolicy .more_settings" },
+                { "waitForVisible": "#privacyAndCookiePolicy .accept_settings_button", "timeout": 3000 }
+            ]
+        },
+        { "click": "#privacyAndCookiePolicy input.item_cookie:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#privacyAndCookiePolicy .accept_settings_button" }
+    ],
+    "test": [{ "waitForVisible": "#privacyAndCookiePolicy", "check": "none", "timeout": 3000 }]
+}

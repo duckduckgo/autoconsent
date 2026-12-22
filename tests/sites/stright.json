@@ -1,0 +1,29 @@
+{
+    "cmp": "stright",
+    "tests": [
+        {
+            "note": "the popup does not reach stright in the US, where the heuristic handles it first",
+            "sites": ["https://www.makita.co.jp/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "only loads from Japan",
+            "sites": ["https://www.yamada-denki.jp/"],
+            "options": { "onlyRegions": ["JP"] }
+        },
+        {
+            "note": "settings dialog with category toggles and no reject-all button; mapfan.com is only reachable from Japan",
+            "sites": ["https://mapfan.com/"],
+            "options": { "onlyRegions": ["JP"] }
+        },
+        {
+            "note": "no accept-all button in the first layer",
+            "sites": ["https://www.subaru.jp/"],
+            "options": { "onlyRegions": ["JP"], "testOptIn": false }
+        },
+        {
+            "note": "the settings link in the first layer is a button without an id, inside the banner description",
+            "sites": ["https://housefoods.jp/", "https://www.megahouse.co.jp/"]
+        }
+    ]
+}

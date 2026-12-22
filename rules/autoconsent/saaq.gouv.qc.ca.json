@@ -1,0 +1,20 @@
+{
+    "name": "saaq.gouv.qc.ca",
+    "comment": "The banner's Reject all button is hidden; opt out by unchecking analytics in the settings view and saving.",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?saaq\\.gouv\\.qc\\.ca/" },
+    "prehideSelectors": ["#js-cookie-notification"],
+    "detectCmp": [{ "exists": "#js-cookie-notification .js-cookie-analytics-accept" }],
+    "detectPopup": [{ "visible": "#js-cookie-notification" }],
+    "optIn": [{ "waitForThenClick": "#js-cookie-notification .locDiv:not(.d-none) .js-cookie-notification-accept" }],
+    "optOut": [
+        { "waitForThenClick": "#js-cookie-notification .locDiv:not(.d-none) .personalised-cokkies-link" },
+        { "waitForVisible": "#js-cookie-notification .locDiv:not(.d-none) .js-cookie-analytics-accept" },
+        {
+            "if": { "exists": "#js-cookie-notification .locDiv:not(.d-none) input.analytics-consent:checked" },
+            "then": [{ "click": "#js-cookie-notification .locDiv:not(.d-none) input.analytics-consent:checked" }]
+        },
+        { "click": "#js-cookie-notification .locDiv:not(.d-none) .js-cookie-analytics-accept" },
+        { "waitForVisible": "#js-cookie-notification", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "fullyAccepted=false" }]
+}

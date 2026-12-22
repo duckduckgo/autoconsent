@@ -1,0 +1,18 @@
+{
+    "cmp": "cookiesplus",
+    "tests": [
+        {
+            "sites": ["https://www.tiendacartucho.es/"]
+        },
+        {
+            "note": "403 Forbidden from the DE test proxy",
+            "sites": ["https://www.ludum.fr/"],
+            "options": { "skipRegions": ["DE"] }
+        },
+        {
+            "note": "the reject button submits a form, reloading the page before the self-test runs",
+            "sites": ["https://passion-radio.fr/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

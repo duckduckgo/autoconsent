@@ -1,0 +1,29 @@
+{
+    "name": "awf-edu-pl",
+    "vendorUrl": "https://www.awf.edu.pl/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?awf\\.edu\\.pl/"
+    },
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie:has(> a#close)"],
+    "detectCmp": [
+        {
+            "exists": "#cookie > a#close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookie > a#close"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookie"
+        }
+    ]
+}

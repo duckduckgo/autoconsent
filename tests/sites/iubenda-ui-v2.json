@@ -1,0 +1,18 @@
+{
+    "cmp": "iubenda-ui-v2",
+    "note": "iubenda Cookie Solution with the UI module (useUIModule), rendered in nested shadow roots under <tb-banner-wrapper>",
+    "tests": [
+        {
+            "note": "full-width and floating bottom banners with Reject and Accept",
+            "sites": ["https://www.metronomeonline.com/", "https://www.musicforbodyandspirit.com/"]
+        },
+        {
+            "note": "floating banner with a backdrop and a close icon",
+            "sites": ["https://topgyminzago.it/"]
+        },
+        {
+            "note": "paginated notice: Reject has to be pressed once per page before it closes the banner",
+            "sites": ["https://evin.it/"]
+        }
+    ]
+}

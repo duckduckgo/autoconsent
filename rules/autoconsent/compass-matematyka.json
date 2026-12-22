@@ -1,0 +1,14 @@
+{
+    "name": "compass-matematyka",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?compass-matematyka\\.pl/" },
+    "prehideSelectors": [".cc-wrap"],
+    "detectCmp": [{ "exists": ".cc-wrap .cc-box .cc-gear" }],
+    "detectPopup": [{ "visible": ".cc-wrap .cc-box" }],
+    "optIn": [{ "waitForThenClick": ".cc-wrap .cc-l1 .cc-yes" }],
+    "optOut": [
+        { "waitForThenClick": ".cc-wrap .cc-gear" },
+        { "waitForThenClick": ".cc-wrap .cc-foot .cc-no", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".cc-wrap", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "compass_consent=no" }, { "cookieContains": "compass_consent_ads=no" }]
+}

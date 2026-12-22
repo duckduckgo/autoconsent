@@ -1,0 +1,14 @@
+{
+    "name": "his-mobile.com",
+    "vendorUrl": "https://his-mobile.com/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?his-mobile\\.com/"
+    },
+    "prehideSelectors": [".cookieagree"],
+    "detectCmp": [{ "exists": ".cookieagree .js-cookieagreeBtn" }],
+    "detectPopup": [{ "visible": ".cookieagree" }],
+    "optIn": [{ "waitForThenClick": ".cookieagree .js-cookieagreeBtn" }],
+    "optOut": [{ "hide": ".cookieagree" }],
+    "test": [{ "visible": ".cookieagree", "check": "none" }]
+}

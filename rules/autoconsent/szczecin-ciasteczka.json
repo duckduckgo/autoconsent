@@ -1,0 +1,55 @@
+{
+    "name": "szczecin-ciasteczka",
+    "vendorUrl": "https://unknown",
+    "prehideSelectors": ["#ciasteczka.toast"],
+    "detectCmp": [
+        {
+            "exists": "#ciasteczka.toast #analytics"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#ciasteczka.toast #accept"
+        }
+    ],
+    "optIn": [
+        {
+            "if": {
+                "exists": "#ciasteczka #analytics:not(:checked)"
+            },
+            "then": [
+                {
+                    "click": "#ciasteczka #analytics"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#ciasteczka #accept"
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": "#ciasteczka #analytics:checked"
+            },
+            "then": [
+                {
+                    "click": "#ciasteczka #analytics"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#ciasteczka #accept"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#ciasteczka.toast",
+            "check": "none",
+            "timeout": 2000
+        },
+        {
+            "cookieContains": "cookies-analytics=reject"
+        }
+    ]
+}

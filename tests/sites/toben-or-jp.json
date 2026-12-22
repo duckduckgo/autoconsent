@@ -1,0 +1,9 @@
+{
+    "cmp": "toben-or-jp",
+    "tests": [
+        {
+            "note": "Accept-only banner, handled cosmetically; the bare toben.or.jp host does not respond, so test the www host",
+            "sites": ["https://www.toben.or.jp/"]
+        }
+    ]
+}

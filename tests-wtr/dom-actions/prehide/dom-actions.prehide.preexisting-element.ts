@@ -24,5 +24,8 @@ describe('prehide', () => {
 
         expect(document.getElementById('visible').checkVisibility({ checkOpacity: true })).to.be.false;
         expect(document.querySelector('style#autoconsent-prehide')).not.to.be.null; // check that style element was created
+        expect(document.querySelector('style#autoconsent-prehide')?.textContent).to.equal(
+            '#visible { opacity: 0 !important; z-index: -1 !important; pointer-events: none !important; } ',
+        ); // the rule is written as plain text, with no markup
     });
 });
