@@ -1,10 +1,15 @@
 {
     "cmp": "ntv.com.tr",
+    "note": "The site's own notice bar shows in every region. A Funding Choices (EEA, UK) or Sirdata (US, AU) dialog can follow it several seconds later, and the rule rejects that too. Where nothing follows, the opt-out still waits 15 s for it, hence the timeout",
     "tests": [
         {
-            "note": "the rule waits until the site's Sirdata or Funding Choices CMP has stored a choice; with GPC in the US Sirdata stores an opt-out on the first load, elsewhere the CMP dialog is handled first and the bar on the next load",
             "sites": ["https://www.ntv.com.tr/"],
-            "options": { "onlyRegions": ["US"], "gpc": true }
+            "options": { "timeout": 90000 }
+        },
+        {
+            "note": "with GPC, Sirdata mostly shows a \"your opt-out has been applied\" notice in the US instead of its dialog; the rule closes it",
+            "sites": ["https://www.ntv.com.tr/turkiye"],
+            "options": { "gpc": true, "timeout": 90000 }
         }
     ]
 }
