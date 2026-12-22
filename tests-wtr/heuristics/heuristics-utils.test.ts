@@ -916,6 +916,27 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup('You must be of legal age to enter.\nThis site uses cookies.\nClose this popup')).to.be.false;
     });
 
+    it('flags Serbian, Croatian and Bosnian age gates that mention cookies', () => {
+        for (const gate of [
+            'Provjera dobi\nImate li 18 ili više godina?\nDa, imam 18+\nNe',
+            'Ovaj sajt je namenjen isključivo osobama starijim od 18 godina.\nImam 18 ili više godina\nIzlaz',
+            'Sadržaj je namenjen punoletnim korisnicima.\nPrihvatam\nNapusti sajt',
+            'Morate biti punoljetni za pristup stranici.\nUđi\nNe prihvaćam',
+            // a leave button outweighs the cookie controls
+            'Potvrda godina\nDa, imam više od 18 godina\nNemam 18 godina\nPostavke kolačića\nOdbij',
+        ]) {
+            expect(isExcludedPopup(`${gate}\nKoristimo kolačiće radi boljeg iskustva.`), gate).to.be.true;
+        }
+    });
+
+    it('keeps Serbian, Croatian and Bosnian cookie popups that also state an age limit', () => {
+        for (const controls of ['Prihvati\nOdbij', 'Prihvati sve\nSamo nužni', 'Prihvati\nPostavke kolačića', 'U redu\nPrilagodi']) {
+            const popup = `Koristimo kolačiće.\n${controls}\nNastavkom potvrđujete da imate 18 ili više godina.`;
+            expect(isExcludedPopup(popup), controls).to.be.false;
+            expect(checkHeuristicPatterns(popup, 'popup').patterns, controls).not.to.have.length(0);
+        }
+    });
+
     it('flags an age gate with its own leave button even when it offers cookie settings', () => {
         expect(isExcludedPopup('Solo para mayores de edad.\nEntrar\nNo, abandonar sitio\nConfigurar cookies')).to.be.true;
         expect(isExcludedPopup('Alleen voor 18 jaar of ouder.\nIk ben 18+\nIk ben onder 18\nMeer opties')).to.be.true;
