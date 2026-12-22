@@ -84,11 +84,9 @@ export function copyObject(data: any) {
     return JSON.parse(JSON.stringify(data));
 }
 
-// Config keys that the remote config's settings may set, each with a check of its value
-const remoteSettingChecks: Partial<Record<keyof Config, (value: unknown) => boolean>> = {
-    heuristicPopupSearchTimeout: (value) => Number.isInteger(value) && (value as number) > 0,
-    detectMultipleCmps: (value) => typeof value === 'boolean',
-};
+function isSameType(value: unknown, defaultValue: unknown) {
+    return value !== null && typeof value === typeof defaultValue && Array.isArray(value) === Array.isArray(defaultValue);
+}
 
 export function normalizeConfig(providedConfig: any): Config {
     const defaultConfig: Config = {
@@ -98,7 +96,7 @@ export function normalizeConfig(providedConfig: any): Config {
         enablePrehide: true,
         enableCosmeticRules: true,
         enableGeneratedRules: true,
-        enableHeuristicDetection: false,
+        enableHeuristicDetection: true,
         enablePopupMutationObserver: false,
         detectRetries: 20,
         isMainWorld: false,
@@ -121,21 +119,15 @@ export function normalizeConfig(providedConfig: any): Config {
         detectMultipleCmps: false,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
-    // remote settings override the defaults, but not the config the app sets explicitly
-    const remoteSettings = providedConfig.remoteSettings;
-    if (remoteSettings && typeof remoteSettings === 'object') {
-        for (const [key, isValid] of Object.entries(remoteSettingChecks)) {
-            if (isValid(remoteSettings[key])) {
-                // @ts-expect-error - the check above validated the value for this key
-                updatedConfig[key] = remoteSettings[key];
-            }
-        }
-    }
-    // filter out any unknown entries
-    for (const key of Object.keys(defaultConfig)) {
+    const remoteDefaults = providedConfig.remoteDefaults || {};
+    // only known keys are used: an explicit value wins over a remote default, which wins over the built-in default
+    for (const key of Object.keys(defaultConfig) as (keyof Config)[]) {
         if (typeof providedConfig[key] !== 'undefined') {
             // @ts-expect-error - TS doesn't know that we've checked for undefined
             updatedConfig[key] = providedConfig[key];
+        } else if (isSameType(remoteDefaults[key], defaultConfig[key])) {
+            // @ts-expect-error - a value of a wrong type is skipped, because it could break the script
+            updatedConfig[key] = remoteDefaults[key];
         }
     }
     return updatedConfig;

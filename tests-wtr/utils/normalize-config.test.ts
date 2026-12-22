@@ -2,53 +2,69 @@ import { expect } from '@esm-bundle/chai';
 import { normalizeConfig } from '../../lib/utils';
 
 describe('normalizeConfig', () => {
-    it('uses the defaults when nothing is provided', () => {
+    it('uses the built-in defaults when nothing is provided', () => {
         const config = normalizeConfig({});
         expect(config.detectMultipleCmps).to.equal(false);
         expect(config.heuristicPopupSearchTimeout).to.equal(100);
+        expect(config.enableHeuristicDetection).to.equal(true);
     });
 
-    it('applies supported remote settings', () => {
+    it('applies remote defaults to any config key', () => {
         const config = normalizeConfig({
-            remoteSettings: { detectMultipleCmps: true, heuristicPopupSearchTimeout: 250 },
+            remoteDefaults: { detectMultipleCmps: true, heuristicPopupSearchTimeout: 250, detectRetries: 5, disabledCmps: ['a'] },
         });
         expect(config.detectMultipleCmps).to.equal(true);
         expect(config.heuristicPopupSearchTimeout).to.equal(250);
+        expect(config.detectRetries).to.equal(5);
+        expect(config.disabledCmps).to.deep.equal(['a']);
+        expect(config.enablePrehide).to.equal(true);
     });
 
-    it('lets the provided config override remote settings', () => {
+    it('lets the provided config override remote defaults', () => {
         const config = normalizeConfig({
+            enabled: true,
+            autoAction: null, // apps send null to stop a reload loop
             detectMultipleCmps: false,
-            heuristicPopupSearchTimeout: 50,
-            remoteSettings: { detectMultipleCmps: true, heuristicPopupSearchTimeout: 250 },
-        });
-        expect(config.detectMultipleCmps).to.equal(false);
-        expect(config.heuristicPopupSearchTimeout).to.equal(50);
-    });
-
-    it('ignores invalid values in remote settings', () => {
-        for (const heuristicPopupSearchTimeout of [0, -5, 12.5, '250', null]) {
-            const config = normalizeConfig({ remoteSettings: { heuristicPopupSearchTimeout, detectMultipleCmps: 'true' } });
-            expect(config.heuristicPopupSearchTimeout, String(heuristicPopupSearchTimeout)).to.equal(100);
-            expect(config.detectMultipleCmps).to.equal(false);
-        }
-    });
-
-    it('ignores remote settings that are not supported', () => {
-        const config = normalizeConfig({
-            remoteSettings: { enabled: false, autoAction: 'optIn', isMainWorld: true, disabledCMPs: ['a'], compactRuleList: {} },
+            isMainWorld: false,
+            remoteDefaults: { enabled: false, autoAction: 'optOut', detectMultipleCmps: true, isMainWorld: true },
         });
         expect(config.enabled).to.equal(true);
-        expect(config.autoAction).to.equal('optOut');
+        expect(config.autoAction).to.equal(null);
+        expect(config.detectMultipleCmps).to.equal(false);
         expect(config.isMainWorld).to.equal(false);
-        expect(config.disabledCmps).to.deep.equal([]);
-        expect(config).to.not.have.property('remoteSettings');
-        expect(config).to.not.have.property('compactRuleList');
     });
 
-    it('ignores remote settings that are not an object', () => {
-        for (const remoteSettings of [null, 'detectMultipleCmps', 1]) {
-            expect(normalizeConfig({ remoteSettings }).detectMultipleCmps).to.equal(false);
+    it('uses the remote default when the provided value is undefined', () => {
+        const config = normalizeConfig({ detectMultipleCmps: undefined, remoteDefaults: { detectMultipleCmps: true } });
+        expect(config.detectMultipleCmps).to.equal(true);
+    });
+
+    it('ignores remote defaults of a wrong type and keeps the others', () => {
+        const config = normalizeConfig({
+            remoteDefaults: {
+                heuristicPopupSearchTimeout: '250',
+                detectMultipleCmps: 'true',
+                disabledCmps: { a: 1 },
+                logs: null,
+                detectRetries: 5,
+            },
+        });
+        expect(config.heuristicPopupSearchTimeout).to.equal(100);
+        expect(config.detectMultipleCmps).to.equal(false);
+        expect(config.disabledCmps).to.deep.equal([]);
+        expect(config.logs.errors).to.equal(true);
+        expect(config.detectRetries).to.equal(5);
+    });
+
+    it('drops keys that are not in the config', () => {
+        const config = normalizeConfig({ remoteDefaults: { filterlistExceptions: [], disabledCMPs: ['a'], compactRuleList: {} } });
+        expect(config).to.not.have.any.keys('remoteDefaults', 'filterlistExceptions', 'disabledCMPs', 'compactRuleList');
+        expect(config.disabledCmps).to.deep.equal([]);
+    });
+
+    it('ignores remote defaults that are not an object', () => {
+        for (const remoteDefaults of [null, 'detectMultipleCmps', 1]) {
+            expect(normalizeConfig({ remoteDefaults }).detectMultipleCmps).to.equal(false);
         }
     });
 });

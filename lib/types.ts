@@ -87,11 +87,11 @@ export type Config = {
 };
 
 /**
- * The config an app passes in. `remoteSettings` is the `settings` object of the autoconsent feature in the remote config,
- * passed as is: the engine reads the keys it supports, so a new setting needs no app changes.
+ * The config an app passes in. `remoteDefaults` is the `settings` object of the autoconsent feature in the remote config.
+ * Its values replace the built-in defaults of the config keys that the app doesn't set, so they need no app changes.
  */
 export type ProvidedConfig = Partial<Config> & {
-    remoteSettings?: Record<string, unknown>;
+    remoteDefaults?: Record<string, unknown>;
 };
 
 export type LifecycleState =
