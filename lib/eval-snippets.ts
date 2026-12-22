@@ -288,6 +288,13 @@ export const snippets = {
                         .split('=')[1],
                 ),
             ).purposes.a === false),
+    // false is the site's own "no personalised ads" choice; it can throw after saving it, so the rule checks the result
+    EVAL_SINEMALAR_0: () => {
+        try {
+            dismissCookieDisclaimer(false);
+        } catch {}
+        return true;
+    },
     EVAL_SKYSCANNER_TEST: () => {
         const value = document.cookie.match(/_ketch_consent_v1_=([^;]+)/)?.[1];
         try {
