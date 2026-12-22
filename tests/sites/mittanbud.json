@@ -2,7 +2,9 @@
     "cmp": "mittanbud",
     "tests": [
         {
-            "sites": ["https://mittanbud.no/", "https://servicefinder.se/"]
+            "note": "both sites block visitors from outside Norway and Sweden",
+            "sites": ["https://mittanbud.no/", "https://servicefinder.se/"],
+            "options": { "onlyRegions": ["NO", "SE"] }
         }
     ]
 }
