@@ -2,10 +2,12 @@
     "cmp": "meta-cookie-dialog-v2",
     "tests": [
         {
+            "note": "meta.com serves either a modal dialog or a bottom rail banner at random; no popup in the US",
             "sites": ["https://www.meta.com/"],
             "options": { "skipRegions": ["US"] }
         },
         {
+            "note": "meta.com serves either a modal dialog or a bottom rail banner at random; no popup in the US",
             "sites": ["https://www.meta.com/"],
             "options": { "mobile": true, "skipRegions": ["US"] }
         }

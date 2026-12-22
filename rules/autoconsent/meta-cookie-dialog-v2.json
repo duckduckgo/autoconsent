@@ -7,34 +7,84 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']"
+            "any": [
+                {
+                    "exists": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"] [role=\"button\"]"
+                },
+                {
+                    "exists": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']"
+                }
+            ]
         }
     ],
     "detectPopup": [
         {
-            "visible": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']"
+            "any": [
+                {
+                    "visible": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"]"
+                },
+                {
+                    "visible": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']"
+                }
+            ]
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "xpath///div[@role='dialog' and @aria-modal='true']//div[preceding-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
-            "retry": 20,
-            "retryInterval": 500
-        },
-        {
-            "waitForVisible": "xpath///div[@role='dialog' and @aria-modal='true']//div[preceding-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
-            "check": "none"
+            "if": {
+                "exists": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"] [role=\"button\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"] div:has(> div > [role=\"button\"]) > div:nth-child(1) > [role=\"button\"]",
+                    "retry": 20,
+                    "retryInterval": 500
+                },
+                {
+                    "waitForVisible": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"]",
+                    "check": "none"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///div[@role='dialog' and @aria-modal='true']//div[preceding-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
+                    "retry": 20,
+                    "retryInterval": 500
+                },
+                {
+                    "waitForVisible": "xpath///div[@role='dialog' and @aria-modal='true']//div[preceding-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
+                    "check": "none"
+                }
+            ]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
-            "retry": 20,
-            "retryInterval": 500
-        },
-        {
-            "waitForVisible": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
-            "check": "none"
+            "if": {
+                "exists": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"] [role=\"button\"]"
+            },
+            "then": [
+                {
+                    "waitForThenClick": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"] div:has(> div > [role=\"button\"]) > div:nth-child(2) > [role=\"button\"]",
+                    "retry": 20,
+                    "retryInterval": 500
+                },
+                {
+                    "waitForVisible": "section[aria-labelledby=\"meta-cookie-consent-rail-title\"]",
+                    "check": "none"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
+                    "retry": 20,
+                    "retryInterval": 500
+                },
+                {
+                    "waitForVisible": "xpath///div[@role='dialog' and @aria-modal='true']//div[following-sibling::div[@aria-hidden='true'][.//div[@role='button' and @aria-disabled='true']]]/div[@role='button' and @tabindex='0']",
+                    "check": "none"
+                }
+            ]
         }
     ]
 }
