@@ -1,0 +1,18 @@
+{
+    "name": "lidt-lakrids-cookie-and-scripts",
+    "prehideSelectors": ["div._cookie_script_compliance_type"],
+    "detectCmp": [{ "exists": "div._cookie_script_compliance_type" }],
+    "detectPopup": [{ "visible": "div._cookie_script_compliance_type" }],
+    "optIn": [{ "waitForThenClick": "div._cookie_script_compliance_type a._cookie_script_accept_settings" }],
+    "optOut": [
+        { "waitForThenClick": "div._cookie_script_compliance_type a._cookie_script_show_settings" },
+        { "waitForVisible": "#_cookie_script_settings a._cookie_script_save_settings", "timeout": 3000 },
+        {
+            "if": { "exists": "#_cookie_script_settings_container input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": "#_cookie_script_settings_container input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        { "click": "#_cookie_script_settings a._cookie_script_save_settings" },
+        { "waitForVisible": "div._cookie_script_compliance_type", "timeout": 2000, "check": "none" }
+    ],
+    "test": [{ "cookieContains": "_cookie_compliance=" }, { "cookieContains": "%22value%22:true", "negated": true }]
+}

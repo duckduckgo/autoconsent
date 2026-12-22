@@ -1,0 +1,23 @@
+{
+    "name": "kranken-kassen.ch",
+    "runContext": { "main": true, "frame": false, "urlPattern": "^https?://(www\\.)?kranken-kassen\\.ch/" },
+    "prehideSelectors": ["[class*='Footer_cookieWrap__']"],
+    "detectCmp": [{ "exists": "[class*='Footer_cookieHolder__']" }],
+    "detectPopup": [{ "visible": "[class*='Footer_cookieHolder__']" }],
+    "optIn": [
+        {
+            "if": { "visible": "[class*='Footer_cookieHolder__'] [class*='Footer_btnMobile__']" },
+            "then": [{ "click": "[class*='Footer_cookieHolder__'] [class*='Footer_btnMobile__']" }],
+            "else": [{ "waitForThenClick": "[class*='Footer_cookieHolder__'] [class*='Footer_btn__']" }]
+        },
+        { "waitForVisible": "[class*='Footer_cookieHolder__']", "check": "none" }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": "[class*='Footer_cookieHolder__'] [class*='Footer_btnMobile__']" },
+            "then": [{ "click": "[class*='Footer_cookieHolder__'] [class*='Footer_btnMobile__']" }],
+            "else": [{ "waitForThenClick": "[class*='Footer_cookieHolder__'] [class*='Footer_btn__']" }]
+        },
+        { "waitForVisible": "[class*='Footer_cookieHolder__']", "check": "none" }
+    ]
+}

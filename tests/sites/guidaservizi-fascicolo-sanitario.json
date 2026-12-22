@@ -1,0 +1,9 @@
+{
+    "cmp": "guidaservizi-fascicolo-sanitario",
+    "tests": [
+        {
+            "note": "session-cookie notice with only an accept button, so the rule hides it",
+            "sites": ["https://guidaservizi.fascicolo-sanitario.it/"]
+        }
+    ]
+}

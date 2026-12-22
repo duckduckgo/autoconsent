@@ -1,0 +1,17 @@
+{
+    "name": "planium",
+    "vendorUrl": "https://planium.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?planium\\.se/"
+    },
+    "prehideSelectors": [".mk-consent"],
+    "detectCmp": [{ "exists": ".mk-consent" }],
+    "detectPopup": [{ "visible": ".mk-consent" }],
+    "optIn": [{ "waitForThenClick": ".mk-consent .mt-3 > button.bg-accent" }],
+    "optOut": [
+        { "waitForThenClick": ".mk-consent .mt-3 > button:not(.bg-accent)" },
+        { "waitForVisible": ".mk-consent-back" },
+        { "waitForThenClick": ".mk-consent button.bg-app" }
+    ],
+    "test": [{ "visible": ".mk-consent", "check": "none" }]
+}

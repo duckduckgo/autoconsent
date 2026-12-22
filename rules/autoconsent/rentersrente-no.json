@@ -1,0 +1,29 @@
+{
+    "name": "rentersrente.no",
+    "vendorUrl": "https://rentersrente.no/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?rentersrente\\.no/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [
+        {
+            "exists": "xpath///div[@id='__next']/div[contains(@class,'chakra-stack')][.//p[contains(., 'bruker cookies')]][.//button]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "xpath///div[@id='__next']/div[contains(@class,'chakra-stack')][.//p[contains(., 'bruker cookies')]][.//button]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "xpath///div[@id='__next']/div[contains(@class,'chakra-stack')][.//p[contains(., 'bruker cookies')]]//button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#__next > .chakra-stack:first-child:has(button)"
+        }
+    ]
+}

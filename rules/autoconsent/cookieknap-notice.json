@@ -1,0 +1,9 @@
+{
+    "name": "cookieknap-notice",
+    "cosmetic": true,
+    "prehideSelectors": ["div.cookies:has(> .cookieContent a#cookieKnap[href*=\"cookie=yes\"])"],
+    "detectCmp": [{ "exists": "div.cookies > .cookieContent a#cookieKnap[href*=\"cookie=yes\"]" }],
+    "detectPopup": [{ "visible": "div.cookies:has(> .cookieContent a#cookieKnap[href*=\"cookie=yes\"])" }],
+    "optIn": [{ "waitForThenClick": "div.cookies > .cookieContent a#cookieKnap[href*=\"cookie=yes\"]" }],
+    "optOut": [{ "hide": "div.cookies:has(> .cookieContent a#cookieKnap[href*=\"cookie=yes\"])" }]
+}

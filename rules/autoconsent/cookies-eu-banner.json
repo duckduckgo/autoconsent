@@ -1,0 +1,16 @@
+{
+    "name": "cookies-eu-banner",
+    "vendorUrl": "https://github.com/Alex-D/Cookies-EU-banner",
+    "prehideSelectors": ["#cookies-eu-banner"],
+    "cosmetic": true,
+    "detectCmp": [{ "exists": "#cookies-eu-banner #cookies-eu-accept" }],
+    "detectPopup": [{ "visible": "#cookies-eu-banner" }],
+    "optIn": [{ "waitForThenClick": "#cookies-eu-banner #cookies-eu-accept" }],
+    "optOut": [
+        {
+            "if": { "visible": "#cookies-eu-banner #cookies-eu-reject" },
+            "then": [{ "click": "#cookies-eu-banner #cookies-eu-reject" }],
+            "else": [{ "hide": "#cookies-eu-banner" }]
+        }
+    ]
+}

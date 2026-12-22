@@ -1,0 +1,40 @@
+{
+    "cmp": "Sirdata",
+    "tests": [
+        {
+            "note": "GDPR flavor: \"Do not accept\" button, or only a close (X) button. No dialog in the US or AU",
+            "sites": ["https://www.comment-economiser.fr/", "https://www.futbolfantasy.com/", "https://kotaku.com/", "https://upway.de/"],
+            "options": {
+                "skipRegions": ["US", "AU"]
+            }
+        },
+        {
+            "note": "Dialog always in the site's language (Spanish, Hungarian), whatever the browser language",
+            "sites": ["https://forocoches.com/"],
+            "options": {
+                "skipRegions": ["US"]
+            }
+        },
+        {
+            "note": "Dialog always in the site's language (Spanish, Hungarian), whatever the browser language. No dialog in AU",
+            "sites": ["https://www.dalszoveg.hu/"],
+            "options": {
+                "skipRegions": ["AU", "US"]
+            }
+        },
+        {
+            "note": "Only \"Accept all\" plus a \"set detailed preferences\" text link; reject in the purposes view. No popup in the US or AU",
+            "sites": ["https://lecrabeinfo.net/"],
+            "options": {
+                "skipRegions": ["US", "AU"]
+            }
+        },
+        {
+            "note": "US flavor: reject via \"Set your choices\"",
+            "sites": ["https://www.medicaldaily.com/", "https://www.ibtimes.co.uk/"],
+            "options": {
+                "onlyRegions": ["US"]
+            }
+        }
+    ]
+}

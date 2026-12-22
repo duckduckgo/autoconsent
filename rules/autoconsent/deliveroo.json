@@ -3,13 +3,13 @@
     "runContext": {
         "urlPattern": "^https?://(\\w+\\.)?deliveroo\\.(co\\.uk|\\w+)/"
     },
-    "prehideSelectors": ["div[role=\"dialog\"][class*=\"CustomCookieBanner\"]"],
-    "detectCmp": [{ "exists": "div[role=\"dialog\"][class*=\"CustomCookieBanner\"]" }],
-    "detectPopup": [{ "visible": "div[role=\"dialog\"][class*=\"CustomCookieBanner\"]" }],
+    "prehideSelectors": ["#__next > div[role=\"dialog\"][class*=\"_banner\"]"],
+    "detectCmp": [{ "any": [{ "exists": "#onetrust-banner-sdk" }, { "exists": "#__next > div[role=\"dialog\"][class*=\"_banner\"]" }] }],
+    "detectPopup": [{ "visible": "#__next > div[role=\"dialog\"][class*=\"_banner\"]" }],
     "optIn": [{ "waitForThenClick": "#onetrust-consent-sdk #accept-recommended-btn-handler" }],
     "optOut": [
         { "waitForThenClick": "#onetrust-consent-sdk .ot-pc-refuse-all-handler" },
-        { "waitForVisible": "div[role=\"dialog\"][class*=\"CustomCookieBanner\"]", "check": "none" }
+        { "waitForVisible": "#__next > div[role=\"dialog\"][class*=\"_banner\"]", "check": "none" }
     ],
     "test": [{ "cookieContains": "OptanonAlertBoxClosed" }]
 }

@@ -1,0 +1,34 @@
+{
+    "name": "zr.ru",
+    "vendorUrl": "https://www.zr.ru/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?zr\\.ru/"
+    },
+    "prehideSelectors": ["[class*='CookieDisclaimerContainer']"],
+    "detectCmp": [
+        {
+            "exists": "[class*='CookieDisclaimerContainer'] [class*='CookieDisclaimerClose']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[class*='CookieDisclaimerContainer']"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[class*='CookieDisclaimerContainer'] [class*='CookieDisclaimerClose']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "[class*='CookieDisclaimerContainer'] [class*='CookieDisclaimerClose']"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[class*='CookieDisclaimerContainer']",
+            "check": "none"
+        }
+    ]
+}

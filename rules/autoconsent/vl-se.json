@@ -1,0 +1,22 @@
+{
+    "name": "vl.se",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?vl\\.se/"
+    },
+    "prehideSelectors": ["#cookieAccept.vl-cookies"],
+    "detectCmp": [{ "exists": "#cookieAccept.vl-cookies #saveCookiesButton" }],
+    "detectPopup": [{ "visible": "#cookieAccept.vl-cookies" }],
+    "optIn": [{ "waitForThenClick": "#cookieAccept #acceptAllCookiesButton" }],
+    "optOut": [
+        { "waitForThenClick": "#cookieAccept #cookieSettingsButton" },
+        { "waitForVisible": "#cookieAccept #cookieSettingsView" },
+        {
+            "click": "#cookieAccept #cookieSettingsView input[name='cookieConsentLevel']:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        { "click": "#cookieAccept #saveCookiesButton" },
+        { "waitForVisible": "#cookieAccept", "check": "none", "timeout": 2000 }
+    ],
+    "test": [{ "cookieContains": "NewVL_AcceptCookieLevel=false,false" }]
+}

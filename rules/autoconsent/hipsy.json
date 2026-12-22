@@ -1,0 +1,24 @@
+{
+    "name": "hipsy",
+    "vendorUrl": "https://hipsy.nl/",
+    "cosmetic": false,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?hipsy\\.(nl|be|eu|es)/"
+    },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "[wire\\:name=\"cookie-banner\"] [wire\\:click=\"savePreferences\"]" }],
+    "detectPopup": [{ "visible": "[wire\\:name=\"cookie-banner\"] [role=\"dialog\"]" }],
+    "optIn": [{ "waitForThenClick": "[wire\\:name=\"cookie-banner\"] [wire\\:click=\"acceptAll\"]" }],
+    "optOut": [
+        { "waitForThenClick": "[wire\\:name=\"cookie-banner\"] button[x-bind\\:aria-expanded]" },
+        { "waitForVisible": "[wire\\:name=\"cookie-banner\"] [wire\\:click=\"savePreferences\"]" },
+        { "click": "[wire\\:name=\"cookie-banner\"] ui-switch[aria-checked=\"true\"]", "all": true, "optional": true },
+        { "waitForThenClick": "[wire\\:name=\"cookie-banner\"] [wire\\:click=\"savePreferences\"]", "retry": 2, "retryInterval": 1500 }
+    ],
+    "test": [
+        { "waitForVisible": "[wire\\:name=\"cookie-banner\"] [role=\"dialog\"]", "check": "none", "timeout": 5000 },
+        { "cookieContains": "%22analytics%22%3Afalse%2C%22organiser%22%3Afalse" }
+    ]
+}

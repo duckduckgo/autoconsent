@@ -1,0 +1,10 @@
+{
+    "name": "angular-docs",
+    "vendorUrl": "https://angular.dev/",
+    "prehideSelectors": ["docs-cookie-popup", "material-docs-app app-cookie-popup"],
+    "detectCmp": [{ "any": [{ "exists": "docs-cookie-popup" }, { "exists": "material-docs-app app-cookie-popup" }] }],
+    "detectPopup": [{ "visible": "docs-cookie-popup > div, material-docs-app app-cookie-popup > div" }],
+    "optIn": [{ "waitForThenClick": "docs-cookie-popup > div button, material-docs-app app-cookie-popup > div button", "retry": 2 }],
+    "optOut": [{ "waitForThenClick": "docs-cookie-popup > div button, material-docs-app app-cookie-popup > div button", "retry": 2 }],
+    "test": [{ "waitForVisible": "docs-cookie-popup > div, material-docs-app app-cookie-popup > div", "timeout": 1000, "check": "none" }]
+}

@@ -12,17 +12,19 @@ jobs:
         steps:
             - name: Find Asana task ID(s)
               id: find-tasks
-              uses: duckduckgo/native-github-asana-sync@main
+              uses: duckduckgo/native-github-asana-sync@v2.9.0
               continue-on-error: true
               with:
                   action: 'find-asana-task-ids'
                   asana-pat: ${{ secrets.ASANA_ACCESS_TOKEN }}
-                  trigger-phrase: 'Task/Issue URL:'
+                  trigger-phrase: |
+                      Asana:
+                      Task/Issue URL:
                   asana-project: '1203268166580279' # CPM (Cookie Pop-up Management) Triage project
 
             - name: Move task(s) to "Scheduled for release" section
               if: steps.find-tasks.outputs.asanaTaskIds
-              uses: duckduckgo/native-github-asana-sync@main
+              uses: duckduckgo/native-github-asana-sync@v2.9.0
               with:
                   action: 'add-task-asana-project'
                   asana-pat: ${{ secrets.ASANA_ACCESS_TOKEN }}

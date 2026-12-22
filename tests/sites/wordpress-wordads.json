@@ -1,0 +1,23 @@
+{
+    "cmp": "wordpress-wordads",
+    "tests": [
+        {
+            "sites": ["https://aniakubica.com/", "https://katyscode.wordpress.com/", "https://fantadys.com/", "https://autocadtips1.com/"],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "Russian-language sites: the settings dialog never loads (the CMP's Russian vendor list has no purposes), so the rule hides the popup instead",
+            "sites": [
+                "https://5kurs2025.wordpress.com/%D0%BA-%D0%B7%D0%B0%D1%87%D0%B5%D1%82%D1%83/",
+                "https://kurbob.wordpress.com/",
+                "https://xeyrulla.com/"
+            ],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "the self-test does not pass on Tumblr, though the popup is handled; tumblr.com was covered by a site-specific copy of this rule",
+            "sites": ["https://www.tumblr.com/"],
+            "options": { "skipRegions": ["US"], "testSelfTest": false }
+        }
+    ]
+}

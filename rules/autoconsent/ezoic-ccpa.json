@@ -1,0 +1,8 @@
+{
+    "name": "ezoic-ccpa",
+    "detectCmp": [{ "exists": "[data-ezoic-role='privacy-policy'] #ez-ccpa-reject-all" }],
+    "detectPopup": [{ "visible": "#ez-ccpa-reject-all" }],
+    "optIn": [{ "waitForThenClick": "#ez-ccpa-accept-all" }],
+    "optOut": [{ "waitForThenClick": "#ez-ccpa-reject-all" }],
+    "test": [{ "visible": "[data-ezoic-role='privacy-policy']", "check": "none" }]
+}

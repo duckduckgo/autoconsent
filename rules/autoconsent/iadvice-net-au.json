@@ -1,0 +1,12 @@
+{
+    "name": "iadvice.net.au",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?iadvice\\.net\\.au/"
+    },
+    "prehideSelectors": ["#cbar"],
+    "detectCmp": [{ "exists": "#cbar .cbar-btns" }],
+    "detectPopup": [{ "visible": "#cbar" }],
+    "optIn": [{ "waitForThenClick": "xpath///div[@id='cbar']//button[normalize-space()='Turn on analytics']" }],
+    "optOut": [{ "waitForThenClick": "xpath///div[@id='cbar']//button[normalize-space()='Stop recording pages']" }],
+    "test": [{ "cookieContains": "%22analytics%22%3Afalse%2C%22measure%22%3Afalse" }]
+}

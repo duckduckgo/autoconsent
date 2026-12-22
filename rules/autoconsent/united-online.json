@@ -4,6 +4,14 @@
     "prehideSelectors": ["#cookieDisclaimer.cookieDisc", "#cpra_banner_wrapper"],
     "detectCmp": [
         {
+            "any": [
+                { "exists": "#cookieDisclaimer" },
+                { "exists": "#cpra_banner_wrapper" },
+                { "exists": "#userConsentForAdsPopup" },
+                { "exists": "#gdprPopup" }
+            ]
+        },
+        {
             "exists": "#cookieDisclaimer a[onclick*=\"handleUSPrivacyAction('reject')\"], #cpra_banner_wrapper #cpra_btn_reject, #userConsentForAdsPopup #allowButton, #gdprPopup #consent_dialog_allow"
         }
     ],

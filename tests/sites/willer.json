@@ -1,0 +1,16 @@
+{
+    "cmp": "willer",
+    "tests": [
+        {
+            "note": "notice-only banner whose only control is a close button (\"×\" on the Japanese sites, \"Close\" on the English one)",
+            "sites": ["https://travel.willer.co.jp/", "https://willer-travel.com/en/"]
+        },
+        {
+            "note": "notice-only banner whose only control is a close button (\"×\" on the Japanese sites, \"Close\" on the English one); the self-test cookie check fails through the slow AU proxy",
+            "sites": ["https://www.willer.co.jp/"],
+            "options": {
+                "skipRegions": ["AU"]
+            }
+        }
+    ]
+}

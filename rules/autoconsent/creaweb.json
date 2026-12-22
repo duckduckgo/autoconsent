@@ -1,0 +1,10 @@
+{
+    "name": "creaweb",
+    "vendorUrl": "https://www.creaweb.it/",
+    "prehideSelectors": ["#cookie_policy_div"],
+    "detectCmp": [{ "exists": "#cookie_policy_div #cookie_policy_aye" }],
+    "detectPopup": [{ "visible": "#cookie_policy_div" }],
+    "optIn": [{ "waitForThenClick": "#cookie_policy_div #cookie_policy_aye" }],
+    "optOut": [{ "waitForThenClick": "#cookie_policy_div #cookie_policy_aye" }],
+    "test": [{ "cookieContains": "cookie_policy=aye" }]
+}

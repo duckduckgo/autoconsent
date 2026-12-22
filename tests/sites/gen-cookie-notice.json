@@ -1,0 +1,19 @@
+{
+    "cmp": "gen-cookie-notice",
+    "tests": [
+        {
+            "note": "Settings view is shown directly, with confirm choices and accept all buttons",
+            "sites": [
+                "https://workbuster.com/",
+                "https://asurgent.se/",
+                "https://grahns.se/",
+                "https://kompetensplatslageri.se/",
+                "https://www.ingroupe.com/"
+            ]
+        },
+        {
+            "note": "Initial view variant: the settings button must be clicked before confirm choices is shown",
+            "sites": ["https://herculesfundamentering.no/"]
+        }
+    ]
+}

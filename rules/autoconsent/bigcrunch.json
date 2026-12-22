@@ -23,7 +23,22 @@
     ],
     "optOut": [
         {
-            "waitForThenClick": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=reject-all]"]
+            "if": {
+                "exists": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=reject-all]"]
+            },
+            "then": [
+                {
+                    "click": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=reject-all]"]
+                }
+            ],
+            "else": [
+                {
+                    "click": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-banner [data-action=manage]"]
+                },
+                {
+                    "waitForThenClick": ["#bc-cmp-host, #bc-cmp-host-auto", "#bc-cmp-modal [data-action=reject-all]"]
+                }
+            ]
         }
     ],
     "test": [

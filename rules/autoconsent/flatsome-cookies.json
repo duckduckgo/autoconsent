@@ -4,12 +4,16 @@
     "prehideSelectors": [".flatsome-cookies"],
     "detectCmp": [
         {
-            "exists": ".flatsome-cookies--active .flatsome-cookies__accept-btn"
+            "exists": ".flatsome-cookies .flatsome-cookies__accept-btn"
         }
     ],
     "detectPopup": [
         {
-            "visible": ".flatsome-cookies--active"
+            "visible": ".flatsome-cookies"
+        },
+        {
+            "cookieContains": "flatsome_cookie_notice=",
+            "negated": true
         }
     ],
     "optIn": [

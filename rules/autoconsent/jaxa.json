@@ -1,0 +1,19 @@
+{
+    "name": "jaxa.jp",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?jaxa\\.jp/" },
+    "prehideSelectors": [".cookie-policy, .elem-cookie-policy"],
+    "detectCmp": [{ "exists": ".cookie-policy .cookie-policy__close, .elem-cookie-policy .elem-cookie-policy__close" }],
+    "detectPopup": [{ "visible": ".cookie-policy:not(.cookie-policy__hidden), .elem-cookie-policy:not(.cookie-policy__hidden)" }],
+    "optIn": [{ "waitForThenClick": ".cookie-policy__button button, .elem-cookie-policy__button button" }],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie-policy:not(.cookie-policy__hidden) .cookie-policy__close, .elem-cookie-policy:not(.cookie-policy__hidden) .elem-cookie-policy__close"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".cookie-policy:not(.cookie-policy__hidden), .elem-cookie-policy:not(.cookie-policy__hidden)",
+            "check": "none"
+        }
+    ]
+}

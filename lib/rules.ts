@@ -19,7 +19,6 @@ export type AutoConsentCMPRule = {
     readonly detectPopup: AutoConsentRuleStep[];
     readonly optOut: AutoConsentRuleStep[];
     readonly optIn: AutoConsentRuleStep[];
-    readonly openCmp?: AutoConsentRuleStep[];
     readonly test?: AutoConsentRuleStep[];
     readonly comment?: string;
     readonly minimumRuleStepVersion?: number;

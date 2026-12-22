@@ -82,6 +82,23 @@ describe('checkHeuristicPatterns', () => {
         expect(patterns.length).to.be.greaterThan(0);
         expect(snippets).to.include('website uses cookies to enhance your browsing experience');
     });
+
+    it('detects Google cookie notices', () => {
+        const { patterns } = checkHeuristicPatterns(
+            'go.dev uses cookies from Google to deliver and enhance the quality of its services and to analyze traffic. Learn more.',
+        );
+
+        expect(patterns.length).to.be.greaterThan(0);
+    });
+
+    it('detects short "cookies for statistics" popup notices', () => {
+        const text = 'Cookies for visit statistics. Privacy notice Decline Accept';
+        const { snippets } = checkHeuristicPatterns(text, 'popup');
+
+        expect(snippets).to.include('Cookies for visit statistics');
+        expect(checkHeuristicPatterns(text, 'page').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Fresh cookies for sale. Order now', 'popup').patterns).to.have.length(0);
+    });
 });
 
 describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
@@ -100,12 +117,47 @@ describe('checkHeuristicPatterns with qualifiers before "cookies"', () => {
         }
     });
 
+    it('detects "we only use <qualifier> cookies" notices', () => {
+        const texts = ['We only use (freshly baked) cookies to improve your user experience.', 'We only use essential cookies'];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+        expect(checkHeuristicPatterns('We only use butter and flour in our homemade cookies').patterns).to.have.length(0);
+    });
+
     it('does not match when "cookies" is further away', () => {
         expect(
             checkHeuristicPatterns('We use the best chocolate in our cookies', undefined, {
                 patterns: [/we (?:use|serve)(?: \w+){0,2} cookies/gi],
             }).patterns,
         ).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with German popups', () => {
+    it('detects German notices with inverted word order', () => {
+        const texts = [
+            'Zur Verbesserung der Funktion unserer Seite verwenden wir Cookies.',
+            'Auf unserer Website nutzen wir Cookies, um die Seite zu verbessern.',
+            'Für den Betrieb dieser Seite setzen wir technisch notwendige Cookies ein.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('detects German continued-use cookie notices', () => {
+        const texts = [
+            'Durch die Nutzung unserer Webseite erklären Sie sich damit einverstanden, dass wir diese Cookies setzen.',
+            'Durch die weitere Nutzung der Seite stimmen Sie der Verwendung von Cookies zu.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated German text', () => {
+        expect(checkHeuristicPatterns('Durch die Nutzung erneuerbarer Energien sinken die Kosten.').patterns).to.have.length(0);
     });
 });
 
@@ -134,6 +186,8 @@ describe('checkHeuristicPatterns with Russian popups', () => {
             'Сохраняем куки на вашем устройстве',
             'На сайте установлены cookie-файлы',
             'Оставаясь на сайте, вы соглашаетесь с политикой в отношении файлов cookie',
+            'Продолжая работу, ты принимаешь cookie и Политику',
+            'Вы принимаете куки и условия сервиса',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -142,6 +196,8 @@ describe('checkHeuristicPatterns with Russian popups', () => {
 
     it('does not detect unrelated Russian text', () => {
         expect(checkHeuristicPatterns('Дешевые авиабилеты онлайн и бронирование отелей').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Продолжая покупки, вы принимаете условия доставки').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Мы принимаем заказы на печенье и торты').patterns).to.have.length(0);
     });
 });
 
@@ -174,6 +230,9 @@ describe('checkHeuristicPatterns with French popups', () => {
             // change.org
             'Vos paramètres de confidentialité. Nous utilisons nos propres cookies et ceux de tiers. Accepter les cookies Rejeter les cookies non essentiels Gérer les cookies',
             'Nous utilisons nos propres cookies et ceux de tiers',
+            // renater.fr
+            'Cookies et confidentialité. Ce site utilise les cookies nécessaires à son fonctionnement. Avec votre accord, il peut aussi mesurer sa fréquentation de façon anonyme pour améliorer ses contenus. Accepter Refuser',
+            'Notre site web utilise des cookies',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -188,6 +247,8 @@ describe('checkHeuristicPatterns with French popups', () => {
             'Vous pouvez refuser les cookies dans les paramètres de votre navigateur.',
             // "cookies" more than two words after "nous utilisons"
             'Nous utilisons nos propres recettes pour préparer les cookies.',
+            // "ce site utilise" not followed by "cookies"
+            'Ce site utilise les recettes de grand-mère pour ses cookies.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
@@ -227,6 +288,42 @@ describe('checkHeuristicPatterns with Japanese popups', () => {
 
     it('does not detect unrelated Japanese text', () => {
         expect(checkHeuristicPatterns('全国の旧車イベント情報を集約しています').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Chinese popups', () => {
+    it('detects Chinese cookie notices', () => {
+        const texts = [
+            '我們使用Cookies為您提供更好的體驗，繼續使用我們的網站即表示您同意我們的《Cookie聲明》',
+            '我们使用 cookie 来改善您的浏览体验',
+            '本网站使用cookie',
+            '我们利用cookies和类似的技术识别您的重复访问和偏好',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Chinese text', () => {
+        expect(checkHeuristicPatterns('我們使用最新的技術為您提供服務').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Arabic popups', () => {
+    it('detects Arabic cookie notices', () => {
+        const texts = [
+            'نستخدم ملفات تعريف الارتباط لتحسين تجربتك وتحليل حركة الزيارات؛ يمكنك اختيار ما تسمح به.',
+            'يستخدم هذا الموقع ملفات تعريف الارتباط لتحسين تجربتك',
+            'نحن نستخدم الكوكيز لتحسين تجربة التصفح',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Arabic text', () => {
+        expect(checkHeuristicPatterns('نستخدم أحدث التقنيات في التعليم').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('سياسة ملفات تعريف الارتباط').patterns).to.have.length(0);
     });
 });
 
@@ -359,6 +456,12 @@ describe('checkHeuristicPatterns with Danish popups', () => {
         const texts = [
             'Sundhed.dk og tredjepartstjenester bruger cookies til at forbedre brugeroplevelsen.',
             'Vi bruger cookies for at give dig den bedste oplevelse.',
+            // reolink.com
+            'Vi bruger vores egne og tredjepartscookies til at levere personligt tilpasset indhold og analysere vores trafik.',
+            'Vi anvender nødvendige cookies og statistikcookies',
+            // debtor.dk
+            'Vi bruger nødvendige sessionscookies. Google reCAPTCHA til spamkontrol af kontaktformularen aktiveres kun med dit samtykke.',
+            'Vi anvender kun nødvendige cookies på denne side.',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -367,6 +470,66 @@ describe('checkHeuristicPatterns with Danish popups', () => {
 
     it('does not detect unrelated Danish text', () => {
         expect(checkHeuristicPatterns('Find information om sundhed og sygdom').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi bruger kun økologiske råvarer i vores bageri').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Vi bruger økologiske råvarer og bager vores egne småkager').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Turkish popups', () => {
+    it('detects Turkish cookie notices', () => {
+        const texts = [
+            // hepsiburada.com
+            'İnternet sitemizde deneyimlerinizi kişiselleştirmek amacıyla çerezler kullanılmakta olup, izin vermeniz halinde zorunlu çerezler haricindeki çerezlerle toplanan veriler işlenmekte ve tüm çerezler yurt dışında yerleşik altyapı tedarikçilerimize aktarılmaktadır.',
+            // mediamarkt.com.tr
+            'Sitemizin içeriğinin sağlanması ve belli fonksiyonların çalışması için zorunlu çerezler kullanmaktayız.',
+            // trendyol.com (OneTrust's Turkish text)
+            'Tanımlama bilgilerini; sitemizin doğru şekilde çalışmasını sağlamak, içerikleri ve reklamları kişiselleştirmek, sosyal medya özellikleri sunmak ve site trafiğimizi analiz etmek için kullanıyoruz.',
+            // vatanbilgisayar.com
+            'Çerezleri kullanıyoruz Sitemizden en iyi şekilde faydalanabilmeniz için, amaçlarla sınırlı ve gizliliğe uygun şekilde çerez konumlandırmaktayız.',
+            // lcw.com
+            'Tüm site ziyaretçilerimizi daha iyi tanımak, sitemizdeki kullanıcı deneyimini kişiselleştirmek ve iyileştirmek için web sitemizde çerezler kullanıyoruz.',
+            // defacto.com.tr, shown in capitals
+            'İNTERNET SİTEMİZDE ÇEREZLER YOLUYLA KİŞİSEL VERİ İŞLENMEKTE OLUP; GEREKLİ OLAN ÇEREZLER, BİLGİ TOPLUMU HİZMETLERİNİN SUNULMASI AMACIYLA KULLANILMAKTADIR.',
+            // migros.com.tr
+            'Şirketimizle paylaştığınız kişisel verilerinizin güvenliğine önem veriyor; bu amaçla kişisel verilerinizin hukuka uygun olarak işlenmesi ve korunması için azami hassasiyeti gösteriyoruz. Detaylı bilgi için Çerez Politikamızı inceleyebilirsiniz.',
+            // boyner.com.tr
+            'Çünkü kullandığımız çerezlerle sana daha güvenilir, gelişmiş ve ilgi alanlarına yönelik özel bir deneyim sunuyoruz.',
+            // getir.com
+            'İnternet sitemizde deneyiminizi iyileştirmek, kişiselleştirmek ve ilgi alanlarınıza göre özelleştirilmiş reklam/pazarlama faaliyetleri yürütebilmek için çerezler kullanıyoruz.',
+            // carrefoursa.com
+            'İnternet sayfamızda çerezler yoluyla kişisel veri işlemekte olup gerekli olan bilgi ve toplumu hizmetlerinizin sunulması amacıyla kullanılmaktadır.',
+            'Web sitemizde çerezlerden yararlanıyoruz.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Turkish text', () => {
+        // "çerez" also means snacks
+        expect(checkHeuristicPatterns('Kuruyemiş ve çerez çeşitlerimizi keşfedin').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Çerez tabağı hazırlarken kullanabileceğiniz tarifler').patterns).to.have.length(0);
+        expect(checkHeuristicPatterns('Çerez Politikası ve Kullanım Koşulları').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Polish popups', () => {
+    it('detects Polish "use of cookies" notices', () => {
+        const texts = [
+            'Ciasteczka pomagają nam zapewnić najwyższą jakość. Używając naszego serwisu akceptujesz użycie ciasteczek.',
+            'Korzystając ze strony wyrażasz zgodę na używanie plików cookies.',
+            'Ta strona używa skryptów (np. plików cookie), aby odczytywać, przechowywać i zapisywać informacje w Twojej przeglądarce.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Polish text', () => {
+        expect(checkHeuristicPatterns('Przepis na ciasteczka owsiane: użycie masła i cukru').patterns).to.have.length(0);
+        expect(
+            checkHeuristicPatterns('Kucharz używa świeżych składników do wypieku ciastek, a nie gotowych mieszanek z pliku.').patterns,
+        ).to.have.length(0);
     });
 });
 
@@ -384,6 +547,23 @@ describe('checkHeuristicPatterns with Norwegian popups', () => {
 
     it('does not detect unrelated Norwegian text', () => {
         expect(checkHeuristicPatterns('Vi bruker skattemeldingen til å beregne skatten din').patterns).to.have.length(0);
+    });
+});
+
+describe('checkHeuristicPatterns with Finnish popups', () => {
+    it('detects Finnish cookie notices', () => {
+        const texts = [
+            'Jotta verkkopalvelumme käyttö olisi mahdollisimman sujuvaa ja helppoa, hyödynnämme sivustolla evästeitä.',
+            'Käytämme evästeitä parantaaksemme käyttökokemustasi.',
+            'Tämä sivusto käyttää evästeitä.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Finnish text', () => {
+        expect(checkHeuristicPatterns('Käytämme vain kotimaisia raaka-aineita ja leivomme omat keksit').patterns).to.have.length(0);
     });
 });
 
@@ -408,6 +588,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'May we also use analytics cookies to help us learn how the site is being used?',
             'We use cookie files to provide users personalized content, additional functions, and to perform the website traffic analysis.',
             'Please can I use cookies to see how the site is used and which of my ads work? Privacy',
+            'I use cookies to keep the site free, show you ads that actually matter, and see which countries love the site most.',
             'Welcome! We use third-party tools to collect information about you as you enjoy our site.',
             'We and our advertising partners use cookies for ad measurement, personalised ads and analytics.',
             'By using our site, you acknowledge that you read and understand our Cookie Policy.',
@@ -415,6 +596,8 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Allow analytics cookies? They help us understand how visitors use this website. Your choice does not affect access.',
             'Allow cookies? We use them to measure traffic.',
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
+            'Continue without accepting\nProtecting your privacy is our priority',
+            'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
         ]);
     });
 
@@ -433,12 +616,37 @@ describe('checkHeuristicPatterns with more English wording', () => {
         }
     });
 
+    it('detects "choose what this site may store" in popups only', () => {
+        const texts = [
+            'Cookie settings\nChoose what this site may store and measure. You can change this any time from "Cookie settings" at the bottom of the page.',
+            'Paramètres des cookies\nChoisissez ce que ce site peut enregistrer et mesurer.',
+        ];
+        for (const text of texts) {
+            expect(detectsPopup(text), text).to.be.true;
+            expect(detectsPage(text), text).to.be.false;
+        }
+    });
+
     it('needs a consent control near "diese/unsere Webseite ... Cookies" in page text', () => {
         const text =
             'Auf unserer Webseite werden neben den technisch erforderlichen Cookies noch Cookies zur statistischen Auswertung gesetzt.';
         expect(detectsPopup(text)).to.be.true;
         expect(detectsPage(text)).to.be.false;
         expect(detectsPage(`${text}\nAlle akzeptieren\nAblehnen`)).to.be.true;
+    });
+
+    it('detects "use cookies to <purpose>" with any subject in popups only', () => {
+        const text = "Linkme and the page you're visiting use cookies to keep things working, measure visits and show relevant ads.";
+        expect(detectsPopup(text)).to.be.true;
+        expect(detectsPage(text)).to.be.false;
+        expectNotDetected(['How to use cookies to bake a cheesecake crust', 'Do not use cookies to store passwords']);
+    });
+
+    it('does not detect sign-in notices about a user agreement and privacy policy without consent wording', () => {
+        expectNotDetected([
+            'close\nLog In\n\nBy continuing, you agree to our User Agreement and acknowledge that you understand the Privacy Policy.\n\nContinue with Phone Number\nEmail me a one-time link\nOR\nEmail or username\nPassword\nForgot password?',
+        ]);
+        expectDetected(['By continuing, you agree to our User Agreement and acknowledge our Privacy Policy and use of cookies.\nOK']);
     });
 
     it('does not detect unrelated English text', () => {
@@ -448,6 +656,11 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'Please allow cookies in your browser settings',
             'We use data analytics tools in our consulting work',
             'We use the best chocolate in our cookies',
+            'How do I use cookies in an Express app?',
+            'Continue without signing in',
+            'Choose between chocolate or oatmeal cookies for the party.',
+            'JavaScript is required for the site to work.',
+            'Choose what this site should show first on the home page.',
         ]);
     });
 });
@@ -468,6 +681,7 @@ describe('checkHeuristicPatterns with more French, German, Dutch, Polish and Rus
             'Onze cookies geven je de best mogelijke ervaring op onze website. Accepteer ze, of lees onze cookieverklaring.',
             'Informujemy, że niniejsza strona internetowa wykorzystuje pliki „cookies”.',
             'Strona wykorzystuje pliki "cookies" w celach statystycznych.',
+            'Firma i jej partnerzy używają plików cookie i innych trackerów na naszej stronie internetowej.',
             'Обрабатываем cookie, чтобы сделать сайт удобнее. Продолжая использовать сайт, вы соглашаетесь на их обработку.',
             'Сайт обрабатывает пользовательские данные с использованием файлов, сохраняемых в браузере пользователя, в соответствии с Условиями.',
         ]);
@@ -540,6 +754,8 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
     it('detects cookie notices in each language', () => {
         const texts = [
             'May we use cookies to see how the site is used?',
+            'May Farflung use cookies and similar tools for two things? You can change either answer in Menu.',
+            'May Farflung use cookies and similar tools to count visits and measure how well the game runs?',
             'Allow analytics cookies? They help us improve the site.',
             'We use privacy-friendly analytics to see which pages are most useful.',
             'You can revoke your consent at any time.',
@@ -565,9 +781,39 @@ describe('checkHeuristicPatterns with more notice phrasings', () => {
         for (const text of [
             'Vi använder förnybar energi och endast nödvändiga resurser',
             'We use data analytics tools in our consulting work',
+            'Bake cookies and similar treats with these kitchen tools',
             'Le ultime notizie su fisco, tasse e dichiarazione dei redditi',
         ]) {
             expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
+        }
+    });
+});
+
+describe('checkHeuristicPatterns with Greek popups', () => {
+    it('detects Greek cookie notices', () => {
+        const texts = [
+            // e-shop.gr
+            'Η ιστοσελίδα χρησιμοποιεί cookies για την ευκολία της περιήγησης, την εξατομίκευση περιεχομένου και διαφημίσεων',
+            // efood.gr
+            'Χρησιμοποιούμε cookies και άλλες παρόμοιες τεχνολογίες για να σου παρέχουμε την καλύτερη δυνατή εξυπηρέτηση',
+            'ΧΡΗΣΙΜΟΠΟΙΟΥΜΕ COOKIES',
+            'Ο ιστότοπος χρησιμοποιεί αρχεία cookie',
+            'Μπορείτε να ανακαλέσετε τη συγκατάθεσή σας για τα cookies οποιαδήποτε στιγμή',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Greek text', () => {
+        const texts = [
+            // skai.gr push notification prompt
+            'Θα θέλατε να λαμβάνετε ενημερώσεις για σημαντικά θέματα από το skai.gr; ΟΧΙ, ΕΥΧΑΡΙΣΤΩ ΝΑΙ, ΘΕΛΩ',
+            'Χρησιμοποιούμε τα δεδομένα σας για να βελτιώσουμε την υπηρεσία',
+            'Mε ενδιαφέρει το newsletter Αποδέχομαι την Πολιτική Προστασίας Προσωπικών Δεδομένων',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
         }
     });
 });
@@ -717,6 +963,11 @@ describe('popup exclusions', () => {
 });
 
 describe('cleanButtonText', () => {
+    it('lowercases Turkish İ without a leftover combining dot', () => {
+        // toLowerCase() is not locale-aware, so I still becomes i rather than ı
+        expect(cleanButtonText('İSTEĞE BAĞLI ÇEREZLERİ REDDET')).to.equal('isteğe bağli çerezleri reddet');
+    });
+
     it('converts to lowercase', () => {
         expect(cleanButtonText('REJECT ALL')).to.equal('reject all');
     });
@@ -758,6 +1009,11 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Reject All (except Necessary)')).to.equal('reject');
     });
 
+    it('matches plural "non-essentials"', () => {
+        expect(classifyButtonTextRegex('Reject non-essentials')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject non-essential')).to.equal('reject');
+    });
+
     it('matches "do not accept" variants', () => {
         expect(classifyButtonTextRegex('I do not accept')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not accept cookies')).to.equal('reject');
@@ -768,6 +1024,14 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Do Not Sell or Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do Not Share My Personal Information')).to.equal('reject');
         expect(classifyButtonTextRegex('Do not share my data')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reject – do not share/sell')).to.equal('reject');
+        expect(classifyButtonTextRegex('Cookie preferences do not share')).to.equal('other');
+    });
+
+    it('matches Brazilian Portuguese first-person reject variants', () => {
+        expect(classifyButtonTextRegex('Rejeito')).to.equal('reject');
+        expect(classifyButtonTextRegex('Recuso')).to.equal('reject');
+        expect(classifyButtonTextRegex('Rejeito todos os cookies')).to.equal('reject');
     });
 
     it('matches German continue-without-accepting variants', () => {
@@ -833,6 +1097,27 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('同意して続ける')).not.to.equal('reject');
     });
 
+    it('matches Chinese reject buttons', () => {
+        expect(classifyButtonTextRegex('拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('全部拒绝')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒絕所有')).to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
+        expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
+    });
+
+    it('matches Arabic reject buttons', () => {
+        expect(classifyButtonTextRegex('رفض')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكلّ')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض الكل')).to.equal('reject');
+        expect(classifyButtonTextRegex('رفض جميع ملفات تعريف الارتباط')).to.equal('reject');
+        expect(classifyButtonTextRegex('الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الضرورية فقط')).to.equal('reject');
+        expect(classifyButtonTextRegex('قبول الكل')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('تخصيص')).not.to.equal('reject');
+    });
+
     it('matches Danish reject buttons', () => {
         expect(classifyButtonTextRegex('Nej tak')).to.equal('reject');
         expect(classifyButtonTextRegex('Nej, tak')).to.equal('reject');
@@ -844,6 +1129,38 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Læs mere om brugen af cookies på sundhed.dk')).not.to.equal('reject');
     });
 
+    it('matches Turkish reject buttons', () => {
+        expect(classifyButtonTextRegex('Reddet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tümünü Reddet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hepsini reddet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Tüm Çerezleri Reddet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Çerezleri reddet')).to.equal('reject');
+        expect(classifyButtonTextRegex('İsteğe Bağlı Çerezleri Reddet')).to.equal('reject');
+        // defacto.com.tr shows its buttons in capitals
+        expect(classifyButtonTextRegex('İSTEĞE BAĞLI ÇEREZLERİ REDDET')).to.equal('reject');
+        expect(classifyButtonTextRegex('TÜMÜNÜ REDDET')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reddet ve Kapat')).to.equal('reject');
+        expect(classifyButtonTextRegex('Reddediyorum')).to.equal('reject');
+        expect(classifyButtonTextRegex('Kabul Etmiyorum')).to.equal('reject');
+        expect(classifyButtonTextRegex('Kabul Et')).not.to.equal('reject');
+        expect(classifyButtonTextRegex('Reddetme hakkınız hakkında bilgi')).not.to.equal('reject');
+    });
+
+    it('matches Turkish settings buttons', () => {
+        expect(classifyButtonTextRegex('Çerez Ayarları')).to.equal('settings');
+        expect(classifyButtonTextRegex('ÇEREZ TERCİHLERİ')).to.equal('settings');
+        expect(classifyButtonTextRegex('ÇEREZ TERCİHLERİNİ YAPILANDIR')).to.equal('settings');
+        expect(classifyButtonTextRegex('Tanımlama Bilgisi Ayarları')).to.equal('settings');
+        expect(classifyButtonTextRegex('Ayarlar')).to.equal('settings');
+        expect(classifyButtonTextRegex('Çerez Tercihleri')).to.equal('settings');
+        expect(classifyButtonTextRegex('Çerezleri Yönet')).to.equal('settings');
+        expect(classifyButtonTextRegex('Tercihleri yönetin')).to.equal('settings');
+        expect(classifyButtonTextRegex('Seçenekler')).to.equal('settings');
+        expect(classifyButtonTextRegex('Çerez tercihlerini yapılandır')).to.equal('settings');
+        expect(classifyButtonTextRegex('Kişiselleştir')).to.equal('settings');
+        expect(classifyButtonTextRegex('Çerez Politikası')).to.equal('other');
+    });
+
     it('matches Norwegian reject buttons', () => {
         expect(classifyButtonTextRegex('Nei')).to.equal('reject');
         expect(classifyButtonTextRegex('Nei takk')).to.equal('reject');
@@ -853,6 +1170,43 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Bare nødvendige informasjonskapsler')).to.equal('reject');
         expect(classifyButtonTextRegex('Ja')).not.to.equal('reject');
         expect(classifyButtonTextRegex('Les mer om hvordan vi bruker informasjonskapsler')).not.to.equal('reject');
+    });
+
+    it('matches Finnish buttons', () => {
+        expect(classifyButtonTextRegex('Salli vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hyväksy vain välttämättömät evästeet')).to.equal('reject');
+        expect(classifyButtonTextRegex('Vain välttämättömät')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää kaikki')).to.equal('reject');
+        expect(classifyButtonTextRegex('Hylkää')).to.equal('reject');
+        expect(classifyButtonTextRegex('Salli kaikki evästeet')).to.equal('accept');
+        expect(classifyButtonTextRegex('Hyväksy kaikki')).to.equal('accept');
+        expect(classifyButtonTextRegex('Hyväksy')).to.equal('accept');
+        expect(classifyButtonTextRegex('Evästeasetukset')).not.to.equal('reject');
+    });
+
+    it('matches Greek buttons, with and without tonos', () => {
+        const expected: Record<string, string[]> = {
+            reject: [
+                'Απόρριψη',
+                'ΑΠΟΡΡΙΨΗ ΟΛΩΝ',
+                'Απορρίπτω',
+                'Αποδοχή υποχρεωτικών',
+                'Μόνο τα απαραίτητα cookies',
+                'ΜΟΝΟ ΑΠΑΡΑΙΤΗΤΑ',
+                'Συνέχεια χωρίς αποδοχή',
+                'Δε συμφωνώ',
+                'Όχι, ευχαριστώ',
+            ],
+            settings: ['Ρυθμίσεις', 'ΡΥΘΜΙΣΕΙΣ', 'Πληροφορίες και Ρυθμίσεις', 'Διαχείριση cookies', 'Περισσότερες επιλογές'],
+            accept: ['Αποδοχή', 'ΑΠΟΔΟΧΗ ΟΛΩΝ', 'Αποδέχομαι όλα τα cookies', 'Συμφωνώ', 'Να επιτρέπονται όλα', 'Επιτρέπεται η επιλογή'],
+            acknowledge: ['Εντάξει', 'ΕΝΤΑΞΕΙ', 'Το κατάλαβα', 'Κλείσιμο', 'Αποθήκευση επιλογών'],
+            other: ['Απόρρητο', 'Πολιτική cookies', 'Πληροφορίες', 'Πολιτική απορρήτου', 'ΝΑΙ, ΘΕΛΩ', 'Εγγραφή', 'Περισσότερα'],
+        };
+        for (const [label, texts] of Object.entries(expected)) {
+            for (const text of texts) {
+                expect(classifyButtonTextRegex(text), text).to.equal(label);
+            }
+        }
     });
 
     it('matches Russian settings buttons', () => {
@@ -899,6 +1253,13 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Ho entenc')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Entès!')).to.equal('acknowledge');
         expect(classifyButtonTextRegex('Entesos')).to.equal('acknowledge');
+    });
+
+    it('matches Portuguese acknowledge buttons', () => {
+        expect(classifyButtonTextRegex('Ciente')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Estou ciente')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Entendi!')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Eficiente')).to.equal('other');
     });
 
     it('matches Catalan necessary-only buttons as reject', () => {
@@ -997,10 +1358,13 @@ describe('classifyButtonTextRegex with more button labels', () => {
             '確認しました',
             '了解',
             '確認して閉じる',
+            '我知道了',
+            '知道了！',
+            '我了解了',
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('acknowledge');
         }
-        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する']) {
+        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する', '了解更多']) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('acknowledge');
         }
     });
@@ -1415,9 +1779,11 @@ describe('checkHeuristicPatterns without bare accept-all / reject-all labels', (
             'By clicking "Accept all", you agree to the storing of cookies on your device to improve your experience.',
             'By clicking "OK" you allow cookies that help us improve the site.',
             'Settings\nReject non-essential\nAccept all',
+            'Accept all\nReject non-essentials\nManage cookie settings',
             'Accept all cookies',
             'You can choose which cookies you accept.',
             'Example Corp stores cookies on your device to analyse traffic.',
+            'We place cookies on your device to keep the site running and to measure traffic.',
             'We would like your consent to collect data on how you use the site.',
             'Powered by Usercentrics Consent Management',
             'En cliquant sur « Tout accepter », vous acceptez le dépôt de cookies sur votre appareil.',

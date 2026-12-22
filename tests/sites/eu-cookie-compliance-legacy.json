@@ -1,0 +1,17 @@
+{
+    "cmp": "eu-cookie-compliance-legacy",
+    "tests": [
+        {
+            "sites": [
+                "https://www.legapallacanestro.com/",
+                "https://www.drupalcenter.de/",
+                "https://oszk.hu/",
+                "https://www.bankingcheck.de/"
+            ]
+        },
+        {
+            "note": "newer banner markup (.eu-cookie-compliance-content) on a module version that does not set the body.eu-cookie-compliance-popup-open class",
+            "sites": ["http://xanascat.gencat.cat/"]
+        }
+    ]
+}

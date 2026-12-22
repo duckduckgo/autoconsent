@@ -1,0 +1,29 @@
+{
+    "name": "fantask-dk",
+    "vendorUrl": "https://fantask.dk/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?fantask\\.dk/"
+    },
+    "prehideSelectors": ["#cookieOverlay"],
+    "detectCmp": [
+        {
+            "exists": "#cookieOverlay #cookieBtn"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieOverlay"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieOverlay #cookieBtn"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cookieOverlay"
+        }
+    ]
+}

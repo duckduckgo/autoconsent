@@ -1,0 +1,10 @@
+{
+    "name": "willer",
+    "vendorUrl": "https://travel.willer.co.jp/",
+    "prehideSelectors": ["#cookie-set"],
+    "detectCmp": [{ "exists": "#cookie-set .cookie-bnr-off" }],
+    "detectPopup": [{ "visible": "#cookie-set" }],
+    "optIn": [{ "waitForThenClick": "#cookie-set .cookie-bnr-off" }],
+    "optOut": [{ "waitForThenClick": "#cookie-set .cookie-bnr-off" }],
+    "test": [{ "wait": 1000 }, { "cookieContains": "ck_permission=" }]
+}

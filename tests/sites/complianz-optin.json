@@ -1,0 +1,24 @@
+{
+    "cmp": "Complianz optin",
+    "tests": [
+        {
+            "sites": ["https://aktienfinder.net/", "https://www.rnoh.nhs.uk/"]
+        },
+        {
+            "note": "Securiti flavor: no reject button, opt out via the preference center. With GPC, the site shows the securiti-gpc-flyout instead.",
+            "sites": ["https://www.jbhunt.com/"]
+        },
+        {
+            "note": "User Local Cookie Consent (ulcc) with the deny button enabled: opt out via .cc-deny.",
+            "sites": ["https://stardust.co.jp/", "https://z-saw.co.jp/"]
+        },
+        {
+            "note": "No deny button, opt out via the Konfigurieren (.cc-configure) settings page.",
+            "sites": ["https://www.maritim.de/"]
+        },
+        {
+            "note": "User Local Cookie Consent (ulcc) with the deny button disabled: the only button grants consent, so the banner is hidden.",
+            "sites": ["https://www.erca.go.jp/", "https://furifu.com/", "https://www.mimatsu-kimono.jp/"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "cmp": "nrcookie",
+    "tests": [
+        {
+            "sites": ["https://www.4barista.dk/", "https://www.lelino.de/"],
+            "note": "Bottom-right banner placed directly in the page body"
+        },
+        {
+            "sites": ["https://www.liberaterra.sk/", "https://www.roces.sk/"],
+            "note": "Bottom-left banner wrapped in .nrcookieparent"
+        }
+    ]
+}

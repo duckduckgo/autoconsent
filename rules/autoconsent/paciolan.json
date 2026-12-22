@@ -1,0 +1,10 @@
+{
+    "name": "paciolan",
+    "vendorUrl": "https://www.paciolan.com/",
+    "prehideSelectors": ["#privacyBanner:has(#privacyInfoText)"],
+    "detectCmp": [{ "exists": "link[href*=\"assets-dynamic.paclive.com/hosts/\"]" }],
+    "detectPopup": [{ "visible": "#privacyBanner[role=\"dialog\"] #privacyInfoText" }],
+    "optIn": [{ "waitForThenClick": "#privacyBanner [data-testid=\"close-modal-button\"]" }],
+    "optOut": [{ "waitForThenClick": "#privacyBanner [data-testid=\"close-modal-button\"]" }],
+    "test": [{ "visible": "#privacyBanner", "check": "none" }]
+}

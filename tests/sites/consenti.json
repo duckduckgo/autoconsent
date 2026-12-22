@@ -1,0 +1,13 @@
+{
+    "cmp": "consenti",
+    "tests": [
+        {
+            "note": "Banner without a reject button: opt-out goes through the preferences modal",
+            "sites": ["https://sadinternetowy.pl/"]
+        },
+        {
+            "note": "Banner with a reject button",
+            "sites": ["https://kidsmagician.co.nz/", "https://uhl.cloud/", "https://consenti.dev/"]
+        }
+    ]
+}

@@ -1,0 +1,48 @@
+{
+    "name": "artglassvista",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?artglassvista\\.(se|com|de|dk)/"
+    },
+    "prehideSelectors": [".cookie_warning"],
+    "detectCmp": [
+        {
+            "exists": ".cookie_warning .cookie_adapt"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie_warning .cookie_adapt"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie_warning .cookie_ok"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie_warning .cookie_adapt"
+        },
+        {
+            "waitForVisible": "#modalcookies #modalcookies_button"
+        },
+        {
+            "click": "#modalcookies input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "click": "#modalcookies #modalcookies_button"
+        },
+        {
+            "waitForVisible": ".cookie_warning",
+            "check": "none",
+            "timeout": 3000
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "agv_cookie=general"
+        }
+    ]
+}

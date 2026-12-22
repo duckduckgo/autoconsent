@@ -1,0 +1,21 @@
+{
+    "cmp": "vevor",
+    "note": "Agree-only notice shown outside the EU; EU visitors get a variant with \"Reject all\" that the rule leaves to the heuristic",
+    "tests": [
+        {
+            "note": "vevor.com shows the Agree-only notice in non-EU regions; EU regions are redirected to the EU variant",
+            "sites": ["https://www.vevor.com/"],
+            "options": { "onlyRegions": ["US", "GB", "CA", "AU", "NO"] }
+        },
+        {
+            "note": "Norwegian site with the same Agree-only notice (\"Bli enige\")",
+            "sites": ["https://www.vevor.co.no/"],
+            "options": { "onlyRegions": ["NO"] }
+        },
+        {
+            "note": "mobile layout of the notice (.cookiePolicy)",
+            "sites": ["https://www.vevor.com/"],
+            "options": { "onlyRegions": ["US", "GB", "CA", "AU", "NO"], "mobile": true }
+        }
+    ]
+}

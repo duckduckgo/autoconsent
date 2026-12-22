@@ -1,0 +1,10 @@
+{
+    "name": "italia-web-toolkit-cookiebar",
+    "vendorUrl": "https://italia.github.io/design-web-toolkit/components/detail/cookiebar.html",
+    "cosmetic": true,
+    "prehideSelectors": [".CookieBar.js-CookieBar"],
+    "detectCmp": [{ "exists": ".CookieBar.js-CookieBar .js-cookieBarAccept" }],
+    "detectPopup": [{ "visible": ".CookieBar.js-CookieBar" }],
+    "optIn": [{ "waitForThenClick": ".CookieBar.js-CookieBar .js-cookieBarAccept" }],
+    "optOut": [{ "hide": ".CookieBar.js-CookieBar" }]
+}

@@ -1,0 +1,28 @@
+{
+    "name": "fortyseven-ch",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?fortyseven\\.ch/"
+    },
+    "prehideSelectors": ["#fs-chn"],
+    "detectCmp": [{ "exists": "#usercentrics-root, #fs-chn" }],
+    "detectPopup": [
+        {
+            "any": [{ "visible": "#fs-chn .fs-cn__link" }, { "visible": ["#usercentrics-root", "[data-testid=uc-container]"] }]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": "#fs-chn" },
+            "then": [{ "waitForThenClick": "#fs-chn .fs-cn__ok" }],
+            "else": [{ "waitForThenClick": ["#usercentrics-root", "[data-testid=uc-accept-all-button]"] }]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "exists": "#fs-chn" },
+            "then": [{ "waitForThenClick": "#fs-chn .fs-cn__link" }]
+        },
+        { "waitForThenClick": ["#usercentrics-root", "[data-testid=uc-deny-all-button]"] }
+    ],
+    "test": [{ "eval": "EVAL_USERCENTRICS_API_6" }]
+}

@@ -1,0 +1,15 @@
+{
+    "name": "cookiesettings-modal",
+    "vendorUrl": "https://www.skolinspektionen.se/",
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": "#cookieModal #cookie-changesettings-btn" }, { "exists": "#cookiesettingsModal #cookie-updatesettings-btn" }],
+    "detectPopup": [{ "visible": "#cookieModal" }],
+    "optIn": [{ "waitForThenClick": "#cookieModal #cookie-acceptsettings-btn" }],
+    "optOut": [
+        { "waitForThenClick": "#cookieModal #cookie-changesettings-btn" },
+        { "waitForVisible": "#cookiesettingsModal #cookie-updatesettings-btn" },
+        { "click": "#cookiesettings input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+        { "waitForThenClick": "#cookiesettingsModal #cookie-updatesettings-btn" }
+    ],
+    "test": [{ "cookieContains": "AcceptCookies=required:1,functional:0,analytical:0" }]
+}
