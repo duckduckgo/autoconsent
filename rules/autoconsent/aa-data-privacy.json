@@ -1,0 +1,31 @@
+{
+    "name": "aa-data-privacy",
+    "cosmetic": true,
+    "prehideSelectors": ["[data-aa-component=\"dataPrivacy\"]"],
+    "detectCmp": [
+        {
+            "exists": "[data-aa-component=\"dataPrivacy\"] .declaration"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#consent:has([data-aa-component=\"dataPrivacy\"])"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-aa-component=\"dataPrivacy\"] [onclick=\"createCookie()\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "[data-aa-component=\"dataPrivacy\"]"
+        }
+    ],
+    "test": [
+        {
+            "visible": "[data-aa-component=\"dataPrivacy\"]",
+            "check": "none"
+        }
+    ]
+}

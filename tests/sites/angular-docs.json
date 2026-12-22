@@ -1,0 +1,17 @@
+{
+    "cmp": "angular-docs",
+    "tests": [
+        {
+            "note": "<docs-cookie-popup> from the angular.dev docs app, also used by its translated forks",
+            "sites": ["https://angular.dev/", "https://angular.jp/", "https://angular.kr/"]
+        },
+        {
+            "note": "<docs-cookie-popup> without the header wrapper around the text",
+            "sites": ["https://angular-docs.ru/"]
+        },
+        {
+            "note": "<app-cookie-popup> from the Angular Material docs app",
+            "sites": ["https://material.angular.dev/", "https://material2-docs-dev.firebaseapp.com/"]
+        }
+    ]
+}
