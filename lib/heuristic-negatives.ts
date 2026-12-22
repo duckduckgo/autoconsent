@@ -88,6 +88,7 @@ const AGE_WORDING = new RegExp(
         '\\b(?:maggiorenne|minorenni|per adulti)\\b|\\bverifica dell.età(?!\\w)',
         // not a bare "未成年人" (minors): cookie banners on adult sites link to parental control pages
         '[满滿]\\s?(?:18|21|十八|二十一)\\s?[周週]?[岁歲]|(?:18|21)\\s?[岁歲]以[上下]',
+        '年[龄齡](?:[验驗][证證]|[确確][认認])|[确確][认認][您你]?的?年[龄齡]',
     ].join('|'),
     'i',
 );
@@ -100,7 +101,7 @@ const DISMISS_END = /[.!?]\s+(?:ok(?:ay)?|got it|i agree|accept)\s*!?\s*$|\[\s*[
 const NOTICE_CONTROL = new RegExp(`${CONSENT_CHOICE.source}|${DISMISS_LINE.source}|${DISMISS_END.source}`, 'im');
 // an age gate's leave button on its own line, or "I am under 18" in the core languages
 const LEAVE_LINE =
-    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10})\s*[!.]?\s*$/im;
+    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10}|(?:退出|[离離][开開])[^\n]{0,10}|我?未[满滿]\s?18\s?[岁歲])\s*[!.]?\s*$/im;
 // a notice's own control: manage or configure cookies, a bare settings button line, or "close this popup"
 const NOTICE_OWN_CONTROL = new RegExp(
     [
@@ -132,6 +133,10 @@ const LEGAL_AGREEMENT =
 const INVESTOR_GATE =
     /\beligible\s+counterpart(?:y|ies)\b|\bnot\s+(?:suitable|intended)\s+for\s+retail\s+(?:clients|investors)\b|\bconfirm\w*\s+(?:that\s+)?(?:you\s+are|i\s+am)\s+an?\s+(?:(?:professional|institutional|qualified|accredited|sophisticated)\s+(?:investor|client)|financial\s+(?:intermediary|advis[eo]r))\b/i;
 
+// a gate in front of the site: "you are about to enter example.com", with a continue button that confirms the entry, not cookies
+const SITE_ENTRY_GATE =
+    /\byou(?:.re| are) about to (?:enter|leave)\b|\bstehst kurz davor\b|\bstehen kurz davor\b|\bsur le point d.entrer\b|\S+に入ります。|[您你]即[将將](?:前往|[进進]入|[离離][开開])/i;
+
 // drop single matches whose context shows the text isn't a consent notice, or whole popups that aren't one
 export const DETECT_CONTEXT_NEGATIVES: ContextNegative[] = [
     // popups with their own age confirmation are age gates, even when they mention cookies; a bare accept doesn't count
@@ -141,6 +146,8 @@ export const DETECT_CONTEXT_NEGATIVES: ContextNegative[] = [
     { name: 'legal-agreement', pattern: LEGAL_AGREEMENT, whole: true, input: 'popup' },
     // an investor eligibility gate may mention cookies, and its decline button must not be clicked as a cookie reject
     { name: 'investor-gate', pattern: INVESTOR_GATE, whole: true, input: 'popup' },
+    // a site entry gate may mention cookies, and its continue button must not be clicked as an acknowledge
+    { name: 'site-entry-gate', pattern: SITE_ENTRY_GATE, whole: true, input: 'popup' },
     // page text next to an age gate, unless a consent control is there too
     { name: 'age-gate', pattern: AGE_WORDING, unless: ageGateUnless(NOTICE_CONTROL), lines: [4, 5], input: 'page' },
     // terms of use need cookie or consent wording; a privacy-policy-only notice needs that or a button

@@ -315,8 +315,27 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
     it('excludes Chinese age gates, but not cookie popups that mention an age limit', () => {
         const ageGate = '您必须年满18岁才能使用本网站。进入本网站即表示您同意使用cookies。\n我已经年满18岁\n退出这里';
         expect(isExcludedPopup(ageGate)).to.be.true;
+        expect(isExcludedPopup(`${ageGate}\n管理Cookie`)).to.be.true;
+        expect(isExcludedPopup('我们使用 Cookie。请确认您的年龄\n同意')).to.be.true;
         const cookiePopup = '我们使用Cookie为您提供最佳体验。\n接受\n拒绝\n管理Cookie\n继续使用即表示您已年满 18 岁。';
         expect(isExcludedPopup(cookiePopup)).to.be.false;
+    });
+});
+
+describe('site entry gates that mention cookies', () => {
+    it('are not detected as cookie popups', () => {
+        const gates = [
+            'You are about to enter example.com.\nContinue\nWe use cookies that help us run the website.',
+            'Du stehst kurz davor, example.com zu betreten.\nFortfahren\nWir nutzen außerdem Cookies, die uns helfen.',
+            "Tu es sur le point d'entrer sur le site example.com.\nContinuer\nNous utilisons des cookies.",
+            'example.comに入ります。\n続ける\nこのサイトはCookieを使用しています。',
+            '您即将前往 example.com。\n继续\n我们正在您的设备上放置 Cookie。',
+        ];
+        for (const text of gates) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
+            const noticeOnly = text.split('\n')[2];
+            expect(checkHeuristicPatterns(noticeOnly, 'popup').patterns.length, noticeOnly).to.be.greaterThan(0);
+        }
     });
 });
 
