@@ -9,47 +9,77 @@
     ],
     "detectPopup": [
         {
-            "visible": "#sd-cmp [role='dialog']",
+            "visible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button",
             "check": "any"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "#sd-cmp button:last-child > [data-sd-override='choiceButtons']"
+            "if": {
+                "visible": "#sd-cmp [role='status'] button, #sd-cmp-dialog-ccpa button",
+                "check": "any"
+            },
+            "then": [
+                {
+                    "click": "#sd-cmp [role='status'] button:last-child, #sd-cmp-dialog-ccpa button:last-child"
+                }
+            ],
+            "else": [
+                {
+                    "waitForThenClick": "#sd-cmp button:last-child > [data-sd-override='choiceButtons']"
+                }
+            ]
         }
     ],
     "optOut": [
         {
             "if": {
-                "visible": "#sd-cmp-dialog-main button:first-child:not(:last-child) > [data-sd-override='choiceButtons']",
+                "visible": "#sd-cmp [role='status'] button, #sd-cmp-dialog-ccpa button",
                 "check": "any"
             },
             "then": [
                 {
-                    "waitForThenClick": "#sd-cmp-dialog-main button:first-child:not(:last-child) > [data-sd-override='choiceButtons']"
+                    "click": "#sd-usnat-optout[aria-checked='false']",
+                    "optional": true
+                },
+                {
+                    "click": "#sd-cmp [role='status'] button:last-child, #sd-cmp-dialog-ccpa button:last-child"
                 }
             ],
             "else": [
                 {
                     "if": {
-                        "visible": "#sd-cmp-dialog-main [data-sd-override='settingsButton'], #sd-cmp-dialog-main strong.purposes[role='button']",
+                        "visible": "#sd-cmp-dialog-main button:first-child:not(:last-child) > [data-sd-override='choiceButtons']",
                         "check": "any"
                     },
                     "then": [
                         {
-                            "click": "#sd-cmp-dialog-main [data-sd-override='settingsButton'], #sd-cmp-dialog-main strong.purposes[role='button']"
-                        },
-                        {
-                            "waitForThenClick": "#sd-cmp [role='dialog'][aria-labelledby*='sd-cmp-title-purposes'] button:first-child:not(:last-child) > [data-sd-override='choiceButtons']"
+                            "waitForThenClick": "#sd-cmp-dialog-main button:first-child:not(:last-child) > [data-sd-override='choiceButtons']"
                         }
                     ],
                     "else": [
                         {
-                            "waitForVisible": "#sd-cmp-dialog-main [data-sd-locked='close'][role='button']",
-                            "check": "any"
-                        },
-                        {
-                            "click": "#sd-cmp-dialog-main [data-sd-locked='close'][role='button']"
+                            "if": {
+                                "visible": "#sd-cmp-dialog-main [data-sd-override='settingsButton'], #sd-cmp-dialog-main strong.purposes[role='button']",
+                                "check": "any"
+                            },
+                            "then": [
+                                {
+                                    "click": "#sd-cmp-dialog-main [data-sd-override='settingsButton'], #sd-cmp-dialog-main strong.purposes[role='button']"
+                                },
+                                {
+                                    "waitForThenClick": "#sd-cmp [role='dialog'][aria-labelledby*='sd-cmp-title-purposes'] button:first-child:not(:last-child) > [data-sd-override='choiceButtons']"
+                                }
+                            ],
+                            "else": [
+                                {
+                                    "waitForVisible": "#sd-cmp-dialog-main [data-sd-locked='close'][role='button']",
+                                    "check": "any"
+                                },
+                                {
+                                    "click": "#sd-cmp-dialog-main [data-sd-locked='close'][role='button']"
+                                }
+                            ]
                         }
                     ]
                 }
