@@ -1,0 +1,10 @@
+{
+    "cmp": "avg-cookiebanner",
+    "tests": [
+        {
+            "note": "the banner reloads the page after a choice, so the self test cannot run",
+            "sites": ["https://www.ommelanderziekenhuis.nl/", "https://www.geldersevallei.nl/", "https://www.werkenbijgeldersevallei.nl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

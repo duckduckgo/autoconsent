@@ -1,0 +1,13 @@
+{
+    "cmp": "imyfone",
+    "tests": [
+        {
+            "sites": ["https://jp.imyfone.com/", "https://de.imyfone.com/", "https://kr.imyfone.com/", "https://www.imyfone.de/"]
+        },
+        {
+            "note": "In Europe this site shows the imyfone-cmp consent modal too, and either rule may act on it",
+            "sites": ["https://www.imyfone.com/"],
+            "options": { "onlyRegions": ["US"] }
+        }
+    ]
+}

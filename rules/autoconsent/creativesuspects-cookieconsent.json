@@ -1,0 +1,46 @@
+{
+    "name": "creativesuspects-cookieconsent",
+    "prehideSelectors": ["#cc_window[data-cc-window]", ".cc-window[class*=\"cc-layout-\"][aria-describedby=\"cookieconsent:desc\"]"],
+    "detectCmp": [
+        {
+            "any": [
+                { "exists": "#cc_window[data-cc-window] [data-cc-action=save-settings]" },
+                { "exists": ".cc-window[aria-describedby=\"cookieconsent:desc\"] .cc-action-save" }
+            ]
+        }
+    ],
+    "detectPopup": [
+        {
+            "any": [
+                { "visible": "#cc_window[data-cc-window] .cc-window-box" },
+                { "visible": ".cc-window[aria-describedby=\"cookieconsent:desc\"] .cc-window-box" }
+            ]
+        }
+    ],
+    "optIn": [
+        {
+            "if": { "exists": "#cc_window[data-cc-window]" },
+            "then": [{ "waitForThenClick": "#cc_window [data-cc-action=accept-all]" }],
+            "else": [{ "waitForThenClick": ".cc-window .cc-action-allow-all" }]
+        }
+    ],
+    "optOut": [
+        {
+            "comment": "v3 markup",
+            "if": { "exists": "#cc_window[data-cc-window]" },
+            "then": [
+                { "click": "#cc_window [data-cc-action=show-settings]", "optional": true },
+                { "waitForVisible": "#cc_window [data-cc-action=save-settings]", "timeout": 2000 },
+                { "click": "#cc_window input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": "#cc_window [data-cc-action=save-settings]" }
+            ],
+            "else": [
+                { "click": ".cc-window .cc-action-show-settings", "optional": true },
+                { "waitForVisible": ".cc-window .cc-action-save", "timeout": 2000 },
+                { "click": ".cc-window .cc-setting input[type=checkbox]:checked:not(:disabled)", "all": true, "optional": true },
+                { "click": ".cc-window .cc-action-save" }
+            ]
+        }
+    ],
+    "test": [{ "cookieContains": "cookieconsent_marketing=declined" }]
+}

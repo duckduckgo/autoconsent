@@ -1,0 +1,29 @@
+{
+    "name": "js-cookie-policy",
+    "cosmetic": true,
+    "prehideSelectors": [".cookie-policy:has(.js-cookie-policy__button)"],
+    "detectCmp": [
+        {
+            "exists": ".cookie-policy .js-cookie-policy__button"
+        },
+        {
+            "exists": ".cookie-policy .js-cookie-policy__close",
+            "negated": true
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie-policy .js-cookie-policy__button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie-policy .js-cookie-policy__button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".cookie-policy:has(.js-cookie-policy__button)"
+        }
+    ]
+}

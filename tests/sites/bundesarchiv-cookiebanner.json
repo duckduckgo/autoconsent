@@ -1,0 +1,24 @@
+{
+    "cmp": "bundesarchiv-cookiebanner",
+    "tests": [
+        {
+            "note": "Tablist variant: preferences with an acceptSelection button",
+            "sites": [
+                "https://www.bundesarchiv.de/",
+                "https://www.stasi-mediathek.de/",
+                "https://www.ddr-im-blick.de/",
+                "https://www.bundesbildstelle.de/"
+            ]
+        },
+        {
+            "note": "Minimal variant: deny and acceptTracking buttons",
+            "sites": [
+                "https://www.deutsches-museum.de/flugwerft-schleissheim",
+                "https://modernisierung.deutsches-museum.de/",
+                "https://www.landesmusikakademie-berlin.de/",
+                "https://albertinen-zentrum-altersmedizin.de/",
+                "https://hospital-logiserve.de/"
+            ]
+        }
+    ]
+}

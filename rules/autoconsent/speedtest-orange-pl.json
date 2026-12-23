@@ -1,0 +1,15 @@
+{
+    "name": "speedtest-orange-pl",
+    "vendorUrl": "https://speedtest.orange.pl/",
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://speedtest\\.orange\\.pl/"
+    },
+    "prehideSelectors": [".opl-cookie-control"],
+    "detectCmp": [{ "exists": ".opl-cookie-control .opl-cookie-control__message" }],
+    "detectPopup": [{ "visible": ".opl-cookie-control .opl-cookie-control__message" }],
+    "optIn": [{ "waitForThenClick": ".opl-cookie-control a.close" }],
+    "optOut": [{ "waitForThenClick": ".opl-cookie-control a.close" }],
+    "test": [{ "cookieContains": "ALLOW_COOKIES=" }]
+}

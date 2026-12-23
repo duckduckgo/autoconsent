@@ -1,0 +1,38 @@
+{
+    "name": "ntv.com.tr",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ntv\\.com\\.tr/"
+    },
+    "prehideSelectors": [".bar-inner"],
+    "detectCmp": [
+        {
+            "exists": ".bar-inner"
+        },
+        {
+            "cookieContains": "isPolicyCookieForAllPage",
+            "negated": true
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".bar-inner > button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".bar-inner > button",
+            "retry": 3
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".bar-inner > button",
+            "retry": 3
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "isPolicyCookieForAllPage"
+        }
+    ]
+}

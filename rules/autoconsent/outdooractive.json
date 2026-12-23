@@ -4,7 +4,8 @@
     "prehideSelectors": [".oax_cookie_consent_modal"],
     "detectCmp": [
         {
-            "exists": ".oax_cookie_consent_modal .oax-cookie-consent-select-necessary"
+            "exists": ".oax_cookie_consent_modal .oax-cookie-consent-select-necessary, script[src*='/oax_head.js'], script[src*='/oam_head.js']",
+            "comment": "the loader script exists before the popup renders, so heuristics do not click it too early"
         }
     ],
     "detectPopup": [
@@ -22,7 +23,7 @@
     "optOut": [
         {
             "waitForThenClick": ".oax_cookie_consent_modal .oax-cookie-consent-select-necessary",
-            "retry": 5,
+            "retry": 10,
             "retryInterval": 500,
             "comment": "the modal fades in before its buttons work"
         }
@@ -32,6 +33,9 @@
             "waitForVisible": ".oax_cookie_consent_modal .oax-cookie-consent-select-necessary",
             "timeout": 2000,
             "check": "none"
+        },
+        {
+            "cookieContains": "%22categories%22%3A%5B%22required%22%5D"
         }
     ]
 }

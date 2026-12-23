@@ -1,0 +1,13 @@
+{
+    "cmp": "van-der-valk",
+    "tests": [
+        {
+            "note": "first layer has only Accept and a settings toggle; opt-out saves the settings with marketing off",
+            "sites": ["https://www.valkadventskalender.nl/"]
+        },
+        {
+            "note": "first layer has a Weigeren (decline) button",
+            "sites": ["https://www.hotelakersloot.nl/", "https://www.valkexclusief.nl/"]
+        }
+    ]
+}

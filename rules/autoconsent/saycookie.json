@@ -1,0 +1,9 @@
+{
+    "name": "saycookie",
+    "prehideSelectors": ["#saycookie:has(#gimmecookie[aria-labelledby=\"confirm-label\"])"],
+    "detectCmp": [{ "exists": "#saycookie #gimmecookie[aria-labelledby=\"confirm-label\"]" }],
+    "detectPopup": [{ "visible": "#saycookie" }],
+    "optIn": [{ "waitForThenClick": "#saycookie #gimmecookie" }],
+    "optOut": [{ "waitForThenClick": "#saycookie #gimmecookie[aria-labelledby=\"confirm-label\"]" }],
+    "test": [{ "waitForVisible": "#saycookie", "check": "none", "timeout": 1000 }]
+}

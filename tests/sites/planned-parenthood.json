@@ -1,0 +1,19 @@
+{
+    "cmp": "planned-parenthood",
+    "tests": [
+        {
+            "note": "the site reloads after the opt-out, so the self-test result does not arrive",
+            "sites": ["https://www.plannedparenthoodaction.org/"],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "the site reloads after the opt-out and then shows a CookieConsent v3 banner, which the cookieconsent3 rule handles in a second run",
+            "sites": ["https://ppactionbuild.org/"],
+            "options": {
+                "expectedRuns": 2
+            }
+        }
+    ]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "nikkatsu",
+    "vendorUrl": "https://www.nikkatsu.com/",
+    "cosmetic": false,
+    "runContext": { "urlPattern": "^https?://(www\\.)?nikkatsu\\.com/" },
+    "prehideSelectors": [],
+    "detectCmp": [{ "exists": ".footer__cookie .footer__cookie-close" }],
+    "detectPopup": [{ "visible": ".footer__cookie" }],
+    "optIn": [{ "waitForThenClick": ".footer__cookie .footer__cookie-close" }],
+    "optOut": [{ "waitForThenClick": ".footer__cookie .footer__cookie-close" }],
+    "test": [{ "waitForVisible": ".footer__cookie", "timeout": 1000, "check": "none" }]
+}

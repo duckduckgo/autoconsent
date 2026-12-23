@@ -1,0 +1,56 @@
+{
+    "name": "nortic",
+    "prehideSelectors": ["nortic-cookie-consent-dialog"],
+    "detectCmp": [
+        {
+            "exists": ["nortic-cookie-consent-dialog", ".cc__dialog .cc__actions button.button--text"]
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ["nortic-cookie-consent-dialog", ".cc__dialog"]
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ["nortic-cookie-consent-dialog", ".cc__actions button.button:not(.button--text)"]
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ["nortic-cookie-consent-dialog", ".cc__actions button.button--text"]
+        },
+        {
+            "waitFor": ["nortic-cookie-consent-dialog", ".cc__customize"],
+            "timeout": 2000
+        },
+        {
+            "if": {
+                "exists": ["nortic-cookie-consent-dialog", ".toggle-option:not(.toggle-option--disabled) input.toggleswitch__input:checked"]
+            },
+            "then": [
+                {
+                    "click": [
+                        "nortic-cookie-consent-dialog",
+                        ".toggle-option:not(.toggle-option--disabled) input.toggleswitch__input:checked"
+                    ],
+                    "all": true
+                }
+            ]
+        },
+        {
+            "waitForThenClick": ["nortic-cookie-consent-dialog", ".cc__customize ~ .cc__actions button.button:not(.button--text)"]
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "nortic_cookie_consent="
+        },
+        {
+            "cookieContains": "%22analytics%22%3Afalse"
+        },
+        {
+            "cookieContains": "%22marketing%22%3Afalse"
+        }
+    ]
+}

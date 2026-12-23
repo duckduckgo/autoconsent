@@ -1,0 +1,13 @@
+{
+    "name": "oyo-co-jp",
+    "vendorUrl": "https://www.oyo.co.jp/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?oyo\\.co\\.jp/"
+    },
+    "prehideSelectors": ["#cookieNotice.c_cookie"],
+    "detectCmp": [{ "exists": "#cookieNotice.c_cookie .c_cookie--close" }],
+    "detectPopup": [{ "visible": "#cookieNotice.c_cookie" }],
+    "optIn": [{ "waitForThenClick": "#cookieNotice .c_cookie--btn" }],
+    "optOut": [{ "waitForThenClick": "#cookieNotice .c_cookie--close" }],
+    "test": [{ "cookieContains": "user_cookie_consent=1" }]
+}

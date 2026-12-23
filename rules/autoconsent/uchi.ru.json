@@ -1,0 +1,21 @@
+{
+    "name": "uchi.ru",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?uchi\\.ru/" },
+    "prehideSelectors": ["._UCHI_COOKIE__widget"],
+    "detectCmp": [{ "any": [{ "exists": "script[src*='static.uchi.ru/files/cookies/']" }, { "exists": "._UCHI_COOKIE__widget" }] }],
+    "detectPopup": [
+        {
+            "comment": "the loader script is only injected without consent; the banner itself appears 1s after the window load event, often after detection has ended",
+            "any": [{ "exists": "script[src*='static.uchi.ru/files/cookies/']" }, { "visible": "._UCHI_COOKIE__widget" }]
+        }
+    ],
+    "optIn": [{ "waitForThenClick": "._UCHI_COOKIE__wrap:not(._UCHI_COOKIE__wrap--fake) ._UCHI_COOKIE__button", "timeout": 30000 }],
+    "optOut": [
+        {
+            "comment": "notice-only banner: the only control is an acknowledging OK",
+            "waitForThenClick": "._UCHI_COOKIE__wrap:not(._UCHI_COOKIE__wrap--fake) ._UCHI_COOKIE__button",
+            "timeout": 30000
+        }
+    ],
+    "test": [{ "waitForVisible": "._UCHI_COOKIE__widget", "check": "none", "timeout": 3000 }, { "cookieContains": "cookieConsent=true" }]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "simplehuman-com",
+    "tests": [
+        {
+            "note": "simplehuman.com holds the banner until its region chooser is dismissed; the UK store shows it at once in the UK",
+            "sites": ["https://www.simplehuman.co.uk/"],
+            "options": { "onlyRegions": ["GB"] }
+        }
+    ]
+}

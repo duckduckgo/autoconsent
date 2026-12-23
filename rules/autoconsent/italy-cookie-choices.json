@@ -1,0 +1,10 @@
+{
+    "name": "italy-cookie-choices",
+    "vendorUrl": "https://wordpress.org/plugins/italy-cookie-choices/",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookieChoiceInfo.bannerStyle"],
+    "detectCmp": [{ "exists": "#cookieChoiceInfo.bannerStyle .contentStyle .italybtn" }],
+    "detectPopup": [{ "visible": "#cookieChoiceInfo.bannerStyle" }],
+    "optIn": [{ "waitForThenClick": "#cookieChoiceInfo #cookieChoiceDismiss" }],
+    "optOut": [{ "hide": "#cookieChoiceInfo.bannerStyle" }]
+}

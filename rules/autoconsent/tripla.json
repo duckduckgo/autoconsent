@@ -1,0 +1,26 @@
+{
+    "name": "tripla",
+    "vendorUrl": "https://tripla.io/",
+    "cosmetic": true,
+    "prehideSelectors": ["#tripla-cookie-consent"],
+    "detectCmp": [
+        {
+            "exists": "#tripla-cookie-consent button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#tripla-cookie-consent button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#tripla-cookie-consent button"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#tripla-cookie-consent"
+        }
+    ]
+}

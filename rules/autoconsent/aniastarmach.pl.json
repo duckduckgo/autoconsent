@@ -1,0 +1,20 @@
+{
+    "name": "aniastarmach.pl",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?aniastarmach\\.pl/"
+    },
+    "prehideSelectors": [".ivn-GCManager__consent"],
+    "detectCmp": [{ "exists": ".ivn-GCManager__consent .ivn-js-gcm-preferences" }],
+    "detectPopup": [{ "visible": ".ivn-GCManager__consent .ivn-js-gcm-preferences" }],
+    "optIn": [{ "waitForThenClick": ".ivn-GCManager__consent .ivn-js-gcm-accept" }],
+    "optOut": [
+        { "waitForThenClick": ".ivn-GCManager__consent .ivn-js-gcm-preferences" },
+        { "waitForVisible": ".ivn-GCManager__preferences .ivn-js-gcm-save-preferences" },
+        {
+            "if": { "exists": ".ivn-GCManager__preferences-option input[type=checkbox]:checked:not(:disabled)" },
+            "then": [{ "click": ".ivn-GCManager__preferences-option input[type=checkbox]:checked:not(:disabled)", "all": true }]
+        },
+        { "click": ".ivn-GCManager__preferences .ivn-js-gcm-save-preferences" }
+    ],
+    "test": [{ "waitForVisible": ".ivn-GCManager__consent, .ivn-GCManager__preferences", "check": "none", "timeout": 2000 }]
+}

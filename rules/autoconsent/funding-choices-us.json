@@ -1,0 +1,26 @@
+{
+    "name": "funding-choices-us",
+    "prehideSelectors": [".fc-ccpa-root .fc-confirmation-dialog"],
+    "detectCmp": [{ "exists": ".fc-ccpa-root" }],
+    "detectPopup": [
+        {
+            "any": [
+                { "visible": ".fc-ccpa-root .fc-dns-link" },
+                { "visible": [".fc-ccpa-root + div", "#ft-reg-bubble .ft-reg-message-button"] }
+            ]
+        }
+    ],
+    "optOut": [
+        {
+            "if": { "visible": ".fc-ccpa-root .fc-dns-link" },
+            "then": [{ "waitForThenClick": ".fc-ccpa-root .fc-dns-link" }],
+            "else": [{ "waitForThenClick": [".fc-ccpa-root + div", "#ft-reg-bubble .ft-reg-message-button"] }]
+        },
+        { "waitForThenClick": ".fc-ccpa-root .fc-cta-opt-out" }
+    ],
+    "optIn": [{ "hide": ".fc-ccpa-root" }, { "click": [".fc-ccpa-root + div", "#ft-reg-bubble .ft-reg-bubble-close"], "optional": true }],
+    "test": [
+        { "waitForVisible": ".fc-ccpa-root .fc-dns-link", "check": "none", "timeout": 2000 },
+        { "waitForVisible": [".fc-ccpa-root + div", "#ft-reg-bubble .ft-reg-message-button"], "check": "none", "timeout": 2000 }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "cmp": "taunton",
+    "tests": [
+        {
+            "sites": [
+                "https://www.greenbuildingadvisor.com/",
+                "https://www.finegardening.com/",
+                "https://www.finehomebuilding.com/",
+                "https://www.finewoodworking.com/",
+                "https://www.threadsmagazine.com/"
+            ]
+        },
+        {
+            "note": "the site shows no consent popup in the US",
+            "sites": ["https://www.keepcraftalive.org/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

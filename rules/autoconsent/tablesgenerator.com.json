@@ -1,0 +1,37 @@
+{
+    "name": "tablesgenerator.com",
+    "vendorUrl": "https://tablesgenerator.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?tablesgenerator\\.com/"
+    },
+    "prehideSelectors": [".consent-dialog"],
+    "detectCmp": [
+        {
+            "exists": ".consent-dialog .consent-dialog__bottom"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".consent-dialog"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".consent-dialog__middle + .consent-dialog__bottom .consent-dialog__btn:last-child"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".consent-dialog__middle + .consent-dialog__bottom .consent-dialog__btn:first-child"
+        },
+        {
+            "waitForThenClick": ".consent-dialog__choices-panel + .consent-dialog__bottom .consent-dialog__btn-main"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "tg-5j4w=[\"essential\"]"
+        }
+    ]
+}

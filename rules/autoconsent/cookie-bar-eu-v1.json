@@ -1,0 +1,14 @@
+{
+    "name": "cookie-bar-eu-v1",
+    "vendorUrl": "https://cookie-bar.eu/",
+    "cosmetic": true,
+    "prehideSelectors": ["#cookie-bar:has(> #cookie-bar-button-no)"],
+    "detectCmp": [
+        { "exists": "#cookie-bar > #cookie-bar-button-no" },
+        { "exists": "#cookie-bar-prompt #cookie-bar-browsers" },
+        { "exists": "#cookiebar-save-customized", "negated": true }
+    ],
+    "detectPopup": [{ "visible": "#cookie-bar" }],
+    "optIn": [{ "waitForThenClick": "#cookie-bar > #cookie-bar-button" }],
+    "optOut": [{ "hide": "#cookie-bar, #cookie-bar-prompt" }]
+}

@@ -1,0 +1,9 @@
+{
+    "name": "cookiewosa",
+    "prehideSelectors": ["#cookiewosa"],
+    "detectCmp": [{ "exists": "#cookiewosa #cookiewosaCloser" }],
+    "detectPopup": [{ "exists": "#cookiewosa #cookiewosaCloser" }, { "cookieContains": "hidecookiewosa=1", "negated": true }],
+    "optIn": [{ "waitForThenClick": "#cookiewosaCloser" }],
+    "optOut": [{ "waitForThenClick": "#cookiewosaCloser" }],
+    "test": [{ "cookieContains": "hidecookiewosa=1" }]
+}

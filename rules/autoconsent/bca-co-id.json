@@ -1,0 +1,10 @@
+{
+    "name": "bca.co.id",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?bca\\.co\\.id/" },
+    "prehideSelectors": ["#popup-cookie"],
+    "detectCmp": [{ "exists": "#popup-cookie button[aria-label*='cookies']" }],
+    "detectPopup": [{ "visible": "#popup-cookie" }],
+    "optIn": [{ "waitForThenClick": "#popup-cookie button[aria-label*='cookies']" }],
+    "optOut": [{ "waitForThenClick": "#popup-cookie button[aria-label*='cookies']", "retry": 5, "retryInterval": 500 }],
+    "test": [{ "visible": "#popup-cookie", "check": "none" }]
+}

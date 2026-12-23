@@ -1,0 +1,50 @@
+{
+    "name": "cnnbrasil",
+    "vendorUrl": "https://www.cnnbrasil.com.br/",
+    "comment": "The site shows its own OK-only cookie notice and, in some regions, a Google Funding Choices dialog that loads seconds later. After opt-out, the engine rejects the Funding Choices dialog itself; opt-in still accepts it here.",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?cnnbrasil\\.com\\.br/"
+    },
+    "prehideSelectors": ["#gdpr-banner .gdpr-container"],
+    "detectCmp": [
+        {
+            "exists": "#gdpr-banner .gdpr-container .btn-agree button"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#gdpr-banner .gdpr-container"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#gdpr-banner .gdpr-container .btn-agree button"
+        },
+        {
+            "waitFor": ".fc-dialog-container .fc-cta-consent",
+            "timeout": 8000,
+            "optional": true
+        },
+        {
+            "click": ".fc-dialog-container .fc-cta-consent",
+            "optional": true
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#gdpr-banner .gdpr-container .btn-agree button"
+        },
+        {
+            "waitForVisible": "#gdpr-banner .gdpr-container",
+            "check": "none",
+            "timeout": 2000,
+            "optional": true
+        }
+    ],
+    "test": [
+        {
+            "visible": "#gdpr-banner .gdpr-container",
+            "check": "none"
+        }
+    ]
+}

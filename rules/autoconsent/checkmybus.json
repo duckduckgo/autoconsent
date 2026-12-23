@@ -1,0 +1,15 @@
+{
+    "name": "checkmybus",
+    "vendorUrl": "https://www.checkmybus.com/",
+    "prehideSelectors": ["#cc-banner.gdpr-overlay"],
+    "detectCmp": [{ "exists": "#cc-banner #gdpr-c-pref" }],
+    "detectPopup": [{ "visible": "#cc-banner #gdpr-c-pref" }],
+    "optIn": [{ "waitForThenClick": "#cc-banner #gdpr-c-acpt" }],
+    "optOut": [
+        { "waitFor": "#truendo_container", "timeout": 10000 },
+        { "waitForThenClick": "#cc-banner #gdpr-c-pref" },
+        { "waitForThenClick": "#truendo_container [data-cy=action-button-necessary]" },
+        { "waitForVisible": "#cc-banner", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "%22marketing%22%3Afalse" }]
+}

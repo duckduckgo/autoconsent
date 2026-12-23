@@ -1,0 +1,14 @@
+{
+    "name": "joom",
+    "vendorUrl": "https://www.joom.com/",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?joom\\.com/" },
+    "prehideSelectors": ["[data-testid=\"CookieBannerConditionalWrapper\"]"],
+    "detectCmp": [{ "exists": "[data-testid=\"CookieBannerConditionalWrapper\"] [class*=\"rejectLink\"]" }],
+    "detectPopup": [{ "visible": "[data-testid=\"CookieBannerConditionalWrapper\"]" }],
+    "optIn": [{ "waitForThenClick": "[data-testid=\"CookieBannerConditionalWrapper\"] [class*=\"buttonContainer\"] button" }],
+    "optOut": [
+        { "waitForThenClick": "[data-testid=\"CookieBannerConditionalWrapper\"] [class*=\"rejectLink\"]" },
+        { "waitForVisible": "[data-testid=\"CookieBannerConditionalWrapper\"]", "check": "none", "timeout": 2000, "optional": true }
+    ],
+    "test": [{ "visible": "[data-testid=\"CookieBannerConditionalWrapper\"]", "check": "none" }]
+}

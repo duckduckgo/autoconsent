@@ -1,0 +1,9 @@
+{
+    "cmp": "nzxt.com",
+    "tests": [
+        {
+            "note": "the banner is shown on the international locale pages (EU/UK visitors land there); the root US storefront has none",
+            "sites": ["https://nzxt.com/en-intl", "https://nzxt.com/de-intl"]
+        }
+    ]
+}

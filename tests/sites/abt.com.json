@@ -1,0 +1,16 @@
+{
+    "cmp": "abt.com",
+    "note": "/help/ pages are left out: the site's own close and accept handlers do not run there, so the notice stays open even after a real click.",
+    "tests": [
+        {
+            "note": "The site serves a Cloudflare block page in DE, FR and NL, also through Oxylabs.",
+            "sites": ["https://www.abt.com/"],
+            "options": { "skipRegions": ["DE", "FR", "NL"] }
+        },
+        {
+            "note": "Same notice on mobile; the site blocks DE, FR and NL.",
+            "sites": ["https://www.abt.com/"],
+            "options": { "skipRegions": ["DE", "FR", "NL"], "mobile": true }
+        }
+    ]
+}

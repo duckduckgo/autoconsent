@@ -1,0 +1,9 @@
+{
+    "cmp": "favi",
+    "note": "the consent cookie is HttpOnly, so the self test checks that the popup is gone",
+    "tests": [
+        {
+            "sites": ["https://favi.it/", "https://favi.cz/", "https://favi.pl/"]
+        }
+    ]
+}

@@ -1,0 +1,14 @@
+{
+    "cmp": "nst-gdpr-consent",
+    "tests": [
+        {
+            "note": "Accept-only banner from the nst-gdpr-consent-wp WordPress plugin; rejecting is only possible on the site's privacy page, so the rule hides the banner",
+            "sites": ["https://ewo.ch/"]
+        },
+        {
+            "note": "Same banner; these sites' tag manager shows it to US visitors only intermittently or not at all. zeiss-neutra.ch is the Italian variant",
+            "sites": ["https://emmencenter.ch/", "https://bigla.ch/", "https://zeiss-neutra.ch/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}

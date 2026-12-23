@@ -1,0 +1,29 @@
+{
+    "name": "zapisanisobie-pl",
+    "vendorUrl": "https://zapisanisobie.pl/",
+    "cosmetic": true,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?zapisanisobie\\.pl/"
+    },
+    "prehideSelectors": ["#kremowka"],
+    "detectCmp": [
+        {
+            "exists": "#kremowka"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#kremowka"
+        }
+    ],
+    "optIn": [
+        {
+            "hide": "#kremowka"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#kremowka"
+        }
+    ]
+}

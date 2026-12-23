@@ -1,0 +1,22 @@
+{
+    "name": "cuboss",
+    "vendorUrl": "https://cuboss.se/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?cuboss\\.(se|com)/"
+    },
+    "prehideSelectors": [".cb_privacy_options"],
+    "detectCmp": [{ "exists": ".cb_privacy_options .pr-done" }],
+    "detectPopup": [{ "visible": ".cb_privacy_options" }],
+    "optIn": [{ "waitForThenClick": ".cb_privacy_options .pr-done" }],
+    "optOut": [
+        { "waitForThenClick": ".cb_privacy_options .pr-edit" },
+        { "waitForVisible": ".cb_privacy_options .privacy_options" },
+        {
+            "click": ".cb_privacy_options .pr-status.g:not(.disabled), .cb_privacy_options .pr-status.f:not(.disabled)",
+            "all": true,
+            "optional": true
+        },
+        { "waitForThenClick": ".cb_privacy_options .pr-done" }
+    ],
+    "test": [{ "exists": ".cb_privacy_options .pr-status.g.disabled" }, { "exists": ".cb_privacy_options .pr-status.f.disabled" }]
+}

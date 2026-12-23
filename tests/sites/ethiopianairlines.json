@@ -1,0 +1,10 @@
+{
+    "cmp": "ethiopianairlines.com",
+    "tests": [
+        {
+            "note": "The site auto-accepts and hides the banner outside GDPR-like countries, so the popup only shows in Europe.",
+            "sites": ["https://www.ethiopianairlines.com/"],
+            "options": { "onlyRegions": ["DE", "GB", "FR", "CH"] }
+        }
+    ]
+}

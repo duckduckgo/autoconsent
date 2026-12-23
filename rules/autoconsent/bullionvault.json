@@ -1,0 +1,46 @@
+{
+    "name": "bullionvault",
+    "runContext": {
+        "urlPattern": "^https?://([\\w-]+\\.)?bullionvault\\.(com|co\\.uk|de|es|fr|it|pl|jp)/"
+    },
+    "prehideSelectors": [".navigation__cookies"],
+    "detectCmp": [
+        {
+            "exists": ".navigation__cookies button[data-target='#modal-cookieprefs']"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".navigation__cookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".navigation__cookies button[onclick*='acceptAllCookies']"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".navigation__cookies button[data-target='#modal-cookieprefs']"
+        },
+        {
+            "waitForVisible": "#modal-cookieprefs input[value='noCookies']"
+        },
+        {
+            "click": "#modal-cookieprefs input[value='noCookies']"
+        },
+        {
+            "waitForThenClick": "#modal-cookieprefs .save-cookie-button",
+            "retry": 3
+        },
+        {
+            "waitForVisible": ".navigation__cookies",
+            "check": "none"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "allowThirdPartyCookies=0"
+        }
+    ]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "wbgroup-pl",
+    "tests": [
+        {
+            "note": "notice-only footer bar whose close link reloads the page, so opt-in skips the self-test",
+            "sites": ["https://www.wbgroup.pl/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}

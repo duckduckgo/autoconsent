@@ -1,0 +1,32 @@
+{
+    "name": "abacus.ai",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?abacus\\.ai/"
+    },
+    "prehideSelectors": ["#homeVisitPopup"],
+    "detectCmp": [
+        {
+            "exists": "#homeVisitPopup #homeVisitPopupDeny"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#homeVisitPopup"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#homeVisitPopupOkay"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#homeVisitPopupDeny"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "_callow1=no"
+        }
+    ]
+}

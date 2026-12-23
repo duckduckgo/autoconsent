@@ -1,0 +1,9 @@
+{
+    "cmp": "italy-cookie-choices",
+    "tests": [
+        {
+            "note": "Legacy Italy Cookie Choices notice bar; its only button is a site-configured dismiss/accept (ACCETTO, Accetta, Chiudi, Ok), so the rule hides it",
+            "sites": ["http://tbwt.com/", "https://www.differenzatra.it/", "http://www.frasiaforismi.com/", "https://www.tviweb.it/"]
+        }
+    ]
+}

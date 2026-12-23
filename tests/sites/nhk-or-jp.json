@@ -1,0 +1,11 @@
+{
+    "cmp": "nhk.or.jp",
+    "note": "Notice-only banner whose only control is a close icon; GDPR regions get a separate Decline/Customize/Accept modal that the heuristic handles",
+    "tests": [
+        {
+            "note": "the notice is shown outside the EEA/UK",
+            "sites": ["https://www3.nhk.or.jp/nhkworld/news/20261204de86176/", "https://www3.nhk.or.jp/nhkworld/en/news/"],
+            "options": { "onlyRegions": ["US", "JP", "CA", "AU"] }
+        }
+    ]
+}

@@ -1,0 +1,41 @@
+{
+    "name": "imyfone-cmp",
+    "vendorUrl": "https://www.imyfone.com/",
+    "cosmetic": false,
+    "prehideSelectors": [".cookie_policy_cmp"],
+    "detectCmp": [
+        {
+            "exists": ".cookie_policy_cmp .cookie-btn-setting"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".cookie_policy_cmp"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".cookie_policy_cmp .btn-accept"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".cookie_policy_cmp .cookie-btn-setting"
+        },
+        {
+            "click": ".cookie_policy_cmp .cookie-setting-checkbox:checked:not([disabled])",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": ".cookie_policy_cmp .btn-submit"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": ".cookie_policy_cmp",
+            "check": "none",
+            "timeout": 3000
+        }
+    ]
+}
