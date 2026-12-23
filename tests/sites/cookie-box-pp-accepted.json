@@ -1,0 +1,13 @@
+{
+    "cmp": "cookie-box-pp-accepted",
+    "tests": [
+        {
+            "sites": ["https://url-decode.com/", "https://flipcoin.net/", "https://speedchecker.io/"]
+        },
+        {
+            "note": "In some regions these sites show a second consent popup after their own cookie box, so autoconsent runs twice.",
+            "sites": ["https://dnschecker.org/", "https://iplocation.io/"],
+            "options": { "expectedRuns": 2 }
+        }
+    ]
+}
