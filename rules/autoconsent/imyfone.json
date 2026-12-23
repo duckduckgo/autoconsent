@@ -20,6 +20,29 @@
     "optOut": [
         {
             "hide": ".base-footer > .cookie-policy"
+        },
+        {
+            "waitForVisible": ".cookie_policy_cmp",
+            "timeout": 3000,
+            "optional": true
+        },
+        {
+            "if": {
+                "visible": ".cookie_policy_cmp"
+            },
+            "then": [
+                {
+                    "waitForThenClick": ".cookie_policy_cmp .cookie-btn-setting"
+                },
+                {
+                    "click": ".cookie_policy_cmp .cookie-setting-checkbox:checked:not([disabled])",
+                    "all": true,
+                    "optional": true
+                },
+                {
+                    "waitForThenClick": ".cookie_policy_cmp .btn-submit"
+                }
+            ]
         }
     ]
 }

@@ -4,30 +4,37 @@
     "runContext": {
         "main": true,
         "frame": false,
-        "urlPattern": "^https?://(www\\.)?simplehuman\\.com/"
+        "urlPattern": "^https?://(www\\.)?simplehuman\\.(com|co\\.uk)/"
     },
-    "prehideSelectors": ["custom-cookie-consent#cookieBubble.banner-show"],
+    "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "custom-cookie-consent#cookieBubble #configureBtn"
+            "exists": "cookie-consent-component dialog.cookie-consent__banner"
         }
     ],
     "detectPopup": [
         {
-            "visible": "custom-cookie-consent#cookieBubble.banner-show #configureBtn"
+            "visible": "cookie-consent-component dialog.cookie-consent__banner"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "custom-cookie-consent#cookieBubble #cookieBubbleAcceptAll"
+            "waitForThenClick": "cookie-consent-component dialog.cookie-consent__banner .cookie-consent__accept"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "custom-cookie-consent#cookieBubble #configureBtn"
+            "waitForThenClick": "cookie-consent-component dialog.cookie-consent__banner .cookie-consent__link"
         },
         {
-            "waitForThenClick": ".custom-cookie-modal #acceptNecessaryBtn"
+            "waitForThenClick": "cookie-consent-component dialog.cookie-consent__dialog [on\\:click='/acceptNecessary']"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "cookie-consent-component dialog[open]",
+            "check": "none",
+            "timeout": 3000
         }
     ]
 }
