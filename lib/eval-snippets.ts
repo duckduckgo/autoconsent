@@ -26,10 +26,18 @@ export const snippets = {
         const cmpData = window.__cmp?.('getCMPData');
         return !!cmpData && typeof cmpData === 'object';
     },
-    EVAL_CONSENTMANAGER_2: () => window.__cmp?.('consentStatus')?.userChoiceExists === false,
+    EVAL_CONSENTMANAGER_2: () => {
+        // while the CMP is still loading, consent status is not final and setConsent calls get overwritten
+        const cmpStatus = window.__cmp?.('getCMPData')?.gppdata?.cmpStatus;
+        if (cmpStatus === 'stub' || cmpStatus === 'loading') return false;
+        return window.__cmp?.('consentStatus')?.userChoiceExists === false;
+    },
     EVAL_CONSENTMANAGER_3: () => __cmp('setConsent', 0),
     EVAL_CONSENTMANAGER_4: () => __cmp('setConsent', 1),
     EVAL_CONSENTMANAGER_5: () => __cmp('consentStatus').userChoiceExists,
+    // the CMP's own pay-or-consent wall is not open
+    EVAL_CONSENTMANAGER_NO_PUR: () => window.__cmp?.('getCMPData')?.purModeActive !== true,
+    EVAL_CONSENTMANAGER_NO_CONTENTPASS: () => !window.CPObject,
     EVAL_CONSENTMANAGER_NCMP_REJECT: () => {
         if (typeof window.__npcmp !== 'function') return false;
         window.__npcmp('reject');
