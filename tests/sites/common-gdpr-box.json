@@ -1,0 +1,14 @@
+{
+    "cmp": "common-gdpr-box",
+    "note": "Japanese tourism sites; the close (x) button only hides the notice without storing consent, so the popup returns on every load",
+    "tests": [
+        {
+            "note": "Vue variant with a .btn-close icon button",
+            "sites": ["http://crossroadfukuoka.jp/", "https://tsushima-story.com/"]
+        },
+        {
+            "note": "jQuery variant with a .js-cookie-policy-close link",
+            "sites": ["https://visitkochijapan.com/en/"]
+        }
+    ]
+}

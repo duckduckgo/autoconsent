@@ -1,0 +1,9 @@
+{
+    "cmp": "tokaikisen.co.jp",
+    "tests": [
+        {
+            "note": "notice-only banner with \"同意する\" (agree) and an icon-only close button; closing stores no state, so the banner returns on every load",
+            "sites": ["https://www.tokaikisen.co.jp/"]
+        }
+    ]
+}

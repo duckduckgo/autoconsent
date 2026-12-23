@@ -1,0 +1,15 @@
+{
+    "cmp": "gleam",
+    "tests": [
+        {
+            "note": "Gleam only shows its consent banner to visitors from Turkey, which CI doesn't cover: test with OXYLABS=1 REGION=TR",
+            "sites": [
+                "https://www.haberturk.com/",
+                "https://www.bloomberght.com/",
+                "https://www.showtv.com.tr/",
+                "https://www.showturk.com.tr/"
+            ],
+            "options": { "onlyRegions": ["TR"] }
+        }
+    ]
+}

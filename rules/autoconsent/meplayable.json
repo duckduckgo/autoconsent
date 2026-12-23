@@ -1,0 +1,13 @@
+{
+    "name": "meplayable",
+    "vendorUrl": "https://meplayable.com/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?meplayable\\.com/" },
+    "prehideSelectors": [".cookie-notice[aria-label='Cookies']"],
+    "detectCmp": [{ "exists": ".cookie-notice[aria-label='Cookies'] button" }],
+    "detectPopup": [{ "visible": ".cookie-notice[aria-label='Cookies'] button" }],
+    "optIn": [{ "waitForThenClick": ".cookie-notice[aria-label='Cookies'] button" }],
+    "optOut": [
+        { "waitForThenClick": ".cookie-notice[aria-label='Cookies'] button", "retry": 5, "retryInterval": 500 },
+        { "waitForVisible": ".cookie-notice[aria-label='Cookies']", "check": "none" }
+    ]
+}

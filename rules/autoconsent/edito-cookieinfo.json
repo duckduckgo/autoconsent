@@ -1,0 +1,32 @@
+{
+    "name": "edito-cookieinfo",
+    "vendorUrl": "https://www.edito.pl/",
+    "prehideSelectors": ["#cookieInfoContainer.show:has(#cookieInfo .acceptRequiredCookies)"],
+    "detectCmp": [
+        {
+            "exists": "#cookieInfoContainer #cookieInfo .acceptRequiredCookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieInfoContainer.show #cookieInfo .acceptRequiredCookies"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookieInfo .acceptAllCookies"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookieInfo .acceptRequiredCookies"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "#cookieInfoContainer.show",
+            "check": "none",
+            "timeout": 2000
+        }
+    ]
+}

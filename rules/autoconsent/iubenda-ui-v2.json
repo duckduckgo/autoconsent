@@ -1,0 +1,66 @@
+{
+    "name": "iubenda-ui-v2",
+    "vendorUrl": "https://www.iubenda.com/",
+    "prehideSelectors": ["tb-banner-wrapper"],
+    "detectCmp": [{ "exists": ["tb-banner-wrapper", ".tb-banner-wrapper"] }],
+    "detectPopup": [{ "visible": ["tb-banner-wrapper", ".tb-banner-wrapper"] }],
+    "optIn": [
+        {
+            "waitForThenClick": [
+                "tb-banner-wrapper",
+                "tb-banner-footer",
+                ".tb-footer-buttons-container > tb-action-button:last-child",
+                "button.accept-button"
+            ],
+            "retry": 5
+        }
+    ],
+    "optOut": [
+        {
+            "if": {
+                "exists": [
+                    "tb-banner-wrapper",
+                    "tb-banner-footer",
+                    ".tb-footer-buttons-container > tb-action-button:first-child",
+                    "button.reject-button"
+                ]
+            },
+            "then": [
+                {
+                    "waitForThenClick": [
+                        "tb-banner-wrapper",
+                        "tb-banner-footer",
+                        ".tb-footer-buttons-container > tb-action-button:first-child",
+                        "button.reject-button"
+                    ],
+                    "retry": 5
+                }
+            ],
+            "else": [
+                {
+                    "if": {
+                        "exists": [
+                            "tb-banner-wrapper",
+                            "tb-tabs-container",
+                            ".tb-header-desktop-row > tb-action-button.close-without-accepting-button",
+                            "button"
+                        ]
+                    },
+                    "then": [
+                        {
+                            "waitForThenClick": [
+                                "tb-banner-wrapper",
+                                "tb-tabs-container",
+                                ".tb-header-desktop-row > tb-action-button.close-without-accepting-button",
+                                "button"
+                            ],
+                            "retry": 5
+                        }
+                    ],
+                    "else": [{ "hide": "tb-banner-wrapper" }]
+                }
+            ]
+        }
+    ],
+    "test": [{ "waitForVisible": ["tb-banner-wrapper", ".tb-banner-wrapper"], "check": "none", "timeout": 3000 }]
+}

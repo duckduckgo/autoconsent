@@ -1,0 +1,33 @@
+{
+    "name": "bitauto",
+    "vendorUrl": "https://www.bitauto.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?bitauto\\.com/"
+    },
+    "prehideSelectors": [".authorize"],
+    "detectCmp": [
+        {
+            "exists": ".authorize .lnk-disagree"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".authorize .lnk-disagree"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".authorize .lnk-agree"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": ".authorize .lnk-disagree"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "save_open_time=ok"
+        }
+    ]
+}

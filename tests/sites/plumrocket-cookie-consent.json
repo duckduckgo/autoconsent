@@ -1,0 +1,39 @@
+{
+    "cmp": "plumrocket-cookie-consent",
+    "tests": [
+        {
+            "note": "Popup (modal-popup) and wall variants, shown with the _show class",
+            "sites": ["https://www.partscentre.co.uk/"]
+        },
+        {
+            "note": "Bottom bar variant (modal-custom with show-without-overlay, no _show class)",
+            "sites": ["https://sarto.de/"]
+        },
+        {
+            "note": "Bottom bar variant without Decline: categories are unchecked and confirmed, which reloads the page, so the self-test message is lost; no popup from the NO, US and AU proxies",
+            "sites": ["https://www.prylstaden.se/"],
+            "options": {
+                "testSelfTest": false,
+                "skipRegions": ["NO", "US", "AU"]
+            }
+        },
+        {
+            "note": "Hyva (Alpine) bottom bar with Decline in the notice",
+            "sites": ["https://www.lawson-his.co.uk/"]
+        },
+        {
+            "note": "Hyva (Alpine) bottom bar with Decline in the notice, which reloads the page, so the self-test message is lost",
+            "sites": ["https://templespa.com/"],
+            "options": {
+                "testSelfTest": false
+            }
+        },
+        {
+            "note": "Hyva (Alpine) bottom bar without Decline: Decline All is clicked in the settings panel, which can reload the page and lose the self-test message; compandsave also has an empty Magento #notice-cookie-block",
+            "sites": ["https://www.drinksupermarket.com/", "https://www.fluance.com/", "https://www.compandsave.com/"],
+            "options": {
+                "testSelfTest": false
+            }
+        }
+    ]
+}

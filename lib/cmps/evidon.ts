@@ -17,7 +17,8 @@ export default class Evidon extends AutoConsentCMPBase {
     }
 
     async detectCmp() {
-        return this.elementExists('#_evidon_banner, #_evidon-barrier-wrapper');
+        // separate queries: a selector list loses the engines' id lookup and scans the whole page
+        return this.elementExists('#_evidon_banner') || this.elementExists('#_evidon-barrier-wrapper');
     }
 
     async detectPopup() {

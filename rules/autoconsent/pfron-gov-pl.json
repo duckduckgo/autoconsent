@@ -1,0 +1,51 @@
+{
+    "name": "pfron-gov-pl",
+    "vendorUrl": "https://www.pfron.gov.pl/",
+    "runContext": {
+        "urlPattern": "^https?://([a-z0-9-]+\\.)?pfron\\.(gov|org)\\.pl/"
+    },
+    "prehideSelectors": ["#cookies-info", ".cookie-law-wrapper"],
+    "detectCmp": [
+        {
+            "exists": "#cookies-info .btn-cookie-close, .cookie-law-wrapper .cookie-law-close"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookies-info .btn-cookie-close, .cookie-law-wrapper .cookie-law-close",
+            "check": "any"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cookies-info .btn-cookie-close, .cookie-law-wrapper .cookie-law-close",
+            "retry": 3,
+            "retryInterval": 500
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cookies-info .btn-cookie-close, .cookie-law-wrapper .cookie-law-close",
+            "retry": 3,
+            "retryInterval": 500
+        }
+    ],
+    "test": [
+        {
+            "if": {
+                "exists": "#cookies-info"
+            },
+            "then": [
+                {
+                    "cookieContains": "cookieInfoSZG=true"
+                }
+            ],
+            "else": [
+                {
+                    "visible": ".cookie-law-wrapper",
+                    "check": "none"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,27 @@
+{
+    "name": "cb-cookie-banner",
+    "cosmetic": true,
+    "prehideSelectors": [
+        "#cb-cookie-banner:has([onclick=\"window.cb_hideCookieBanner()\"]):not(:has(button:not([onclick=\"window.cb_hideCookieBanner()\"]), a.btn:not([onclick=\"window.cb_hideCookieBanner()\"])))"
+    ],
+    "detectCmp": [
+        {
+            "exists": "#cb-cookie-banner:has([onclick=\"window.cb_hideCookieBanner()\"]):not(:has(button:not([onclick=\"window.cb_hideCookieBanner()\"]), a.btn:not([onclick=\"window.cb_hideCookieBanner()\"])))"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cb-cookie-banner:has([onclick=\"window.cb_hideCookieBanner()\"]):not(:has(button:not([onclick=\"window.cb_hideCookieBanner()\"]), a.btn:not([onclick=\"window.cb_hideCookieBanner()\"])))"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cb-cookie-banner [onclick=\"window.cb_hideCookieBanner()\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "#cb-cookie-banner:has([onclick=\"window.cb_hideCookieBanner()\"]):not(:has(button:not([onclick=\"window.cb_hideCookieBanner()\"]), a.btn:not([onclick=\"window.cb_hideCookieBanner()\"])))"
+        }
+    ]
+}

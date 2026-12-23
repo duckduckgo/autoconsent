@@ -1,0 +1,18 @@
+{
+    "name": "viagogo",
+    "vendorUrl": "https://www.viagogo.com/",
+    "runContext": { "urlPattern": "^https?://(www\\.)?viagogo\\.[a-z.]+/" },
+    "prehideSelectors": ["[data-testid=cookie-compliance-banner]"],
+    "detectCmp": [{ "exists": "[data-testid=cookie-compliance-banner]" }],
+    "detectPopup": [{ "visible": "[data-testid=cookie-compliance-banner]" }],
+    "optIn": [{ "waitForThenClick": "[data-testid=cookie-compliance-allow-all-button]" }],
+    "optOut": [
+        { "waitForThenClick": "[data-testid=cookie-compliance-banner] button:not([data-testid])" },
+        { "waitForThenClick": "[data-modal-footer] div:has(~ div [data-testid=cookie-banner-allow-all-button]) > button" }
+    ],
+    "test": [
+        {
+            "cookieContains": "CookieConsent=eyJoYXNTZWxlY3RlZFByZWZlcmVuY2VzIjp0cnVlLCJwcmVmZXJlbmNlcyI6eyJhZHZlcnRpc2luZyI6ZmFsc2UsImFuYWx5dGljcyI6ZmFsc2UsInByZWZlcmVuY2VzIjpmYWxzZX19"
+        }
+    ]
+}

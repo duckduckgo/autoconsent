@@ -1,0 +1,49 @@
+{
+    "name": "riksgalden",
+    "vendorUrl": "https://www.riksgalden.se/",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?riksgalden\\.se/"
+    },
+    "prehideSelectors": ["#cookiesDisclaimer"],
+    "detectCmp": [
+        {
+            "exists": "#cookiesDisclaimer #btnManageCookies"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookiesDisclaimer"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#btnAcceptCookies"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#btnManageCookies"
+        },
+        {
+            "waitForVisible": "#cookiesPopUp #btnSaveCookiesSettings"
+        },
+        {
+            "if": {
+                "exists": "#chkVizzitOK:checked"
+            },
+            "then": [
+                {
+                    "click": "#chkVizzitOK"
+                }
+            ]
+        },
+        {
+            "click": "#btnSaveCookiesSettings"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "RGKAcceptCookie2=NoVizzit"
+        }
+    ]
+}

@@ -1,0 +1,35 @@
+{
+    "name": "imp-gdpr",
+    "vendorUrl": "https://www.klockgiganten.se/",
+    "prehideSelectors": ["[data-role=gdpr-popup]"],
+    "detectCmp": [
+        {
+            "exists": "[data-role=gdpr-popup].show [data-role=allow-selected]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[data-role=gdpr-popup].show"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "[data-role=gdpr-popup] [data-role=allow-all]"
+        }
+    ],
+    "optOut": [
+        {
+            "click": "[data-role=gdpr-popup] [data-role=cookie-type-list] input[type=checkbox]:checked:not(:disabled)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "[data-role=gdpr-popup] [data-role=allow-selected]"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "gdpr_cookie=necessary"
+        }
+    ]
+}

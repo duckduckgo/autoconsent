@@ -1,0 +1,18 @@
+{
+    "cmp": "borlabs",
+    "tests": [
+        {
+            "sites": [
+                "https://www.kesselheld.de/",
+                "https://cocoon-hotels.com/de/cocoon-salzburg/",
+                "https://www.headphonecheck.com/",
+                "https://easy-schule.de/"
+            ],
+            "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "Borlabs Cookie 2.0/2.1: no reject button and no #CookiePrefSave, saved from the preferences panel",
+            "sites": ["https://www.circus-krone.com/", "https://langner-in.de/", "https://bestbion.com/"]
+        }
+    ]
+}

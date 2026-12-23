@@ -1,0 +1,26 @@
+{
+    "name": "busradar",
+    "vendorUrl": "https://www.busradar.com/",
+    "prehideSelectors": ["#cookieWarning"],
+    "detectCmp": [{ "exists": "#cookieWarning #cookie-warning-config-btn" }],
+    "detectPopup": [{ "visible": "#cookieWarning" }],
+    "optIn": [{ "waitForThenClick": "#cookie-warning-accept-btn" }],
+    "optOut": [
+        { "waitForThenClick": "#cookie-warning-config-btn" },
+        { "waitForVisible": "#cookie-warning-save-btn" },
+        {
+            "if": { "exists": "#analysis-switch.checked" },
+            "then": [{ "click": "#analysis-switch" }]
+        },
+        {
+            "if": { "exists": "#ad-switch.checked" },
+            "then": [{ "click": "#ad-switch" }]
+        },
+        { "click": "#cookie-warning-save-btn" }
+    ],
+    "test": [
+        { "cookieContains": "CookieConfiguredOrAccepted=1" },
+        { "cookieContains": "CookieAnalysis=", "negated": true },
+        { "cookieContains": "CookieAd=", "negated": true }
+    ]
+}

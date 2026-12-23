@@ -1,0 +1,43 @@
+{
+    "name": "china-airlines",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?china-airlines\\.com/"
+    },
+    "prehideSelectors": ["[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled)"],
+    "detectCmp": [
+        {
+            "exists": "[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled)"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled)"
+        }
+    ],
+    "optIn": [
+        {
+            "click": "[role=dialog]:has(button[aria-expanded]) input[type=checkbox]:not(:disabled):not(:checked)",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled) > footer button"
+        }
+    ],
+    "optOut": [
+        {
+            "click": "[role=dialog]:has(button[aria-expanded]) input[type=checkbox]:not(:disabled):checked",
+            "all": true,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled) > footer button"
+        }
+    ],
+    "test": [
+        {
+            "waitForVisible": "[role=dialog]:has(button[aria-expanded]):has(input[type=checkbox][aria-readonly=true]:disabled)",
+            "check": "none"
+        }
+    ]
+}

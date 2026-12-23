@@ -1,0 +1,10 @@
+{
+    "name": "hak.hr",
+    "runContext": { "urlPattern": "^https?://m\\.hak\\.hr/" },
+    "prehideSelectors": ["#myCookie"],
+    "detectCmp": [{ "exists": "#myCookie #close" }],
+    "detectPopup": [{ "visible": "#myCookie .modal-content" }],
+    "optIn": [{ "waitForThenClick": "#myCookie a[href*='Razumijem']" }],
+    "optOut": [{ "waitForThenClick": "#myCookie #close" }],
+    "test": [{ "waitForVisible": "#myCookie", "check": "none" }]
+}

@@ -1,0 +1,10 @@
+{
+    "cmp": "berwaldhallen.se",
+    "tests": [
+        {
+            "sites": ["https://www.berwaldhallen.se/", "https://www.berwaldhallen.se/en"],
+            "options": { "testSelfTest": false },
+            "note": "The site reloads the page after the choice is saved, so the self-test message is lost."
+        }
+    ]
+}

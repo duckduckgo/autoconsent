@@ -1,0 +1,19 @@
+{
+    "cmp": "china-airlines",
+    "tests": [
+        {
+            "note": "same popup in every language: Traditional Chinese, Simplified Chinese, English, German, Korean",
+            "sites": [
+                "https://www.china-airlines.com/tw/zh",
+                "https://www.china-airlines.com/cn/zh",
+                "https://www.china-airlines.com/us/en",
+                "https://www.china-airlines.com/de/de",
+                "https://www.china-airlines.com/kr/ko"
+            ]
+        },
+        {
+            "sites": ["https://www.china-airlines.com/tw/zh"],
+            "options": { "mobile": true }
+        }
+    ]
+}

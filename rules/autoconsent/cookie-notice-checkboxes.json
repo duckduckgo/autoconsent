@@ -7,7 +7,7 @@
     "optOut": [
         {
             "if": { "exists": "#cookie-notice #cookie-notice-reject" },
-            "then": [{ "waitForThenClick": "#cookie-notice #cookie-notice-reject" }],
+            "then": [{ "waitForThenClick": "#cookie-notice #cookie-notice-reject", "retry": 3, "retryInterval": 500 }],
             "else": [
                 {
                     "if": {
@@ -20,7 +20,7 @@
                         }
                     ]
                 },
-                { "waitForThenClick": "#cookie-notice #cookie-notice-accept" }
+                { "waitForThenClick": "#cookie-notice #cookie-notice-accept", "retry": 3, "retryInterval": 500 }
             ]
         }
     ],

@@ -1,0 +1,9 @@
+{
+    "cmp": "olfastory",
+    "tests": [
+        {
+            "note": "Site-specific banner, shown in all regions; the root page is French, the /en and /de pages use the same markup",
+            "sites": ["https://www.olfastory.com/", "https://www.olfastory.com/en"]
+        }
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "name": "ebarafoods",
+    "vendorUrl": "https://www.ebarafoods.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ebarafoods\\.com/"
+    },
+    "prehideSelectors": [".consent_c"],
+    "detectCmp": [{ "exists": ".consent_c .consent_c_txt_close" }],
+    "detectPopup": [{ "visible": ".consent_c" }],
+    "optIn": [{ "waitForThenClick": ".consent_c .consent_c_txt_b" }],
+    "optOut": [{ "waitForThenClick": ".consent_c .consent_c_txt_close" }],
+    "test": [{ "waitForVisible": ".consent_c", "check": "none", "timeout": 2000 }]
+}

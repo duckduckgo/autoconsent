@@ -1,0 +1,13 @@
+{
+    "cmp": "cookieblock",
+    "tests": [
+        {
+            "note": "Notice with a configuration link only",
+            "sites": ["https://www.margenlibros.com/", "https://www.libreriafabula.com/"]
+        },
+        {
+            "note": "Notice with an additional Denegar button",
+            "sites": ["https://www.altair.es/"]
+        }
+    ]
+}

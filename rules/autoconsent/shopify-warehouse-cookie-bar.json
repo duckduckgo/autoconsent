@@ -1,0 +1,26 @@
+{
+    "name": "shopify-warehouse-cookie-bar",
+    "vendorUrl": "https://themes.shopify.com/themes/warehouse",
+    "cosmetic": true,
+    "prehideSelectors": ["aside.cookie-bar:has(> .container > .cookie-bar__inner > .cookie-bar__button[data-action=\"accept-terms\"])"],
+    "detectCmp": [
+        {
+            "exists": "aside.cookie-bar > .container > .cookie-bar__inner > .cookie-bar__button[data-action=\"accept-terms\"]"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "aside.cookie-bar > .container > .cookie-bar__inner > .cookie-bar__button[data-action=\"accept-terms\"]"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "aside.cookie-bar > .container > .cookie-bar__inner > .cookie-bar__button[data-action=\"accept-terms\"]"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": "aside.cookie-bar:has(> .container > .cookie-bar__inner > .cookie-bar__button[data-action=\"accept-terms\"])"
+        }
+    ]
+}

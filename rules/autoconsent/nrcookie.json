@@ -1,0 +1,9 @@
+{
+    "name": "nrcookie",
+    "prehideSelectors": [".nrcookie"],
+    "detectCmp": [{ "exists": ".nrcookie #nrcookiedecline" }],
+    "detectPopup": [{ "visible": ".nrcookie" }],
+    "optIn": [{ "waitForThenClick": ".nrcookie #nrcookieaccept" }],
+    "optOut": [{ "waitForThenClick": ".nrcookie #nrcookiedecline" }],
+    "test": [{ "cookieContains": "nrcookie=none" }]
+}

@@ -1,0 +1,26 @@
+{
+    "name": "xenforo-cookie-notice",
+    "vendorUrl": "https://xenforo.com/",
+    "cosmetic": true,
+    "prehideSelectors": [".js-notice.notice--cookie"],
+    "detectCmp": [
+        {
+            "exists": ".js-notice.notice--cookie .js-noticeDismiss"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": ".js-notice.notice--cookie"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".js-notice.notice--cookie .js-noticeDismiss"
+        }
+    ],
+    "optOut": [
+        {
+            "hide": ".js-notice.notice--cookie"
+        }
+    ]
+}

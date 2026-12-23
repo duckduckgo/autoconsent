@@ -1,0 +1,26 @@
+{
+    "cmp": "dsfr-consent-banner",
+    "note": "Consent banners built on the French government design system (DSFR) .fr-consent-banner component; the consent backend and button order vary by site, banners wrapped by Orejime are left to the orejime rule",
+    "tests": [
+        {
+            "note": "Nuxt/Vue DSFR banner without button titles, wording not matched by the heuristic",
+            "sites": ["https://vigieau.gouv.fr/"]
+        },
+        {
+            "note": "DSFR template banner with 'Refuser tous les cookies' button titles",
+            "sites": ["https://siec.education.fr/", "https://conseil-refondation.fr/", "https://choisirleservicepublic.gouv.fr/"]
+        },
+        {
+            "note": "click handlers are attached after the banner is shown",
+            "sites": ["https://www.dossierfacile.fr/", "https://pedagogie.ac-orleans-tours.fr/"]
+        },
+        {
+            "note": "Drupal GDPR cookie consent module, reversed button order and no button titles",
+            "sites": ["https://france-renov.gouv.fr/", "https://www.anah.gouv.fr/"]
+        },
+        {
+            "note": "tarteaucitron backend with a DSFR banner instead of the tarteaucitron alert",
+            "sites": ["https://www.1jeune1solution.gouv.fr/"]
+        }
+    ]
+}

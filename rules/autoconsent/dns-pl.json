@@ -1,0 +1,13 @@
+{
+    "name": "dns.pl",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?dns\\.pl/" },
+    "prehideSelectors": [".dns-cookies"],
+    "detectCmp": [{ "exists": ".dns-cookies" }],
+    "detectPopup": [{ "visible": ".dns-cookies" }],
+    "optIn": [{ "waitForThenClick": ".dns-cookies button", "retry": 10, "retryInterval": 300 }],
+    "optOut": [
+        { "waitForThenClick": ".dns-cookies button", "retry": 10, "retryInterval": 300 },
+        { "waitForVisible": ".dns-cookies", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "cookie-accepted=true" }]
+}

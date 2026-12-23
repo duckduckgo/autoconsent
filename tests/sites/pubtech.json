@@ -1,0 +1,23 @@
+{
+    "cmp": "pubtech",
+    "tests": [
+        {
+            "sites": [
+                "https://www.telefonino.net/",
+                "https://www.agrigentooggi.it/",
+                "https://blog.cliomakeup.com/",
+                "https://www.leccenews24.it/",
+                "https://www.youmath.it/"
+            ]
+        },
+        {
+            "note": "variant without a close button or reject link: rejects by saving the settings view, where all toggles are off",
+            "sites": ["http://bergamotv.ecodibergamo.it/", "https://www.laprovinciadicomo.it/"]
+        },
+        {
+            "note": "the page reloads after rejecting, so the self-test never runs",
+            "sites": ["https://www.chimica-online.it/"],
+            "options": { "testSelfTest": false }
+        }
+    ]
+}
