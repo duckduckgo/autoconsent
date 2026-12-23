@@ -35,7 +35,7 @@ export type ContextNegative = {
     appliesTo?: RegExp[];
 };
 
-// a cookie choice or dismiss control, or consent dialog wording, in the core languages, except a bare accept
+// a cookie choice or dismiss control, or consent dialog wording, in the core languages and Polish, except a bare accept
 const COOKIE_CHOICE = [
     '\\b(?:accept|reject|decline|refuse|deny|allow|manage|customi[sz]e)\\b[^\\n]{0,25}\\bcookies?\\b',
     '\\b(?:reject|decline|deny|refuse) all\\b',
@@ -46,6 +46,8 @@ const COOKIE_CHOICE = [
     '\\b(?:tout )?refuser\\b',
     '\\brechazar(?: todas?)?\\b',
     '\\brifiuta(?: tutti)?\\b',
+    // no \\b after an accented letter: without the u flag it is not a word character
+    '\\bodrzu(?:ć|cam)|\\btylko niezbędne\\b|\\bpotwierdzam wymagane\\b',
     // purposes and vendors as a button or heading line: some consent dialogs ask "under 18?"
     '^[^\\n]{0,40}\\b(?:purposes|finalités|propósitos|zwecke|doeleinden|finalità|vendors|fournisseurs|proveedores|leveranciers|fornitori)(?!\\w)[^\\n]{0,10}$',
     '\\b(?:legitimate (?:business )?interest|intérêt légitime|interés legítimo|berechtigtes interesse|gerechtvaardigd belang|legittimo interesse)\\b',
@@ -63,7 +65,7 @@ const BARE_ACCEPT = [
 const COOKIE_CHOICE_RE = new RegExp(COOKIE_CHOICE, 'im');
 const CONSENT_CHOICE = new RegExp(`${COOKIE_CHOICE}|${BARE_ACCEPT}`, 'im');
 
-// an age limit, an adults-only statement or an age check, in the core languages
+// an age limit, an adults-only statement or an age check, in the core languages and Polish
 const AGE_WORDING = new RegExp(
     [
         '\\b(?:over|above|at least|older than|minimum(?: age of)?)\\s*(?:18|21|eighteen)\\b',
@@ -85,19 +87,22 @@ const AGE_WORDING = new RegExp(
         '\\b(?:mayor(?:es)? de edad|menores de edad|para adultos|verificación de edad)\\b',
         '\\b(?:18|21) anni\\b',
         '\\b(?:maggiorenne|minorenni|per adulti)\\b|\\bverifica dell.età(?!\\w)',
+        // not a bare "18 lat": "od 18 lat" also means "for 18 years"
+        '\\b(?:[us]kończ\\S*|powyżej|co najmniej|masz|mam)\\s18\\.?\\s(?:lat\\b|roku? życia\\b)',
+        '\\b(?:nie)?pełnoletni|\\bdla (?:osób )?dorosłych\\b|\\bweryfikacj\\S+ wieku\\b',
     ].join('|'),
     'i',
 );
 
 // a dismiss or consent button on its own line, as innerText keeps it
 const DISMISS_LINE =
-    /^\s*(?:(?:yes,? )?(?:i )?(?:ok(?:ay)?|accept|agree|allow|decline|deny|reject|refuse|understand|acknowledge(?: the use of cookies)?|got it|understood)(?: all)?(?:,? (?:and|&) (?:continue|close))?(?: non-essential)?|close|dismiss|akzeptieren|zustimmen|verstanden|einverstanden|ablehnen|accepteren|akkoord|weigeren|accepter|j.accepte|d.accord|refuser|fermer|aceptar|acepto|rechazar|entendido|accetto|accetta|rifiuta|ho capito|chiudi)\s*[!.]?\s*$/im;
+    /^\s*(?:(?:yes,? )?(?:i )?(?:ok(?:ay)?|accept|agree|allow|decline|deny|reject|refuse|understand|acknowledge(?: the use of cookies)?|got it|understood)(?: all)?(?:,? (?:and|&) (?:continue|close))?(?: non-essential)?|close|dismiss|akzeptieren|zustimmen|verstanden|einverstanden|ablehnen|accepteren|akkoord|weigeren|accepter|j.accepte|d.accord|refuser|fermer|aceptar|acepto|rechazar|entendido|accetto|accetta|rifiuta|ho capito|chiudi|akceptuję(?: wszystkie)?|(?:ok, )?zgadzam się)\s*[!.]?\s*$/im;
 // a dismiss button at the end of a notice's line, or a close control
 const DISMISS_END = /[.!?]\s+(?:ok(?:ay)?|got it|i agree|accept)\s*!?\s*$|\[\s*[x×]\s*\]|^\s*[x×✕]\s*$/im;
 const NOTICE_CONTROL = new RegExp(`${CONSENT_CHOICE.source}|${DISMISS_LINE.source}|${DISMISS_END.source}`, 'im');
-// an age gate's leave button on its own line, or "I am under 18" in the core languages
+// an age gate's leave button on its own line, or "I am under 18", in the core languages and Polish
 const LEAVE_LINE =
-    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10})\s*[!.]?\s*$/im;
+    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:nie,? )?(?:wyjdź|wychodzę|opuść|opuszczam)(?: [^\n]{0,30})?|mam mniej niż 18 lat|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10})\s*[!.]?\s*$/im;
 // a notice's own control: manage or configure cookies, a bare settings button line, or "close this popup"
 const NOTICE_OWN_CONTROL = new RegExp(
     [
