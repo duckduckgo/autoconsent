@@ -2,7 +2,9 @@
     "cmp": "simplehuman-com",
     "tests": [
         {
-            "sites": ["https://www.simplehuman.com/products/semi-round-open-can-80l"]
+            "note": "simplehuman.com holds the banner until its region chooser is dismissed; the UK store shows it at once in the UK",
+            "sites": ["https://www.simplehuman.co.uk/"],
+            "options": { "onlyRegions": ["GB"] }
         }
     ]
 }

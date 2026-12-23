@@ -1,0 +1,10 @@
+{
+    "cmp": "imyfone-cmp",
+    "tests": [
+        {
+            "note": "The consent modal shows in Europe; the US gets no popup or a cookie notice bar",
+            "sites": ["https://www.topmediai.com/", "https://www.monimaster.com/"],
+            "options": { "onlyRegions": ["GB", "DE", "FR", "NL", "CH", "NO"] }
+        }
+    ]
+}
