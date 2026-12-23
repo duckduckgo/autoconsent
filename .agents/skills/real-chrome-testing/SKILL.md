@@ -55,7 +55,7 @@ node .agents/skills/real-chrome-testing/scripts/test-site.mjs --ext-id <id> --ur
 - **`--no-clear`:** keeps cookies and storage, for example to rerun after the user clicked through a challenge page.
 - **GPC:** the extension doesn't send Global Privacy Control, unlike the proxy harness's default. Keep that in mind when a CMP behaves differently under GPC.
 
-Run tests one at a time: each run clears the profile's cookies.
+Run tests one at a time: each run clears the profile's cookies and site storage.
 
 ## Reading the results
 

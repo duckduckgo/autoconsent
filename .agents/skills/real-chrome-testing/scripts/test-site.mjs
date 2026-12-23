@@ -4,8 +4,8 @@
 //   node test-site.mjs --ext-id <id> --url <url> --out <dir> [--port 9333] [--wait 30]
 //                      [--selectors 'css1,css2'] [--config '{"disabledCmps":["rule"]}'] [--no-clear] [--nav-timeout 45]
 //
-// Before loading, it clears cookies, cache and the URL origin's storage so the run starts fresh (--no-clear keeps
-// them, e.g. to see what a reload after opt-out shows). --config merges into the extension's stored config for this
+// Before loading, it clears every site's cookies, cache and storage in the profile, so the run starts fresh even when
+// the URL redirects to another origin (--no-clear keeps them, e.g. to see what a reload after opt-out shows). --config merges into the extension's stored config for this
 // run only (disabledCmps, heuristicMode, autoAction, ...). The original config is kept in the extension's storage
 // until it is put back, and every run first puts back one an earlier run left behind (after a crash or Ctrl-C).
 // After the page's DOMContentLoaded (or a navigation failure) it takes screenshots at +3 s, +8 s and +<wait> s, and
@@ -163,18 +163,32 @@ try {
         note(`config overrides: ${JSON.stringify(overrides)}`);
     }
 
-    // Report keys that exist before this run, so the new tab's report can be found even if the URL changes.
-    const keysBefore = await worker.evaluate(async () => Object.keys(await chrome.storage.session.get(null)));
-    page = await context.newPage();
     if (!args['no-clear']) {
-        const cdp = await context.newCDPSession(page);
-        await Promise.all([
-            cdp.send('Network.clearBrowserCookies'),
-            cdp.send('Network.clearBrowserCache'),
-            cdp.send('Storage.clearDataForOrigin', { origin: new URL(args.url).origin, storageTypes: 'all' }),
-        ]);
-        await cdp.detach();
+        // Web data only: the extension's own storage is not touched.
+        await worker.evaluate(() =>
+            chrome.browsingData.remove(
+                {},
+                {
+                    cache: true,
+                    cacheStorage: true,
+                    cookies: true,
+                    fileSystems: true,
+                    indexedDB: true,
+                    localStorage: true,
+                    serviceWorkers: true,
+                    webSQL: true,
+                },
+            ),
+        );
+        note('cleared cookies, cache and site storage');
     }
+    // The tab this run opens, so its report isn't confused with another tab on the same URL.
+    const tabIds = () => worker.evaluate(async () => (await chrome.tabs.query({})).map((t) => t.id));
+    const tabsBefore = await tabIds();
+    page = await context.newPage();
+    const newTabs = (await tabIds()).filter((id) => !tabsBefore.includes(id));
+    const tabId = newTabs.length === 1 ? newTabs[0] : null;
+    if (tabId === null) note(`could not tell this run's tab apart (${newTabs.length} new tabs)`);
     page.on('console', (m) => {
         const text = m.text();
         note(`PAGE ${m.type()}: ${text.slice(0, 500)}`);
@@ -214,18 +228,8 @@ try {
 
     const finalUrl = page.url();
     const title = await page.title().catch(() => '?');
-    // This tab's report: by URL, else the one report key that is new since the run began.
     const reports = await worker
-        .evaluate(
-            async ({ url, before }) => {
-                const session = await chrome.storage.session.get(null);
-                const tab = (await chrome.tabs.query({})).find((t) => t.url === url);
-                const fresh = Object.keys(session).filter((k) => k.startsWith('reports-') && !before.includes(k));
-                const k = tab && session[`reports-${tab.id}`] ? `reports-${tab.id}` : fresh.length === 1 ? fresh[0] : null;
-                return k ? session[k] : null;
-            },
-            { url: finalUrl, before: keysBefore },
-        )
+        .evaluate(async (k) => (await chrome.storage.session.get(k))[k] ?? null, `reports-${tabId}`)
         .catch((e) => {
             note(`report lookup failed: ${e.message}`);
             return null;
