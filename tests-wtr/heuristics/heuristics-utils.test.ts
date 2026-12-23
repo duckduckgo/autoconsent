@@ -327,6 +327,44 @@ describe('checkHeuristicPatterns with Arabic popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Serbian, Croatian and Bosnian popups', () => {
+    it('detects cookie notices in Latin and Cyrillic script', () => {
+        const texts = [
+            'Sajt koristi cookie-je (kolačiće) da bi obezbedio dobro korisničko iskustvo.',
+            'Koristimo kolačiće kako bismo personalizirali sadržaj i oglase.',
+            'Ova aplikacija koristi isključivo nužne kolačiće potrebne za njezino pravilno funkcioniranje.',
+            'Koristimo sistem kolačića kako bi vam pružili bolje iskustvo.',
+            'Kolačiće upotrebljavamo kako bismo analizirali promet. Ova stranica upotrebljava kolačiće.',
+            'Ova veb lokacija koristi kolačic\u0301e kako bi osigurala najbolje iskustvo',
+            'Upotrebom ove stranice slažete se s našom upotrebom kolačića.',
+            'Pregledom stranica pristajete na korištenje kolačića.',
+            'Pohrana i/ili pristup podacima na uređaju',
+            'Mi i naši partneri pohranjujemo i/ili pristupamo informacijama na uređaju',
+            'Овај сајт користи колачиће.',
+            'Чување и/или приступ информацијама на уређају',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect policy links, cookie descriptions or unrelated text', () => {
+        for (const text of [
+            'Sajt koristi napredne filtere za pretragu vozila',
+            'Recept za domaće kolačiće sa čokoladom',
+            'Pravila o korištenju kolačića',
+            'Politika kolačića',
+            'Google Analytics koristi ovaj kolačić za razlikovanje korisnika',
+            'Podaci koji se koriste za praćenje kolačića',
+            'Prihvatate uslove korišćenja. Kolačići su u rerni.',
+            'Користимо најновије технологије',
+            'Политика колачића',
+        ]) {
+            expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
+        }
+    });
+});
+
 describe('checkHeuristicPatterns with inputs and context negatives', () => {
     it('runs patterns scoped to an input on that input only', () => {
         const patterns = [{ pattern: /accept all/gi, input: 'popup' as const }];
@@ -889,6 +927,27 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup('You must be of legal age to enter.\nThis site uses cookies.\nClose this popup')).to.be.false;
     });
 
+    it('flags Serbian, Croatian and Bosnian age gates that mention cookies', () => {
+        for (const gate of [
+            'Provjera dobi\nImate li 18 ili više godina?\nDa, imam 18+\nNe',
+            'Ovaj sajt je namenjen isključivo osobama starijim od 18 godina.\nImam 18 ili više godina\nIzlaz',
+            'Sadržaj je namenjen punoletnim korisnicima.\nPrihvatam\nNapusti sajt',
+            'Morate biti punoljetni za pristup stranici.\nUđi\nNe prihvaćam',
+            // a leave button outweighs the cookie controls
+            'Potvrda godina\nDa, imam više od 18 godina\nNemam 18 godina\nPostavke kolačića\nOdbij',
+        ]) {
+            expect(isExcludedPopup(`${gate}\nKoristimo kolačiće radi boljeg iskustva.`), gate).to.be.true;
+        }
+    });
+
+    it('keeps Serbian, Croatian and Bosnian cookie popups that also state an age limit', () => {
+        for (const controls of ['Prihvati\nOdbij', 'Prihvati sve\nSamo nužni', 'Prihvati\nPostavke kolačića', 'U redu\nPrilagodi']) {
+            const popup = `Koristimo kolačiće.\n${controls}\nNastavkom potvrđujete da imate 18 ili više godina.`;
+            expect(isExcludedPopup(popup), controls).to.be.false;
+            expect(checkHeuristicPatterns(popup, 'popup').patterns, controls).not.to.have.length(0);
+        }
+    });
+
     it('flags an age gate with its own leave button even when it offers cookie settings', () => {
         expect(isExcludedPopup('Solo para mayores de edad.\nEntrar\nNo, abandonar sitio\nConfigurar cookies')).to.be.true;
         expect(isExcludedPopup('Alleen voor 18 jaar of ouder.\nIk ben 18+\nIk ben onder 18\nMeer opties')).to.be.true;
@@ -1182,6 +1241,97 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Hyväksy kaikki')).to.equal('accept');
         expect(classifyButtonTextRegex('Hyväksy')).to.equal('accept');
         expect(classifyButtonTextRegex('Evästeasetukset')).not.to.equal('reject');
+    });
+
+    it('classifies Serbian, Croatian and Bosnian buttons', () => {
+        const labels = {
+            reject: [
+                'Odbij',
+                'Odbij sve',
+                'Odbijam',
+                'Odbij i zatvori',
+                'Odbaci sve',
+                'Odbij neobavezne',
+                'Odbij sve kolačiće',
+                'Ne prihvaćam',
+                'Ne prihvatam',
+                'Ne slažem se',
+                'Samo nužni',
+                'Prihvati samo nužne kolačiće',
+                'Prihvaćam samo nužne',
+                'Nastavi bez prihvaćanja',
+                'Ne prodajte moje lične podatke',
+                'Не прихватам',
+            ],
+            settings: [
+                'Postavke',
+                'Postavke kolačića',
+                'Podešavanja',
+                'Napredne postavke kolačića',
+                'Uredi postavke',
+                'Prilagodi',
+                'Više opcija',
+                'Upravljanje opcijama',
+                'Upravljaj kolačićima',
+                'Prikaži detalje',
+                'Подешавања',
+                'Управљај опцијама',
+            ],
+            accept: [
+                'Prihvati',
+                'Prihvati sve',
+                'Prihvatam',
+                'Prihvaćam sve',
+                'Prihvati i zatvori',
+                'Prihvati odabrane',
+                'Dozvoli kolačiće',
+                'Slažem se',
+                'Pristajem',
+                'Прихватам',
+                'Прихвати све',
+                'Сагласан/на сам',
+            ],
+            acknowledge: [
+                'U redu',
+                'Razumem',
+                'Razumijem',
+                'Ok, razumem',
+                'Zatvori',
+                'Potvrdi izbor',
+                'Sačuvaj podešavanja',
+                'Spremi postavke',
+                'Sačuvaj i zatvori',
+                'У реду',
+                'Затвори',
+            ],
+            other: [
+                'Saznajte više',
+                'Politika kolačića',
+                'Kolačiće',
+                'Neophodni',
+                'Popis partnera',
+                'Prihvati i pretplati se',
+                'Сазнајте више',
+            ],
+        };
+        for (const [label, texts] of Object.entries(labels)) {
+            for (const text of texts) {
+                expect(classifyButtonTextRegex(text), text).to.equal(label);
+            }
+        }
+    });
+
+    it('does not acknowledge a Serbian popup that also offers reject or settings', () => {
+        const popup = (...texts: string[]) => {
+            const buttons = texts.map((text) => ({ text }));
+            classifyButtons(buttons);
+            return classifyPopup(buttons);
+        };
+        expect(popup('U redu')).to.equal('tier1');
+        expect(popup('U redu', 'Odbij')).to.equal('reject');
+        expect(popup('U redu', 'Podešavanja')).to.equal('none');
+        expect(popup('Prihvatam')).to.equal('tier2');
+        expect(popup('Сагласан/на сам', 'Управљај опцијама')).to.equal('none');
     });
 
     it('matches Greek buttons, with and without tonos', () => {

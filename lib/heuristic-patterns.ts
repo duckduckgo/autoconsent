@@ -329,6 +329,18 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /^\s*empregamos cookies propias\b/gi,
     /este portal emprega cookies propias ou de terceiros con fins analíticos/gi,
 
+    // Serbian, Croatian, Bosnian (SR/HR/BS), Latin and Cyrillic; "ć" can be "c" and a combining accent
+    // e.g. "koristimo kolačiće", "stranica koristi isključivo nužne kolačiće"; only the plural after "koristi(mo)", as policy
+    // text has "koristi ovaj kolačić" and "koriste se za praćenje kolačića"
+    /\b(?:koristi(?:mo)?|upotrebljava(?:mo)?) (?:[^\s.,;:]+ ){0,2}kolači(?:ć|c\u0301)[ea]/gi,
+    /\bkoristi(?:mo)? cookie/gi,
+    /користи(?:мо)? колачиће/gi,
+    // e.g. "slažete se s našom upotrebom kolačića", "pristajete na korištenje kolačića"
+    /(?:slažete se sa?|suglasni ste sa?|pristajete na|pristaješ na|prihvatate|prihvaćate) (?:\S+ )?(?:upotreb|korišćenj|korištenj)\S* kolači(?:ć|c\u0301)a/gi,
+    // TCF wording, e.g. "pohrana i/ili pristup podacima na uređaju"
+    /i\/ili pristup\S* (?:podacima|informacijama) na uređaju/gi,
+    /и\/или приступ\S* информацијама на уређају/gi,
+
     // Russian (RU)
     // e.g. "мы используем файлы cookie", "сайт использует куки", "используются технологии cookie"
     // note: \w does not match Cyrillic, so these use explicit character ranges
@@ -706,6 +718,22 @@ const REJECT_PATTERNS_POLISH = [
     /^funkcjonalne pliki cookie \(wymagane\)$/,
 ];
 
+const REJECT_PATTERNS_SERBIAN_CROATIAN_BOSNIAN = [
+    // e.g. "odbij", "odbijam sve", "odbij sve kolačiće", "odbij neobavezne", "odbij i zatvori", "odbacite sve"
+    /^(odbij(am|te)?|odbiti|odbaci(te)?)( sve)?( (neobavezne|opcionalne|opcione|dodatne))?( kolačiće)?( i zatvori)?[ !.]*$/is,
+    'odbijanje i zatvaranje',
+
+    // refusals, e.g. "ne prihvaćam", "ne slažem se"
+    /^(ne (prihvaćam|prihvatam|pristajem|slažem se)|не прихватам)[ !.]*$/is,
+    'nastavi bez prihvaćanja',
+
+    // only necessary, e.g. "samo nužni", "prihvati samo nužne kolačiće"; not the bare category label "neophodni"
+    /^((prihvati|prihvaćam|prihvatam) (samo )?|samo )(nužn|neophodn|obavezn)[eio]( kolačiće)?[ !.]*$/is,
+
+    // CCPA "do not sell my personal data"
+    'ne prodajte moje lične podatke',
+];
+
 const REJECT_PATTERNS_RUSSIAN = [
     // отклонить / отказаться / запретить (reject verbs); \w does not match Cyrillic
     /(^|\s)(отклон[а-яё]*|отказ[а-яё]*|откаж[а-яё]*|запрет[а-яё]*|запрещ[а-яё]*)/is,
@@ -767,6 +795,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_PORTUGUESE,
     ...REJECT_PATTERNS_CZECH,
     ...REJECT_PATTERNS_POLISH,
+    ...REJECT_PATTERNS_SERBIAN_CROATIAN_BOSNIAN,
     ...REJECT_PATTERNS_RUSSIAN,
     ...REJECT_PATTERNS_TURKISH,
     ...REJECT_PATTERNS_INDONESIAN,
@@ -970,6 +999,14 @@ export const SETTINGS_PATTERNS = [
     'zmień zgody',
     'zobacz preferencje',
 
+    // Serbian, Croatian, Bosnian (SR/HR/BS), Latin and Cyrillic
+    // e.g. "postavke", "podešavanja kolačića", "napredne postavke kolačića", "prikaži podešavanja"
+    /^((napredne|uredi|promijenite?|promenite|prikaži|pogledaj|otvori|prilagodite?) )?(postavke|podešavanj[ae])( (kolačića|privatnosti|pristanka|privole|saglasnosti))?[ !.]*$/is,
+    /^(prilagodi(te)?|podesi( izbor)?|odaberi|pojedinosti|više (opcija|mogućnosti)|prikaži (detalje|kolačiće|svrhe))[ !.]*$/is,
+    // e.g. "upravljanje opcijama", "upravljajte pristankom"
+    /^(upravljaj(te)?|upravljanje) (kolačićima|opcijama|mogućnostima|uslugama|pristankom|privolama|privolom|saglasnostima|saglasnošću|postavkama|preferencijama)( kolačića)?[ !.]*$/is,
+    /^(подешавања( колачића)?|управљај(те)? (опцијама|могућностима|услугама))[ !.]*$/is,
+
     // Russian (RU)
     // e.g. "настроить", "настройки куки", "параметры конфиденциальности"; \w does not match Cyrillic
     /^\s*((мои|моими|свои|своими)\s+)?(настро[а-яё]+|парамет[а-яё]+|предпочтени[а-яё]+)([\s-]+(мои|моими|свои|своими|файл[а-яё]*|cookie|куки[а-яё]*|конфиденциальност[а-яё]*|согласи[а-яё]*|приватност[а-яё]*))*\s*$/is,
@@ -1137,6 +1174,14 @@ export const ACCEPT_PATTERNS = [
     'zezwól na wybrane',
     'zgoda na wybrane',
 
+    // Serbian, Croatian, Bosnian (SR/HR/BS), Latin and Cyrillic
+    // e.g. "prihvati sve", "prihvaćam", "prihvati i zatvori", "dozvoli kolačiće", "dopusti odabrano"
+    /^(prihvati(te)?|prihvaćam|prihvatam|dozvoli|dopusti|omogući)( (sve|odabrano|odabrane|odabir|izabrano))?( kolačiće)?( i zatvori)?[ !.]*$/is,
+    /^(прихвати( све)?|прихватам)[ !.]*$/is,
+    'prihvatanje i zatvaranje',
+    // "сагласан/на сам" loses its slash in cleanButtonText
+    /^(slažem se|pristajem|pristanak|saglasan sam|сагласанна сам)[ !.]*$/is,
+
     // Russian (RU)
     // e.g. "принять всё", "принять все файлы cookie", "разрешить куки", "я согласен"
     // confirm/save wording (подтвердить, сохранить) is acknowledge, not accept
@@ -1230,6 +1275,16 @@ export const ACKNOWLEDGE_PATTERNS = [
     // Greek (EL), e.g. "εντάξει", "το κατάλαβα", "κλείσιμο", "συνέχεια", "αποθήκευση επιλογών"
     /^(εντ[αά]ξει|(το\s+)?κατ[αά]λαβα|κλε[ιί]σιμο|συν[εέ]χεια|επιβεβα[ιί]ωση)[ !.]*$/is,
     /^αποθ[ηή]κευση\s+(των\s+)?(επιλογ[ωώ]ν|ρυθμ[ιί]σεων|προτιμ[ηή]σεων)$/is,
+
+    // Serbian, Croatian, Bosnian (SR/HR/BS), Latin and Cyrillic
+    // e.g. "u redu", "razumem" / "razumijem", "ok, razumem"
+    /^(ok[ ,.]*)?(u redu|razumem|razumijem)[ !.]*$/is,
+    'zatvori',
+    /^(у реду|затвори)[ !.]*$/is,
+    // e.g. "spremi postavke", "sačuvaj moj izbor", "sačuvaj i zatvori", "potvrdi izbor"
+    /^(spremi|sačuvaj)( (moj|moje))?( (izbor|odabir|izabrano|odabrano|postavke|podešavanja|preference))?( i zatvori)?[ !.]*$/is,
+    'potvrdi izbor',
+    /^(сачувај|потврди изабрано)[ !.]*$/is,
 
     // Russian (RU)
     // e.g. "понятно", "всё понятно", "хорошо", "ясно"; \w does not match Cyrillic

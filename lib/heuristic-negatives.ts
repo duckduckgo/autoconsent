@@ -46,6 +46,8 @@ const COOKIE_CHOICE = [
     '\\b(?:tout )?refuser\\b',
     '\\brechazar(?: todas?)?\\b',
     '\\brifiuta(?: tutti)?\\b',
+    // no "ne prihvaćam" (I do not accept): age gates use it to refuse their terms
+    '\\bodbij(?:am)?\\b|^\\s*(?:prihvati )?samo (?:nužn|neophodn|obavezn)[eio](?: kolačiće)?\\s*$',
     // purposes and vendors as a button or heading line: some consent dialogs ask "under 18?"
     '^[^\\n]{0,40}\\b(?:purposes|finalités|propósitos|zwecke|doeleinden|finalità|vendors|fournisseurs|proveedores|leveranciers|fornitori)(?!\\w)[^\\n]{0,10}$',
     '\\b(?:legitimate (?:business )?interest|intérêt légitime|interés legítimo|berechtigtes interesse|gerechtvaardigd belang|legittimo interesse)\\b',
@@ -63,7 +65,7 @@ const BARE_ACCEPT = [
 const COOKIE_CHOICE_RE = new RegExp(COOKIE_CHOICE, 'im');
 const CONSENT_CHOICE = new RegExp(`${COOKIE_CHOICE}|${BARE_ACCEPT}`, 'im');
 
-// an age limit, an adults-only statement or an age check, in the core languages
+// an age limit, an adults-only statement or an age check, in the core languages, Serbian, Croatian and Bosnian
 const AGE_WORDING = new RegExp(
     [
         '\\b(?:over|above|at least|older than|minimum(?: age of)?)\\s*(?:18|21|eighteen)\\b',
@@ -85,19 +87,21 @@ const AGE_WORDING = new RegExp(
         '\\b(?:mayor(?:es)? de edad|menores de edad|para adultos|verificación de edad)\\b',
         '\\b(?:18|21) anni\\b',
         '\\b(?:maggiorenne|minorenni|per adulti)\\b|\\bverifica dell.età(?!\\w)',
+        '\\bima(?:m|te|ti|š) (?:više od |najmanje |navršenih )?18\\b|\\bstarij(?:[aei]|ima?) od 18\\b|\\bpunolj?et',
+        '\\bprovjera dobi\\b|\\bprovera (?:godina|uzrasta)\\b|\\bpotvrda (?:dobi|godina|starosti|uzrasta)\\b',
     ].join('|'),
     'i',
 );
 
 // a dismiss or consent button on its own line, as innerText keeps it
 const DISMISS_LINE =
-    /^\s*(?:(?:yes,? )?(?:i )?(?:ok(?:ay)?|accept|agree|allow|decline|deny|reject|refuse|understand|acknowledge(?: the use of cookies)?|got it|understood)(?: all)?(?:,? (?:and|&) (?:continue|close))?(?: non-essential)?|close|dismiss|akzeptieren|zustimmen|verstanden|einverstanden|ablehnen|accepteren|akkoord|weigeren|accepter|j.accepte|d.accord|refuser|fermer|aceptar|acepto|rechazar|entendido|accetto|accetta|rifiuta|ho capito|chiudi)\s*[!.]?\s*$/im;
+    /^\s*(?:(?:yes,? )?(?:i )?(?:ok(?:ay)?|accept|agree|allow|decline|deny|reject|refuse|understand|acknowledge(?: the use of cookies)?|got it|understood)(?: all)?(?:,? (?:and|&) (?:continue|close))?(?: non-essential)?|close|dismiss|akzeptieren|zustimmen|verstanden|einverstanden|ablehnen|accepteren|akkoord|weigeren|accepter|j.accepte|d.accord|refuser|fermer|aceptar|acepto|rechazar|entendido|accetto|accetta|rifiuta|ho capito|chiudi|odbij(?:am)?(?: sve)?|prihvati(?: sve)?|prihva(?:ćam|tam)|slažem se|u redu|razum(?:em|ijem)|zatvori)\s*[!.]?\s*$/im;
 // a dismiss button at the end of a notice's line, or a close control
 const DISMISS_END = /[.!?]\s+(?:ok(?:ay)?|got it|i agree|accept)\s*!?\s*$|\[\s*[x×]\s*\]|^\s*[x×✕]\s*$/im;
 const NOTICE_CONTROL = new RegExp(`${CONSENT_CHOICE.source}|${DISMISS_LINE.source}|${DISMISS_END.source}`, 'im');
-// an age gate's leave button on its own line, or "I am under 18" in the core languages
+// an age gate's leave button on its own line, or "I am under 18", in the core languages, Serbian, Croatian and Bosnian
 const LEAVE_LINE =
-    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10})\s*[!.]?\s*$/im;
+    /^\s*(?:(?:no,? )?(?:i )?(?:want to )?(?:leave|exit|verlassen|quitter|sortir|salir|abandonar|esci|uscire|verlaten)\b[^\n]{0,30}|no,? take me away|(?:seite|hier) verlassen|(?:i am|i'm|ich bin|ik ben|je suis|soy|sono) (?:under|unter|onder|jonger dan|menor de(?: edad)?|minorenne|mineur)\b[^\n]{0,10}|(?:ne,? )?(?:napusti|napuštam|izlaz|izađi|nemam 18|imam manje od 18|nisam punoljetan)\b[^\n]{0,30})\s*[!.]?\s*$/im;
 // a notice's own control: manage or configure cookies, a bare settings button line, or "close this popup"
 const NOTICE_OWN_CONTROL = new RegExp(
     [
@@ -107,6 +111,8 @@ const NOTICE_OWN_CONTROL = new RegExp(
         '\\bgestisci(?: i)? cookie|\\bimpostazioni(?: dei| sui)? cookie|\\bpersonalizza(?: i)? cookie',
         '\\bcookie-?instellingen\\b|\\bcookies? beheren\\b|\\bvoorkeuren (?:beheren|aanpassen)\\b',
         '^\\s*(?:customi[sz]e|personnaliser|paramétrer|personalizar|configurar|personalizza|anpassen|aanpassen|meer opties|more options|weitere optionen|plus d.options|más opciones|altre opzioni|manage (?:options|preferences|choices))\\s*$',
+        '\\b(?:postavke|podešavanja) kolačića\\b|\\bupravljaj kolačićima\\b|\\bupravljanje kolačićima\\b',
+        '^\\s*(?:postavke|podešavanja|prilagodi|više opcija|upravljanje opcijama)\\s*$',
         '^\\s*close (?:this|the) (?:popup|banner|notice|message)\\s*$',
     ].join('|'),
     'im',
