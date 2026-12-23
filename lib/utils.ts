@@ -84,11 +84,7 @@ export function copyObject(data: any) {
     return JSON.parse(JSON.stringify(data));
 }
 
-function isSameType(value: unknown, defaultValue: unknown) {
-    return value !== null && typeof value === typeof defaultValue && Array.isArray(value) === Array.isArray(defaultValue);
-}
-
-export function normalizeConfig(providedConfig: any): Config {
+export function normalizeConfig(providedConfig: any, defaults: Record<string, unknown> | null = null): Config {
     const defaultConfig: Config = {
         enabled: true,
         autoAction: 'optOut', // if falsy, the extension will wait for an explicit user signal before opting in/out
@@ -119,15 +115,12 @@ export function normalizeConfig(providedConfig: any): Config {
         detectMultipleCmps: true,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
-    const remoteDefaults = providedConfig.remoteDefaults || {};
-    // only known keys are used: an explicit value wins over a remote default, which wins over the built-in default
+    // only known keys are used: an explicit value wins over `defaults`, which win over the built-in defaults
     for (const key of Object.keys(defaultConfig) as (keyof Config)[]) {
-        if (typeof providedConfig[key] !== 'undefined') {
-            // @ts-expect-error - TS doesn't know that we've checked for undefined
-            updatedConfig[key] = providedConfig[key];
-        } else if (isSameType(remoteDefaults[key], defaultConfig[key])) {
-            // @ts-expect-error - a value of a wrong type is skipped, because it could break the script
-            updatedConfig[key] = remoteDefaults[key];
+        const value = typeof providedConfig[key] !== 'undefined' ? providedConfig[key] : defaults?.[key];
+        if (typeof value !== 'undefined') {
+            // @ts-expect-error - TS doesn't know that the value has the right type for this key
+            updatedConfig[key] = value;
         }
     }
     return updatedConfig;
