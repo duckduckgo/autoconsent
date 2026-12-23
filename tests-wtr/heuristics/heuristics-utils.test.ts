@@ -946,6 +946,49 @@ describe('popup exclusions', () => {
         expect(isExcludedPopup("Prima di entrare: verifica dell'età. Questo sito usa cookie.\nSì\nNo")).to.be.true;
     });
 
+    it('flags Polish age gates that mention cookies', () => {
+        const gates = [
+            // the gate's own leave button wins over its cookie settings
+            'Tylko dla dorosłych\nKliknij „Wejdź”, aby potwierdzić, że jesteś pełnoletni.\nKorzystając ze strony, akceptujesz używanie plików cookie.\n' +
+                'Wejdź\nWyjdź\nZarządzaj plikami cookie\nZapisz wybór\nZaakceptuj wszystko',
+            'Czy masz ukończone 18\u00a0lat? Ta strona używa plików cookie.\nTak\nNie',
+            'Treści dla osób, które ukończyły 18. roku życia. Używamy plików cookie.\nWchodzę\nOpuść stronę',
+            'Weryfikacja wieku\nKorzystamy z plików cookie.\nAkceptuję',
+            'STRONA DLA OSÓB PEŁNOLETNICH\nUżywamy plików cookie.\nOdrzuć wszystkie\nMam mniej niż 18 lat',
+        ];
+        for (const gate of gates) {
+            expect(checkHeuristicPatterns(gate).patterns, gate).to.not.be.empty;
+            expect(excludedBy(gate, 'popup'), gate).to.include('age-gate-popup');
+            expect(hasHeuristicPatterns(gate, 'popup'), gate).to.be.false;
+        }
+    });
+
+    it('does not flag Polish cookie banners, including those on adult sites', () => {
+        const banners = [
+            'Używamy plików cookie, aby ulepszać naszą stronę.\nZaakceptuj wszystko',
+            'Strona tylko dla dorosłych.\nUżywamy plików cookie.\nZaakceptuj wszystkie\nOdrzuć wszystkie',
+            'Wchodząc, potwierdzasz, że masz ukończone 18 lat.\nUżywamy plików cookie.\nTylko niezbędne\nAkceptuję',
+            'Jeśli masz co najmniej 18 lat, pokażemy Ci reklamy. Używamy plików cookie.\nPotwierdzam wymagane\nZgadzam się',
+            // "for 18 years", not an age
+            'Jesteśmy z Wami od 18 lat. Używamy plików cookie.\nAkceptuję',
+        ];
+        for (const banner of banners) {
+            expect(excludedBy(banner, 'popup'), banner).to.be.empty;
+            expect(hasHeuristicPatterns(banner, 'popup'), banner).to.be.true;
+        }
+    });
+
+    it('drops Polish page matches next to an age gate, not next to a consent control', () => {
+        const gate = 'Tylko dla dorosłych.\nTa strona używa plików cookie.\n\nWejdź\nWyjdź';
+        expect(checkHeuristicPatterns(gate).patterns).to.not.be.empty;
+        expect(hasHeuristicPatterns(gate, 'page')).to.be.false;
+        // an age of a third party, not of the visitor
+        expect(hasHeuristicPatterns('Konto dla dziecka poniżej 18 roku życia\nTa strona używa plików cookie.', 'page')).to.be.true;
+        for (const button of ['Zgadzam się', 'OK, zgadzam się', 'AKCEPTUJĘ', 'Akceptuję wszystkie']) {
+            expect(hasHeuristicPatterns(`Tylko dla dorosłych.\nTa strona używa plików cookie.\n\n${button}`, 'page'), button).to.be.true;
+        }
+    });
+
     it('does not flag a cookie notice that states an age and offers essential-only cookies', () => {
         expect(isExcludedPopup('You must be 18+ to use this site.\nWe use cookies to remember your preferences.\nEssential only\nAccept'))
             .to.be.false;
