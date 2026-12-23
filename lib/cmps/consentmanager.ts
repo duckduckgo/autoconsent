@@ -1,3 +1,4 @@
+import { isElementVisible, waitFor } from '../utils';
 import AutoConsentCMPBase from './base';
 
 // Note: JS API is also available:
@@ -20,6 +21,14 @@ export default class ConsentManager extends AutoConsentCMPBase {
         return false;
     }
 
+    // the box is in a shadow root on #cmpwrapper on some sites
+    isBoxVisible(selector = '#cmpbox') {
+        return [...this.elementSelector(selector), ...this.elementSelector(['#cmpwrapper', selector])].some(
+            // contentpass keeps the box at visibility: hidden behind its own wall
+            (el) => isElementVisible(el) && getComputedStyle(el).visibility !== 'hidden',
+        );
+    }
+
     async detectCmp() {
         this.apiAvailable = await this.mainWorldEval('EVAL_CONSENTMANAGER_1');
         if (!this.apiAvailable) {
@@ -30,25 +39,37 @@ export default class ConsentManager extends AutoConsentCMPBase {
     }
 
     async detectPopup() {
-        if (this.elementVisible('#cmpbox .cmpmore', 'any')) {
-            return true;
-        }
-        if (!this.apiAvailable && this.elementVisible('#cmpbox', 'any')) {
+        if (!this.apiAvailable && this.isBoxVisible()) {
             // the box can be shown before the API has finished loading
             this.apiAvailable = await this.mainWorldEval('EVAL_CONSENTMANAGER_1');
         }
-        if (this.apiAvailable) {
+        if (!this.apiAvailable) {
+            return this.elementVisible('#cmpbox .cmpmore', 'any');
+        }
+        // the API can report an existing choice while an opt-out (CCPA-style) notice is still shown
+        if (this.isBoxVisible('#cmpbox .cmpmore')) {
+            // pay-or-consent walls must not be handled
+            return await this.mainWorldEval('EVAL_CONSENTMANAGER_NO_PUR');
+        }
+        const boxVisible = this.isBoxVisible();
+        if (!boxVisible) {
             // wait before making this check because early in the page lifecycle this may incorrectly return
             // true, causing an opt-out when it is not needed.
             await this.wait(500);
-            return await this.mainWorldEval('EVAL_CONSENTMANAGER_2');
         }
-        return false;
+        return (
+            (await this.mainWorldEval('EVAL_CONSENTMANAGER_2')) &&
+            (await this.mainWorldEval('EVAL_CONSENTMANAGER_NO_PUR')) &&
+            // contentpass shows its own pay-or-consent wall instead of the CMP's box, sometimes seconds later
+            (boxVisible || (await this.mainWorldEval('EVAL_CONSENTMANAGER_NO_CONTENTPASS')))
+        );
     }
 
     async optOut() {
         await this.wait(500);
         if (this.apiAvailable) {
+            // a notice that renders after consent is set stays open, so let it render first
+            await waitFor(() => this.isBoxVisible(), 10, 200);
             return await this.mainWorldEval('EVAL_CONSENTMANAGER_3');
         }
 

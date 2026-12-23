@@ -6,11 +6,18 @@
                 "https://www.dastelefonbuch.de/",
                 "https://www.history.de/",
                 "https://www.consentmanager.net/",
-                "https://www.thermador.com/us/",
                 "https://loteriasdominicanas.com/"
             ],
             "options": {
                 "skipRegions": ["US", "GB"]
+            }
+        },
+        {
+            "note": "the site reloads after the choice",
+            "sites": ["https://www.thermador.com/us/"],
+            "options": {
+                "skipRegions": ["US", "GB"],
+                "testSelfTest": false
             }
         },
         {
@@ -19,6 +26,14 @@
             "options": {
                 "onlyRegions": ["GB", "DE", "FR", "NL", "CH", "NO"]
             }
+        },
+        {
+            "note": "the site adds the CMP late, and the CMP API reports gppdata.cmpStatus 'loading' before the popup shows; an opt-out in that phase gets overwritten. Shows the GDPR popup in every region",
+            "sites": ["https://www.easeus.de/"]
+        },
+        {
+            "note": "LGPD/CCPA-style opt-out notice in a shadow root on #cmpwrapper; the API already reports a choice while it is shown. eventim.com.br blocks our regional proxies, so it only loads through Oxylabs",
+            "sites": ["https://www.eventim.com.br/", "https://us.ecoflow.com/"]
         }
     ]
 }
