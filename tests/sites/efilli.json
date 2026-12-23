@@ -15,9 +15,9 @@
             ]
         },
         {
-            "sites": ["https://www.kariyer.net/"],
+            "sites": ["https://www.chip.com.tr/"],
             "options": { "onlyRegions": ["US", "AU", "CA"] },
-            "note": "In the EEA and UK a Google Funding Choices dialog is detected first, so the Efilli banner is handled on the next page load"
+            "note": "In the EEA and UK the site also shows a Google Funding Choices dialog, which could be detected first"
         }
     ]
 }
