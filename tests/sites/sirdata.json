@@ -35,6 +35,20 @@
             "options": {
                 "onlyRegions": ["US"]
             }
+        },
+        {
+            "note": "With GPC, a dialog (kotaku.com, gizmodo.com, dalszoveg.hu) or a corner notice (forocoches.com, turf-fr.com) says the opt-out has been applied automatically. Its only action is \"Close\". The last two show the normal dialog in some US sessions",
+            "sites": [
+                "https://kotaku.com/",
+                "https://gizmodo.com/",
+                "https://www.dalszoveg.hu/",
+                "https://forocoches.com/",
+                "https://www.turf-fr.com/"
+            ],
+            "options": {
+                "gpc": true,
+                "onlyRegions": ["US"]
+            }
         }
     ]
 }

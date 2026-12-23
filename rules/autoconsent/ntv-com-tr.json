@@ -1,37 +1,38 @@
 {
     "name": "ntv.com.tr",
-    "runContext": { "urlPattern": "^https?://(\\w+\\.)?ntv\\.com\\.tr/" },
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?ntv\\.com\\.tr/"
+    },
     "prehideSelectors": [".bar-inner"],
     "detectCmp": [
-        { "exists": ".bar-inner" },
         {
-            "any": [
-                { "cookieContains": "isPolicyCookieForAllPage", "negated": true },
-                { "visible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any" }
-            ]
+            "exists": ".bar-inner"
+        },
+        {
+            "cookieContains": "isPolicyCookieForAllPage",
+            "negated": true
         }
     ],
-    "detectPopup": [{ "visible": ".bar-inner > button, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any" }],
-    "optIn": [
-        { "if": { "visible": ".bar-inner > button" }, "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }] },
-        { "waitForVisible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any", "timeout": 15000, "optional": true },
+    "detectPopup": [
         {
-            "if": { "visible": "#sd-cmp [role='dialog']" },
-            "then": [{ "click": "#sd-cmp button:last-child > [data-sd-override='choiceButtons']" }]
-        },
-        { "if": { "visible": "#sd-cmp [role='status'] button" }, "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }] }
+            "visible": ".bar-inner > button"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": ".bar-inner > button",
+            "retry": 3
+        }
     ],
     "optOut": [
-        { "if": { "visible": ".bar-inner > button" }, "then": [{ "waitForThenClick": ".bar-inner > button", "retry": 3 }] },
-        { "waitForVisible": "#sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "any", "timeout": 15000, "optional": true },
         {
-            "if": { "visible": "#sd-cmp [role='dialog']" },
-            "then": [
-                { "click": "#sd-cmp [data-sd-override='settingsButton']", "optional": true },
-                { "waitForThenClick": "#sd-cmp button:first-child > [data-sd-override='choiceButtons']" }
-            ]
-        },
-        { "if": { "visible": "#sd-cmp [role='status'] button" }, "then": [{ "click": "#sd-cmp [role='status'] button:last-child" }] }
+            "waitForThenClick": ".bar-inner > button",
+            "retry": 3
+        }
     ],
-    "test": [{ "visible": ".bar-inner > button, #sd-cmp [role='dialog'], #sd-cmp [role='status'] button", "check": "none" }]
+    "test": [
+        {
+            "cookieContains": "isPolicyCookieForAllPage"
+        }
+    ]
 }
