@@ -116,6 +116,8 @@ export const DETECT_PATTERN_LITERALS: string[][] = [
     ["auswahl"],
     ["technologien"],
     ["verwenden"],
+    ["cookies"],
+    ["durch die "],
     ["zusätzliche","essenzielle","funktionale","notwendige","erforderliche"],
     ["einwilligung","zustimmung","cookies"],
     ["ablehnen"],

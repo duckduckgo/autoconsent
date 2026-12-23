@@ -1,3 +1,78 @@
+# v19.5.0 (Mon Dec 21 2026)
+
+#### Rules
+
+- Rule update: CPM crawl #5118: hardwareluxx.de [#3808](https://github.com/duckduckgo/autoconsent/pull/3808) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #3157: haberturk.com [#3926](https://github.com/duckduckgo/autoconsent/pull/3926) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: Sirdata [#3906](https://github.com/duckduckgo/autoconsent/pull/3906) ([@mgurgel](https://github.com/mgurgel) [@muodov](https://github.com/muodov))
+- Rule update: add angular-docs [#3925](https://github.com/duckduckgo/autoconsent/pull/3925) ([@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #1396: kariyer.net [#3911](https://github.com/duckduckgo/autoconsent/pull/3911) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #2439: lmu-klinikum.de [#3807](https://github.com/duckduckgo/autoconsent/pull/3807) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #16106: cna.com.tw [#3920](https://github.com/duckduckgo/autoconsent/pull/3920) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule sweep: update specs of 1 rules [#3919](https://github.com/duckduckgo/autoconsent/pull/3919) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: iubenda-ui-v2 [#3918](https://github.com/duckduckgo/autoconsent/pull/3918) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: bigcrunch [#3915](https://github.com/duckduckgo/autoconsent/pull/3915) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #2375: alarabiya.net [#3924](https://github.com/duckduckgo/autoconsent/pull/3924) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #1067: stheadline.com [#3923](https://github.com/duckduckgo/autoconsent/pull/3923) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #2093: nv.ua [#3922](https://github.com/duckduckgo/autoconsent/pull/3922) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- wbd-legal-terms: clear inert before hiding the CNN modal [#3917](https://github.com/duckduckgo/autoconsent/pull/3917) ([@muodov](https://github.com/muodov))
+- Rule sweep: remove 2, update specs of 3 rules [#3912](https://github.com/duckduckgo/autoconsent/pull/3912) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+
+#### Dependencies
+
+- Bump the dev-dependencies group across 1 directory with 9 updates [#3755](https://github.com/duckduckgo/autoconsent/pull/3755) ([@dependabot[bot]](https://github.com/dependabot[bot]))
+
+#### CI / Release Automation
+
+- Post the Tests / Changed files status to the PR head when the head is a merge commit [#3913](https://github.com/duckduckgo/autoconsent/pull/3913) ([@mgurgel](https://github.com/mgurgel))
+- Wait for npm to serve the release before propagating it [#3606](https://github.com/duckduckgo/autoconsent/pull/3606) ([@sammacbeth](https://github.com/sammacbeth) [@muodov](https://github.com/muodov))
+- Enable auto-merge on Windows update PRs and update the app PR text [#3904](https://github.com/duckduckgo/autoconsent/pull/3904) ([@muodov](https://github.com/muodov))
+
+#### Authors: 5
+
+- [@dependabot[bot]](https://github.com/dependabot[bot])
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Marcos Gurgel ([@mgurgel](https://github.com/mgurgel))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
+# v19.4.0 (Fri Dec 18 2026)
+
+#### Rules
+
+- Rule sweep: remove 1, fix 2, update specs of 3 rules [#3908](https://github.com/duckduckgo/autoconsent/pull/3908) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: CPM crawl #17075: irasutoya.com [#3907](https://github.com/duckduckgo/autoconsent/pull/3907) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule sweep: remove 2, replace 1, fix 1, add 1, update specs of 3 rules [#3905](https://github.com/duckduckgo/autoconsent/pull/3905) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule sweep: remove 1, fix 1, update specs of 1 rules [#3909](https://github.com/duckduckgo/autoconsent/pull/3909) ([@daxtheduck](https://github.com/daxtheduck) [@mgurgel](https://github.com/mgurgel))
+- Rule update: funding-choices-us [#3910](https://github.com/duckduckgo/autoconsent/pull/3910) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule update: tamiyausa.com [#3903](https://github.com/duckduckgo/autoconsent/pull/3903) ([@daxtheduck](https://github.com/daxtheduck))
+- Rule sweep: remove 7, fix 1, update specs of 4 rules [#3811](https://github.com/duckduckgo/autoconsent/pull/3811) ([@daxtheduck](https://github.com/daxtheduck) [@sammacbeth](https://github.com/sammacbeth) [@muodov](https://github.com/muodov))
+
+#### Enhancements
+
+- Opt out of a late Funding Choices dialog after another CMP's opt-out [#3457](https://github.com/duckduckgo/autoconsent/pull/3457) ([@muodov](https://github.com/muodov))
+
+#### Performance
+
+- Make generic detectCmp checks cheaper: gate XPaths, split #id lists [#3902](https://github.com/duckduckgo/autoconsent/pull/3902) ([@muodov](https://github.com/muodov))
+- Check generic-stage CMP rules in batches [#3754](https://github.com/duckduckgo/autoconsent/pull/3754) ([@muodov](https://github.com/muodov))
+
+#### CI / Release Automation
+
+- Write rules to features/autoconsent.jsonc in privacy-configuration [#3901](https://github.com/duckduckgo/autoconsent/pull/3901) ([@jonathanKingston](https://github.com/jonathanKingston))
+
+#### Authors: 5
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Jonathan Kingston ([@jonathanKingston](https://github.com/jonathanKingston))
+- Marcos Gurgel ([@mgurgel](https://github.com/mgurgel))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+- Sam Macbeth ([@sammacbeth](https://github.com/sammacbeth))
+
+---
+
 # v19.3.0 (Thu Dec 17 2026)
 
 #### Rules

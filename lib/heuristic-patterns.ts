@@ -55,7 +55,7 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // Google's standard notice: "<site> uses cookies from Google to deliver and enhance the quality of its services"
     /uses cookies from google to deliver/gi,
     /(?:this|our) (?:web)?site.{0,100}cookies/gi,
-    /cookies (?:and|or) .{0,100} technologies/gi,
+    /cookies,? (?:and|or) .{0,100} technologies/gi,
     /such as cookies/gi,
     /read more about.{0,100}cookies/gi,
     /consent to.{0,100}cookies/gi,
@@ -167,6 +167,8 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     /sie.{0,100}können.{0,100}ihre.{0,100}auswahl/gi,
     /und.{0,100}ähnliche.{0,100}technologien/gi,
     /cookies.{0,100}wir.{0,100}verwenden/gi,
+    /(?:verwenden|nutzen|setzen) wir.{0,100}cookies/gi,
+    /durch die (?:weitere )?nutzung.{0,100}cookies/gi,
 
     /(?:nur|nicht).{0,100}(?:zusätzliche|essenzielle|funktionale|notwendige|erforderliche).{0,100}(?:cookies|akzeptieren|erlauben|ablehnen)/gi,
     /weiter.{0,100}(?:ohne|mit).{0,100}(?:einwilligung|zustimmung|cookies)/gi,
