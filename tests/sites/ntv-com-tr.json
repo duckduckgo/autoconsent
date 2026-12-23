@@ -1,0 +1,9 @@
+{
+    "cmp": "ntv.com.tr",
+    "note": "The rule only handles the site's own notice bar, which shows in every region until it is acknowledged. The Funding Choices dialog (EEA, UK) and the Sirdata popups (US) are left to their own rules on the next page load",
+    "tests": [
+        {
+            "sites": ["https://www.ntv.com.tr/"]
+        }
+    ]
+}
