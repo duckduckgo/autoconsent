@@ -1,3 +1,25 @@
+# v19.6.0 (Wed Dec 23 2026)
+
+#### Rules
+
+- consentmanager.net: fix early opt-outs, shadow-root notices and pay-or-consent walls [#3940](https://github.com/duckduckgo/autoconsent/pull/3940) ([@muodov](https://github.com/muodov))
+- Rule update: CPM crawl cluster #1462: der-postillon.com (blogger-cookie-notice|inert, 2 sites) [#3938](https://github.com/duckduckgo/autoconsent/pull/3938) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #3109: dnschecker.org [#3939](https://github.com/duckduckgo/autoconsent/pull/3939) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Heuristics: exclude Polish age gates [#3941](https://github.com/duckduckgo/autoconsent/pull/3941) ([@muodov](https://github.com/muodov))
+- Rule sweep: remove 3, fix 2, add 1, update specs of 2 rules [#3936](https://github.com/duckduckgo/autoconsent/pull/3936) ([@daxtheduck](https://github.com/daxtheduck))
+- Handle the ntv.com.tr notice bar and Sirdata's GPC notice, skip empty Efilli elements [#3935](https://github.com/duckduckgo/autoconsent/pull/3935) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #5745: weahunter.com [#3933](https://github.com/duckduckgo/autoconsent/pull/3933) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM crawl #6390: sinemalar.com [#3930](https://github.com/duckduckgo/autoconsent/pull/3930) ([@daxtheduck](https://github.com/daxtheduck) [@muodov](https://github.com/muodov))
+- Rule update: CPM feedback: abt.com [#3928](https://github.com/duckduckgo/autoconsent/pull/3928) ([@daxtheduck](https://github.com/daxtheduck))
+- Add rule for china-airlines.com [#3934](https://github.com/duckduckgo/autoconsent/pull/3934) ([@muodov](https://github.com/muodov))
+
+#### Authors: 2
+
+- Dax ([@daxtheduck](https://github.com/daxtheduck))
+- Maxim Tsoy ([@muodov](https://github.com/muodov))
+
+---
+
 # v19.5.0 (Mon Dec 21 2026)
 
 #### Rules
