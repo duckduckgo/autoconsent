@@ -298,6 +298,14 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
             '我们使用 cookie 来改善您的浏览体验',
             '本网站使用cookie',
             '我们利用cookies和类似的技术识别您的重复访问和偏好',
+            '我们使用必要的 Cookie 和类似工具提供我们的网站和服务',
+            '我們使用第一方和第三方 Cookie，以提供網站完整功能',
+            '本網站蒐集cookies進行網站行為分析',
+            '按一下按鈕，即表示您同意在您的裝置上儲存 Cookie，以增強網站導覽',
+            '单击“接受所有Cookies”，以增强网站导航',
+            '本公司採用 Cookies 及相類似的技術',
+            'Example 使用 cookie 為您提供更好的用戶體驗',
+            '本站以及 225 家合作伙伴会在您的设备上存储并访问信息',
         ];
         for (const text of texts) {
             expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
@@ -305,7 +313,40 @@ describe('checkHeuristicPatterns with Chinese popups', () => {
     });
 
     it('does not detect unrelated Chinese text', () => {
-        expect(checkHeuristicPatterns('我們使用最新的技術為您提供服務').patterns).to.have.length(0);
+        for (const text of [
+            '我們使用最新的技術為您提供服務',
+            '我们与合作伙伴共同成长。Cookie 是一种小饼干',
+            '接受所有訂單',
+            'Cookie 政策',
+        ]) {
+            expect(checkHeuristicPatterns(text).patterns, text).to.have.length(0);
+        }
+    });
+
+    it('excludes Chinese age gates, but not cookie popups that mention an age limit', () => {
+        const ageGate = '您必须年满18岁才能使用本网站。进入本网站即表示您同意使用cookies。\n我已经年满18岁\n退出这里';
+        expect(isExcludedPopup(ageGate)).to.be.true;
+        expect(isExcludedPopup(`${ageGate}\n管理Cookie`)).to.be.true;
+        expect(isExcludedPopup('我们使用 Cookie。请确认您的年龄\n同意')).to.be.true;
+        const cookiePopup = '我们使用Cookie为您提供最佳体验。\n接受\n拒绝\n管理Cookie\n继续使用即表示您已年满 18 岁。';
+        expect(isExcludedPopup(cookiePopup)).to.be.false;
+    });
+});
+
+describe('site entry gates that mention cookies', () => {
+    it('are not detected as cookie popups', () => {
+        const gates = [
+            'You are about to enter example.com.\nContinue\nWe use cookies that help us run the website.',
+            'Du stehst kurz davor, example.com zu betreten.\nFortfahren\nWir nutzen außerdem Cookies, die uns helfen.',
+            "Tu es sur le point d'entrer sur le site example.com.\nContinuer\nNous utilisons des cookies.",
+            'example.comに入ります。\n続ける\nこのサイトはCookieを使用しています。',
+            '您即将前往 example.com。\n继续\n我们正在您的设备上放置 Cookie。',
+        ];
+        for (const text of gates) {
+            expect(checkHeuristicPatterns(text, 'popup').patterns, text).to.have.length(0);
+            const noticeOnly = text.split('\n')[2];
+            expect(checkHeuristicPatterns(noticeOnly, 'popup').patterns.length, noticeOnly).to.be.greaterThan(0);
+        }
     });
 });
 
@@ -1105,6 +1146,76 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('拒绝所有 cookies')).to.equal('reject');
         expect(classifyButtonTextRegex('接受')).not.to.equal('reject');
         expect(classifyButtonTextRegex('拒绝并关闭账户')).not.to.equal('reject');
+        for (const text of [
+            '拒絕全部',
+            '拒绝Cookies',
+            '拒絕可選的 cookies',
+            '拒絕非必選項目',
+            '拒絕選用 Cookie',
+            '拒絕額外 Cookie',
+            '我拒绝可选的cookies',
+            '仅必要',
+            '僅接受必要',
+            '僅限基本 Cookie',
+            '我只接受必要的 Cookies',
+            '仅继续使用必要的 Cookie',
+            '不同意',
+            '不接受並繼續',
+            '继续但不接受',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('reject');
+        }
+        expect(classifyButtonTextRegex('必要的 Cookie')).to.equal('other');
+    });
+
+    it('matches Chinese settings buttons', () => {
+        for (const text of [
+            '設定',
+            'Cookie 设置',
+            'Cookies設定',
+            '更改 Cookie 設定',
+            '管理偏好設定',
+            '管理首选项',
+            'Cookie 偏好设置',
+            'Cookie 喜好設定',
+            'Cookie 首选项',
+            '隱私權設定',
+            '檢視選項',
+            '管理',
+            '管理 Cookie',
+            '自訂',
+            '自定义 Cookie',
+            '设置Cookie',
+            '管理您的 cookie 偏好',
+            '顯示用途',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('settings');
+        }
+        for (const text of ['Cookie 政策', '管理團隊', '管理您的 Cookie 政策', '隐私政策', '了解更多', '選單']) {
+            expect(classifyButtonTextRegex(text), text).to.equal('other');
+        }
+    });
+
+    it('matches Chinese accept buttons', () => {
+        for (const text of [
+            '接受',
+            '同意',
+            '我接受',
+            '是，我接受',
+            '全部接受',
+            '全部允許',
+            '接受全部',
+            '接受所有 Cookie',
+            '允許所有 Cookies',
+            '我同意并接受所有cookies',
+            '接受並關閉',
+            '同意及關閉',
+        ]) {
+            expect(classifyButtonTextRegex(text), text).to.equal('accept');
+        }
+        for (const text of ['同意，并年满18岁', '接受訂單']) {
+            expect(classifyButtonTextRegex(text), text).to.equal('other');
+        }
     });
 
     it('matches Arabic reject buttons', () => {
@@ -1361,10 +1472,24 @@ describe('classifyButtonTextRegex with more button labels', () => {
             '我知道了',
             '知道了！',
             '我了解了',
+            '我知道了！請關閉提示',
+            '我知道了！请关闭提示',
+            '我瞭解',
+            '關閉',
+            '好的',
+            '確定',
         ]) {
             expect(classifyButtonTextRegex(text), text).to.equal('acknowledge');
         }
-        for (const text of ['Details ausblenden', '同意して閉じる', '確認して同意する', '確認する', '了解更多']) {
+        for (const text of [
+            'Details ausblenden',
+            '同意して閉じる',
+            '確認して同意する',
+            '確認する',
+            '了解更多',
+            '請關閉提示',
+            '我知道了！請關閉廣告',
+        ]) {
             expect(classifyButtonTextRegex(text), text).to.not.equal('acknowledge');
         }
     });
