@@ -1,0 +1,12 @@
+{
+    "name": "mann-ivanov-ferber.ru",
+    "runContext": { "urlPattern": "^https?://(\\w+\\.)?mann-ivanov-ferber\\.ru/" },
+    "detectCmp": [{ "exists": "body > div[style*='z-index: 9999'] > div > a[href$='/help/politika-konfidenczialnosti/']" }],
+    "detectPopup": [{ "visible": "body > div[style*='z-index: 9999'] > div > a[href$='/help/politika-konfidenczialnosti/']" }],
+    "optIn": [{ "waitForThenClick": "body > div[style*='z-index: 9999'] > div[style*='cursor: pointer']" }],
+    "optOut": [
+        { "waitForThenClick": "body > div[style*='z-index: 9999'] > div[style*='cursor: pointer']" },
+        { "waitForVisible": "body > div[style*='z-index: 9999'] > div > a[href$='/help/politika-konfidenczialnosti/']", "check": "none" }
+    ],
+    "test": [{ "cookieContains": "user_cookie_consent=1" }]
+}
