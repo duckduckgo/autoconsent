@@ -1,8 +1,13 @@
 {
     "name": "click.io",
-    "prehideSelectors": ["#cl-consent"],
+    "prehideSelectors": ["#cl-consent:not(.cl-consent-ext-pw):not(.cl-consent-cl-pw)"],
     "detectCmp": [{ "exists": "#cl-consent" }],
-    "detectPopup": [{ "visible": "#cl-consent" }],
+    "detectPopup": [
+        {
+            "visible": "#cl-consent:not(.cl-consent-ext-pw):not(.cl-consent-cl-pw)",
+            "comment": "-pw variants are pay-or-consent / consent-or-register walls, which must not be handled"
+        }
+    ],
     "optIn": [{ "waitForThenClick": "#cl-consent [data-role=\"b_agree\"]" }],
     "optOut": [
         { "waitFor": "#cl-consent [data-role=\"b_options\"]" },

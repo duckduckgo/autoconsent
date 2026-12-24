@@ -4,6 +4,16 @@
         {
             "sites": ["https://www.golfshake.com/", "https://www.shetnews.co.uk/", "https://www.ildolomiti.it/", "https://mixnews.lv/"],
             "options": { "skipRegions": ["US"] }
+        },
+        {
+            "note": "Pay-or-consent and consent-or-register walls (#cl-consent.cl-consent-cl-pw and .cl-consent-ext-pw), whose reject button is \"reject and subscribe\": the rule must leave them to the user.",
+            "sites": [
+                "https://www.medicitalia.it/blog/urologia/3979-prostata-attenti-a-quello-che-si-mangia.html",
+                "https://www.fcinter1908.it/",
+                "https://www.giornalone.it/",
+                "https://www.laleggepertutti.it/"
+            ],
+            "options": { "expectPopupOpen": false, "testOptIn": false, "testOptOut": false, "testSelfTest": false }
         }
     ]
 }
