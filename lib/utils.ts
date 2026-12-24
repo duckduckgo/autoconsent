@@ -84,7 +84,7 @@ export function copyObject(data: any) {
     return JSON.parse(JSON.stringify(data));
 }
 
-export function normalizeConfig(providedConfig: any): Config {
+export function normalizeConfig(providedConfig: any, defaults: Record<string, unknown> | null = null): Config {
     const defaultConfig: Config = {
         enabled: true,
         autoAction: 'optOut', // if falsy, the extension will wait for an explicit user signal before opting in/out
@@ -92,7 +92,7 @@ export function normalizeConfig(providedConfig: any): Config {
         enablePrehide: true,
         enableCosmeticRules: true,
         enableGeneratedRules: true,
-        enableHeuristicDetection: false,
+        enableHeuristicDetection: true,
         enablePopupMutationObserver: false,
         detectRetries: 20,
         isMainWorld: false,
@@ -112,14 +112,15 @@ export function normalizeConfig(providedConfig: any): Config {
         detectionBatchSize: 25,
         enableHeuristicHitTest: false,
         heuristicMode: 'off', // heuristic disabled by default
-        detectMultipleCmps: false,
+        detectMultipleCmps: true,
     };
     const updatedConfig: Config = copyObject(defaultConfig);
-    // filter out any unknown entries
-    for (const key of Object.keys(defaultConfig)) {
-        if (typeof providedConfig[key] !== 'undefined') {
-            // @ts-expect-error - TS doesn't know that we've checked for undefined
-            updatedConfig[key] = providedConfig[key];
+    // only known keys are used: an explicit value wins over `defaults`, which win over the built-in defaults
+    for (const key of Object.keys(defaultConfig) as (keyof Config)[]) {
+        const value = typeof providedConfig[key] !== 'undefined' ? providedConfig[key] : defaults?.[key];
+        if (typeof value !== 'undefined') {
+            // @ts-expect-error - TS doesn't know that the value has the right type for this key
+            updatedConfig[key] = value;
         }
     }
     return updatedConfig;

@@ -270,17 +270,6 @@ describe('AutoConsent: Funding Choices after an opt-out', () => {
             expect(fcDetect.called).to.be.false;
         });
 
-        it('when detectMultipleCmps is not set', async () => {
-            setUp({ detectMultipleCmps: undefined });
-            const fcDetect = sinon.spy(fundingChoices, 'detectCmp');
-
-            await autoconsent.doOptOut();
-
-            expect(autoconsent.config.detectMultipleCmps).to.be.false;
-            expect(autoconsent.fundingChoicesCheck).to.be.undefined;
-            expect(fcDetect.called).to.be.false;
-        });
-
         it('when the funding-choices rule is not loaded, e.g. disabled', async () => {
             autoconsent.rules = [first];
 

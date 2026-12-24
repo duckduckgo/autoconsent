@@ -295,7 +295,6 @@ class TestRun {
                         enablePrehide: false,
                         detectRetries: 20 * detectionSlowdown,
                         enableCosmeticRules: true,
-                        detectMultipleCmps: true,
                         visualTest: true,
                     },
                     rules,

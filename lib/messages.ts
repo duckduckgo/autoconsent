@@ -90,7 +90,8 @@ export type ErrorMessage = {
 export type InitResponseMessage = {
     type: 'initResp';
     rules: RuleBundle;
-    config: Config;
+    config: Partial<Config>;
+    defaults?: Record<string, unknown> | null; // remote config settings, used for the config keys that are not set in `config`
 };
 
 export type EvalResponseMessage = {

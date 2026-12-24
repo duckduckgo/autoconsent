@@ -134,6 +134,19 @@ describe('AutoConsent.receiveMessageCallback', () => {
 
             expect(initializeStub.firstCall.args[1]).to.deep.equal(rules);
         });
+
+        it('should use defaults from the message for the keys that config does not set', async () => {
+            await autoconsent.receiveMessageCallback({
+                type: 'initResp',
+                config: { enabled: false, detectRetries: 3 },
+                defaults: { enabled: true, detectRetries: 7, prehideTimeout: 500 },
+                rules: null,
+            });
+
+            expect(autoconsent.config.enabled).to.equal(false);
+            expect(autoconsent.config.detectRetries).to.equal(3);
+            expect(autoconsent.config.prehideTimeout).to.equal(500);
+        });
     });
 
     describe('message logging', () => {

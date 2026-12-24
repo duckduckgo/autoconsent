@@ -37,6 +37,16 @@ chrome.runtime.onMessage.addListener((message: BackgroundMessage) => {
 });
 ```
 
+### Remote defaults
+
+Pass the `settings` object of the autoconsent feature in the remote config as `defaults` in the `initResp` message (or as the last constructor argument), without parsing it. Leave out `compactRuleList`, which is passed as the rules. For each config key, the script uses the first of these that is set:
+
+1. the value the app sets in `config`,
+2. the value in `defaults`,
+3. the built-in default (`normalizeConfig` in [utils.ts](/lib/utils.ts)).
+
+Only set the values in `config` that the app has to decide, such as `enabled`, `autoAction`, `isMainWorld` and the ones controlled by feature flags. The remote config can then change the rest without app changes. Value types are not checked here: the remote config schema does that.
+
 ## Messaging API
 
 For concrete message format, refer to [messages.ts](/lib/messages.ts).
