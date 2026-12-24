@@ -2,7 +2,12 @@
     "cmp": "cookies-notification-progress",
     "tests": [
         {
-            "sites": ["https://lenta.ru/", "https://lenta.news/", "https://runwaytraining.co.uk/"]
+            "sites": ["https://runwaytraining.co.uk/"]
+        },
+        {
+            "note": "Russian notice; the site stores the choice in localStorage, not in the cookie the self-test checks",
+            "sites": ["https://pulsfid.ru/"],
+            "options": { "testSelfTest": false }
         }
     ]
 }

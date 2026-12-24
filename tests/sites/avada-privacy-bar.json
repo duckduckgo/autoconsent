@@ -6,7 +6,12 @@
         },
         {
             "note": "No reject button, consent checkboxes only",
-            "sites": ["https://www.bai.org/"]
+            "sites": ["https://www.symology.co.uk/"]
+        },
+        {
+            "note": "No reject button, consent checkboxes only; no privacy bar in the US",
+            "sites": ["https://www.bai.org/"],
+            "options": { "skipRegions": ["US"] }
         },
         {
             "note": "The page reloads after the reject click, so the self-test never runs",
