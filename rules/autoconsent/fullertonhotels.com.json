@@ -18,7 +18,8 @@
         {
             "any": [
                 { "visible": ["#ifrmCookieBanner", "#sp-decline, .evSpRejectBtn"] },
-                { "visible": ["#ifrmCookieBanner", "#sp-customize"] }
+                { "visible": ["#ifrmCookieBanner", "#sp-customize"] },
+                { "visible": ["#ifrmCookieBanner", "#sp-accept"] }
             ]
         }
     ],
@@ -42,7 +43,7 @@
             "else": [
                 {
                     "click": ["#ifrmCookieBanner", "#sp-customize"],
-                    "comment": "Decline is hidden in some configs, use the preference center"
+                    "comment": "Decline (and in notice-only configs, customize) is hidden in some configs, use the preference center"
                 },
                 {
                     "waitForVisible": ["#ifrmPrivacyBanner", "button[data-sp-onclick*=saveSelected]"]

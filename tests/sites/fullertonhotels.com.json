@@ -11,6 +11,16 @@
             "options": { "testOptIn": false, "testSelfTest": false }
         },
         {
+            "note": "notice-only banner (single Okay/Accept button), decline and customize buttons hidden; opt-out goes through the preference center",
+            "sites": ["https://digiday.com/"],
+            "options": { "testOptIn": false, "testSelfTest": false, "onlyRegions": ["US", "CA", "AU"] }
+        },
+        {
+            "note": "same notice-only banner on other sites, verified in the US only",
+            "sites": ["https://bombbomb.com/", "https://www.robinsonheli.com/", "https://www.propper.com/"],
+            "options": { "testOptIn": false, "testSelfTest": false, "onlyRegions": ["US"] }
+        },
+        {
             "note": "older Secure Privacy banner template without button ids (evSpRejectBtn / evSpAcceptBtn classes)",
             "sites": ["https://www.fireangel.co.uk/", "https://www.scholastic.co.uk/", "https://doorbraak.be/"],
             "options": { "testSelfTest": false }
