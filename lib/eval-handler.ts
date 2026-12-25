@@ -9,13 +9,14 @@ class Deferred<T> {
     reject!: (reason?: unknown) => void;
     timer: number;
 
-    constructor(id: string, timeout = 1000) {
+    constructor(id: string, timeout = 1000, onTimeout?: () => void) {
         this.id = id;
         this.promise = new Promise((resolve, reject) => {
             this.resolve = resolve;
             this.reject = reject;
         });
         this.timer = window.setTimeout(() => {
+            onTimeout?.();
             this.reject(new Error('timeout'));
         }, timeout);
     }
@@ -36,14 +37,22 @@ export function requestEval(code: string, snippetId?: keyof typeof snippets): Pr
         return Promise.reject(new Error('AutoConsent is not initialized yet'));
     }
     const id = getRandomID();
-    evalState.sendContentMessage({
-        type: 'eval',
-        id,
-        code,
-        snippetId,
+    const deferred = new Deferred<boolean>(id, 1000, () => {
+        evalState.pending.delete(id);
     });
-    const deferred = new Deferred<boolean>(id);
     evalState.pending.set(deferred.id, deferred);
+    try {
+        evalState.sendContentMessage({
+            type: 'eval',
+            id,
+            code,
+            snippetId,
+        });
+    } catch (err) {
+        evalState.pending.delete(id);
+        window.clearTimeout(deferred.timer);
+        return Promise.reject(err);
+    }
     return deferred.promise;
 }
 
