@@ -3,28 +3,28 @@
     "runContext": {
         "urlPattern": "^https?://(\\w+\\.)?schullv\\.de/"
     },
-    "prehideSelectors": [".MuiDialog-root:has([class*='CookieBar__DialogContent'])"],
+    "prehideSelectors": ["aside[class*='cookieBarStyles__Panel']"],
     "detectCmp": [
         {
-            "exists": "[class*='CookieBar__DialogContent']"
+            "exists": "aside[class*='cookieBarStyles__Panel'] [class*='CookieBar__']"
         }
     ],
     "detectPopup": [
         {
-            "visible": "[class*='CookieBar__DialogContent']"
+            "visible": "aside[class*='cookieBarStyles__Panel']"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "[class*='CookieBar__ButtonsWrapper'] [class*='PrimaryButton__Button']"
+            "waitForThenClick": "aside[class*='cookieBarStyles__Panel'] [class*='CookieBar__AcceptButton']"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "[class*='CookieBar__ButtonsWrapper'] [class*='SecondaryButton__Button']"
+            "waitForThenClick": "aside[class*='cookieBarStyles__Panel'] [class*='CookieBar__AdjustButton']"
         },
         {
-            "waitFor": "[class*='CookieBar__OptionsContainer']"
+            "waitFor": "aside[class*='cookieBarStyles__Panel'] [class*='CookieBar__OptionsContainer']"
         },
         {
             "click": "[class*='CookieBar__OptionsContainer'] button:not([disabled]):has([class*='CheckBoxButton__CheckBoxIcon'])",
@@ -32,7 +32,14 @@
             "optional": true
         },
         {
-            "waitForThenClick": "[class*='CookieBar__OptionsContainer'] ~ [class*='CookieBar__ButtonsWrapper'] [class*='PrimaryButton__Button']"
+            "waitForThenClick": "[class*='CookieBar__OptionsContainer'] ~ [class*='cookieBarStyles__CookieButtons'] [class*='CookieBar__AcceptButton']",
+            "comment": "Speichern"
+        }
+    ],
+    "test": [
+        {
+            "visible": "aside[class*='cookieBarStyles__Panel']",
+            "check": "none"
         }
     ]
 }

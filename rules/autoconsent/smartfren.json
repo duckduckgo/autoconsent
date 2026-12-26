@@ -7,27 +7,29 @@
     "prehideSelectors": [],
     "detectCmp": [
         {
-            "exists": "[class*='style_floatingWrapper'] img[alt='floating-cookie']"
+            "exists": ".card-concent-cookies-v2 .btn-wrapper"
         }
     ],
     "detectPopup": [
         {
-            "visible": "[class*='style_floatingWrapper']"
+            "visible": ".card-concent-cookies-v2"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "[class*='style_floatingWrapper'] button[class*='style_buttonClose']"
+            "waitForThenClick": ".card-concent-cookies-v2 .btn-wrapper button:nth-child(2)",
+            "comment": "Terima Semua Cookie"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "[class*='style_floatingWrapper'] button[class*='style_buttonClose']"
+            "waitForThenClick": ".card-concent-cookies-v2 .btn-wrapper button:last-child",
+            "comment": "Hanya yang Diperlukan"
         }
     ],
     "test": [
         {
-            "visible": "[class*='style_floatingWrapper']",
+            "visible": ".card-concent-cookies-v2",
             "check": "none"
         }
     ]
