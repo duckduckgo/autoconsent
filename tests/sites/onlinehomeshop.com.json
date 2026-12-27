@@ -1,0 +1,9 @@
+{
+    "cmp": "onlinehomeshop.com",
+    "tests": [
+        {
+            "note": "Site CSS dims and disables .page-wrapper until #CybotCookiebotDialog has an inline display: none, which Cookiebot does not set when it shows the dialog in its GPC wrapper",
+            "sites": ["https://www.onlinehomeshop.com/ohs-set-of-2-adjustable-velvet-bar-stools-navy"]
+        }
+    ]
+}

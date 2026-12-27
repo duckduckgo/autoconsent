@@ -1,0 +1,21 @@
+{
+    "name": "onlinehomeshop.com",
+    "vendorUrl": "https://www.onlinehomeshop.com/",
+    "cosmetic": false,
+    "minimumRuleStepVersion": 2,
+    "runContext": {
+        "main": true,
+        "frame": false,
+        "urlPattern": "^https?://(www\\.)?onlinehomeshop\\.com/"
+    },
+    "prehideSelectors": ["#CybotCookiebotDialog"],
+    "detectCmp": [{ "any": [{ "exists": "script#Cookiebot" }, { "exists": "#CybotCookiebotDialog" }] }],
+    "detectPopup": [{ "visible": "#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonDecline" }],
+    "optIn": [{ "waitForThenClick": "#CybotCookiebotDialogBodyLevelButtonLevelOptinAllowAll" }],
+    "optOut": [
+        { "waitForThenClick": "#CybotCookiebotDialogBodyButtonDecline" },
+        { "waitForVisible": "#CybotCookiebotDialogBodyButtonDecline", "check": "none", "timeout": 3000 },
+        { "addStyle": "display: none", "selector": "#CybotCookiebotDialog" }
+    ],
+    "test": [{ "wait": 500 }, { "cookieContains": "marketing:false" }]
+}
