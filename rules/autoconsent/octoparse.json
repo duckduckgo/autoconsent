@@ -4,28 +4,28 @@
     "runContext": {
         "urlPattern": "^https?://(\\w+\\.)?octoparse\\.(com|jp|de|fr|es|ai)/"
     },
-    "prehideSelectors": ["[class^='cookies_cookies__']"],
+    "prehideSelectors": ["[class*='_cookies']:has([class*='_close'])"],
     "detectCmp": [
         {
-            "exists": "[class^='cookies_cookies__'] [class^='cookies_close__']"
+            "exists": "[class*='_cookies'] [class*='_close']"
         }
     ],
     "detectPopup": [
         {
-            "visible": "[class^='cookies_cookies__'] [class^='cookies_close__']"
+            "visible": "[class*='_cookies'] [class*='_close']"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "[class^='cookies_cookies__'] [class^='cookies_accept__']"
+            "waitForThenClick": "[class*='_cookies'] [class*='_accept']"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "[class^='cookies_cookies__'] [class^='cookies_close__']"
+            "waitForThenClick": "[class*='_cookies'] [class*='_close']"
         },
         {
-            "waitForVisible": "[class^='cookies_cookies__']",
+            "waitForVisible": "[class*='_cookies']:has([class*='_close'])",
             "check": "none",
             "timeout": 2000
         }

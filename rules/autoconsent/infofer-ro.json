@@ -1,0 +1,17 @@
+{
+    "name": "infofer-ro",
+    "vendorUrl": "https://mersultrenurilor.infofer.ro/",
+    "runContext": {
+        "urlPattern": "^https://(\\w+\\.)?infofer\\.ro/"
+    },
+    "prehideSelectors": ["[aria-describedby='cookieconsent:desc']:has(#button-modify-cookie-settings)"],
+    "detectCmp": [{ "exists": "#button-modify-cookie-settings" }],
+    "detectPopup": [{ "visible": "[aria-describedby='cookieconsent:desc'] #button-modify-cookie-settings" }],
+    "optIn": [{ "waitForThenClick": "[aria-describedby='cookieconsent:desc'] #button-allow-cookie" }],
+    "optOut": [
+        { "waitForThenClick": "[aria-describedby='cookieconsent:desc'] #button-modify-cookie-settings" },
+        { "waitForVisible": "#div-cookie-settings #button-save-cookie-settings" },
+        { "click": "#div-cookie-settings input.form-check-input:checked:not([disabled])", "all": true, "optional": true },
+        { "click": "#div-cookie-settings #button-save-cookie-settings" }
+    ]
+}
