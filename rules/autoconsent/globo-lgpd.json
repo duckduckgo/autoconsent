@@ -1,29 +1,66 @@
 {
     "name": "globo-lgpd",
     "vendorUrl": "https://privacidade.globo.com/",
+    "runContext": {
+        "urlPattern": "^https?://(\\w+\\.)?globo\\.com/"
+    },
     "detectCmp": [
         {
-            "exists": "#cookie-banner-lgpd .cookie-banner-lgpd_privacy-portal-link[href*=\"privacidade.globo.com\"]"
+            "any": [
+                { "exists": "#cookie-banner-lgpd .cookie-banner-lgpd_privacy-portal-link[href*=\"privacidade.globo.com\"]" },
+                { "exists": ".fc-consent-root" }
+            ]
         }
     ],
-    "detectPopup": [
-        {
-            "visible": "#cookie-banner-lgpd"
-        }
-    ],
+    "detectPopup": [{ "any": [{ "visible": "#cookie-banner-lgpd" }, { "exists": ".fc-consent-root .fc-dialog-container" }] }],
     "optIn": [
         {
-            "waitForThenClick": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button"
+            "if": { "visible": "#cookie-banner-lgpd" },
+            "then": [{ "click": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button" }]
+        },
+        { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 3000, "optional": true },
+        {
+            "if": { "exists": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                { "waitForThenClick": ".fc-consent-root .fc-cta-consent" },
+                { "waitForVisible": "#cookie-banner-lgpd", "timeout": 3000, "optional": true }
+            ]
+        },
+        {
+            "if": { "visible": "#cookie-banner-lgpd" },
+            "then": [{ "click": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button" }]
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button"
+            "if": { "visible": "#cookie-banner-lgpd" },
+            "then": [{ "click": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button" }]
+        },
+        { "waitForVisible": ".fc-consent-root .fc-dialog-container", "timeout": 3000, "optional": true },
+        {
+            "if": { "exists": ".fc-consent-root .fc-dialog-container" },
+            "then": [
+                {
+                    "if": { "exists": ".fc-cta-do-not-consent" },
+                    "then": [{ "click": ".fc-cta-do-not-consent" }],
+                    "else": [
+                        { "click": ".fc-cta-manage-options" },
+                        { "waitForVisible": ".fc-confirm-choices", "timeout": 3000 },
+                        {
+                            "click": ".fc-preference-consent:checked,.fc-preference-legitimate-interest:checked",
+                            "all": true,
+                            "optional": true
+                        },
+                        { "waitForThenClick": ".fc-confirm-choices", "retry": 2 }
+                    ]
+                },
+                { "waitForVisible": "#cookie-banner-lgpd", "timeout": 3000, "optional": true }
+            ]
+        },
+        {
+            "if": { "visible": "#cookie-banner-lgpd" },
+            "then": [{ "click": "#cookie-banner-lgpd .cookie-banner-lgpd_accept-button" }]
         }
     ],
-    "test": [
-        {
-            "cookieContains": "cookie-banner-consent-accepted=true"
-        }
-    ]
+    "test": [{ "cookieContains": "cookie-banner-consent-accepted=true" }]
 }

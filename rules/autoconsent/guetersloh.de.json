@@ -1,0 +1,64 @@
+{
+    "name": "guetersloh.de",
+    "vendorUrl": "https://www.guetersloh.de/",
+    "comment": "the Weblication cookie notice comes with a cookieconsent3 chat widget consent box; the notice can reload the page, so the box is handled first",
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?guetersloh\\.de/"
+    },
+    "prehideSelectors": ["#cookieNotice"],
+    "detectCmp": [
+        {
+            "exists": "#cookieNotice #cookieNoticeDeclineCloser"
+        }
+    ],
+    "detectPopup": [
+        {
+            "visible": "#cookieNotice"
+        }
+    ],
+    "optIn": [
+        {
+            "waitForThenClick": "#cc-main .cm__btn[data-role=all]",
+            "timeout": 2000,
+            "optional": true
+        },
+        {
+            "waitForThenClick": "#cookieNoticeAcceptCloser"
+        }
+    ],
+    "optOut": [
+        {
+            "waitForThenClick": "#cc-main .cm__btn[data-role=necessary]",
+            "timeout": 2000,
+            "optional": true
+        },
+        {
+            "if": {
+                "exists": "#cookieNotice #cookiesTracking:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookieNotice #cookiesTracking"
+                }
+            ]
+        },
+        {
+            "if": {
+                "exists": "#cookieNotice #loadExternRessources:checked"
+            },
+            "then": [
+                {
+                    "click": "#cookieNotice #loadExternRessources"
+                }
+            ]
+        },
+        {
+            "waitForThenClick": "#cookieNoticeDeclineCloser"
+        }
+    ],
+    "test": [
+        {
+            "cookieContains": "allowTracking=0"
+        }
+    ]
+}

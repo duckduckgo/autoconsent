@@ -2,12 +2,14 @@
     "cmp": "globo-lgpd",
     "tests": [
         {
+            "note": "heavy pages; in Europe a Funding Choices dialog comes with the notice, and the rule waits for both",
             "sites": ["https://g1.globo.com/", "https://ge.globo.com/", "https://gshow.globo.com/", "https://oglobo.globo.com/"],
-            "options": { "mobile": true }
+            "options": { "mobile": true, "timeout": 60000 }
         },
         {
+            "note": "heavy pages; in Europe a Funding Choices dialog comes with the notice, and the rule waits for both",
             "sites": ["https://g1.globo.com/", "https://ge.globo.com/", "https://gshow.globo.com/", "https://oglobo.globo.com/"],
-            "options": { "mobile": false }
+            "options": { "mobile": false, "timeout": 60000 }
         }
     ]
 }
