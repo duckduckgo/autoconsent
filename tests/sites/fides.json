@@ -12,7 +12,12 @@
         {
             "sites": ["https://www.nytimes.com/games/connections", "https://nextjs.org/", "https://arstechnica.com/"],
             "options": { "skipRegions": ["US"] },
-            "note": "These sites show no Fides banner to US visitors."
+            "note": "These sites show no Fides banner to US visitors without GPC."
+        },
+        {
+            "sites": ["https://arstechnica.com/", "https://www.vogue.com/", "https://www.vanityfair.com/"],
+            "options": { "onlyRegions": ["US"], "gpc": true, "testOptIn": false },
+            "note": "With GPC, these Condé Nast sites show visitors from regulated US states a 'GPC Detected' banner; its Close button opens the opt-out form. Visitors from other states see no banner."
         }
     ]
 }
