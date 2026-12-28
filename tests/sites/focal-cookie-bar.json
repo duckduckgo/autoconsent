@@ -3,7 +3,7 @@
     "tests": [
         {
             "note": "stores show the bar only in regions that require consent",
-            "sites": ["https://hacksmith.store/en-no", "https://www.zuckersuessverlag.de/"],
+            "sites": ["https://hacksmith.store/en-no", "https://simonpike.de/"],
             "options": { "onlyRegions": ["GB", "DE", "NO"] }
         },
         {
