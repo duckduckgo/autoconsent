@@ -41,12 +41,34 @@
             ],
             "else": [
                 {
-                    "click": "#fides-banner .fides-manage-preferences-button"
-                },
-                {
-                    "waitForThenClick": ".fides-modal-content .fides-reject-all-button",
-                    "retry": 5,
-                    "retryInterval": 500
+                    "if": {
+                        "exists": "#fides-banner-container.fides-gpc-prompt-banner"
+                    },
+                    "then": [
+                        {
+                            "click": ".fides-gpc-prompt-banner .fides-banner-button-primary"
+                        },
+                        {
+                            "waitForThenClick": ".fides-modal-content .fides-reject-all-button",
+                            "retry": 5,
+                            "retryInterval": 500
+                        },
+                        {
+                            "waitForThenClick": ".fides-modal-content #fides-close-button",
+                            "timeout": 3000,
+                            "optional": true
+                        }
+                    ],
+                    "else": [
+                        {
+                            "click": "#fides-banner .fides-manage-preferences-button"
+                        },
+                        {
+                            "waitForThenClick": ".fides-modal-content .fides-reject-all-button",
+                            "retry": 5,
+                            "retryInterval": 500
+                        }
+                    ]
                 }
             ]
         }
