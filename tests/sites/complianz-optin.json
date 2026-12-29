@@ -19,6 +19,15 @@
         {
             "note": "User Local Cookie Consent (ulcc) with the deny button disabled: the only button grants consent, so the banner is hidden.",
             "sites": ["https://www.erca.go.jp/", "https://furifu.com/", "https://www.mimatsu-kimono.jp/"]
+        },
+        {
+            "note": "sgalinski TYPO3 sitepackage flavor: category checkboxes (.sg--cookie-check) and a body scroll lock, opt out via .cc-allow (continue with selection) with optional categories unchecked.",
+            "sites": [
+                "https://ruhrhochdeutsch.de/das-volle-programm",
+                "https://www.lvq.de/",
+                "https://www.fletch-bizzel.de/",
+                "https://www.bfm-wohnen.de/"
+            ]
         }
     ]
 }
