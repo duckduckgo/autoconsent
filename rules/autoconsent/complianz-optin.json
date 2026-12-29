@@ -115,8 +115,26 @@
                                             ],
                                             "else": [
                                                 {
-                                                    "hide": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]",
-                                                    "comment": "allow-only banner: the single button grants consent, so hide instead"
+                                                    "if": {
+                                                        "exists": ".sg--cookie-check"
+                                                    },
+                                                    "then": [
+                                                        {
+                                                            "click": ".sg--cookie-check input[type=checkbox]:not([disabled]):checked",
+                                                            "all": true,
+                                                            "optional": true
+                                                        },
+                                                        {
+                                                            "click": ".cc-allow",
+                                                            "comment": "category picker: .cc-allow saves only the selected (necessary) categories and lifts the body scroll lock"
+                                                        }
+                                                    ],
+                                                    "else": [
+                                                        {
+                                                            "hide": ".cc-type-opt-in[aria-describedby=\"cookieconsent:desc\"]",
+                                                            "comment": "allow-only banner: the single button grants consent, so hide instead"
+                                                        }
+                                                    ]
                                                 }
                                             ]
                                         }
