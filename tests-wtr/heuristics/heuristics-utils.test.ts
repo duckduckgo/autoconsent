@@ -595,6 +595,7 @@ describe('checkHeuristicPatterns with more English wording', () => {
             'By using this website you agree to our use of cookie technology.',
             'Allow analytics cookies? They help us understand how visitors use this website. Your choice does not affect access.',
             'Allow cookies? We use them to measure traffic.',
+            'Mind a few cookies? They help us improve this site and advertise elsewhere. Everything works without them.',
             'We use a cookie to remember you are 18+ and keep your preferences on this device.',
             'Continue without accepting\nProtecting your privacy is our priority',
             'Choose between essential cookies that are required for the site to work or all cookies, including non-essential ones.',
@@ -746,6 +747,7 @@ describe('checkHeuristicPatterns with more Danish, Norwegian, Italian and Japane
         expectNotDetected([
             'Du vil ansøge om at besøge, bo eller arbejde i Danmark',
             'Il sito utilizza materiali riciclati per la costruzione',
+            'Mind the cookies, they burn quickly in a hot oven.',
         ]);
     });
 });
