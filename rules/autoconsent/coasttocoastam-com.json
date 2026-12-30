@@ -1,0 +1,19 @@
+{
+    "name": "coasttocoastam.com",
+    "vendorUrl": "https://www.coasttocoastam.com/",
+    "cosmetic": false,
+    "runContext": {
+        "urlPattern": "^https?://(www\\.)?coasttocoastam\\.com/"
+    },
+    "prehideSelectors": ["#onetrust-banner-sdk"],
+    "detectCmp": [{ "exists": "#onetrust-banner-sdk" }],
+    "detectPopup": [{ "visible": "#onetrust-banner-sdk" }],
+    "optIn": [
+        { "waitForThenClick": "#onetrust-banner-sdk .onetrust-close-btn-handler", "retry": 2 },
+        { "waitForVisible": "#onetrust-banner-sdk", "timeout": 3000, "check": "none" }
+    ],
+    "optOut": [
+        { "waitForThenClick": "#onetrust-banner-sdk .onetrust-close-btn-handler", "retry": 2 },
+        { "waitForVisible": "#onetrust-banner-sdk", "timeout": 3000, "check": "none" }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "cmp": "coasttocoastam.com",
+    "note": "OneTrust banner loaded with a config whose cookies belong to another domain, so saved choices never persist and the site reloads on every consent change. The rule closes the banner instead of saving preferences, which avoids a reload loop. No banner in GB, FR, NL, PL, AU or JP.",
+    "tests": [
+        {
+            "note": "US and DE: notice with only a close button",
+            "sites": ["https://www.coasttocoastam.com/"],
+            "options": { "onlyRegions": ["US", "DE"] }
+        },
+        {
+            "note": "CA: opt-in banner with Accept All and a close button; closing leaves all optional groups off",
+            "sites": ["https://www.coasttocoastam.com/"],
+            "options": { "onlyRegions": ["CA"] }
+        }
+    ]
+}
