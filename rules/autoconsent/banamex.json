@@ -4,10 +4,10 @@
     "runContext": {
         "urlPattern": "^https?://(www\\.)?banamex\\.com/"
     },
-    "prehideSelectors": ["cmp-cookie-bar"],
-    "detectCmp": [{ "exists": "cmp-cookie-bar.initialized" }],
-    "detectPopup": [{ "exists": "cmp-cookie-bar.initialized" }, { "cookieContains": "Cookie-Control=", "negated": true }],
-    "optIn": [{ "waitForThenClick": ["cmp-cookie-bar", "button.cmp-cookie-bar-close"] }],
-    "optOut": [{ "waitForThenClick": ["cmp-cookie-bar", "button.cmp-cookie-bar-close"] }],
-    "test": [{ "cookieContains": "Cookie-Control=notified" }]
+    "prehideSelectors": [".cmp-barra-cookies"],
+    "detectCmp": [{ "exists": ".cmp-barra-cookies" }],
+    "detectPopup": [{ "visible": ".cmp-barra-cookies" }],
+    "optIn": [{ "waitForThenClick": ".cmp-barra-cookies button.cmp-barra-cookies__cerrar" }],
+    "optOut": [{ "waitForThenClick": ".cmp-barra-cookies button.cmp-barra-cookies__cerrar" }],
+    "test": [{ "cookieContains": "bnmx.barra-cookies.closed" }]
 }

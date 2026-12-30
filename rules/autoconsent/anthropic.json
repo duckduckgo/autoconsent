@@ -14,12 +14,12 @@
     ],
     "optIn": [
         {
-            "waitForThenClick": "[data-testid='consent-banner'] button:is([data-testid='consent-accept'], [class*='_acceptButton'])"
+            "waitForThenClick": "[data-testid='consent-banner'] button:is([data-testid='consent-accept'], [class*='_acceptButton'], [data-variant='primary'])"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "[data-testid='consent-banner'] button:is([data-testid='consent-reject'], [class*='_rejectButton'])"
+            "waitForThenClick": "[data-testid='consent-banner'] button:is([data-testid='consent-reject'], [class*='_rejectButton'], [data-variant='secondary'] + [data-variant='secondary'])"
         }
     ],
     "test": [
