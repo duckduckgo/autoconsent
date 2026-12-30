@@ -3,8 +3,13 @@
     "tests": [
         {
             "note": "several other regions redirect to other betway sites",
-            "sites": ["https://www.betway.co.zm/", "https://www.betway.com.gh/", "https://www.betway.co.tz/", "https://www.betway.com.ng/"],
+            "sites": ["https://www.betway.co.tz/", "https://www.betway.com.ng/"],
             "options": { "onlyRegions": ["US", "GB"] }
+        },
+        {
+            "note": "visitors from the UK are redirected to the UK site, which uses OneTrust",
+            "sites": ["https://www.betway.co.zm/", "https://www.betway.com.gh/"],
+            "options": { "onlyRegions": ["US"] }
         }
     ]
 }

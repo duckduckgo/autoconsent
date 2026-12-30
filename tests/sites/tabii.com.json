@@ -3,6 +3,10 @@
     "tests": [
         {
             "sites": ["https://www.tabii.com/"]
+        },
+        {
+            "note": "Urdu version of the popup, which the heuristic does not handle",
+            "sites": ["https://www.tabii.com/ur"]
         }
     ]
 }

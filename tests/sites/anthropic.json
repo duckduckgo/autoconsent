@@ -2,12 +2,14 @@
     "cmp": "anthropic",
     "tests": [
         {
+            "note": "the sites show no cookie banner to US visitors",
             "sites": [
                 "https://claude.ai/login",
                 "https://console.anthropic.com/login/",
                 "https://claude.com/",
                 "https://www.anthropic.com/"
-            ]
+            ],
+            "options": { "skipRegions": ["US"] }
         }
     ]
 }
