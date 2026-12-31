@@ -5,6 +5,11 @@
     "detectPopup": [
         {
             "any": [{ "visible": ".iubenda-cs-accept-btn" }, { "visible": "#iubenda-cs-banner .iubenda-ccpa-opt-out" }]
+        },
+        {
+            "comment": "Bail on 'consent or pay' notices, where the reject button costs money or leads to a subscription offer, and leave the choice to the user.",
+            "exists": "xpath///*[@id='iubenda-cs-banner']//*[contains(@class, 'iubenda-cs-reject-btn')][contains(., '€') or contains(., '£') or contains(., '$') or contains(., 'uscri') or contains(., 'ubscri') or contains(., 'bonn') or contains(., 'bbon')]",
+            "negated": true
         }
     ],
     "optIn": [{ "waitForThenClick": ".iubenda-cs-accept-btn" }],

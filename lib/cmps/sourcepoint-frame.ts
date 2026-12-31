@@ -1,5 +1,5 @@
 import { RunContext } from '../rules';
-import { waitFor } from '../utils';
+import { PAID_REJECT_TEXT, waitFor } from '../utils';
 import AutoConsentCMPBase from './base';
 
 export default class SourcePoint extends AutoConsentCMPBase {
@@ -57,7 +57,10 @@ export default class SourcePoint extends AutoConsentCMPBase {
             '.sp_choice_type_11,.sp_choice_type_12,.sp_choice_type_13,.sp_choice_type_ACCEPT_ALL,.sp_choice_type_SAVE_AND_EXIT',
             2000,
         );
-        return !this.elementExists('.sp_choice_type_9');
+        return (
+            !this.elementExists('.sp_choice_type_9') &&
+            !this.elementExists(`xpath///*[contains(@class, 'sp_choice_type_13')][${PAID_REJECT_TEXT}]`)
+        );
     }
 
     async optIn() {

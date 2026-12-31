@@ -84,6 +84,10 @@ export function copyObject(data: any) {
     return JSON.parse(JSON.stringify(data));
 }
 
+// 'consent or pay' reject buttons cost money or lead to a subscription offer, so rules must not click them
+export const PAID_REJECT_TEXT =
+    "contains(., '€') or contains(., '£') or contains(., '$') or contains(., 'uscri') or contains(., 'ubscri') or contains(., 'bonn') or contains(., 'bbon')";
+
 export function normalizeConfig(providedConfig: any): Config {
     const defaultConfig: Config = {
         enabled: true,

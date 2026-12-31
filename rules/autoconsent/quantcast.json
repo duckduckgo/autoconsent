@@ -10,6 +10,19 @@
         {
             "comment": "#qc-cmp2-ui is the GDPR dialog, #qc-cmp2-usp the US 'Do Not Process My Personal Information' (USP/MSPA) dialog",
             "visible": "#qc-cmp2-ui,#qc-cmp2-usp"
+        },
+        {
+            "comment": "the GDPR dialog is shown before its texts are loaded, so wait for them: the next check reads them",
+            "any": [
+                { "exists": "#qc-cmp2-usp" },
+                { "exists": "#disagree-btn" },
+                { "exists": "xpath///*[@id='qc-cmp2-ui']//button[@mode='primary'][normalize-space()]" }
+            ]
+        },
+        {
+            "comment": "Bail on 'consent or pay' notices, where the reject button costs money or leads to a subscription offer, and leave the choice to the user. Some sites add the 'Reject and Pay' button after the text that names it.",
+            "exists": "xpath///*[@id='qc-cmp2-ui'][contains(., 'Reject and Pay') or .//button[contains(., '€') or contains(., '£') or contains(., '$') or contains(., 'uscri') or contains(., 'ubscri') or contains(., 'bonn') or contains(., 'bbon')]]",
+            "negated": true
         }
     ],
     "optOut": [
