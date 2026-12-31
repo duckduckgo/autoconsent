@@ -1,0 +1,10 @@
+{
+    "cmp": "ss.com",
+    "tests": [
+        {
+            "note": "The site shows no cookie notice in the US.",
+            "sites": ["https://www.ss.com/", "https://www.ss.lv/"],
+            "options": { "skipRegions": ["US"] }
+        }
+    ]
+}
