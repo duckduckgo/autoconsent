@@ -8,6 +8,11 @@
         {
             "sites": ["https://www.messenger.com/"],
             "options": { "mobile": true, "skipRegions": ["US"] }
+        },
+        {
+            "note": "Facebook's mobile site shows the dialog as \"cookie-policy-manage-dialog\".",
+            "sites": ["https://m.facebook.com/"],
+            "options": { "mobile": true, "skipRegions": ["US"] }
         }
     ]
 }

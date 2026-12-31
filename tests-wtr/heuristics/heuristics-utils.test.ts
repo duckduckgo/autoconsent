@@ -567,6 +567,24 @@ describe('checkHeuristicPatterns with Finnish popups', () => {
     });
 });
 
+describe('checkHeuristicPatterns with Hungarian popups', () => {
+    it('detects Hungarian cookie notices', () => {
+        const texts = [
+            'Weboldalunkon sütiket használunk a böngészési élmény javításához és a forgalom elemzéséhez.',
+            'Az oldal megfelelő működése érdekében sütiket (cookie) használunk.',
+            'Szeretnénk tájékoztatni, hogy weboldalunk cookie-kat használ.',
+            'Az „Összes elfogadása" gombbal hozzájárul a sütik használatához.',
+        ];
+        for (const text of texts) {
+            expect(checkHeuristicPatterns(text).patterns.length, text).to.be.greaterThan(0);
+        }
+    });
+
+    it('does not detect unrelated Hungarian text', () => {
+        expect(checkHeuristicPatterns('A karácsonyi sütik receptjét a nagymamámtól kaptam').patterns).to.have.length(0);
+    });
+});
+
 const detectsPopup = (text: string) => checkHeuristicPatterns(text, 'popup').patterns.length > 0;
 const detectsPage = (text: string) => checkHeuristicPatterns(text, 'page').patterns.length > 0;
 
@@ -1225,6 +1243,21 @@ describe('classifyButtonTextRegex', () => {
         expect(classifyButtonTextRegex('Hyväksy kaikki')).to.equal('accept');
         expect(classifyButtonTextRegex('Hyväksy')).to.equal('accept');
         expect(classifyButtonTextRegex('Evästeasetukset')).not.to.equal('reject');
+    });
+
+    it('matches Hungarian buttons', () => {
+        expect(classifyButtonTextRegex('Összes elutasítása')).to.equal('reject');
+        expect(classifyButtonTextRegex('Elutasítom')).to.equal('reject');
+        expect(classifyButtonTextRegex('Csak a szükséges sütik elfogadása')).to.equal('reject');
+        expect(classifyButtonTextRegex('Csak a szükségesek')).to.equal('reject');
+        expect(classifyButtonTextRegex('Nem, köszönöm')).to.equal('reject');
+        expect(classifyButtonTextRegex('Testreszabás')).to.equal('settings');
+        expect(classifyButtonTextRegex('Sütibeállítások')).to.equal('settings');
+        expect(classifyButtonTextRegex('Összes elfogadása')).to.equal('accept');
+        expect(classifyButtonTextRegex('Igen, mindet elfogadom')).to.equal('accept');
+        expect(classifyButtonTextRegex('Elfogadom')).to.equal('accept');
+        expect(classifyButtonTextRegex('Értem')).to.equal('acknowledge');
+        expect(classifyButtonTextRegex('Szükséges')).not.to.equal('reject');
     });
 
     it('matches Greek buttons, with and without tonos', () => {

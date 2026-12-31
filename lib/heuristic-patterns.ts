@@ -413,6 +413,14 @@ export const DETECT_PATTERNS: DetectPattern[] = [
     // e.g. "käytämme evästeitä", "hyödynnämme sivustolla evästeitä", "sivusto käyttää evästeitä"; no \b next to "ä"
     /(?:käytämme|hyödynnämme|käyttää|hyödyntää|käytetään) (?:\S+ ){0,3}evästeit/gi,
 
+    // Hungarian (HU)
+    // e.g. "sütiket használunk", "sütiket (cookie) helyezzen el", "cookie-kat használ"; no \b next to "ü"
+    /(?:sütik|cookie-?k)(?:et|at)? (?:\([^)]{1,20}\) )?(?:használ|alkalmaz|helyez|tárol)/gi,
+    // e.g. "használunk sütiket", "alkalmaz cookie-kat"
+    /(?:használ|alkalmaz)\S* (?:\S+ ){0,2}(?:sütiket|cookie-?kat)\b/gi,
+    // e.g. "hozzájárul a sütik használatához"
+    /(?:sütik|cookie-?k) használat[aá]/gi,
+
     // Turkish (TR): the verb comes last, hence the long gap; [ıI]/[iİ] match capitals, where the i flag pairs neither
     // e.g. "çerezler kullanıyoruz", "tanımlama bilgilerini ... için kullanıyoruz"; the verb endings skip "Kullanım Koşulları"
     /(?:çerez|cookie|tan[ıI]mlama b[iİ]lg[iİ])[^.]{0,200}(?:kullan|yararlan|faydalan)(?:[ıI]yor|makta|[ıI]lmakta|[ıI]l[ıI]yor|[ıI]l[ıI]r|[ıI]r)/gi,
@@ -717,6 +725,17 @@ const REJECT_PATTERNS_RUSSIAN = [
     /^\s*(не\s+(принима[а-яё]+|соглас[а-яё]+|разреша[а-яё]+|хочу)|нет(,?\s+спасибо)?)\s*$/is,
 ];
 
+const REJECT_PATTERNS_HUNGARIAN = [
+    // e.g. "elutasítom", "összes elutasítása", "az összes süti elutasítása", "elutasítom az összeset"
+    /^((az )?összes |minden |mindet )?((opcionális |nem szükséges )?(süti|sütik|cookie|cookie-k) )?elutasít(ása|om|ás|ok)?( (az összeset|mindet|mindent))?$/,
+    // e.g. "csak a szükséges sütik elfogadása", "csak a szükségesek", "csak az alapvető sütik"
+    /^csak (a |az )?(szükséges|alapvető|elengedhetetlen|kötelező)(ek)?( (sütik|cookie-k))?( (elfogadása|engedélyezése))?$/,
+    // e.g. "szükséges sütik elfogadása"
+    /^(a )?(szükséges|alapvető) (sütik|cookie-k) (elfogadása|engedélyezése)$/,
+    // refusals: "nem fogadom el", "nem, köszönöm"
+    /^(nem fogadom el|nem,? köszönöm)$/,
+];
+
 const REJECT_PATTERNS_TURKISH = [
     // e.g. "tümünü reddet", "isteğe bağlı çerezleri reddet"; [ıi] because text in capitals lowercases I to i
     /^((tümünü|hepsini|tüm çerezleri|çerezleri|isteğe bağl[ıi] çerezleri|zorunlu olmayan çerezleri) )?reddet( ve kapat)?$/,
@@ -769,6 +788,7 @@ export const REJECT_PATTERNS = [
     ...REJECT_PATTERNS_POLISH,
     ...REJECT_PATTERNS_RUSSIAN,
     ...REJECT_PATTERNS_TURKISH,
+    ...REJECT_PATTERNS_HUNGARIAN,
     ...REJECT_PATTERNS_INDONESIAN,
     ...REJECT_PATTERNS_JAPANESE,
     ...REJECT_PATTERNS_CHINESE,
@@ -990,6 +1010,9 @@ export const SETTINGS_PATTERNS = [
     // Greek (EL), e.g. "ρυθμίσεις", "πληροφορίες και ρυθμίσεις", "διαχείριση cookies", "περισσότερες επιλογές"
     /^(πληροφορ[ιί]ε[σς]\s+και\s+)?(ρυθμ[ιί]σει[σς]|προτιμ[ηή]σει[σς]|προσαρμογ[ηή]|διαχε[ιί]ριση|επιλογ[εέ][σς]|περισσ[οό]τερε[σς]\s+επιλογ[εέ][σς])(\s+(των\s+|για\s+)?(cookies?|μπισκ[οό]των|επιλογ[ωώ]ν|προτιμ[ηή]σεων|συγκατ[αά]θεσης))?$/is,
 
+    // Hungarian (HU), e.g. "testreszabás", "sütibeállítások", "beállítások kezelése"
+    /^(testreszabás|személyre szabás|részletek|(süti|cookie)? ?beállítások( kezelése)?|további beállítások)$/,
+
     // English (EN)
     'advanced settings',
     'consent settings',
@@ -1155,6 +1178,8 @@ export const ACCEPT_PATTERNS = [
     'accetto tutti i cookie',
     // Finnish (FI), e.g. "hyväksy", "hyväksy kaikki", "salli kaikki evästeet"
     /^(hyväksy|salli)(\s+kaikki)?(\s+evästeet)?$/is,
+    // Hungarian (HU), e.g. "elfogadom", "összes elfogadása", "igen, mindet elfogadom", "sütik elfogadása"
+    /^(igen,? )?((az )?összes |minden |mindet |mindent )?((süti|sütik|cookie|cookie-k) )?elfogad(ása|om|ás|ok)?( (az összeset|mindet|mindent))?$/,
 ];
 
 export const ACKNOWLEDGE_PATTERNS = [
@@ -1230,6 +1255,9 @@ export const ACKNOWLEDGE_PATTERNS = [
     // Greek (EL), e.g. "εντάξει", "το κατάλαβα", "κλείσιμο", "συνέχεια", "αποθήκευση επιλογών"
     /^(εντ[αά]ξει|(το\s+)?κατ[αά]λαβα|κλε[ιί]σιμο|συν[εέ]χεια|επιβεβα[ιί]ωση)[ !.]*$/is,
     /^αποθ[ηή]κευση\s+(των\s+)?(επιλογ[ωώ]ν|ρυθμ[ιί]σεων|προτιμ[ηή]σεων)$/is,
+
+    // Hungarian (HU), e.g. "értem", "rendben", "bezárás"
+    /^(ok,? )?(értem|rendben|bezárás)[ !.]*$/,
 
     // Russian (RU)
     // e.g. "понятно", "всё понятно", "хорошо", "ясно"; \w does not match Cyrillic
