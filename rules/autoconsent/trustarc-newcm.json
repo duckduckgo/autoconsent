@@ -6,17 +6,21 @@
         {
             "exists": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, button.rejectAll, [data-button-key=\"decline_all\"]"
             ]
         }
     ],
+    "comment": "A stored choice means the user reopened the preference center, so it is not a popup. Some sites confirm the opt-out in a dialog, and its timeout is short because others reload the page.",
     "detectPopup": [
         {
             "visible": [
                 ".truste_popframe.trustarc_newcm_container",
-                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit, button.submit[data-button-key=\"submit\"]"
+                "a.required, a.call, button.required, button.call, button.trustarc-declineall-btn, button.rejectAll, [data-button-key=\"decline_all\"], button.trustarc-primary-btn.submit, button.submit[data-button-key=\"submit\"]"
             ],
             "check": "any"
+        },
+        {
+            "eval": "EVAL_TRUSTARC_NO_CHOICE_STORED"
         }
     ],
     "optIn": [
@@ -53,10 +57,15 @@
                 {
                     "waitForThenClick": [
                         ".truste_popframe.trustarc_newcm_container",
-                        "button.trustarc-declineall-btn, [data-button-key=\"decline_all\"]"
+                        "button.trustarc-declineall-btn, button.rejectAll, [data-button-key=\"decline_all\"]"
                     ]
                 }
             ]
+        },
+        {
+            "waitForThenClick": [".truste_popframe.trustarc_newcm_container", "#gwt-debug-close_id"],
+            "timeout": 400,
+            "optional": true
         }
     ],
     "test": [

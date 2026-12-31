@@ -21,9 +21,9 @@
             "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US", "CA"] }
         },
         {
-            "note": "preference center with \"Decline All\" links marked only by data-button-key; US gets the TrustArc-top banner",
+            "note": "preference center with \"Decline All\" links marked only by data-button-key; US and CA get the TrustArc-top banner",
             "sites": ["https://redis.io/"],
-            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US"] }
+            "options": { "testOptOut": true, "testOptIn": false, "testSelfTest": false, "skipRegions": ["US", "CA"] }
         },
         {
             "note": "preference center whose only visible button is \"Save settings\" (hidden \"Decline All\"); other regions get the TrustArc-top banner or nothing",
