@@ -18,6 +18,11 @@
             "note": "US \"Do Not Process My Personal Information\" (USP/MSPA) dialog; footyheadlines renders the opt-out list collapsed",
             "sites": ["https://www.motor16.com/", "https://www.quotev.com/", "https://www.footyheadlines.com/"],
             "options": { "testOptIn": false, "onlyRegions": ["US"] }
+        },
+        {
+            "note": "\"Consent or pay\" notices where the reject button is a paid or subscription option: the rule must leave them to the user.",
+            "sites": ["https://www.express.co.uk/", "https://www.mirror.co.uk/", "https://www.walesonline.co.uk/"],
+            "options": { "expectPopupOpen": false, "testOptIn": false, "testOptOut": false, "testSelfTest": false, "onlyRegions": ["GB"] }
         }
     ]
 }

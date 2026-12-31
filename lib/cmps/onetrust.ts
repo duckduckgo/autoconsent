@@ -1,4 +1,4 @@
-import { waitFor } from '../utils';
+import { PAID_REJECT_TEXT, waitFor } from '../utils';
 import AutoConsentCMPBase from './base';
 
 export default class Onetrust extends AutoConsentCMPBase {
@@ -35,7 +35,11 @@ export default class Onetrust extends AutoConsentCMPBase {
     }
 
     async detectPopup() {
-        return this.elementVisible('#onetrust-banner-sdk,#onetrust-pc-sdk', 'any');
+        // leave 'consent or pay' notices to the user
+        return (
+            this.elementVisible('#onetrust-banner-sdk,#onetrust-pc-sdk', 'any') &&
+            !this.elementExists(`xpath///*[@id='onetrust-reject-all-handler'][${PAID_REJECT_TEXT}]`)
+        );
     }
 
     async optOut() {

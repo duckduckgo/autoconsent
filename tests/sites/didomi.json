@@ -28,8 +28,8 @@
             "options": { "testOptIn": true, "testSelfTest": true, "onlyRegions": ["US"] }
         },
         {
-            "note": "\"Consent or pay\" notices where the disagree button is a paid or subscription option: the rule must leave them to the user.",
-            "sites": ["https://www.elconfidencial.com/", "https://www.20minutes.fr/", "https://www.publico.es/"],
+            "note": "\"Consent or pay\" notices where the disagree button (a link on actu.fr) is a paid or subscription option: the rule must leave them to the user.",
+            "sites": ["https://www.elconfidencial.com/", "https://www.20minutes.fr/", "https://www.publico.es/", "https://actu.fr/"],
             "options": { "expectPopupOpen": false, "testOptIn": false, "testOptOut": false, "testSelfTest": false, "onlyRegions": ["FR"] }
         }
     ]

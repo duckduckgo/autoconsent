@@ -9,6 +9,19 @@
     "detectPopup": [
         {
             "visible": "iframe[srcdoc*='cdn.appconsent.io/tcf2-clear/']"
+        },
+        {
+            "comment": "the frame is visible before its buttons are there to be read",
+            "exists": ["iframe[srcdoc*='cdn.appconsent.io/tcf2-clear/']", ".button__refuseAll, .button__skip, .button__acceptAll"]
+        },
+        {
+            "comment": "Bail on 'consent or pay' notices, where the reject button costs money or leads to a subscription offer, and leave the choice to the user.",
+            "exists": [
+                "iframe[srcdoc*='cdn.appconsent.io/tcf2-clear/']",
+                "body",
+                "xpath/.//button[contains(@class, 'button__refuseAll') or contains(@class, 'button__skip')][contains(., '€') or contains(., '£') or contains(., '$') or contains(., 'uscri') or contains(., 'ubscri') or contains(., 'bonn') or contains(., 'bbon')]"
+            ],
+            "negated": true
         }
     ],
     "optIn": [

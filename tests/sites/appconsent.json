@@ -8,6 +8,11 @@
         {
             "sites": ["https://www.bestwordlist.com/", "https://www.sportsmole.co.uk/"],
             "options": { "testOptIn": false, "testOptOut": true, "onlyRegions": ["GB", "US", "DE"] }
+        },
+        {
+            "note": "\"Consent or pay\" notices where the reject button is a paid or subscription option: the rule must leave them to the user.",
+            "sites": ["https://www.lefigaro.fr/"],
+            "options": { "expectPopupOpen": false, "testOptIn": false, "testOptOut": false, "testSelfTest": false, "onlyRegions": ["FR"] }
         }
     ]
 }

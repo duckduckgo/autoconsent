@@ -46,6 +46,11 @@
                 "https://www.sorel.com/"
             ],
             "options": { "onlyRegions": ["US"], "testOptIn": false, "testSelfTest": false }
+        },
+        {
+            "note": "\"Consent or pay\" notices where the reject button is a paid or subscription option: the rule must leave them to the user.",
+            "sites": ["https://www.larousse.fr/"],
+            "options": { "expectPopupOpen": false, "testOptIn": false, "testOptOut": false, "testSelfTest": false, "onlyRegions": ["FR"] }
         }
     ]
 }

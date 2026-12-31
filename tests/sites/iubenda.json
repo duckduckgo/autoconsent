@@ -2,7 +2,7 @@
     "cmp": "iubenda",
     "tests": [
         {
-            "sites": ["https://www.rossignol.com/us/", "https://www.lofficielusa.com/", "https://www.3bmeteo.com/"],
+            "sites": ["https://www.rossignol.com/us/", "https://www.lofficielusa.com/"],
             "options": { "skipRegions": ["AU"] }
         },
         {
@@ -24,6 +24,17 @@
             "note": "preferences panel whose reject button saves and closes at once, without the #iubFooterBtn save step",
             "sites": ["https://www.segugio.it/", "https://www.mutuionline.it/"],
             "options": { "skipRegions": ["AU"] }
+        },
+        {
+            "note": "\"Consent or pay\" notices where the reject button is a paid or subscription option: the rule must leave them to the user.",
+            "sites": ["https://www.internazionale.it/", "https://www.repubblica.it/", "https://www.3bmeteo.com/"],
+            "options": {
+                "expectPopupOpen": false,
+                "testOptIn": false,
+                "testOptOut": false,
+                "testSelfTest": false,
+                "onlyRegions": ["DE", "FR"]
+            }
         }
     ]
 }
