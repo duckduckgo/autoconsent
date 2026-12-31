@@ -1,18 +1,24 @@
 import { RunContext } from '../rules';
-import { getStyleElement, hideElements } from '../utils';
+import { getStyleElement, hideElements, waitFor } from '../utils';
 import AutoConsent from '../web';
 import AutoConsentCMPBase from './base';
 
 const cookieSettingsButton = '#truste-show-consent';
+// TrustArc generates this id for its own link, so other links in the container do not match
+const cookieSettingsLink = '#teconsent [id^="icon-id"]';
+const prefCenter = '.truste_popframe, .truste_overlay, .truste_box_overlay, .truste_cm_outerdiv';
 const shortcutOptOut = '#truste-consent-required';
 const shortcutOptIn = '#truste-consent-button';
 const popupContent = '#truste-consent-content';
 const bannerOverlay = '#trustarc-banner-overlay';
 const bannerContainer = '#truste-consent-track';
+const prefWindow = '.truste_popframe';
 const prefCenterDeclineAll = [
     '.truste_popframe.trustarc_newcm_container',
-    'button[data-button-key="decline_all"], .trustarc-declineall-btn',
+    '[data-button-key="decline_all"], .trustarc-declineall-btn, .rejectAll',
 ];
+
+const QUIET_PERIOD = 2500;
 
 export default class TrustArcTop extends AutoConsentCMPBase {
     name = 'TrustArc-top';
@@ -25,12 +31,16 @@ export default class TrustArcTop extends AutoConsentCMPBase {
     _shortcutButton: HTMLElement | null;
     _optInDone: boolean;
     _optOutDone: boolean;
+    _noNotice: boolean;
+    _quietSince: number | null;
 
     constructor(autoconsentInstance: AutoConsent) {
         super(autoconsentInstance);
         this._shortcutButton = null; // indicates if the "reject all" button is detected
         this._optInDone = false;
         this._optOutDone = false;
+        this._noNotice = false; // indicates that TrustArc runs on the page without a visible notice
+        this._quietSince = null;
     }
 
     get hasSelfTest(): boolean {
@@ -55,15 +65,40 @@ export default class TrustArcTop extends AutoConsentCMPBase {
             // additionally detect the opt-out button
             this._shortcutButton = document.querySelector(shortcutOptOut);
         }
-        return result;
+        return result || (await this.isWithoutNotice());
+    }
+
+    async isWithoutNotice() {
+        // an open preference center has its own rule
+        return !this.elementExists(prefWindow) && (await this.mainWorldEval('EVAL_TRUSTARC_IMPLIED_CONSENT_OPEN'));
     }
 
     async detectPopup() {
         // not every element should exist, but if it does, it's a popup
-        return this.elementVisible(`${popupContent},${bannerOverlay},${bannerContainer}`, 'any');
+        if (this.elementVisible(`${popupContent},${bannerOverlay},${bannerContainer}`, 'any')) {
+            this._noNotice = false;
+            this._shortcutButton = document.querySelector(shortcutOptOut);
+            return true;
+        }
+        // the banner can come later than TrustArc's object, so only a page that stays without one counts; the engine repeats this check
+        if (!(await this.isWithoutNotice())) {
+            this._quietSince = null;
+            return false;
+        }
+        this._quietSince ??= Date.now();
+        this._noNotice = Date.now() - this._quietSince >= QUIET_PERIOD;
+        return this._noNotice;
     }
 
     async optOut() {
+        if (this._noNotice) {
+            // the API returns before the choice is stored, and there is no notice whose closing would confirm it
+            this._optOutDone =
+                (await this.mainWorldEval('EVAL_TRUSTARC_API_OPT_OUT')) &&
+                (await waitFor(() => this.mainWorldEval('EVAL_TRUSTARC_REQUIRED_ONLY_STORED'), 60, 50));
+            return this._optOutDone;
+        }
+
         if (this.elementExists(shortcutOptOut)) {
             const shortcutVisible = this.elementVisible(shortcutOptOut, 'any');
             await this.click(shortcutOptOut);
@@ -76,25 +111,35 @@ export default class TrustArcTop extends AutoConsentCMPBase {
         }
 
         // hide elements permanently, so user doesn't see the popup
-        hideElements(getStyleElement(), `.truste_popframe, .truste_overlay, .truste_box_overlay, ${bannerContainer}`);
-        await this.click(cookieSettingsButton);
+        hideElements(getStyleElement(), `${prefCenter}, ${bannerContainer}`);
+        // some sites render an empty banner, so only their own preferences link opens the preference center
+        await this.click(this.elementExists(cookieSettingsButton) ? cookieSettingsButton : cookieSettingsLink);
 
         // newer versions render the preference center in a shadow root on the main page instead of an iframe
         if (await this.waitForElement(prefCenterDeclineAll, 3000)) {
-            this._optOutDone = true;
+            // some sites reload the page on this click, so a check that follows it may never finish
+            this._optOutDone = getComputedStyle(this.elementSelector(prefCenterDeclineAll)[0]).display !== 'none';
             await this.click(prefCenterDeclineAll);
         }
+        // a decline control that the site hides is not always wired up, so check that the choice was stored
+        this._optOutDone ||= await waitFor(() => this.mainWorldEval('EVAL_TRUSTARC_REQUIRED_ONLY_STORED'), 20, 50);
+
+        // we opened it, so don't leave it or its confirmation dialog on the page; not awaited, because the page may be reloading
+        this.mainWorldEval('EVAL_TRUSTARC_CLOSE_PREF_CENTER');
 
         // schedule cleanup
         setTimeout(() => {
             getStyleElement().remove();
         }, 10000);
 
-        return true;
+        return this._optOutDone;
     }
 
     async optIn() {
         this._optInDone = true; // just a hack to force autoconsentDone
+        if (this._noNotice) {
+            return true;
+        }
         return await this.click(shortcutOptIn);
     }
 

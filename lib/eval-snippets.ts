@@ -97,6 +97,34 @@ export const snippets = {
     },
     EVAL_ONETRUST_1: () => window.OnetrustActiveGroups.split(',').filter((s) => s.length > 0).length <= 1,
     EVAL_TRUSTARC_TOP: () => window && window.truste && window.truste.eu.bindMap.prefCookie === '0',
+    // sites can rename the preference cookie, and regions where TrustArc sets no consent have no name for it
+    EVAL_TRUSTARC_NO_CHOICE_STORED: () => {
+        const eu = window.truste?.eu;
+        return !!eu?.bindMap && !!eu.COOKIE_PREF_NAME && !eu.bindMap.prefCookie && !document.cookie.includes(`${eu.COOKIE_PREF_NAME}=`);
+    },
+    // with expressed consent TrustArc opens the preference center instead, which has its own rule
+    EVAL_TRUSTARC_IMPLIED_CONSENT_OPEN: () => {
+        const eu = window.truste?.eu;
+        return (
+            eu?.bindMap?.behavior === 'implied' &&
+            !!eu.COOKIE_PREF_NAME &&
+            !eu.bindMap.prefCookie &&
+            !document.cookie.includes(`${eu.COOKIE_PREF_NAME}=`)
+        );
+    },
+    // checks the cookie because prefCookie is already set before the choice is stored; 0 is the "required only" level
+    EVAL_TRUSTARC_REQUIRED_ONLY_STORED: () => document.cookie.includes(`${window.truste?.eu?.COOKIE_PREF_NAME || 'notice_preferences'}=0:`),
+    // only closes the preference center, it does not store a choice
+    EVAL_TRUSTARC_CLOSE_PREF_CENTER: () => !!window.truste?.eu?.prefclose?.(),
+    // returns before the choice is stored
+    EVAL_TRUSTARC_API_OPT_OUT: () => {
+        if (typeof window.truste?.cma?.callApi !== 'function') return false;
+        // until the categories are known the call is queued for up to 20s, and could then override the user's own choice
+        if (window.truste.util?.needsCategoryIndexes?.() && !window.truste.eu?.bindMap?.categoriesIndexesFromReferer) return false;
+        // 1 is the "required only" level
+        const result = window.truste.cma.callApi('setConsentLevels', window.location.hostname, [1]);
+        return !result?.error;
+    },
     EVAL_TRUSTARC_FRAME_TEST: () => window && window.QueryString && window.QueryString.preferences === '0',
     EVAL_TRUSTARC_FRAME_GTM: () => window && window.QueryString && window.QueryString.gtm === '1',
 
