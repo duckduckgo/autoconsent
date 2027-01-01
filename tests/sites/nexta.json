@@ -7,7 +7,11 @@
         },
         {
             "note": "newer banner layout with data-cookie-banner and aria-labelledby=cookie-dialog-heading",
-            "sites": ["https://attimo.se/", "https://nexta.se/", "https://linck.se/", "https://ihrman.dk/"]
+            "sites": ["https://attimo.se/", "https://nexta.se/", "https://linck.se/"]
+        },
+        {
+            "note": "banner with aria-labelledby=cookie-bar-heading and no data-cookie-banner attribute",
+            "sites": ["https://ihrman.dk/", "https://www.xn--vskkompaniet-gcb.se/"]
         }
     ]
 }

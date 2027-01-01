@@ -4,26 +4,27 @@
     "cosmetic": false,
     "prehideSelectors": [
         "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading']",
+        "div[role='dialog'][aria-labelledby='cookie-bar-heading']",
         "div.fixed.text-md:has(button[aria-haspopup='dialog'] + button)"
     ],
     "detectCmp": [
         {
-            "exists": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button + button, div.fixed.text-md button[aria-haspopup='dialog'] + button"
+            "exists": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button + button, div[role='dialog'][aria-labelledby='cookie-bar-heading'] button + button, div.fixed.text-md button[aria-haspopup='dialog'] + button"
         }
     ],
     "detectPopup": [
         {
-            "visible": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'], div.fixed.text-md:has(button[aria-haspopup='dialog'] + button)"
+            "visible": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'], div[role='dialog'][aria-labelledby='cookie-bar-heading'], div.fixed.text-md:has(button[aria-haspopup='dialog'] + button)"
         }
     ],
     "optIn": [
         {
-            "waitForThenClick": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button.bg-primary-cta, div.fixed.text-md button[aria-haspopup='dialog'] + button"
+            "waitForThenClick": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button.bg-primary-cta, div[role='dialog'][aria-labelledby='cookie-bar-heading'] button.bg-primary-cta, div.fixed.text-md button[aria-haspopup='dialog'] + button"
         }
     ],
     "optOut": [
         {
-            "waitForThenClick": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
+            "waitForThenClick": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div[role='dialog'][aria-labelledby='cookie-bar-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
         },
         {
             "waitForVisible": "div[role='dialog'][data-vaul-drawer]",
@@ -37,7 +38,7 @@
             "then": [],
             "else": [
                 {
-                    "click": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
+                    "click": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div[role='dialog'][aria-labelledby='cookie-bar-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
                 },
                 {
                     "waitForVisible": "div[role='dialog'][data-vaul-drawer]",
@@ -53,7 +54,7 @@
             "then": [],
             "else": [
                 {
-                    "click": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
+                    "click": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'] button:not(.bg-primary-cta):not(.bg-primary), div[role='dialog'][aria-labelledby='cookie-bar-heading'] button:not(.bg-primary-cta):not(.bg-primary), div.fixed.text-md button[aria-haspopup='dialog']:not(.bg-primary-cta):not(.bg-primary)"
                 },
                 {
                     "waitForVisible": "div[role='dialog'][data-vaul-drawer]",
@@ -77,7 +78,7 @@
     ],
     "test": [
         {
-            "visible": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'], div.fixed.text-md:has(button[aria-haspopup='dialog'] + button)",
+            "visible": "div[data-cookie-banner][aria-labelledby='cookie-dialog-heading'], div[role='dialog'][aria-labelledby='cookie-bar-heading'], div.fixed.text-md:has(button[aria-haspopup='dialog'] + button)",
             "check": "none"
         }
     ]
