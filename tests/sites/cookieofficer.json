@@ -1,0 +1,13 @@
+{
+    "cmp": "cookieofficer",
+    "tests": [
+        {
+            "note": "banner with a \"Reject\" button on the first layer",
+            "sites": ["https://demo.cookieofficer.com/", "https://pipelinedesigner.pl/"]
+        },
+        {
+            "note": "banner without \"Reject\": opt-out goes through the settings screen and saves with optional categories off",
+            "sites": ["https://smartanimal.pl/", "https://growthmeetup.com/", "https://adsetterka.pl/", "https://cialoczulosc.studio/"]
+        }
+    ]
+}
