@@ -1,0 +1,17 @@
+<html>
+    <head>
+        <meta name="first" />
+        <!--[-->
+        <meta name="hydrated" />
+        <!--]-->
+    </head>
+    <body>
+        <script type="module">
+            import { runTests } from '@web/test-runner-mocha';
+
+            runTests(async () => {
+                await import('./dom-actions.prehide.head-position');
+            });
+        </script>
+    </body>
+</html>

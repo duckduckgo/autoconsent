@@ -2,7 +2,7 @@ import { HideMethod } from './rules';
 import { Config } from './types';
 
 // get or create a style container for CSS overrides
-export function getStyleElement(styleOverrideElementId = 'autoconsent-css-rules'): HTMLStyleElement {
+export function getStyleElement(styleOverrideElementId = 'autoconsent-css-rules', prepend = false): HTMLStyleElement {
     const styleSelector = `style#${styleOverrideElementId}`;
     const existingElement = document.querySelector(styleSelector);
     if (existingElement && existingElement instanceof HTMLStyleElement) {
@@ -11,7 +11,12 @@ export function getStyleElement(styleOverrideElementId = 'autoconsent-css-rules'
         const parent = document.head || document.getElementsByTagName('head')[0] || document.documentElement;
         const css = document.createElement('style');
         css.id = styleOverrideElementId;
-        parent.appendChild(css);
+        if (prepend) {
+            // keeps the element out of head content that is still being parsed and will be hydrated by frameworks
+            parent.prepend(css);
+        } else {
+            parent.appendChild(css);
+        }
         return css;
     }
 }

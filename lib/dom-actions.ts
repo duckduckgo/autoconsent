@@ -147,7 +147,7 @@ export class DomActions implements DomActionsProvider {
     }
 
     prehide(selector: string): boolean {
-        const styleEl = getStyleElement('autoconsent-prehide');
+        const styleEl = getStyleElement('autoconsent-prehide', true);
         this.autoconsentInstance.config.logs.lifecycle && console.log('[prehide]', styleEl, location.href);
         return hideElements(styleEl, selector, 'opacity');
     }
