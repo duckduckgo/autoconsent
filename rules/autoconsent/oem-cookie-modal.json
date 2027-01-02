@@ -2,7 +2,7 @@
     "name": "oem-cookie-modal",
     "prehideSelectors": [],
     "detectCmp": [{ "exists": ".cookieModalComponent-modal .cookieModalComponent-viewSettings" }],
-    "detectPopup": [{ "visible": ".cookieModalComponent-modal.tw-modal-open .cookieModalComponent-modalContainer" }],
+    "detectPopup": [{ "visible": ".cookieModalComponent-modal .cookieModalComponent-modalContainer" }],
     "optIn": [{ "waitForThenClick": ".cookieModalComponent-modal .cookieModalComponent-infoButtons .cookieModalComponent-acceptAll" }],
     "optOut": [
         { "waitForThenClick": ".cookieModalComponent-modal .cookieModalComponent-viewSettings", "retry": 30, "retryInterval": 1000 },
